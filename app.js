@@ -111,6 +111,7 @@ const UI = {
     recentesTit:"Leituras recentes", hoje:"hoje", ontem:"ontem", haDias:"há {n} dias", capsNoDia:"{n} capítulo(s) em {d}",
     diasSeguidos:"dia(s) seguidos", nNotasRot:"anotações", nMarcasRot:"versículos marcados", progLivros:"Progresso por livro",
     marcacoes:"Versículos marcados", semMarcas:"Nenhum versículo marcado ainda. Toque em um versículo e escolha uma cor.", verTodas:"Ver todas",
+    familiaDia:"Para ler em família", lerFamilia:"Leitura de hoje", luzDiaria:"Luz diária", promessaDia:"Promessa do dia · Spurgeon",
     perguntaDia:"Pergunta do dia", breveCat:"Breve Catecismo (1647)", lerCatecismo:"Ver no catecismo", pergAbrev:"P.", domingo:"Domingo", domingos:"Domingos", memorizar:"Memorizar", verResposta:"Mostrar resposta",
     planosTit:"Planos de leitura", tempoTit:"Linha do tempo", atlasTit:"Atlas bíblico", atlasDica:"ex.: Jericó, Betel, Corinto",
     atlasFonte:"Lugares: openbible.info Bible Geocoding (CC-BY) · Mapa: desenhado pelo Sola com dados do Natural Earth (domínio público) e relevo do Terrain Tiles (AWS Open Data)",
@@ -240,6 +241,7 @@ const UI = {
     recentesTit:"Recent reading", hoje:"today", ontem:"yesterday", haDias:"{n} days ago", capsNoDia:"{n} chapter(s) on {d}",
     diasSeguidos:"day(s) in a row", nNotasRot:"notes", nMarcasRot:"highlighted verses", progLivros:"Progress by book",
     marcacoes:"Highlighted verses", semMarcas:"No highlighted verses yet. Tap a verse and pick a colour.", verTodas:"See all",
+    familiaDia:"Family reading", lerFamilia:"Today's reading (Portuguese)", luzDiaria:"Daily Light", promessaDia:"Promise of the day · Spurgeon",
     perguntaDia:"Question of the day", breveCat:"Shorter Catechism (1647)", lerCatecismo:"Open in the catechism", pergAbrev:"Q.", domingo:"Lord's Day", domingos:"Lord's Days", memorizar:"Memorize", verResposta:"Show answer",
     planosTit:"Reading plans", tempoTit:"Timeline", atlasTit:"Bible atlas", atlasDica:"e.g. Jericho, Bethel, Corinth",
     atlasFonte:"Places: openbible.info Bible Geocoding (CC-BY) · Map: drawn by Sola from Natural Earth data (public domain) with relief from Terrain Tiles (AWS Open Data)",
@@ -369,6 +371,7 @@ const UI = {
     recentesTit:"Lecturas recientes", hoje:"hoy", ontem:"ayer", haDias:"hace {n} días", capsNoDia:"{n} capítulo(s) el {d}",
     diasSeguidos:"día(s) seguidos", nNotasRot:"notas", nMarcasRot:"versículos resaltados", progLivros:"Progreso por libro",
     marcacoes:"Versículos resaltados", semMarcas:"Aún no hay versículos resaltados. Toca un versículo y elige un color.", verTodas:"Ver todas",
+    familiaDia:"Para leer en familia", lerFamilia:"Lectura de hoy (en portugués)", luzDiaria:"Luz diaria", promessaDia:"Promesa del día · Spurgeon",
     perguntaDia:"Pregunta del día", breveCat:"Catecismo Menor (1647)", lerCatecismo:"Ver en el catecismo", pergAbrev:"P.", domingo:"Domingo", domingos:"domingos", memorizar:"Memorizar", verResposta:"Mostrar respuesta",
     planosTit:"Planes de lectura", tempoTit:"Cronología", atlasTit:"Atlas bíblico", atlasDica:"ej.: Jericó, Betel, Corinto",
     atlasFonte:"Lugares: openbible.info Bible Geocoding (CC-BY) · Mapa: dibujado por Sola con datos de Natural Earth (dominio público) y relieve de Terrain Tiles (AWS Open Data)",
@@ -392,9 +395,9 @@ const UI = {
     conviteTexto:"Entra con Google para guardar notas, resaltados y capítulos leídos y continuar en cualquier dispositivo. Es gratis." },
 };
 const NAV = {
-  pt:{pais:"Pais da Igreja",leituras:"Leituras",meu:"Meu estudo",buscar:"Buscar",temas:"Temas",confissoes:"Confissões",dicionario:"Dicionário",planos:"Planos",tempo:"Linha do tempo",atlas:"Atlas",contexto:"Contexto",notas:"Anotações",ajuda:"Como usar",estudo:"Estante",apoiar:"Apoiar",mais:"Mais",prefs:"Tradução e idioma",estudar:"Estudar",inicio:"Início",biblia:"Bíblia",estudoCurto:"Estudo"},
-  en:{pais:"Church Fathers",leituras:"Readings",meu:"My study",buscar:"Search",temas:"Topics",confissoes:"Confessions",dicionario:"Dictionary",planos:"Plans",tempo:"Timeline",atlas:"Atlas",contexto:"Context",notas:"Notes",ajuda:"How to use",apoiar:"Support",estudo:"Study pane",mais:"More",prefs:"Translation and language",estudar:"Study",inicio:"Home",biblia:"Bible",estudoCurto:"Study"},
-  es:{pais:"Padres de la Iglesia",leituras:"Lecturas",meu:"Mi estudio",buscar:"Buscar",temas:"Temas",confissoes:"Confesiones",dicionario:"Diccionario",planos:"Planes",tempo:"Cronología",atlas:"Atlas",contexto:"Contexto",notas:"Notas",ajuda:"Cómo usar",estudo:"Estante",apoiar:"Apoyar",mais:"Más",prefs:"Traducción e idioma",estudar:"Estudiar",inicio:"Inicio",biblia:"Biblia",estudoCurto:"Estudio"}
+  pt:{familia:"Em família",pais:"Pais da Igreja",leituras:"Leituras",meu:"Meu estudo",buscar:"Buscar",temas:"Temas",confissoes:"Confissões",dicionario:"Dicionário",planos:"Planos",tempo:"Linha do tempo",atlas:"Atlas",contexto:"Contexto",notas:"Anotações",ajuda:"Como usar",estudo:"Estante",apoiar:"Apoiar",mais:"Mais",prefs:"Tradução e idioma",estudar:"Estudar",inicio:"Início",biblia:"Bíblia",estudoCurto:"Estudo"},
+  en:{familia:"Family reading",pais:"Church Fathers",leituras:"Readings",meu:"My study",buscar:"Search",temas:"Topics",confissoes:"Confessions",dicionario:"Dictionary",planos:"Plans",tempo:"Timeline",atlas:"Atlas",contexto:"Context",notas:"Notes",ajuda:"How to use",apoiar:"Support",estudo:"Study pane",mais:"More",prefs:"Translation and language",estudar:"Study",inicio:"Home",biblia:"Bible",estudoCurto:"Study"},
+  es:{familia:"En familia",pais:"Padres de la Iglesia",leituras:"Lecturas",meu:"Mi estudio",buscar:"Buscar",temas:"Temas",confissoes:"Confesiones",dicionario:"Diccionario",planos:"Planes",tempo:"Cronología",atlas:"Atlas",contexto:"Contexto",notas:"Notas",ajuda:"Cómo usar",estudo:"Estante",apoiar:"Apoyar",mais:"Más",prefs:"Traducción e idioma",estudar:"Estudiar",inicio:"Inicio",biblia:"Biblia",estudoCurto:"Estudio"}
 };
 /* Guia "Como usar": grupos → [ação, ícone, título, texto]. A ação (mesma nos três idiomas) está em ACOES_AJUDA. */
 const AJUDA = {
@@ -426,6 +429,7 @@ const AJUDA = {
         ["marcar","anotacoes","Marcar, anotar e compartilhar","Toque num versículo para marcá-lo com uma das quatro cores de lápis seco, escrever uma anotação, copiar o texto ou compartilhá-lo como imagem."],
         ["notas","anotacoes","Minhas anotações","Todas as suas anotações e marcações num só lugar, com o versículo de cada uma."],
         ["planos","planos","Planos de leitura","A Bíblia em um ano, o plano de M'Cheyne (4 leituras por dia, com o Novo Testamento e os Salmos duas vezes), o Novo Testamento em 90 dias, Salmos e Provérbios e os catecismos: Heidelberg em 52 Domingos, Breve Catecismo e Catecismo Batista em 52 semanas (as perguntas e respostas abrem no próprio plano; o botão Memorizar esconde as respostas para você tentar lembrar antes de ver). O Sola lembra em que dia você está. Na página inicial, a pergunta do dia percorre o Breve Catecismo."],
+        ["familia","coracao","Para ler em família","Todo dia, uma leitura curta para fazer em casa: a promessa do dia com o comentário de Spurgeon (1888) e o Luz diária (1875), só versículos juntos por assunto. Fica no menu Estudar › Em família e no cartão da página inicial."],
         ["meu","progresso","Meu estudo","Seu perfil (nome, avatar, capa, versículo de vida), que você pode compartilhar como imagem, a semana de leitura com meta, as últimas 12 semanas, conquistas, a sua prateleira de livros (teologia, filosofia, vida cristã, literatura), o progresso por livro e as marcações. Em Perfil › Personalizar, escolha o tamanho da letra, a confissão em destaque e quais seções aparecem. Funciona sem conta; com conta, dá também para publicar uma página pública do perfil (solabiblia.com.br/perfil/seu-nome)."],
         ["conta","pessoa","Conta e backup","Entrar com o Google é opcional: serve para levar anotações, marcações e progresso para outros aparelhos. Sem conta, tudo fica neste aparelho, e você pode salvar um backup em arquivo em Perfil."],
         ["offline","baixar","Ler sem internet","Os capítulos que você abre ficam guardados. Em “Sobre o projeto” dá para baixar a Bíblia inteira para ler sem sinal."],
@@ -459,6 +463,7 @@ const AJUDA = {
         ["marcar","anotacoes","Highlight, note and share","Tap a verse to highlight it in one of four colors, write a note, copy it or share it as an image."],
         ["notas","anotacoes","My notes","All your notes and highlights in one place, each with its verse."],
         ["planos","planos","Reading plans","The Bible in a year, M'Cheyne's plan (4 readings a day, with the New Testament and the Psalms twice), the New Testament in 90 days, Psalms and Proverbs, and the catechisms: Heidelberg in 52 Lord's Days, the Shorter Catechism and the Baptist Catechism in 52 weeks (the questions and answers open right in the plan; the Memorize button hides the answers so you can try to recall them first). Sola remembers your day. On the home page, the question of the day goes through the Shorter Catechism."],
+        ["familia","coracao","Family reading","Every day, a short reading to do at home (in Portuguese): the promise of the day with Spurgeon's comment (1888) and Daily Light (1875), only verses grouped by subject. In the Study menu › Family reading and on the home page."],
         ["meu","progresso","My study","Your profile (name, avatar, cover, life verse), your reading week with a goal, the last 12 weeks, achievements, your bookshelf (theology, philosophy, Christian life, literature), a shareable profile image, progress by book and highlights. In Profile › Customize, pick the text size, the featured confession and which sections show. Works without an account; with one, you can also publish a public profile page (solabiblia.com.br/perfil/your-name)."],
         ["conta","pessoa","Account and backup","Signing in with Google is optional: it carries notes, highlights and progress to your other devices. Without an account everything stays on this device, and you can save a backup file in Profile."],
         ["offline","baixar","Offline reading","Chapters you open are kept. In “About” you can download the whole Bible."],
@@ -492,6 +497,7 @@ const AJUDA = {
         ["marcar","anotacoes","Resaltar, anotar y compartir","Toca un versículo para resaltarlo en uno de cuatro colores, anotar, copiarlo o compartirlo como imagen."],
         ["notas","anotacoes","Mis notas","Todas tus notas y resaltados en un solo lugar, con su versículo."],
         ["planos","planos","Planes de lectura","La Biblia en un año, el plan de M'Cheyne (4 lecturas por día, con el Nuevo Testamento y los Salmos dos veces), el Nuevo Testamento en 90 días, Salmos y Proverbios y los catecismos: Heidelberg en 52 domingos, Catecismo Menor y Catecismo Bautista en 52 semanas (las preguntas y respuestas se abren en el propio plan; el botón Memorizar oculta las respuestas para que intentes recordarlas antes). Sola recuerda tu día. En la página de inicio, la pregunta del día recorre el Catecismo Menor."],
+        ["familia","coracao","Para leer en familia","Cada día, una lectura corta para hacer en casa (en portugués): la promesa del día con el comentario de Spurgeon (1888) y la Luz diaria (1875), solo versículos agrupados por tema. En el menú Estudiar › En familia y en la página de inicio."],
         ["meu","progresso","Mi estudio","Tu perfil (nombre, avatar, portada, versículo de vida), tu semana de lectura con meta, las últimas 12 semanas, logros, tu estantería de libros (teología, filosofía, vida cristiana, literatura), una imagen del perfil para compartir, el progreso por libro y los resaltados. En Perfil › Personalizar, elige el tamaño de letra, la confesión destacada y qué secciones aparecen. Funciona sin cuenta; con cuenta, también puedes publicar una página pública del perfil (solabiblia.com.br/perfil/tu-nombre)."],
         ["conta","pessoa","Cuenta y copia de seguridad","Entrar con Google es opcional: lleva notas, resaltados y progreso a tus otros dispositivos. Sin cuenta todo queda en este dispositivo, y puedes guardar una copia en archivo en Perfil."],
         ["offline","baixar","Leer sin internet","Los capítulos que abres quedan guardados. En “Acerca de” puedes descargar la Biblia entera."],
@@ -499,6 +505,7 @@ const AJUDA = {
         ["sugerir","anotacoes","¿Encontraste un error? Sugiere la corrección","En el léxico, el interlineal y el comentario hay un enlace “Sugerir corrección”: abre un correo con el lugar ya indicado, para que digas qué está mal."]]]]}
 };
 const ACOES_AJUDA = {
+  familia: ()=>{ location.href = "/familia/"; },
   livros: ()=>{ montarListaLivros(); alternarPainel("painelLivros", true); },
   traducoes: ()=>innerWidth > 700 ? irPara("JHN", 1, 1) : abrirMais(),   // no celular os seletores ficam no "Mais"
   corrida: ()=>irPara("PSA", 23),
@@ -920,6 +927,8 @@ function htmlConfInicio(x){
     CONF_INICIO.map((docs, i)=>`<div class="conf-grupo"><h3>${x.confGrupos[i]}</h3>` + docs.map(([id, ano, url])=>
       `<a href="${url || `/confissoes/${id}/`}">${esc(x.confNomes[id])}<span>${ano}</span></a>`).join("") + `</div>`).join("") + `</div></section>`;
 }
+const MESES_URL = ["janeiro", "fevereiro", "marco", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro",
+  "novembro", "dezembro"];
 function renderizarInicio(){
   const x = t(), ult = lerLS("logos_ultimo", null);
   const temUlt = ult && infoLivro(ult.livro) && ult.cap >= 1 && ult.cap <= infoLivro(ult.livro).ch;
@@ -1008,6 +1017,17 @@ function renderizarInicio(){
           <a class="cm-acao" id="catDiaLink" href="/confissoes/breve-catecismo/">${x.lerCatecismo} ${ico("seta")}</a>
         </div>
       </article>
+      <article class="cartao-mesa cm-familia oculto" id="familiaDia">
+        <div>
+          <p class="cm-rotulo">${x.familiaDia} <span id="famFonte"></span></p>
+          <h2 class="cm-titulo" id="famTit"></h2>
+          <p class="cm-nota" id="famVerso"></p>
+        </div>
+        <div class="cm-rodape">
+          <span id="famRef"></span>
+          <a class="cm-acao" id="famLink" href="/familia/">${x.lerFamilia} ${ico("seta")}</a>
+        </div>
+      </article>
     </section>
     <section class="recursos">` + x.recursos.map((r,i)=>
       `<button type="button" class="recurso" data-recurso="${i}">${ico(icones[i])}<div><h3>${r[0]}</h3><p>${r[1]}</p></div></button>`).join("") +
@@ -1070,6 +1090,18 @@ function renderizarInicio(){
     $("catDiaP").textContent = en ? q.p_en : q.p;
     $("catDiaR").textContent = encurtar((en ? q.r_en : q.r).replace(/\s*\[\d+\]/g, ""), 280);
     $("catDiaLink").href = `/confissoes/breve-catecismo/${q.n}/`;
+  }).catch(()=>{});
+  // para ler em família: a promessa do dia de Spurgeon (ou, se ainda não traduzida, o versículo-tema do Luz diária)
+  json("data/familia/dias.json").then(dias=>{
+    const chave = `${String(hoje.getMonth() + 1).padStart(2, "0")}-${String(hoje.getDate()).padStart(2, "0")}`, f = dias[chave];
+    if(vez !== est.vez || !f || !$("familiaDia")) return;
+    const [tit, ref, verso, refLuz, versoLuz] = f, sp = !!tit;
+    $("famFonte").textContent = sp ? "Spurgeon" : x.luzDiaria;
+    $("famTit").textContent = sp ? tit : refLuz;
+    $("famVerso").textContent = `“${sp ? verso : versoLuz}”`;
+    $("famRef").textContent = sp ? ref : x.luzDiaria;
+    $("famLink").href = `/familia/${MESES_URL[hoje.getMonth()]}/${hoje.getDate()}/`;
+    $("familiaDia").classList.remove("oculto");
   }).catch(()=>{});
   doutrinas().then(douts=>{
     if(vez !== est.vez || !douts.length || !$("doutDiaTit")) return;
@@ -4640,6 +4672,7 @@ async function iniciar(){
   $("btnBusca").addEventListener("click", ()=>abrirBusca("texto"));
   $("navTemas").addEventListener("click", ()=>abrirBusca("temas"));
   $("navConf").addEventListener("click", ()=>{ location.href = "/confissoes/"; });   // páginas avulsas, fora do app
+  $("navFamilia").addEventListener("click", ()=>{ location.href = "/familia/"; });
   $("navPais").addEventListener("click", ()=>{ location.href = "/pais/"; });
   $("navLeituras").addEventListener("click", ()=>{ location.href = "/leituras/"; });
   $("navDic").addEventListener("click", ()=>abrirBusca("dicionario"));
