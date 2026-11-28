@@ -319,6 +319,17 @@ def main():
         destino.write_text(pagina, encoding="utf-8")
         urls.append(url)
 
+    # /comece/: o início com o painel "Seu caminho de estudo" aberto (o app lê o endereço; data/trilhas.json, gerar_trilhas.py)
+    nome, d = "Comece aqui: seu caminho de estudo", ("Quer estudar a Bíblia e não sabe por onde começar? Diga o que quer aprender "
+              "e quanto tempo tem: o Sola monta um estudo diário com o seu acervo e ensina pelo caminho. Gratuito e sem cadastro.")
+    url, desc = SITE + "/comece/", cortar(d)
+    destino = RAIZ / "comece" / "index.html"
+    destino.parent.mkdir(exist_ok=True)
+    destino.write_text(montar(modelo, vista="inicio", rotulo="Livros", conteudo=inicio_html, titulo=f"{nome} — Sola", desc=desc,
+                              seo=cabeca_seo(url, f"{nome} — Sola", desc, "website", [("Sola", "/"), ("Comece aqui", "/comece/")])),
+                       encoding="utf-8")
+    urls.append(url)
+
     # uma página por versículo (/biblia/joao/3/16/): leves e avulsas (ferramentas/paginas_versiculos.py)
     from paginas_versiculos import gerar as gerar_versiculos
     css_leve = "/lexico.css?v=" + hashlib.sha1((RAIZ / "lexico.css").read_bytes()).hexdigest()[:10]

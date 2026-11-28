@@ -12,7 +12,7 @@ if(t!=="claro"&&t!=="escuro")t=matchMedia("(prefers-color-scheme: dark)").matche
 document.documentElement.dataset.tema=t;</script>
 <link rel="preload" href="/fontes/cardo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fontes/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=172aa7564b">
+<link rel="stylesheet" href="/style.css?v=c7c983110e">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/icone-192.png" sizes="192x192" type="image/png">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
@@ -89,6 +89,7 @@ document.documentElement.dataset.tema=t;</script>
     <button id="btnPlanos" data-nav="planos"><svg class="ico"><use href="#i-planos"/></svg><span data-label>Planos</span></button>
     <button id="btnMeuEstudo" data-nav="meu" class="em-estudar"><svg class="ico"><use href="#i-progresso"/></svg><span data-label>Meu estudo</span></button>
     <button id="btnBusca" data-nav="buscar" class="em-estudar"><svg class="ico"><use href="#i-busca"/></svg><span data-label>Buscar</span></button>
+    <button id="navCaminho" data-nav="caminho" class="em-estudar"><svg class="ico"><use href="#i-lampada"/></svg><span data-label>Seu caminho</span></button>
     <button id="navFamilia" data-nav="familia" class="em-estudar"><svg class="ico"><use href="#i-coracao"/></svg><span data-label>Em família</span></button>
     <button id="navPais" data-nav="pais" class="em-estudar"><svg class="ico"><use href="#i-pomba"/></svg><span data-label>Pais da Igreja</span></button>
     <button id="navLeituras" data-nav="leituras" class="em-estudar"><svg class="ico"><use href="#i-estante"/></svg><span data-label>Leituras</span></button>
@@ -259,6 +260,12 @@ document.documentElement.dataset.tema=t;</script>
   </div>
 </div>
 
+<div id="painelCaminho" class="painel oculto" role="dialog" aria-modal="true" aria-labelledby="tituloCaminho">
+  <div class="painel-caixa painel-caminho">
+    <div class="painel-cabeca"><h2 id="tituloCaminho">Seu caminho de estudo</h2><button class="fechar" data-fecha="painelCaminho" aria-label="Fechar">✕</button></div>
+    <div id="conteudoCaminho" class="caminho"></div>
+  </div>
+</div>
 <div id="painelPlanos" class="painel oculto" role="dialog" aria-modal="true" aria-labelledby="tituloPlanos">
   <div class="painel-caixa">
     <div class="painel-cabeca"><h2 id="tituloPlanos">Planos de leitura</h2><button class="fechar" data-fecha="painelPlanos" aria-label="Fechar">✕</button></div>
@@ -387,6 +394,6 @@ document.documentElement.dataset.tema=t;</script>
   Interlinear: STEPBible/Tyndale House (CC BY) · Referências: openbible.info (CC-BY)</p>
 </footer>
 
-<script defer src="/app.js?v=94acbb77f9"></script>
+<script defer src="/app.js?v=d13c9dd9c7"></script>
 </body>
 </html>

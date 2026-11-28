@@ -80,7 +80,8 @@ RESUMO = {"credos": "Apostólico, Niceno, Atanásio e Calcedônia: a fé que tod
 # ao carregar, lerAbrir). No computador: marca, busca, Bíblia, "Estudar ▾" (um <details>), Confissões e Planos; no
 # celular (< 760px): uma faixa só no alto, com o ⋯ (outro <details>), e as abas fixas embaixo, como no app
 ESTUDAR = [  # (endereço, ícone, rótulo): o menu "Estudar" (no celular, o ⋯ leva os mesmos, menos "Meu estudo", que é aba)
-    ("/?abrir=meu", "progresso", "Meu estudo"), ("/familia/", "coracao", "Em família"),
+    ("/comece/", "lampada", "Seu caminho"), ("/?abrir=meu", "progresso", "Meu estudo"),
+    ("/familia/", "coracao", "Em família"),
     ("/pais/", "pomba", "Pais da Igreja"),
     ("/leituras/", "estante", "Leituras"), ("/?abrir=temas", "temas", "Temas"),
     ("/?abrir=dicionario", "dicionario", "Dicionário"), ("/?abrir=atlas", "atlas", "Atlas"),
@@ -116,7 +117,7 @@ def _topo():
     estudar = "".join(_link(*x) for x in ESTUDAR)
     barra = "".join(_link(*x, cls=f"b{k}") for k, x in enumerate(BARRA, 1))
     no_menu = "".join(_link(*x, cls=f"m{k}") for k, x in enumerate(BARRA, 1))     # os da barra que não couberem
-    cel = _link(*BARRA[1]) + "".join(_link(*x) for x in ESTUDAR[1:])
+    cel = _link(*BARRA[1]) + "".join(_link(*x) for x in ESTUDAR if x[2] != "Meu estudo")
     abas = "".join(_link(*x) for x in ABAS)
     ids = {"sola", "livro", "chevron", "busca", "mais", "lua", "sol", "pessoa", "lampada", "coracao", "casa"} | {
         x[1] for x in ESTUDAR + BARRA + ABAS}
