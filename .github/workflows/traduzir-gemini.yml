@@ -1,4 +1,6 @@
 # Traduz pelo Gemini (cota gratuita da API do Google), uma vez por dia, depois que a cota renova:
+#  0. o devocional de Spurgeon das leituras em família (data/familia/spurgeon.json, ferramentas/tradutor/gemini_familia.py),
+#     a partir do dia de hoje, acumulando no branch "traducao-gemini-familia";
 #  1. os Pais da Igreja (data/pais/, ferramentas/tradutor/gemini_pais.py), acumulando no branch "traducao-gemini-pais";
 #  2. com a cota que sobrar, os livros de Calvino que estão com a tradução provisória do NLLB
 #     (ferramentas/tradutor/gemini_calvino.py), acumulando no branch "traducao-gemini-calvino".
@@ -27,7 +29,45 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  familia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 175
+    env:
+      RAMO: traducao-gemini-familia
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Continuar do branch de tradução (se já existir)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          MAIN=$(git rev-parse HEAD)
+          if [ ! -e data/familia/spurgeon.json ]; then echo "sem data/familia/spurgeon.json"; exit 0; fi
+          if git fetch --depth 1 origin "$RAMO"; then git checkout -B "$RAMO" FETCH_HEAD; else git checkout -B "$RAMO"; fi
+          git checkout "$MAIN" -- ferramentas/tradutor/gemini_familia.py ferramentas/tradutor/gemini_calvino.py ferramentas/tradutor/calvino_llm.py
+          [ -e data/familia/spurgeon.json ] || git checkout "$MAIN" -- data/familia/spurgeon.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Traduzir
+        run: |
+          if [ -z "$GEMINI_API_KEY" ] || [ ! -e data/familia/spurgeon.json ]; then echo "nada a fazer"; exit 0; fi
+          python3 ferramentas/tradutor/gemini_familia.py --minutos "${{ inputs.minutos || '160' }}"
+      - name: Gravar o progresso no branch
+        if: always()
+        run: |
+          [ -e ferramentas/tradutor/gemini_familia.py ] || exit 0
+          git add data/familia ferramentas/tradutor || true
+          if git diff --cached --quiet; then echo "nada novo"; exit 0; fi
+          python3 ferramentas/tradutor/gemini_familia.py --situacao | tee /tmp/situacao.txt
+          git commit -q -m "Leituras em família pelo Gemini: $(head -1 /tmp/situacao.txt)"
+          git push -q origin "$RAMO"
+
   pais:
+    needs: familia
+    if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 175
     env:

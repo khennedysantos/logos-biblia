@@ -195,6 +195,23 @@ def main():
                                 erros.append(f"{onde}: livro {r[0]} desconhecido")
         avisos.append(f"pais/{arq.stem}: {traduzidas} seções traduzidas")
 
+    # leituras em família (data/familia/, ferramentas/devocionais.py): 366 dias, referências na Bíblia Livre
+    if (DATA / "familia" / "spurgeon.json").exists():
+        for nome in ("spurgeon", "luz-diaria"):
+            doc = ler(DATA / "familia" / f"{nome}.json")
+            if len(doc["dias"]) != 366 or len({d["d"] for d in doc["dias"]}) != 366:
+                erros.append(f"familia/{nome}: {len(doc['dias'])} dias (esperava 366, um por data)")
+            for d in doc["dias"]:
+                refs = d.get("refs") or [r for g in d.get("grupos", []) for r in g]
+                if not refs:
+                    erros.append(f"familia/{nome} {d['d']}: sem referências")
+                for r in refs:
+                    if r[0] not in ids:
+                        erros.append(f"familia/{nome} {d['d']}: livro {r[0]} desconhecido")
+                if d.get("pt") and len(d["pt"].split("\n\n")) != len(d["en"].split("\n\n")):
+                    erros.append(f"familia/{nome} {d['d']}: parágrafos da tradução diferentes dos do inglês")
+        avisos.append(f"familia/spurgeon: {sum(1 for d in ler(DATA / 'familia' / 'spurgeon.json')['dias'] if d.get('pt'))} dias traduzidos")
+
     if sem_lexico > palavras * 0.002:
         erros.append(f"{sem_lexico} palavras do interlinear apontam para um Strong que não está no léxico")
     elif sem_lexico:
