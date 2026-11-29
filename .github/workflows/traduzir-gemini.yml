@@ -121,6 +121,8 @@ jobs:
           MAIN=$(git rev-parse HEAD)
           if git fetch --depth 1 origin "$RAMO"; then git checkout -B "$RAMO" FETCH_HEAD; else git checkout -B "$RAMO"; fi
           git checkout "$MAIN" -- ferramentas/tradutor/gemini_calvino.py ferramentas/tradutor/calvino_llm.py
+          # capítulos importados na main depois que o branch foi criado (Isaías 49–66, que vieram vazios)
+          for c in $(seq 49 66); do f=data/commentaries/calvin/ISA/$c.json; [ "$(wc -c < "$f")" -gt 10 ] || git checkout "$MAIN" -- "$f"; done
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"

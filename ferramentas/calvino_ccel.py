@@ -27,10 +27,14 @@ RAIZ = Path(__file__).resolve().parent.parent
 FONTES = RAIZ / "ferramentas" / "fontes" / "ccel" / "calvin"
 BASE = RAIZ / "data" / "commentaries" / "calvin"
 VOLUMES = {"PSA": ["calcom08", "calcom09", "calcom10", "calcom11", "calcom12"],
-           "1TI": ["calcom43"], "2TI": ["calcom43"], "TIT": ["calcom43"], "ZEC": ["calcom30"], "MAL": ["calcom30"]}
-OSIS = {"Ps": "PSA", "1Tim": "1TI", "2Tim": "2TI", "Titus": "TIT", "Zech": "ZEC", "Mal": "MAL"}
+           "1TI": ["calcom43"], "2TI": ["calcom43"], "TIT": ["calcom43"], "ZEC": ["calcom30"], "MAL": ["calcom30"],
+           "ISA": ["calcom16"]}
+OSIS = {"Ps": "PSA", "1Tim": "1TI", "2Tim": "2TI", "Titus": "TIT", "Zech": "ZEC", "Mal": "MAL", "Isa": "ISA"}
+# livros de que só faltam alguns capítulos: os outros (já traduzidos) ficam intocados. Isaías 49–66 veio vazio da base
+# antiga, embora Calvino tenha comentado o livro inteiro (o 4º volume da CTS, calcom16)
+CAPITULOS = {"ISA": range(49, 67)}
 # divisões cujo texto é do comentário; as outras (prefácios, a "versão de Calvino" do livro inteiro, índices) ficam de fora
-DIVISOES = {"Psalm", "Chapter", "chapter", "Scripture", "lecture", "prayer"}
+DIVISOES = {"psalm", "chapter", "scripture", "lecture", "prayer"}
 # títulos soltos que não são comentário: "CHAPTER 1", "PSALM 23.", "Lecture One Hundred…", o título do volume
 TITULO = re.compile(r"^(?:[^a-z]{1,80}|Lecture [A-Za-z -]+\.?|Commentary|upon the book of Psalms|Prayer)$")
 MARCO = re.compile(r'<scripCom\b[^>]*\bparsed="\|([A-Za-z0-9]+)\|(\d+)\|(\d+)\|[^"]*"[^>]*/?>'
@@ -81,11 +85,13 @@ def extrair(vol, livros):
         elif m.group(4) is not None:                       # nova divisão
             at = dict(re.findall(r'(\w+)="([^"]*)"', m.group(4)))
             tipo, titulo = at.get("type", ""), at.get("title", "")
-            dentro = tipo in DIVISOES
+            dentro = tipo.lower() in DIVISOES
             if tipo == "book":
                 livro = {"Commentary on First Timothy": "1TI", "Commentary on Second Timothy": "2TI",
                          "Commentary on Titus": "TIT", "Commentary on Philemon": "PHM",
                          "Commentary on Zechariah": "ZEC", "Commentary on Malachi": "MAL"}.get(titulo)
+            elif tipo == "front" and titulo.startswith("Commentary on Isaiah"):
+                livro, cap = "ISA", None
                 cap = None
             elif tipo == "Psalm":
                 livro, cap, verso = "PSA", int(re.search(r"\d+", titulo).group()), 0
@@ -130,9 +136,9 @@ def main():
                 capitulos[chave][v].extend(partes)
     for l in sorted(livros):
         biblia[l] = json.loads((RAIZ / "data" / "bibles" / "blivre" / f"{l}.json").read_text(encoding="utf-8"))
-        caps = sorted(c for (b, c) in capitulos if b == l)
+        caps = sorted(c for (b, c) in capitulos if b == l and c in CAPITULOS.get(l, range(1, 999)))
         n_caps = len(biblia[l]) if isinstance(biblia[l], list) else len(biblia[l])
-        if caps != list(range(1, n_caps + 1)):
+        if caps != list(CAPITULOS.get(l, range(1, n_caps + 1))):
             problemas.append(f"{l}: capítulos {caps[:3]}…{caps[-3:]} (a Bíblia tem {n_caps})")
         for c in caps:
             cap_bl = biblia[l][c - 1] if isinstance(biblia[l], list) else biblia[l][str(c)]
