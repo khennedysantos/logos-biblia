@@ -196,9 +196,19 @@ def traduzir_verso(en, chave):
     return "\n\n".join(saida), []
 
 
+# capítulos que não tinham português nenhum (vieram vazios da base antiga e foram importados da CCEL por
+# ferramentas/calvino_ccel.py): vêm antes dos livros provisórios
+LACUNAS = ["ISA:49-66"]
+
+
 def unidades(livros):
-    for livro in livros:
+    """"ISA" = o livro todo; "ISA:49-66" = só esses capítulos"""
+    for item in livros:
+        livro, _, faixa = item.partition(":")
         caps = sorted((int(p.stem) for p in (CALVINO / livro).glob("*.json")))
+        if faixa:
+            a, _, b = faixa.partition("-")
+            caps = [c for c in caps if int(a) <= c <= int(b or a)]
         for c in caps:
             en = ler(CALVINO / livro / f"{c}.json", {})
             for v in sorted(en, key=lambda k: int(k) if k.isdigit() else 0):
@@ -213,7 +223,7 @@ def main():
     ap.add_argument("--situacao", action="store_true")
     a = ap.parse_args()
     manifesto = ler(CALVINO / "manifest.json", {})
-    livros = [x for x in a.livros.split(",") if x] or list(manifesto.get("provisorio", []))
+    livros = [x for x in a.livros.split(",") if x] or LACUNAS + list(manifesto.get("provisorio", []))
     feitos = ler(FEITOS, {"feitos": [], "recusados": {}})
     ja = set(feitos["feitos"])
     todas = list(unidades(livros))
@@ -276,7 +286,7 @@ def main():
         gravar(FEITOS, feitos, compacto=False)
     # livro inteiro feito (sem recusados) sai da lista de provisórios
     ja = set(feitos["feitos"])
-    prontos = [l for l in livros if all(f"{u[0]}|{u[1]}|{u[2]}" in ja for u in todas if u[0] == l)
+    prontos = [l for l in livros if ":" not in l and all(f"{u[0]}|{u[1]}|{u[2]}" in ja for u in todas if u[0] == l)
                and not any(r.startswith(l + "|") for r in feitos["recusados"])]
     if prontos and manifesto.get("provisorio"):
         manifesto["provisorio"] = [l for l in manifesto["provisorio"] if l not in prontos]
