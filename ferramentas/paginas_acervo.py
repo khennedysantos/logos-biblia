@@ -8,7 +8,13 @@ Sola, como o linkarRefs do app.js, e as remissões ("Veja FERRO") viram links pa
 Endereço: o título em português (titulos_pt.json), ou o nome em inglês quando não há título. Se dois verbetes caem no
 mesmo endereço, o mais completo fica com o endereço simples e os outros ganham o nome em inglês no fim; essas exceções
 vão para data/dictionary/enderecos.json e data/topics/enderecos.json ({nome em inglês: endereço}), que o app
-consulta (gerados aqui, não edite)."""
+consulta (gerados aqui, não edite).
+
+Endereços antigos: quando um título muda (como na revisão de nov/2026, ferramentas/titulos_revisao.py), o endereço
+velho continua levando ao verbete. ferramentas/enderecos_acervo.json guarda todo endereço que já existiu ({pasta:
+{endereço: nome em inglês}}; o começo veio do histórico do git, e cada execução acrescenta os de agora), e cada
+endereço que não é mais usado ganha uma página mínima que redireciona para o atual (meta refresh + canonical, que o
+Google trata como redirecionamento permanente). Essas páginas não entram no sitemap."""
 import json, re, shutil, unicodedata
 from html import escape as e
 
@@ -91,6 +97,8 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo):
         arq.write_text(conteudo, encoding="utf-8")
         urls.append(site + caminho)
 
+    arq_hist = raiz / "ferramentas" / "enderecos_acervo.json"
+    historico = json.loads(arq_hist.read_text(encoding="utf-8")) if arq_hist.exists() else {}
     for pasta_dados, (pasta, nome_acervo, curto, fonte_txt) in ACERVOS.items():
         destino = raiz / pasta
         if destino.is_dir():
@@ -202,6 +210,21 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo):
                                      "".join(f'<li><a href="/{pasta}/{enderecos[k]}/">{e(titulo_de(k, tit))}</a></li>' for k in destaques)
                                      + f"</ul>{fonte}",
                                seo=cabeca_seo(site + caminho, nome_acervo, intro, "website", [("Sola", "/"), (curto, caminho)])))
+        # endereços antigos → página que redireciona para o atual
+        hist = historico.setdefault(pasta, {})
+        hist.update({s: k for k, s in enderecos.items()})
+        usados = set(enderecos.values()) | {"letra"}
+        for s, k in hist.items():
+            if s in usados or k not in enderecos:
+                continue
+            alvo = f"/{pasta}/{enderecos[k]}/"
+            arq = destino / s / "index.html"
+            arq.parent.mkdir(parents=True, exist_ok=True)
+            arq.write_text(f'<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>{e(titulo_de(k, tit))} | Sola</title>'
+                           f'<link rel="canonical" href="{site}{alvo}"><meta http-equiv="refresh" content="0; url={alvo}">'
+                           f'<p>Este verbete mudou de endereço: <a href="{alvo}">{e(titulo_de(k, tit))}</a>.</p></html>\n',
+                           encoding="utf-8")
         (raiz / "data" / pasta_dados / "enderecos.json").write_text(json.dumps(excecoes, ensure_ascii=False, sort_keys=True, indent=0) + "\n",
                                                 encoding="utf-8")
+    arq_hist.write_text(json.dumps(historico, ensure_ascii=False, indent=0, sort_keys=True) + "\n", encoding="utf-8")
     return urls
