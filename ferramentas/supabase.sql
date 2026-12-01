@@ -140,3 +140,48 @@ revoke all on function public.publicar_perfil(text, jsonb) from public, anon;
 revoke all on function public.despublicar_perfil() from public, anon;
 grant execute on function public.publicar_perfil(text, jsonb) to authenticated;
 grant execute on function public.despublicar_perfil() to authenticated;
+
+-- ---------------------------------------------------------------------------------------------------------------------
+-- Números do Sola (dez/2026): estatísticas anônimas, em totais por dia, para a página pública /numeros/.
+-- Só contadores (dia · evento · quantidade): nenhum identificador, IP, cookie nem user_id. O app junta os eventos da
+-- visita e manda um envio só ao sair, pela função contar_estatisticas(); a página lê os totais por
+-- estatisticas_resumo(). Ninguém lê nem grava a tabela diretamente. Quem desliga em Perfil (ou tem "não rastrear"
+-- ligado no navegador) não envia nada. Para zerar: Table Editor → estatisticas → apagar as linhas.
+
+create table if not exists public.estatisticas (
+  dia    date   not null,
+  evento text   not null check (evento ~ '^[a-z]{2,12}(:[A-Za-z0-9_-]{1,24})?$'),
+  n      bigint not null default 0,
+  primary key (dia, evento)
+);
+
+alter table public.estatisticas enable row level security;
+revoke all on public.estatisticas from anon, authenticated;
+
+-- recebe {"visita":1,"pag:cap":3,"livro:JHN":2,...}: no máximo 80 eventos por envio e 200 de cada,
+-- para que um envio adulterado não distorça muito os números
+create or replace function public.contar_estatisticas(eventos jsonb) returns void
+  language plpgsql security definer set search_path = '' as $$
+declare
+  hoje date := (now() at time zone 'America/Sao_Paulo')::date;
+begin
+  if jsonb_typeof(eventos) <> 'object' or (select count(*) from jsonb_object_keys(eventos)) > 80 then return; end if;
+  insert into public.estatisticas (dia, evento, n)
+  select hoje, e.key, least(greatest((e.value)::text::int, 0), 200)
+  from jsonb_each(eventos) e
+  where jsonb_typeof(e.value) = 'number' and e.key ~ '^[a-z]{2,12}(:[A-Za-z0-9_-]{1,24})?$'
+  on conflict (dia, evento) do update set n = public.estatisticas.n + excluded.n;
+end $$;
+
+-- os totais dos últimos dias (no máximo um ano), para a página /numeros/
+create or replace function public.estatisticas_resumo(dias int) returns table (dia date, evento text, n bigint)
+  language sql stable security definer set search_path = '' as $$
+  select e.dia, e.evento, e.n from public.estatisticas e
+  where e.dia > (now() at time zone 'America/Sao_Paulo')::date - least(greatest(dias, 1), 366)
+  order by e.dia;
+$$;
+
+revoke all on function public.contar_estatisticas(jsonb) from public;
+revoke all on function public.estatisticas_resumo(int) from public;
+grant execute on function public.contar_estatisticas(jsonb) to anon, authenticated;
+grant execute on function public.estatisticas_resumo(int) to anon, authenticated;

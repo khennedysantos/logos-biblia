@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Números do Sola — Sola</title>
+<meta name="description" content="Quantas pessoas estudam no Sola e quais ferramentas usam, em totais por dia. Sem cookies, sem identificar ninguém.">
+<meta name="theme-color" content="#FAF7F0">
+<script>/* tema antes da primeira pintura, para o modo noturno não piscar em claro */
+try{var t=JSON.parse(localStorage.getItem("logos_tema"));}catch(e){}
+if(t!=="claro"&&t!=="escuro")t=matchMedia("(prefers-color-scheme: dark)").matches?"escuro":"claro";
+document.documentElement.dataset.tema=t;</script>
+<link rel="stylesheet" href="/style.css?v=3febd1a2d8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://solabiblia.com.br/numeros/">
+</head>
+<body data-vista="texto">
+<header class="topo"><a class="marca" href="/" aria-label="Sola — página inicial"><svg class="ico ico-marca" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="3.4" r="1.7" fill="currentColor" stroke="none"/><path d="M3 8c3-1.8 6-1.8 9 0c3-1.8 6-1.8 9 0v12c-3-1.8-6-1.8-9 0c-3-1.8-6-1.8-9 0z"/><path d="M12 8v12"/></svg><span class="nome">Sola</span></a></header>
+<main class="texto-pagina">
+<header class="cap-cabeca">
+<p class="cap-sobre"><a href="/">Sola</a></p>
+<h1 class="titulo-cap">Números do Sola</h1><div class="ornamento" aria-hidden="true"><i></i></div>
+</header>
+<p>O Sola é gratuito e sem fins comerciais, e por isso mostramos aqui, abertamente, como ele está sendo usado. São
+só totais por dia: o site não guarda quem visitou, de onde nem em que aparelho; não usa cookies nem identificadores.
+Veja abaixo <a href="#como">como contamos</a>.</p>
+
+<div id="numeros" class="nm" aria-live="polite"><p class="nm-carregando">Carregando os números…</p></div>
+
+<h2 id="como">Como contamos</h2>
+<ul>
+  <li>Durante a visita, o próprio navegador junta o que aconteceu (por exemplo: abriu um capítulo de João, usou o
+  comentário) e, ao sair, manda <strong>um único envio</strong> com esses totais.</li>
+  <li>No banco só ficam contadores do tipo <em>dia · evento · quantidade</em>. Não há identificador, cookie, impressão
+  digital do aparelho, endereço IP nem o id da conta de quem está logado.</li>
+  <li>Quem não quiser participar pode desligar em <strong>Perfil › Preferências</strong>. O site também respeita o
+  sinal “não rastrear” do navegador (Global Privacy Control e Do Not Track).</li>
+  <li>Os números são aproximados: quem desligou, quem está sem internet ou fecha o navegador de repente não entra
+  na conta.</li>
+</ul>
+<p>Detalhes em <a href="/privacidade/">Privacidade</a>.</p>
+
+<style>
+.nm{margin:1.4rem 0 2rem}
+.nm-carregando{color:var(--suave)}
+.nm-periodo{display:flex;gap:.4rem;margin:0 0 1.2rem}
+.nm-periodo button{border:1px solid var(--borda);background:var(--painel);border-radius:999px;padding:.35rem .85rem;font:600 .8rem var(--ui);color:var(--tinta);cursor:pointer}
+.nm-periodo button[aria-pressed="true"]{background:var(--tinta);color:var(--papel);border-color:var(--tinta)}
+.nm-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem}
+@media (max-width:640px){.nm-tiles{grid-template-columns:1fr 1fr}}
+.nm-tile{border:1px solid var(--borda);background:var(--painel);border-radius:.5rem;padding:.8rem .9rem}
+.nm-tile b{display:block;font:600 1.9rem/1.1 var(--titulo);color:var(--tinta);font-variant-numeric:lining-nums tabular-nums}
+.nm-tile span{display:block;font:500 .78rem/1.35 var(--ui);color:var(--suave);margin-top:.2rem}
+.nm h3{font:600 1.25rem var(--titulo);margin:2rem 0 .25rem;color:var(--tinta)}
+.nm .nm-sub{font:400 .82rem var(--ui);color:var(--suave);margin:0 0 .7rem}
+.nm-dias{display:flex;align-items:flex-end;gap:2px;height:150px;border-bottom:1px solid var(--borda);padding-top:.5rem}
+.nm-dias i{flex:1;background:var(--rubrica);border-radius:3px 3px 0 0;min-height:2px;opacity:.85;position:relative}
+.nm-dias i:hover,.nm-dias i:focus{opacity:1;outline:none}
+.nm-dias i:hover::after,.nm-dias i:focus::after{content:attr(data-dica);position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);
+  white-space:nowrap;background:var(--tinta);color:var(--papel);font:600 .72rem var(--ui);padding:.3rem .5rem;border-radius:.3rem;z-index:2}
+.nm-eixo{display:flex;justify-content:space-between;font:500 .72rem var(--ui);color:var(--suave);margin-top:.3rem}
+.nm-barras{display:flex;flex-direction:column;gap:.45rem}
+.nm-barra{display:grid;grid-template-columns:9.5rem 1fr 3.6rem;align-items:center;gap:.6rem;font:500 .85rem var(--ui);color:var(--tinta)}
+@media (max-width:540px){.nm-barra{grid-template-columns:8.4rem 1fr 3rem}}
+.nm-barra .rot{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nm-barra .trilho{height:.8rem;background:color-mix(in srgb,var(--borda) 45%,transparent);border-radius:.4rem;overflow:hidden}
+.nm-barra .trilho i{display:block;height:100%;background:var(--rubrica);border-radius:.4rem}
+.nm-barra .val{text-align:right;font-variant-numeric:tabular-nums;color:var(--suave)}
+.nm-funil .nm-barra .trilho i{background:var(--ouro)}
+.nm-divisoes{display:grid;grid-template-columns:1fr 1fr;gap:1rem 1.5rem}
+@media (max-width:640px){.nm-divisoes{grid-template-columns:1fr}}
+.nm-div b{display:block;font:600 .8rem var(--ui);color:var(--tinta);margin-bottom:.35rem}
+.nm-div .pilha{display:flex;height:1.6rem;border-radius:.4rem;overflow:hidden;gap:2px}
+.nm-div .pilha i{display:flex;align-items:center;justify-content:center;font:600 .72rem var(--ui);color:#fff;font-style:normal;min-width:0;overflow:hidden;white-space:nowrap}
+.nm-div .pilha i:nth-child(1){background:var(--rubrica-cheia)}.nm-div .pilha i:nth-child(2){background:var(--ouro);color:var(--papel)}.nm-div .pilha i:nth-child(3){background:var(--suave)}
+.nm-div .leg{display:flex;flex-wrap:wrap;gap:.2rem .9rem;margin-top:.35rem;font:500 .75rem var(--ui);color:var(--suave)}
+.nm-div .leg span::before{content:"";display:inline-block;width:.6rem;height:.6rem;border-radius:2px;margin-right:.3rem;vertical-align:-.05rem;background:var(--c)}
+.nm-aviso{font:500 .82rem var(--ui);color:var(--suave);border:1px dashed var(--borda);border-radius:.5rem;padding:.7rem .9rem;margin-bottom:1rem}
+</style>
+<script>
+(function(){
+  // a mesma chave pública do app (CONTA em app.js): só consegue chamar a função que devolve os totais
+  var URL_SUPA = "https://rxmxxuyqvetbkjfilayc.supabase.co", CHAVE = "sb_publishable_l4W4kfy9e24ajcdxKNtGFA_yIBhqbY-";
+  var alvo = document.getElementById("numeros");
+  var NOMES = {
+    "ferr:original": "Original e Strong", "ferr:comentario": "Comentário", "ferr:refs": "Referências", "ferr:busca": "Busca",
+    "ferr:estante": "Estante", "ferr:atlas": "Atlas", "ferr:marcar": "Marcar versículo", "ferr:anotar": "Anotação",
+    "ferr:imagem": "Imagem do versículo", "ferr:trecho": "Marcar no comentário", "ferr:exportar": "Exportar", "ferr:plano": "Planos",
+    "ferr:confissoes": "Confissões", "ferr:familia": "Em família", "ferr:sotexto": "Só o texto",
+    "ferr:pais": "Pais da Igreja", "ferr:lexico": "Léxico (página)", "ferr:dicionario": "Dicionário e temas", "ferr:copiar": "Copiar versículo"
+  };
+  var LIVROS = {GEN:"Gênesis",EXO:"Êxodo",PSA:"Salmos",PRO:"Provérbios",ISA:"Isaías",MAT:"Mateus",MRK:"Marcos",LUK:"Lucas",JHN:"João",
+    ACT:"Atos",ROM:"Romanos","1CO":"1 Coríntios",GAL:"Gálatas",EPH:"Efésios",PHP:"Filipenses",HEB:"Hebreus",JAS:"Tiago","1JN":"1 João",REV:"Apocalipse"};
+  var fmt = function(n){ return Math.round(n).toLocaleString("pt-BR"); };
+  var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); };
+
+  function exemplo(dias){        // só na prévia (?exemplo): números inventados, com o mesmo formato do banco
+    var linhas = [], hoje = new Date(), r = 7;
+    var aleat = function(){ r = (r * 9301 + 49297) % 233280; return r / 233280; };
+    for(var d = dias - 1; d >= 0; d--){
+      var dia = new Date(hoje - d * 864e5).toISOString().slice(0, 10), base = 140 + (dias - d) * 3 + aleat() * 60 + (new Date(dia).getDay() === 0 ? 70 : 0);
+      var add = function(ev, f){ linhas.push({ dia: dia, evento: ev, n: Math.max(0, Math.round(base * f * (0.8 + aleat() * 0.4))) }); };
+      add("visita", 1); add("pag:cap", 2.6); add("ferr:busca", .55); add("ferr:original", .42); add("ferr:comentario", .38); add("ferr:refs", .21);
+      add("ferr:estante", .17); add("ferr:marcar", .15); add("ferr:anotar", .07); add("ferr:atlas", .05); add("ferr:imagem", .04); add("ferr:trecho", .03);
+      add("ferr:sotexto", .06); add("ferr:confissoes", .19); add("ferr:familia", .09); add("ferr:plano", .12); add("ferr:exportar", .01);
+      add("cam:aberto", .09); add("cam:montado", .05); add("cam:passo", .035);
+      add("disp:celular", .71); add("disp:computador", .29); add("tema:claro", .62); add("tema:escuro", .38);
+      add("idioma:pt", .96); add("idioma:en", .03); add("idioma:es", .01); add("app:instalado", .08); add("app:navegador", .92);
+      ["JHN","ROM","PSA","GEN","MAT","EPH","ISA","LUK","ACT","PRO","HEB","1CO"].forEach(function(l, i){ add("livro:" + l, .5 / (i + 1.4)); });
+    }
+    return linhas;
+  }
+  function ler(dias){
+    return lerBanco(dias).catch(function(){ return { linhas: exemplo(dias), exemplo: true }; });
+  }
+  function lerBanco(dias){
+    if(/[?&]exemplo\b/.test(location.search) || !CHAVE) return Promise.resolve({ linhas: exemplo(dias), exemplo: true });
+    return fetch(URL_SUPA + "/rest/v1/rpc/estatisticas_resumo", { method: "POST",
+      headers: { apikey: CHAVE, Authorization: "Bearer " + CHAVE, "Content-Type": "application/json" }, body: JSON.stringify({ dias: dias }) })
+      .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).then(function(l){ return l && l.length ? { linhas: l, exemplo: false } : { linhas: exemplo(dias), exemplo: true }; });
+  }
+  function barras(itens, total, cls){
+    var max = Math.max.apply(null, itens.map(function(i){ return i[1]; }).concat([1]));
+    return '<div class="nm-barras ' + (cls || "") + '">' + itens.map(function(i){
+      var pct = total ? " (" + Math.round(i[1] / total * 100) + "%)" : "";
+      return '<div class="nm-barra" title="' + esc(i[0]) + ": " + fmt(i[1]) + pct + '"><span class="rot">' + esc(i[0]) + '</span><span class="trilho"><i style="width:' +
+        (i[1] / max * 100).toFixed(1) + '%"></i></span><span class="val">' + (total ? Math.round(i[1] / total * 100) + "%" : fmt(i[1])) + "</span></div>";
+    }).join("") + "</div>";
+  }
+  function divisao(titulo, partes){
+    var total = partes.reduce(function(s, p){ return s + p[1]; }, 0) || 1, cores = ["var(--rubrica)", "var(--ouro)", "var(--suave)"];
+    return '<div class="nm-div"><b>' + titulo + '</b><div class="pilha" role="img" aria-label="' + esc(titulo + ": " + partes.map(function(p){ return p[0] + " " + Math.round(p[1] / total * 100) + "%"; }).join(", ")) + '">' +
+      partes.map(function(p){ var pc = Math.round(p[1] / total * 100); return '<i style="flex:' + p[1] + '" title="' + esc(p[0]) + ": " + pc + '%">' + (pc >= 12 ? pc + "%" : "") + "</i>"; }).join("") +
+      '</div><div class="leg">' + partes.map(function(p, i){ return '<span style="--c:' + cores[i] + '">' + esc(p[0]) + "</span>"; }).join("") + "</div></div>";
+  }
+  function montar(dias){
+    alvo.innerHTML = '<p class="nm-carregando">Carregando os números…</p>';
+    ler(dias).then(function(res){
+      var soma = {}, porDia = {};
+      res.linhas.forEach(function(l){ soma[l.evento] = (soma[l.evento] || 0) + l.n; if(l.evento === "visita") porDia[l.dia] = (porDia[l.dia] || 0) + l.n; });
+      var s = function(k){ return soma[k] || 0; };
+      var diasLista = [];
+      for(var d = dias - 1; d >= 0; d--) diasLista.push(new Date(Date.now() - d * 864e5).toISOString().slice(0, 10));
+      var maxDia = Math.max.apply(null, diasLista.map(function(d){ return porDia[d] || 0; }).concat([1]));
+      var dm = function(iso){ var p = iso.split("-"); return p[2] + "/" + p[1]; };
+      var ferr = Object.keys(soma).filter(function(k){ return NOMES[k]; }).map(function(k){ return [NOMES[k], soma[k]]; }).sort(function(a, b){ return b[1] - a[1]; });
+      var livros = Object.keys(soma).filter(function(k){ return k.indexOf("livro:") === 0; }).map(function(k){ var id = k.slice(6); return [LIVROS[id] || id, soma[k]]; })
+        .sort(function(a, b){ return b[1] - a[1]; }).slice(0, 10);
+      alvo.innerHTML = (res.exemplo ? '<p class="nm-aviso">Prévia com números de exemplo: os de verdade aparecem aqui quando a contagem começar.</p>' : "") +
+        '<div class="nm-periodo" role="group" aria-label="Período">' + [7, 30, 90].map(function(n){ return '<button type="button" data-dias="' + n + '" aria-pressed="' + (n === dias) + '">' + n + " dias</button>"; }).join("") + "</div>" +
+        '<div class="nm-tiles">' +
+          '<div class="nm-tile"><b>' + fmt(s("visita")) + "</b><span>visitas</span></div>" +
+          '<div class="nm-tile"><b>' + fmt(s("pag:cap")) + "</b><span>capítulos abertos</span></div>" +
+          '<div class="nm-tile"><b>' + fmt(s("ferr:busca")) + "</b><span>buscas</span></div>" +
+          '<div class="nm-tile"><b>' + fmt(s("cam:montado")) + "</b><span>estudos montados no “Seu caminho”</span></div></div>" +
+        "<h3>Visitas por dia</h3>" +
+        '<div class="nm-dias">' + diasLista.map(function(d){ var n = porDia[d] || 0; return '<i tabindex="0" style="height:' + (n / maxDia * 100).toFixed(1) + '%" data-dica="' + dm(d) + ": " + fmt(n) + '" aria-label="' + dm(d) + ": " + fmt(n) + ' visitas"></i>'; }).join("") + "</div>" +
+        '<div class="nm-eixo"><span>' + dm(diasLista[0]) + "</span><span>" + dm(diasLista[diasLista.length - 1]) + "</span></div>" +
+        "<h3>Livros mais abertos</h3><p class=\"nm-sub\">Quantas vezes um capítulo de cada livro foi aberto.</p>" + barras(livros) +
+        "<h3>Ferramentas mais usadas</h3><p class=\"nm-sub\">Quantas vezes cada uma foi usada no período.</p>" + barras(ferr.slice(0, 12)) +
+        "<h3>Seu caminho de estudo</h3><p class=\"nm-sub\">Das pessoas que abriram o “Seu caminho”, quantas montaram o estudo e quantas fizeram um passo.</p>" +
+        barras([["Abriram", s("cam:aberto")], ["Montaram o estudo", s("cam:montado")], ["Fizeram um passo", s("cam:passo")]], s("cam:aberto"), "nm-funil") +
+        "<h3>Como as pessoas acessam</h3><p class=\"nm-sub\">Em cada visita.</p>" +
+        '<div class="nm-divisoes">' +
+          divisao("Aparelho", [["Celular", s("disp:celular")], ["Computador", s("disp:computador")]]) +
+          divisao("Tema", [["Claro", s("tema:claro")], ["Escuro", s("tema:escuro")]]) +
+          divisao("Idioma", [["Português", s("idioma:pt")], ["Inglês", s("idioma:en")], ["Espanhol", s("idioma:es")]]) +
+          divisao("Aplicativo", [["Instalado", s("app:instalado")], ["No navegador", s("app:navegador")]]) + "</div>";
+      alvo.querySelectorAll(".nm-periodo button").forEach(function(b){ b.addEventListener("click", function(){ montar(+b.dataset.dias); }); });
+    }).catch(function(){ alvo.innerHTML = '<p class="nm-carregando">Não foi possível carregar os números agora. Tente de novo mais tarde.</p>'; });
+  }
+  montar(30);
+})();
+</script>
+
+<p class="texto-voltar"><a class="btn-ouro" href="/">Voltar ao Sola</a></p>
+</main>
+<footer class="rodape"><p class="rodape-legal"><em>Sola Scriptura</em> · Estudo bíblico gratuito e em português · <a href="/" style="display:inline">solabiblia.com.br</a></p></footer>
+</body>
+</html>
