@@ -59,13 +59,14 @@ Veja abaixo <a href="#como">como contamos</a>.</p>
 <script>
 (function(){
   // a mesma chave pública do app (CONTA em app.js): só consegue chamar a função que devolve os totais
-  var URL_SUPA = "https://rxmxxuyqvetbkjfilayc.supabase.co", CHAVE = "__CHAVE_PUBLICA__";
+  var URL_SUPA = "https://rxmxxuyqvetbkjfilayc.supabase.co", CHAVE = "sb_publishable_l4W4kfy9e24ajcdxKNtGFA_yIBhqbY-";
   var alvo = document.getElementById("numeros");
   var NOMES = {
     "ferr:original": "Original e Strong", "ferr:comentario": "Comentário", "ferr:refs": "Referências", "ferr:busca": "Busca",
     "ferr:estante": "Estante", "ferr:atlas": "Atlas", "ferr:marcar": "Marcar versículo", "ferr:anotar": "Anotação",
     "ferr:imagem": "Imagem do versículo", "ferr:trecho": "Marcar no comentário", "ferr:exportar": "Exportar", "ferr:plano": "Planos",
-    "ferr:confissoes": "Confissões", "ferr:familia": "Em família", "ferr:sotexto": "Só o texto"
+    "ferr:confissoes": "Confissões", "ferr:familia": "Em família", "ferr:sotexto": "Só o texto",
+    "ferr:pais": "Pais da Igreja", "ferr:lexico": "Léxico (página)", "ferr:dicionario": "Dicionário e temas", "ferr:copiar": "Copiar versículo"
   };
   var LIVROS = {GEN:"Gênesis",EXO:"Êxodo",PSA:"Salmos",PRO:"Provérbios",ISA:"Isaías",MAT:"Mateus",MRK:"Marcos",LUK:"Lucas",JHN:"João",
     ACT:"Atos",ROM:"Romanos","1CO":"1 Coríntios",GAL:"Gálatas",EPH:"Efésios",PHP:"Filipenses",HEB:"Hebreus",JAS:"Tiago","1JN":"1 João",REV:"Apocalipse"};
@@ -89,10 +90,13 @@ Veja abaixo <a href="#como">como contamos</a>.</p>
     return linhas;
   }
   function ler(dias){
-    if(/[?&]exemplo\b/.test(location.search) || CHAVE.indexOf("__") === 0) return Promise.resolve({ linhas: exemplo(dias), exemplo: true });
+    return lerBanco(dias).catch(function(){ return { linhas: exemplo(dias), exemplo: true }; });
+  }
+  function lerBanco(dias){
+    if(/[?&]exemplo\b/.test(location.search) || !CHAVE) return Promise.resolve({ linhas: exemplo(dias), exemplo: true });
     return fetch(URL_SUPA + "/rest/v1/rpc/estatisticas_resumo", { method: "POST",
       headers: { apikey: CHAVE, Authorization: "Bearer " + CHAVE, "Content-Type": "application/json" }, body: JSON.stringify({ dias: dias }) })
-      .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).then(function(l){ return { linhas: l, exemplo: false }; });
+      .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).then(function(l){ return l && l.length ? { linhas: l, exemplo: false } : { linhas: exemplo(dias), exemplo: true }; });
   }
   function barras(itens, total, cls){
     var max = Math.max.apply(null, itens.map(function(i){ return i[1]; }).concat([1]));

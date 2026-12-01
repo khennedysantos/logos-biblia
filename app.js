@@ -10,7 +10,7 @@ const UI = {
     grego:"Grego — Textus Receptus", hebraico:"Hebraico — Códice de Leningrado",
     sugerir:"Sugerir correção", lexDef:"Definição (Strong)", lexKjv:"Como a KJV traduz", lexPagina:"Página completa, com todos os versículos", lexFonte:"Léxico de Strong (1890), definições em tradução automática (Claude) · Texto marcado: STEPBible/Tyndale House (CC BY)",
     referencias:"Referências", semRefs:"Sem referências para este versículo.", refFonte:"Referências: openbible.info (CC-BY)",
-    leituraCorrida:"Leitura contínua", soTexto:"Só o texto", dicaGesto:"Arraste para o lado para trocar de capítulo",
+    leituraCorrida:"Leitura contínua", prefNumeros:"Contar minha visita nos números públicos (anônimo)", soTexto:"Só o texto", dicaGesto:"Arraste para o lado para trocar de capítulo",
     prefChave:"Palavras-chave sublinhadas", chaveTrad:"Tradução", chaveAqui:"Neste versículo", chavePalavra:"A palavra",
     chaveVer:"Ver o versículo no original", chaveFonte:"Nota de estudo do Sola", fontesRot:"Fontes", chaveDica:"palavra-chave: ver o original e a explicação",
     prefVoc:"Significado das palavras difíceis", vocSig:"Significado", vocOrig:"No original", vocFonte:"Vocabulário do Sola",
@@ -168,7 +168,7 @@ const UI = {
     grego:"Greek — Textus Receptus", hebraico:"Hebrew — Leningrad Codex",
     sugerir:"Suggest a correction", lexDef:"Definition (Strong)", lexKjv:"KJV renderings", lexPagina:"Full page with every verse (in Portuguese)", lexFonte:"Strong's Lexicon (1890) · Tagged text: STEPBible/Tyndale House (CC BY)",
     referencias:"Cross-refs", semRefs:"No cross-references for this verse.", refFonte:"Cross-references: openbible.info (CC-BY)",
-    leituraCorrida:"Continuous reading", soTexto:"Text only", dicaGesto:"Swipe sideways to change chapter",
+    leituraCorrida:"Continuous reading", prefNumeros:"Count my visit in the public numbers (anonymous)", soTexto:"Text only", dicaGesto:"Swipe sideways to change chapter",
     prefChave:"Underlined key words", chaveTrad:"Translation", chaveAqui:"In this verse", chavePalavra:"The word",
     chaveVer:"See the verse in the original", chaveFonte:"Sola study note", fontesRot:"Sources", chaveDica:"key word: see the original and the explanation",
     prefVoc:"Meaning of hard words", vocSig:"Meaning", vocOrig:"In the original", vocFonte:"Sola glossary",
@@ -326,7 +326,7 @@ const UI = {
     grego:"Griego — Textus Receptus", hebraico:"Hebreo — Códice de Leningrado",
     sugerir:"Sugerir corrección", lexDef:"Definición (Strong)", lexKjv:"Traducciones en la KJV", lexPagina:"Página completa con todos los versículos (en portugués)", lexFonte:"Léxico de Strong (1890) · Texto marcado: STEPBible/Tyndale House (CC BY)",
     referencias:"Referencias", semRefs:"Sin referencias para este versículo.", refFonte:"Referencias: openbible.info (CC-BY)",
-    leituraCorrida:"Lectura continua", soTexto:"Solo el texto", dicaGesto:"Desliza de lado para cambiar de capítulo",
+    leituraCorrida:"Lectura continua", prefNumeros:"Contar mi visita en los números públicos (anónimo)", soTexto:"Solo el texto", dicaGesto:"Desliza de lado para cambiar de capítulo",
     prefChave:"Palabras clave subrayadas", chaveTrad:"Traducción", chaveAqui:"En este versículo", chavePalavra:"La palabra",
     chaveVer:"Ver el versículo en el original", chaveFonte:"Nota de estudio de Sola", fontesRot:"Fuentes", chaveDica:"palabra clave: ver el original y la explicación",
     prefVoc:"Significado de palabras difíciles", vocSig:"Significado", vocOrig:"En el original", vocFonte:"Vocabulario de Sola",
@@ -896,8 +896,8 @@ function navegar(r, op){
   est.vista = r.vista;
   if(r.livro) est.livro = r.livro;
   if(r.vista==="perfil") est.apelidoPub = r.apelido;
-  if(r.vista==="cap"){ est.cap = r.cap; est.alvoV = r.v || 0; est.abrir = r.abrir || null; }
-  else { est.alvoV = 0; est.abrir = null; }
+  if(r.vista==="cap"){ est.cap = r.cap; est.alvoV = r.v || 0; est.abrir = r.abrir || null; contar("pag:cap"); contar("livro:" + r.livro); }
+  else { est.alvoV = 0; est.abrir = null; if(r.vista === "inicio") contar("pag:inicio"); }
   const feito = renderizar(Object.assign({ nav:true }, op));
   if(r.plano !== undefined) feito.then(()=>abrirPlano(r.plano, r.dia));
   if(r.caminho) feito.then(()=>abrirCaminho());
@@ -1533,7 +1533,7 @@ function fecharGavetas(el){ const g = el.querySelector(".gavetas"); if(g) g.inne
 
 function alternarMarcaVerso(v, cor){
   const chave = `${est.livro}.${est.cap}.${v}`;
-  if(est.marcas[chave]===cor) delete est.marcas[chave]; else est.marcas[chave] = cor;
+  if(est.marcas[chave]===cor) delete est.marcas[chave]; else { est.marcas[chave] = cor; contar("ferr:marcar"); }
   gravarLS("logos_marcas", est.marcas); tocar("marca", chave);
   if(est.marcas[chave]) convidar("marca");
   const el = document.querySelector(`.verso[data-v="${v}"]`);
@@ -1722,6 +1722,10 @@ function carregarPreviasRefs(raiz, lista){
 }
 
 async function acaoVerso(el, v, acao, botao){
+  const evAcao = { original:"ferr:original", comentario:"ferr:comentario", referencias:"ferr:refs", anotacao:"ferr:anotar",
+    compartilhar:"ferr:imagem", copiar:"ferr:copiar" }[acao];
+  if(evAcao) contar(evAcao);
+  if(bancadaAtiva() && ["original","comentario","referencias","anotacao"].includes(acao)) contar("ferr:estante");
   const x = t(), chave = `${est.livro}.${est.cap}.${v}`;
   const gavetas = el.querySelector(".gavetas");
   if(acao==="compartilhar"){
@@ -2031,6 +2035,7 @@ async function buscarStrong(){
 }
 async function buscar(aoDigitar){
   aoDigitar = aoDigitar === true;   // pelo botão chega um evento de clique
+  if(!est.buscaContada && ($("campoBusca").value || "").trim().length >= 2){ est.buscaContada = true; contar("ferr:busca"); }
   if(est.buscaModo==="strong") return buscarStrong();
   if(est.buscaModo==="temas") return buscarTemas();
   if(est.buscaModo==="dicionario") return buscarDic();
@@ -2416,6 +2421,8 @@ async function gruposBusca(termo){
   }};
 }
 function abrirBusca(modo){
+  est.buscaContada = false;
+  if(modo === "temas" || modo === "dicionario") contar("ferr:dicionario");
   alternarPainel("painelBusca", true);
   const alvo = document.querySelector(`.busca-abas .aba[data-modo="${modo}"]`);
   if(alvo) alvo.onclick();
@@ -2627,6 +2634,7 @@ function carregarLeaflet(){
   });
 }
 async function abrirAtlas(){
+  contar("ferr:atlas");
   alternarPainel("painelAtlas", true);
   try{
     await carregarLeaflet();
@@ -3280,6 +3288,7 @@ function idTrecho(v, a, texto){
   return h.toString(36) + texto.length.toString(36);
 }
 function salvarTrecho(id, valor){
+  if(valor && !est.trechos[id]) contar("ferr:trecho");
   if(valor) est.trechos[id] = valor; else delete est.trechos[id];
   gravarLS("logos_trechos", est.trechos); tocar("estado", "trecho:" + id);
 }
@@ -3409,6 +3418,7 @@ function limparDados(){
   for(const k of Object.keys(est.trechos)){ const ok = trechoValido(k, est.trechos[k]); if(ok) est.trechos[k] = ok; else delete est.trechos[k]; }
 }
 function exportarBackup(){
+  contar("ferr:exportar");
   const dados = { marcas: est.marcas, notas: est.notas, planos: est.progresso, lidos: est.lidos, perfil: est.perfil,
     prateleira: est.prateleira, meta: est.metaSemana, trechos: est.trechos, v: 3 };
   const a = document.createElement("a");
@@ -3421,6 +3431,7 @@ function exportarBackup(){
    versículo, com o texto do versículo na tradução atual: para ler, imprimir ou levar ao Word/Docs/Notion.
    O backup .json continua sendo o arquivo para restaurar no Sola. */
 async function exportarMarkdown(){
+  contar("ferr:exportar");
   const x = t(), ordem = est.meta.books.map(b=>b.id), por = {};
   const item = (k)=>(por[k] = por[k] || { nota: null, cor: null, trechos: [] });
   for(const [k, v] of Object.entries(est.notas)) if(chaveValida(k) && v) item(k).nota = v;
@@ -4478,6 +4489,7 @@ function perfilHTML(){
         <button data-tema="claro" aria-pressed="${est.tema !== "escuro"}">${ico("sol")} ${x.claro}</button>
         <button data-tema="escuro" aria-pressed="${est.tema === "escuro"}">${ico("lua")} ${x.escuro}</button></div></div>
       <label class="pref-linha"><span>${x.leituraCorrida}</span><input type="checkbox" id="prefCorrida" ${est.corrida ? "checked" : ""}></label>
+      <label class="pref-linha"><span>${x.prefNumeros} <a href="/numeros/">›</a></span><input type="checkbox" id="prefNumeros" ${contagemLigada() ? "checked" : ""}></label>
       <label class="pref-linha"><span>${x.prefChave}</span><input type="checkbox" id="prefChave" ${est.chave ? "checked" : ""}></label>
       <label class="pref-linha"><span>${x.prefVoc}</span><input type="checkbox" id="prefVoc" ${est.voc ? "checked" : ""}></label>
     </div>
@@ -4502,6 +4514,7 @@ function ligarPerfil(){
     est.tema = b.dataset.tema; gravarLS("logos_tema", est.tema); aplicarTema(); montarMeuEstudo();
   }));
   $("prefCorrida").addEventListener("change", ()=>$("btnCorrida").click());
+  $("prefNumeros").addEventListener("change", (e)=>{ gravarLS("logos_numeros", e.target.checked); if(!e.target.checked) est.eventos = {}; });
   [["prefChave", "chave", "logos_chave"], ["prefVoc", "voc", "logos_voc"]].forEach(([id, campo, chaveLS])=>
     $(id).addEventListener("change", (e)=>{
       est[campo] = e.target.checked; gravarLS(chaveLS, est[campo]);
@@ -4728,6 +4741,7 @@ function caminhoValido(v){
 }
 function salvarCaminho(c){
   est.caminho = c ? caminhoValido(c) : null;
+  if(est.caminho) contar("cam:montado");
   gravarLS("logos_caminho", est.caminho); gravarLS("logos_caminho_hoje", null);
   tocar("estado", "caminho");
 }
@@ -4736,7 +4750,7 @@ function passoFeito(tr, i){ return !!(est.progresso[chaveTrilha(tr)] || {})[i]; 
 function marcarPasso(tr, i, feito){
   const k = chaveTrilha(tr);
   est.progresso[k] = est.progresso[k] || {};
-  if(feito) est.progresso[k][i] = true; else delete est.progresso[k][i];
+  if(feito){ est.progresso[k][i] = true; contar("cam:passo"); } else delete est.progresso[k][i];
   gravarLS("logos_planos", est.progresso); tocar("plano", k + "." + i);
   const dias = lerLS("logos_caminho_dias", {}), hoje = diaLocal(Date.now());
   dias[hoje] = Math.max(0, (dias[hoje] || 0) + (feito ? 1 : -1));
@@ -4804,6 +4818,7 @@ function licaoDoDia(T, itens){
 }
 function feitoPasso(T, tr, i){ return tr === "familia" ? passoFeito("familia", i) : passoConcluido(tr, i, T.trilhas[tr][i]); }
 async function abrirCaminho(passo){
+  contar("cam:aberto");
   const T = await trilhasDados().catch(()=>null);
   if(!T) return;
   est.passoCaminho = passo || (est.caminho ? "hoje" : 1);
@@ -4958,6 +4973,55 @@ function preencherCaminhoInicio(T){
   }
   caixa.classList.remove("oculto");
   $("btnCaminhoInicio").addEventListener("click", ()=>abrirCaminho());
+}
+
+/* ---------- números do Sola (dez/2026): estatísticas anônimas para /numeros/ ----------
+   Só totais: contar("ferr:comentario") soma 1 num objeto em memória; ao esconder ou sair da página, um único envio
+   (fetch com keepalive) manda esses totais para a função contar_estatisticas() do Supabase (ferramentas/supabase.sql),
+   que soma nos contadores do dia. Nada de identificador, cookie ou id da conta. A visita, o aparelho, o tema, o idioma
+   e o app instalado contam uma vez por visita (sessionStorage). Desligado em Perfil (logos_numeros = false) ou com
+   "não rastrear" no navegador (Global Privacy Control / Do Not Track), não conta nada. */
+function contagemLigada(){
+  if(navigator.globalPrivacyControl === true || navigator.doNotTrack === "1" || window.doNotTrack === "1") return false;
+  return lerLS("logos_numeros", true) !== false && !!CONTA.url;
+}
+function contar(evento){
+  if(!contagemLigada() || !/^[a-z]{2,12}(:[A-Za-z0-9_-]{1,24})?$/.test(evento)) return;
+  est.eventos = est.eventos || {};
+  est.eventos[evento] = Math.min(200, (est.eventos[evento] || 0) + 1);
+}
+function enviarContagem(){
+  const ev = est.eventos;
+  if(!ev || !Object.keys(ev).length || !contagemLigada()) return;
+  est.eventos = {};
+  try{
+    fetch(`${CONTA.url}/rest/v1/rpc/contar_estatisticas`, { method: "POST", keepalive: true,
+      headers: { apikey: CONTA.chave, Authorization: `Bearer ${CONTA.chave}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ eventos: ev }) }).catch(()=>{});
+  }catch(e){}
+}
+function ligarContagem(){
+  if(!contagemLigada()) return;
+  let nova = false;
+  try{ nova = !sessionStorage.getItem("sola_visita"); sessionStorage.setItem("sola_visita", "1"); }catch(e){}
+  if(nova){
+    contar("visita");
+    contar(window.innerWidth < 760 ? "disp:celular" : "disp:computador");
+    contar("tema:" + (est.tema === "escuro" ? "escuro" : "claro"));
+    contar("idioma:" + (["pt", "en", "es"].includes(est.idioma) ? est.idioma : "pt"));
+    contar(matchMedia("(display-mode: standalone)").matches || navigator.standalone ? "app:instalado" : "app:navegador");
+  }
+  document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState === "hidden") enviarContagem(); });
+  window.addEventListener("pagehide", enviarContagem);
+  // links para as páginas avulsas (fora do app): conta a ferramenta antes de sair
+  document.addEventListener("click", (e)=>{
+    const a = e.target.closest && e.target.closest("a[href^='/']");
+    if(!a) return;
+    const h = a.getAttribute("href");
+    const ev = h.startsWith("/confissoes/") ? "ferr:confissoes" : h.startsWith("/familia/") ? "ferr:familia"
+      : h.startsWith("/pais/") || h.startsWith("/leituras/") ? "ferr:pais" : h.startsWith("/lexico/") ? "ferr:lexico" : null;
+    if(ev) contar(ev);
+  }, true);
 }
 
 /* ---------- modo leitura no celular (dez/2026) ----------
@@ -5175,6 +5239,7 @@ function alternarPainel(id, abrir){
   const p = $(id);
   const mostrar = abrir!==undefined ? abrir : p.classList.contains("oculto");
   const antes = est.focoAntes || document.activeElement;
+  if(mostrar && id === "painelPlanos") contar("ferr:plano");
   document.querySelectorAll(".painel").forEach(o=>o.classList.add("oculto"));
   document.body.classList.toggle("com-painel", mostrar);
   if(mostrar){
@@ -5290,6 +5355,7 @@ async function iniciar(){
   const abrirAoIniciar = lerAbrir();
   ligarTrechos();
   ligarModoLeitura();
+  ligarContagem();
   est.idioma = lerLS("logos_idioma","pt"); if(!UI[est.idioma]) est.idioma = "pt";
   est.tema = document.documentElement.dataset.tema || "claro";
   await carregarVersoes();
@@ -5353,6 +5419,7 @@ async function iniciar(){
   });
   $("btnCorrida").addEventListener("click", ()=>{
     est.corrida = !est.corrida; gravarLS("logos_corrida", est.corrida);
+    if(est.corrida) contar("ferr:sotexto");
     if(!est.corrida) document.body.classList.remove("barras-ocultas");
     $("btnCorrida").classList.toggle("ativa", est.corrida);
     $("btnCorrida").setAttribute("aria-pressed", est.corrida);
