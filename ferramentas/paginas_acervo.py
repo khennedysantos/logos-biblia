@@ -6,7 +6,8 @@ e leve, sem o app, com a folha /lexico.css; as referências bíblicas ("GEN 3:15
 Sola, como o linkarRefs do app.js, e as remissões ("Veja FERRO") viram links para a página do outro verbete.
 
 Endereço: o título em português (titulos_pt.json), ou o nome em inglês quando não há título. Se dois verbetes caem no
-mesmo endereço, o mais completo fica com o endereço simples e os outros ganham o nome em inglês no fim; essas exceções
+mesmo endereço, o mais completo fica com o endereço simples e os outros ganham um número no fim (abutre-2; até
+dez/2026 era o nome em inglês, abutre-gier-eagle, que hoje redireciona); essas exceções
 vão para data/dictionary/enderecos.json e data/topics/enderecos.json ({nome em inglês: endereço}), que o app
 consulta (gerados aqui, não edite).
 
@@ -108,7 +109,8 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo):
         for arq in sorted((raiz / "data" / pasta_dados / "pt").glob("[A-Z].json")):     # só as letras (A.json…Z.json)
             pt.update({k: v for k, v in json.loads(arq.read_text(encoding="utf-8")).items() if k != "__pt"})
             en.update(json.loads((raiz / "data" / pasta_dados / arq.name).read_text(encoding="utf-8")))
-        # endereços: o verbete mais completo fica com o endereço simples
+        # endereços: o verbete mais completo fica com o endereço simples; os outros de mesmo título, com número
+        # (abutre-2), nunca com o nome em inglês (os antigos, abutre-gier-eagle, redirecionam pelo histórico)
         grupos = {}
         for k in pt:
             grupos.setdefault(slug_url(titulo_de(k, tit)) or slug_url(k), []).append(k)
@@ -116,10 +118,11 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo):
         for s, ks in grupos.items():
             ks.sort(key=lambda k: (-sum(len(x) for x in pt[k]), k))
             for i, k in enumerate(ks):
-                final = s if i == 0 else f"{s}-{slug_url(k)}"
-                n = 2
-                while final in enderecos.values() or final == "letra":
-                    final, n = f"{s}-{slug_url(k)}-{n}", n + 1
+                n = i + 1
+                final = s if i == 0 else f"{s}-{n}"
+                while final in enderecos.values() or final == "letra" or (final != s and final in grupos):
+                    n += 1
+                    final = f"{s}-{n}"
                 enderecos[k] = final
                 if final != s:
                     excecoes[k] = final

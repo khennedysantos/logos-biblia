@@ -327,6 +327,13 @@ def main():
         destino.parent.mkdir(parents=True, exist_ok=True)
         destino.write_text(pagina, encoding="utf-8")
         urls.append(url)
+    # endereços antigos de páginas avulsas: uma página mínima que leva ao novo (fora do sitemap)
+    for antigo, novo in {"numeros": "transparencia"}.items():
+        (RAIZ / antigo).mkdir(exist_ok=True)
+        (RAIZ / antigo / "index.html").write_text(
+            f'<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Sola</title><link rel="canonical" href="{SITE}/{novo}/">'
+            f'<meta http-equiv="refresh" content="0; url=/{novo}/"><p><a href="/{novo}/">solabiblia.com.br/{novo}</a></p></html>\n',
+            encoding="utf-8")
 
     # /comece/: o início com o painel "Seu caminho de estudo" aberto (o app lê o endereço; data/trilhas.json, gerar_trilhas.py)
     nome, d = "Comece aqui: seu caminho de estudo", ("Quer estudar a Bíblia e não sabe por onde começar? Diga o que quer aprender "
@@ -362,6 +369,13 @@ def main():
         destino.parent.mkdir(exist_ok=True)
         destino.write_text(pagina, encoding="utf-8")
         urls.append(url)
+    # endereços antigos de páginas avulsas: uma página mínima que leva ao novo (fora do sitemap)
+    for antigo, novo in {"numeros": "transparencia"}.items():
+        (RAIZ / antigo).mkdir(exist_ok=True)
+        (RAIZ / antigo / "index.html").write_text(
+            f'<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Sola</title><link rel="canonical" href="{SITE}/{novo}/">'
+            f'<meta http-equiv="refresh" content="0; url=/{novo}/"><p><a href="/{novo}/">solabiblia.com.br/{novo}</a></p></html>\n',
+            encoding="utf-8")
 
     # léxico de Strong: páginas avulsas e leves (ferramentas/paginas_lexico.py)
     from paginas_lexico import gerar as gerar_lexico
