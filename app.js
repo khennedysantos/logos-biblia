@@ -4489,7 +4489,7 @@ function perfilHTML(){
         <button data-tema="claro" aria-pressed="${est.tema !== "escuro"}">${ico("sol")} ${x.claro}</button>
         <button data-tema="escuro" aria-pressed="${est.tema === "escuro"}">${ico("lua")} ${x.escuro}</button></div></div>
       <label class="pref-linha"><span>${x.leituraCorrida}</span><input type="checkbox" id="prefCorrida" ${est.corrida ? "checked" : ""}></label>
-      <label class="pref-linha"><span>${x.prefNumeros} <a href="/numeros/">›</a></span><input type="checkbox" id="prefNumeros" ${contagemLigada() ? "checked" : ""}></label>
+      <label class="pref-linha"><span>${x.prefNumeros} <a href="/transparencia/">›</a></span><input type="checkbox" id="prefNumeros" ${contagemLigada() ? "checked" : ""}></label>
       <label class="pref-linha"><span>${x.prefChave}</span><input type="checkbox" id="prefChave" ${est.chave ? "checked" : ""}></label>
       <label class="pref-linha"><span>${x.prefVoc}</span><input type="checkbox" id="prefVoc" ${est.voc ? "checked" : ""}></label>
     </div>
@@ -4975,7 +4975,7 @@ function preencherCaminhoInicio(T){
   $("btnCaminhoInicio").addEventListener("click", ()=>abrirCaminho());
 }
 
-/* ---------- números do Sola (dez/2026): estatísticas anônimas para /numeros/ ----------
+/* ---------- números do Sola (dez/2026): estatísticas anônimas para /transparencia/ ----------
    Só totais: contar("ferr:comentario") soma 1 num objeto em memória; ao esconder ou sair da página, um único envio
    (fetch com keepalive) manda esses totais para a função contar_estatisticas() do Supabase (ferramentas/supabase.sql),
    que soma nos contadores do dia. Nada de identificador, cookie ou id da conta. A visita, o aparelho, o tema, o idioma
