@@ -10,7 +10,7 @@ const UI = {
     grego:"Grego — Textus Receptus", hebraico:"Hebraico — Códice de Leningrado",
     sugerir:"Sugerir correção", lexDef:"Definição (Strong)", lexKjv:"Como a KJV traduz", lexPagina:"Página completa, com todos os versículos", lexFonte:"Léxico de Strong (1890), definições em tradução automática (Claude) · Texto marcado: STEPBible/Tyndale House (CC BY)",
     referencias:"Referências", semRefs:"Sem referências para este versículo.", refFonte:"Referências: openbible.info (CC-BY)",
-    leituraCorrida:"Leitura contínua",
+    leituraCorrida:"Leitura contínua", soTexto:"Só o texto", dicaGesto:"Arraste para o lado para trocar de capítulo",
     prefChave:"Palavras-chave sublinhadas", chaveTrad:"Tradução", chaveAqui:"Neste versículo", chavePalavra:"A palavra",
     chaveVer:"Ver o versículo no original", chaveFonte:"Nota de estudo do Sola", fontesRot:"Fontes", chaveDica:"palavra-chave: ver o original e a explicação",
     prefVoc:"Significado das palavras difíceis", vocSig:"Significado", vocOrig:"No original", vocFonte:"Vocabulário do Sola",
@@ -168,7 +168,7 @@ const UI = {
     grego:"Greek — Textus Receptus", hebraico:"Hebrew — Leningrad Codex",
     sugerir:"Suggest a correction", lexDef:"Definition (Strong)", lexKjv:"KJV renderings", lexPagina:"Full page with every verse (in Portuguese)", lexFonte:"Strong's Lexicon (1890) · Tagged text: STEPBible/Tyndale House (CC BY)",
     referencias:"Cross-refs", semRefs:"No cross-references for this verse.", refFonte:"Cross-references: openbible.info (CC-BY)",
-    leituraCorrida:"Continuous reading",
+    leituraCorrida:"Continuous reading", soTexto:"Text only", dicaGesto:"Swipe sideways to change chapter",
     prefChave:"Underlined key words", chaveTrad:"Translation", chaveAqui:"In this verse", chavePalavra:"The word",
     chaveVer:"See the verse in the original", chaveFonte:"Sola study note", fontesRot:"Sources", chaveDica:"key word: see the original and the explanation",
     prefVoc:"Meaning of hard words", vocSig:"Meaning", vocOrig:"In the original", vocFonte:"Sola glossary",
@@ -326,7 +326,7 @@ const UI = {
     grego:"Griego — Textus Receptus", hebraico:"Hebreo — Códice de Leningrado",
     sugerir:"Sugerir corrección", lexDef:"Definición (Strong)", lexKjv:"Traducciones en la KJV", lexPagina:"Página completa con todos los versículos (en portugués)", lexFonte:"Léxico de Strong (1890) · Texto marcado: STEPBible/Tyndale House (CC BY)",
     referencias:"Referencias", semRefs:"Sin referencias para este versículo.", refFonte:"Referencias: openbible.info (CC-BY)",
-    leituraCorrida:"Lectura continua",
+    leituraCorrida:"Lectura continua", soTexto:"Solo el texto", dicaGesto:"Desliza de lado para cambiar de capítulo",
     prefChave:"Palabras clave subrayadas", chaveTrad:"Traducción", chaveAqui:"En este versículo", chavePalavra:"La palabra",
     chaveVer:"Ver el versículo en el original", chaveFonte:"Nota de estudio de Sola", fontesRot:"Fuentes", chaveDica:"palabra clave: ver el original y la explicación",
     prefVoc:"Significado de palabras difíciles", vocSig:"Significado", vocOrig:"En el original", vocFonte:"Vocabulario de Sola",
@@ -491,7 +491,7 @@ const AJUDA = {
       ["Ler a Bíblia", [
         ["livros","livro","Escolher livro e capítulo","Toque no nome do livro no alto da tela. Também dá para digitar uma referência na busca (tecla /) ou na página inicial, como “Jo 3:16” ou “Sl 23”. Para mudar de capítulo, use as setas no rodapé (no computador, as setas ← → do teclado)."],
         ["traducoes","dicionario","Traduções e comparação","Leia na Bíblia Livre, na King James ou na Reina-Valera, e compare com outra tradução ou com o grego e o hebraico lado a lado. No computador, os seletores ficam acima do texto; no celular, no botão ⋯ do alto (ou no Perfil)."],
-        ["corrida","corrida","Leitura contínua","O botão de linhas no alto junta os versículos num texto corrido, como num livro, sem números no meio."],
+        ["corrida","corrida","Leitura contínua","O botão de linhas no alto (no celular, “Só o texto”, no começo do capítulo) junta os versículos num texto corrido, como num livro, sem números nem sublinhados. No celular, as barras somem enquanto você lê e voltam ao rolar para cima; e, em qualquer modo, arrastar o dedo para o lado troca de capítulo."],
         ["tema","lua","Tema claro e escuro","O botão da lua (ou do sol) alterna entre Papel Linho (claro) e Vigília (escuro). A escolha fica guardada no aparelho."],
         ["modoEstudo","estudo","Estante exegética","No computador, a estante ao lado do texto reúne quatro abas sincronizadas ao versículo clicado: Léxico & Original, Comentário, Confissão de Westminster & Referências, e sua Nota pessoal. O botão de mira no topo faz a estante acompanhar a leitura enquanto você rola o texto."],
         ["lido","feito","Marcar capítulo como lido","No fim de cada capítulo há o botão “Marcar capítulo como lido”. Os capítulos lidos aparecem marcados na lista e contam no seu progresso."]]],
@@ -526,7 +526,7 @@ const AJUDA = {
       ["Reading", [
         ["livros","livro","Choose a book and chapter","Tap the book name at the top. You can also type a reference in search (press /) or on the home page, like “John 3:16”. To change chapters, use the arrows at the bottom (on a computer, the ← → keys)."],
         ["traducoes","dicionario","Translations and comparison","Read the Bíblia Livre, the King James or the Reina-Valera, and compare with another translation or with the Greek and Hebrew side by side. On a computer the selectors are above the text; on a phone, under the ⋯ button at the top (or in Profile)."],
-        ["corrida","corrida","Continuous reading","The lines button at the top joins the verses into running text, like a book."],
+        ["corrida","corrida","Continuous reading","The lines button at the top (on phones, “Text only” at the start of the chapter) joins the verses into running text, like a book. On phones the bars hide while you read and come back when you scroll up; in any mode, swipe sideways to change chapter."],
         ["tema","lua","Light and dark theme","The moon (or sun) button switches colors. Your choice is saved on this device."],
         ["modoEstudo","estudo","Study pane","On desktop, the side study pane gathers four tabs synced to the verse you click: Lexicon & Original, Commentary, Westminster Confession & Cross-refs, and your personal Note. The target button at the top makes the pane follow your reading as you scroll."],
         ["lido","feito","Mark a chapter as read","At the end of each chapter there is a “Mark chapter as read” button. Read chapters are marked in the list and count toward your progress."]]],
@@ -561,7 +561,7 @@ const AJUDA = {
       ["Leer la Biblia", [
         ["livros","livro","Elegir libro y capítulo","Toca el nombre del libro arriba. También puedes escribir una referencia en la búsqueda (tecla /) o en el inicio, como “Juan 3:16”. Para cambiar de capítulo, usa las flechas de abajo (en la computadora, las teclas ← →)."],
         ["traducoes","dicionario","Traducciones y comparación","Lee la Bíblia Livre, la King James o la Reina-Valera, y compara con otra traducción o con el griego y el hebreo lado a lado. En la computadora los selectores están sobre el texto; en el celular, en el botón ⋯ de arriba (o en Perfil)."],
-        ["corrida","corrida","Lectura continua","El botón de líneas arriba une los versículos en texto corrido, como un libro."],
+        ["corrida","corrida","Lectura continua","El botón de líneas arriba (en el celular, “Solo el texto”, al comienzo del capítulo) une los versículos en texto corrido, como un libro. En el celular las barras se esconden mientras lees y vuelven al subir; en cualquier modo, desliza de lado para cambiar de capítulo."],
         ["tema","lua","Tema claro y oscuro","El botón de la luna (o del sol) cambia los colores. La elección queda guardada en el dispositivo."],
         ["modoEstudo","estudo","Estante de estudio","En computadora, el estante lateral reúne cuatro pestañas sincronizadas al versículo seleccionado: Léxico y Original, Comentario, Confesión de Westminster y Referencias, y tu Nota. El botón de mira arriba hace que el estante siga tu lectura mientras te desplazas."],
         ["lido","feito","Marcar capítulo como leído","Al final de cada capítulo está el botón “Marcar capítulo como leído”. Los capítulos leídos aparecen marcados y cuentan en tu progreso."]]],
@@ -1298,11 +1298,13 @@ async function renderizarCapitulo(op){
       <p class="sub-cap"><span>${esc(nomeTraducao(est.traducao))}${est.comparar ? " · " + esc(nomeTraducao(est.comparar)) : ""}</span>
         <button class="btn-contexto" id="btnCtxCap">${x.contexto}</button>
         <a class="btn-contexto" href="${urlLivro(est.livro)}">${x.todosCaps}</a></p>
+      <p class="so-texto-linha"><button type="button" class="chip-so-texto${est.corrida ? " ativo" : ""}" id="btnSoTexto" aria-pressed="${est.corrida}">${ico("corrida")} ${x.soTexto}</button></p>
     </header>`;
   if(!livro){
     leitor.innerHTML = html + `<p class="erro-leitura">${x.erroCarregar}<br><br><button class="btn-ouro" id="btnTentar">${x.tentar}</button></p>`;
     $("btnTentar").addEventListener("click", ()=>renderizar({ manter:true }));
     $("btnCtxCap").addEventListener("click", abrirContexto);
+  $("btnSoTexto").addEventListener("click", ()=>$("btnCorrida").click());
     atualizarNav();
     return;
   }
@@ -1353,6 +1355,8 @@ async function renderizarCapitulo(op){
   ligarBotaoLido();
   if(est.capAberto !== est.livro + "." + est.cap){ est.capAberto = est.livro + "." + est.cap; est.capAbertoEm = Date.now(); }
   $("btnCtxCap").addEventListener("click", abrirContexto);
+  $("btnSoTexto").addEventListener("click", ()=>$("btnCorrida").click());
+  dicaGestoCapitulo();
   leitor.querySelectorAll(".mref-mais").forEach(b=>b.addEventListener("click", (e)=>{
     e.stopPropagation();
     const v = +b.dataset.v, el = leitor.querySelector(`.verso[data-v="${v}"]`);
@@ -4912,6 +4916,85 @@ function preencherCaminhoInicio(T){
   $("btnCaminhoInicio").addEventListener("click", ()=>abrirCaminho());
 }
 
+/* ---------- modo leitura no celular (dez/2026) ----------
+   "Só o texto" é a leitura contínua (est.corrida), agora com o botão no começo do capítulo. Nela, abaixo de 760 px, o
+   topo e as abas de baixo somem ao rolar para baixo e voltam ao rolar para cima (body.barras-ocultas). Em qualquer
+   modo, arrastar o dedo para o lado troca de capítulo: só com um arrasto bem horizontal, fora das bordas da tela (onde
+   o navegador tem o "voltar"), sem texto selecionado e fora de gavetas, campos e faixas que rolam para o lado. */
+function ligarModoLeitura(){
+  const celular = ()=>window.innerWidth < 760;
+  let ultimoY = window.scrollY;
+  window.addEventListener("scroll", ()=>{
+    const y = window.scrollY, ativo = est.vista === "cap" && est.corrida && celular() && !painelAberto();
+    if(!ativo){ document.body.classList.remove("barras-ocultas"); ultimoY = y; return; }
+    if(y > ultimoY + 8 && y > 140) document.body.classList.add("barras-ocultas");
+    else if(y < ultimoY - 8 || y < 60) document.body.classList.remove("barras-ocultas");
+    if(Math.abs(y - ultimoY) > 8) ultimoY = y;
+  }, { passive: true });
+
+  const leitor = $("leitor");
+  let ini = null, modo = null, dx = 0, alvo = null, pilula = null;
+  const recusa = (el)=>el.closest(".gaveta, input, textarea, select, button, .hoje-faixa, .mss-texto, .original-texto, .interlinear, .tabela, pre, [contenteditable]")
+    || [...(function*(e){ while(e && e !== leitor){ yield e; e = e.parentElement; } })(el)].some(e=>e.scrollWidth > e.clientWidth + 4 && /auto|scroll/.test(getComputedStyle(e).overflowX));
+  const limpar = ()=>{
+    leitor.style.transition = "transform .18s ease, opacity .18s ease"; leitor.style.transform = ""; leitor.style.opacity = "";
+    if(pilula){ pilula.remove(); pilula = null; }
+    setTimeout(()=>{ leitor.style.transition = ""; }, 200);
+  };
+  leitor.addEventListener("touchstart", (e)=>{
+    modo = null; dx = 0; ini = null;
+    if(est.vista !== "cap" || e.touches.length !== 1 || painelAberto() || !celular()) return;
+    const t0 = e.touches[0];
+    if(t0.clientX < 24 || t0.clientX > window.innerWidth - 24) return;      // bordas: o "voltar" do navegador
+    if(!getSelection().isCollapsed || recusa(e.target)) return;
+    ini = { x: t0.clientX, y: t0.clientY, t: Date.now() };
+  }, { passive: true });
+  leitor.addEventListener("touchmove", (e)=>{
+    if(!ini || modo === "v") return;
+    const t0 = e.touches[0], mx = t0.clientX - ini.x, my = t0.clientY - ini.y;
+    if(!modo){
+      if(Math.abs(my) > 10 && Math.abs(my) > Math.abs(mx)){ modo = "v"; return; }
+      if(Math.abs(mx) < 14 || Math.abs(mx) < Math.abs(my) * 2) return;
+      if(!getSelection().isCollapsed){ modo = "v"; return; }
+      const { ant, pro } = vizinhos();
+      alvo = mx < 0 ? pro : ant;
+      if(!alvo){ modo = "v"; return; }
+      modo = "h";
+      pilula = document.createElement("div");
+      pilula.className = "pilula-capitulo " + (mx < 0 ? "dir" : "esq");
+      pilula.textContent = mx < 0 ? `${nomeLivro(alvo.l)} ${alvo.c} ›` : `‹ ${nomeLivro(alvo.l)} ${alvo.c}`;
+      document.body.appendChild(pilula);
+    }
+    e.preventDefault();
+    dx = mx;
+    leitor.style.transform = `translateX(${dx * 0.55}px)`;
+    leitor.style.opacity = String(Math.max(.55, 1 - Math.abs(dx) / 700));
+    pilula.classList.toggle("pronta", Math.abs(dx) > window.innerWidth * 0.28);
+  }, { passive: false });
+  const terminar = ()=>{
+    if(modo === "h"){
+      const longe = Math.abs(dx) > window.innerWidth * 0.28, rapido = Math.abs(dx) > 70 && Date.now() - ini.t < 300;
+      const destino = alvo, avancou = dx < 0;
+      limpar();
+      if((longe || rapido) && destino){ if(avancou) leuAoAvancar(); irPara(destino.l, destino.c); }
+    }
+    ini = null; modo = null; dx = 0;
+  };
+  leitor.addEventListener("touchend", terminar);
+  leitor.addEventListener("touchcancel", ()=>{ if(modo === "h") limpar(); ini = null; modo = null; });
+}
+/* na primeira vez que alguém lê um capítulo no celular, uma dica curta do gesto (uma vez só) */
+function dicaGestoCapitulo(){
+  if(window.innerWidth >= 760 || lerLS("logos_dica_gesto", false)) return;
+  gravarLS("logos_dica_gesto", true);
+  setTimeout(()=>{
+    if(est.vista !== "cap") return;
+    const d = document.createElement("div"); d.className = "dica-gesto"; d.setAttribute("role", "status"); d.textContent = t().dicaGesto;
+    document.body.appendChild(d);
+    setTimeout(()=>{ d.classList.add("saindo"); setTimeout(()=>d.remove(), 400); }, 4200);
+  }, 1500);
+}
+
 /* ---------- sincronização ---------- */
 /* Cada tipo de dado do usuário: quais itens existem neste aparelho, como ler um item e como gravá-lo.
    No servidor cada item é uma linha (tipo, chave, valor, apagado, ts); ts = quando foi alterado, no relógio de quem alterou. */
@@ -5162,6 +5245,7 @@ async function iniciar(){
   est.caminho = caminhoValido(lerLS("logos_caminho", null));
   const abrirAoIniciar = lerAbrir();
   ligarTrechos();
+  ligarModoLeitura();
   est.idioma = lerLS("logos_idioma","pt"); if(!UI[est.idioma]) est.idioma = "pt";
   est.tema = document.documentElement.dataset.tema || "claro";
   await carregarVersoes();
@@ -5225,6 +5309,7 @@ async function iniciar(){
   });
   $("btnCorrida").addEventListener("click", ()=>{
     est.corrida = !est.corrida; gravarLS("logos_corrida", est.corrida);
+    if(!est.corrida) document.body.classList.remove("barras-ocultas");
     $("btnCorrida").classList.toggle("ativa", est.corrida);
     $("btnCorrida").setAttribute("aria-pressed", est.corrida);
     renderizar({ manter:true });
