@@ -1,4 +1,4 @@
-# Quarta, 02/12/2026: série de Advento, ep. 2 — "Em ti serão benditas todas as famílias" (Gênesis 12:3).
+# Sábado, 05/12/2026: série de Advento, ep. 2 — "Em ti serão benditas todas as famílias" (Gênesis 12:3).
 # Ensino a partir do comentário de Calvino em Gn 12:3 (data/commentaries/calvin/pt/GEN/12.json); versículos da Bíblia Livre.
 # Um bloco por cena; ~1 min.
 
