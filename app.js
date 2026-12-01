@@ -78,7 +78,7 @@ const UI = {
       ["Atlas bíblico","1.300 lugares no mapa, com as viagens missionárias de Paulo."],
       ["Planos de leitura","A Bíblia em um ano, o clássico plano de M'Cheyne, o Novo Testamento em 90 dias, Salmos e Provérbios e o Heidelberg em 52 Domingos."]],
     sobreLivro:"Sobre o livro", comentarioDe:"Comentário",
-    backup:"Backup", restaurar:"Restaurar", restaurado:"Restaurado deste arquivo:", arquivoInvalido:"Este arquivo não é um backup do Sola.",
+    backup:"Backup", restaurar:"Restaurar", exportarTexto:"Exportar em texto", mdTitulo:"Minhas anotações no Sola", mdExportado:"Exportado em", mdMarcado:"Marcado em", mdAnotacao:"Anotação", mdTrechos:"Trechos marcados no comentário", mdVazio:"Ainda não há anotações, marcações nem trechos marcados.", restaurado:"Restaurado deste arquivo:", arquivoInvalido:"Este arquivo não é um backup do Sola.",
     nAnot:"anotação(ões)", nMarc:"marcação(ões)",
     offBaixando:"Baixando…", offPronto:"Pronto: esta tradução inteira está guardada neste aparelho.",
     offErro:"Não deu para baixar tudo. Verifique a conexão e tente de novo.", offSem:"Este navegador não permite guardar o site para uso sem internet.",
@@ -236,7 +236,7 @@ const UI = {
       ["Bible atlas","1,300 places on the map, with Paul's missionary journeys."],
       ["Reading plans","The Bible in a year, the classic M'Cheyne plan, the New Testament in 90 days, Psalms and Proverbs, and Heidelberg in 52 Lord's Days."]],
     sobreLivro:"About the book", comentarioDe:"Commentary",
-    backup:"Backup", restaurar:"Restore", restaurado:"Restored from this file:", arquivoInvalido:"This file is not a Sola backup.",
+    backup:"Backup", restaurar:"Restore", exportarTexto:"Export as text", mdTitulo:"My notes on Sola", mdExportado:"Exported on", mdMarcado:"Highlighted in", mdAnotacao:"Note", mdTrechos:"Highlighted passages in the commentary", mdVazio:"No notes, highlights or passages yet.", restaurado:"Restored from this file:", arquivoInvalido:"This file is not a Sola backup.",
     nAnot:"note(s)", nMarc:"highlight(s)",
     offBaixando:"Downloading…", offPronto:"Done: this whole translation is stored on this device.",
     offErro:"Could not download everything. Check your connection and try again.", offSem:"This browser cannot store the site for offline use.",
@@ -394,7 +394,7 @@ const UI = {
       ["Atlas bíblico","1.300 lugares en el mapa, con los viajes misioneros de Pablo."],
       ["Planes de lectura","La Biblia en un año, el clásico plan de M'Cheyne, el Nuevo Testamento en 90 días, Salmos y Proverbios y Heidelberg en 52 domingos."]],
     sobreLivro:"Sobre el libro", comentarioDe:"Comentario",
-    backup:"Copia", restaurar:"Restaurar", restaurado:"Restaurado de este archivo:", arquivoInvalido:"Este archivo no es una copia de Sola.",
+    backup:"Copia", restaurar:"Restaurar", exportarTexto:"Exportar en texto", mdTitulo:"Mis notas en Sola", mdExportado:"Exportado el", mdMarcado:"Resaltado en", mdAnotacao:"Nota", mdTrechos:"Fragmentos resaltados en el comentario", mdVazio:"Aún no hay notas, resaltados ni fragmentos.", restaurado:"Restaurado de este archivo:", arquivoInvalido:"Este archivo no es una copia de Sola.",
     nAnot:"nota(s)", nMarc:"resaltado(s)",
     offBaixando:"Descargando…", offPronto:"Listo: esta traducción completa está guardada en este dispositivo.",
     offErro:"No se pudo descargar todo. Revisa la conexión e inténtalo de nuevo.", offSem:"Este navegador no permite guardar el sitio para usarlo sin conexión.",
@@ -3417,6 +3417,47 @@ function exportarBackup(){
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(()=>URL.revokeObjectURL(a.href), 4000);
 }
+/* Exporta anotações, versículos marcados e trechos dos comentários num arquivo de texto (Markdown), por livro e
+   versículo, com o texto do versículo na tradução atual: para ler, imprimir ou levar ao Word/Docs/Notion.
+   O backup .json continua sendo o arquivo para restaurar no Sola. */
+async function exportarMarkdown(){
+  const x = t(), ordem = est.meta.books.map(b=>b.id), por = {};
+  const item = (k)=>(por[k] = por[k] || { nota: null, cor: null, trechos: [] });
+  for(const [k, v] of Object.entries(est.notas)) if(chaveValida(k) && v) item(k).nota = v;
+  for(const [k, c] of Object.entries(est.marcas)) if(chaveValida(k) && CORES.includes(c)) item(k).cor = c;
+  for(const [id, tr] of Object.entries(est.trechos)) if(trechoValido(id, tr)) item(tr.v).trechos.push(tr);
+  const chaves = Object.keys(por).sort((a, b)=>{
+    const [la, ca, va] = a.split("."), [lb, cb, vb] = b.split(".");
+    return ordem.indexOf(la) - ordem.indexOf(lb) || ca - cb || va - vb;
+  });
+  const hoje = new Date(), data = hoje.toLocaleDateString(est.idioma === "en" ? "en-US" : est.idioma === "es" ? "es" : "pt-BR", { day: "numeric", month: "long", year: "numeric" });
+  const linhas = [`# ${x.mdTitulo}`, "", `${x.mdExportado} ${data} · ${nomeTraducao(est.traducao)} · solabiblia.com.br`, ""];
+  if(!chaves.length) linhas.push(x.mdVazio, "");
+  const livros = {};
+  for(const l of new Set(chaves.map(k=>k.split(".")[0]))) livros[l] = await carregarLivro(est.traducao, l).catch(()=>null);
+  let livroAtual = null;
+  const citar = (txt)=>txt.split(/\n+/).map(l=>"> " + l.trim()).join("\n");
+  for(const k of chaves){
+    const [l, c, v] = k.split("."), it = por[k];
+    if(l !== livroAtual){ linhas.push(`## ${nomeLivro(l)}`, ""); livroAtual = l; }
+    linhas.push(`### ${refStr(l, +c, +v)}`, "");
+    const texto = livros[l] && livros[l][c - 1] && livros[l][c - 1][v - 1];
+    if(texto) linhas.push(citar(texto), "");
+    if(it.cor) linhas.push(`*${x.mdMarcado} ${x.cores[it.cor]}*`, "");
+    if(it.nota) linhas.push(`**${x.mdAnotacao}:** ${it.nota.trim().replace(/\n{2,}/g, "\n\n")}`, "");
+    if(it.trechos.length){
+      const autores = [...new Set(it.trechos.map(tr=>(tr.a === "henry" ? x.autorHenry : x.autorCalvin).split(" (")[0]))].join(", ");
+      linhas.push(`**${x.mdTrechos} (${autores}):**`, "");
+      it.trechos.forEach(tr=>linhas.push(`- “${tr.t.replace(/\s+/g, " ").trim()}”`));
+      linhas.push("");
+    }
+  }
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([linhas.join("\n")], { type: "text/markdown;charset=utf-8" }));
+  a.download = `sola-anotacoes-${hoje.getFullYear()}-${String(hoje.getMonth() + 1).padStart(2, "0")}-${String(hoje.getDate()).padStart(2, "0")}.md`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 4000);
+}
 /* Junta o arquivo com o que já existe neste navegador (não apaga nada); no mesmo item vale o do arquivo. */
 function importarBackup(arquivo, feito){
   const r = new FileReader();
@@ -3457,11 +3498,13 @@ function montarNotas(aviso){
     acoes = document.createElement("div");
     acoes.className = "notas-acoes";
     acoes.innerHTML = `<button id="btnExportar">⬇ <span></span></button>
+      <button id="btnExportarMd">✎ <span></span></button>
       <label for="arqImportar" tabindex="0">⬆ <span></span></label>
       <input type="file" id="arqImportar" accept=".json,application/json" style="display:none">
       <p class="fonte" id="notasAviso" role="status"></p>`;
     alvo.parentNode.insertBefore(acoes, alvo);
     acoes.querySelector("#btnExportar").addEventListener("click", exportarBackup);
+    acoes.querySelector("#btnExportarMd").addEventListener("click", exportarMarkdown);
     acoes.querySelector("label").addEventListener("keydown", (e)=>{ if(e.key==="Enter") $("arqImportar").click(); });
     acoes.querySelector("#arqImportar").addEventListener("change", (e)=>{
       const f = e.target.files[0]; if(!f) return;
@@ -3469,6 +3512,7 @@ function montarNotas(aviso){
     });
   }
   acoes.querySelector("#btnExportar span").textContent = x.backup;
+  acoes.querySelector("#btnExportarMd span").textContent = x.exportarTexto;
   acoes.querySelector("label span").textContent = x.restaurar;
   $("notasAviso").textContent = aviso || "";
   const ordem = est.meta.books.map(b=>b.id);
