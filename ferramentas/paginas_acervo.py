@@ -70,20 +70,79 @@ def refs_por_extenso(txt, info):
     return re.sub(r"\b([1-3]?[A-Z]{2,3})(?= \d)", lambda m: info[m.group(1)]["pt"] if m.group(1) in info else m.group(0), txt)
 
 
-def descricao_tema(titulo, linhas, info):
-    """Descrição do tema para buscadores: os subtemas com as referências por extenso e, no fim, as remissões
-    ("Veja ANIMAIS") como "Veja também: Animais, …" — em vez das linhas cruas, que o Google ignorava."""
-    partes, vejas = [], []
+_COMUNS = set()
+MANTER_MAIUSCULA = {"deus", "senhor", "espírito", "santo", "cristo", "jesus", "igreja", "bíblia"}
+
+
+def palavras_comuns(raiz):
+    """as palavras escritas mais vezes com minúscula do que com maiúscula na Bíblia Livre e no Easton (para saber
+    se o título é nome próprio: 'fé' e 'furor' são comuns; 'Ana' e 'Arão', não)"""
+    if not _COMUNS:
+        cont = {}
+        for arq in [*(raiz / "data" / "bibles" / "blivre").glob("*.json"), *(raiz / "data" / "dictionary" / "pt").glob("[A-Z].json")]:
+            for w in re.findall(r"(?<![\w-])[^\W\d_]{2,}", arq.read_text(encoding="utf-8")):
+                c = cont.setdefault(w.lower(), [0, 0])
+                c[w[:1].isupper()] += 1
+        _COMUNS.update(w for w, (mi, ma) in cont.items() if mi and mi * 2 >= ma)
+    return _COMUNS
+
+
+def natural(titulo):
+    """'Siloé, Tanque de' -> 'Tanque de Siloé'; 'Ester, Livro de' -> 'Livro de Ester' (a ordem de dicionário desfeita)"""
+    m = re.fullmatch(r"([^,]+), ((?:\w+ ){0,3}(?:de|da|do|das|dos|a|o))", titulo)
+    return f"{m.group(2)[:1].upper()}{m.group(2)[1:]} {m.group(1)}" if m else titulo
+
+
+def no_meio(titulo, raiz):
+    """o título no meio da frase: em minúscula quando é palavra comum ('fé', 'furor'), como está quando é nome
+    ('Abraão', 'Espírito Santo'). Devolve (texto, é_nome)."""
+    t = natural(titulo)
+    ws = re.findall(r"[^\W\d_]+", t)
+    comuns = palavras_comuns(raiz)
+    if ws and not any(w.lower() in MANTER_MAIUSCULA for w in ws) and all(w.lower() in comuns or len(w) <= 3 for w in ws) \
+            and ws[0].lower() in comuns:
+        return t[:1].lower() + t[1:], False
+    return t, True
+
+
+def descricao_dicionario(titulo, texto, info, raiz):
+    """'O que significa furor na Bíblia? Quando atribuído a Deus, é…' — sem as listas de referências entre
+    parênteses, que ocupavam o espaço que o Google mostra."""
+    meio, nome = no_meio(titulo, raiz)
+    corpo = re.sub(r"\s*\([^()]*\d+:\d+[^()]*\)", "", texto).strip()
+    corpo = refs_por_extenso(corpo, info)
+    corpo = corpo[:1].upper() + corpo[1:]
+    return (f"{natural(titulo)} na Bíblia: " if nome else f"O que significa {meio} na Bíblia? ") + corpo
+
+
+GENERICOS = {"textos gerais", "miscelânea de subtópicos menores", "exemplos", "exemplos de", "exemplificado",
+             "ordenado", "instâncias de", "casos de"}
+
+
+def descricao_tema(titulo, linhas, info, raiz):
+    """'O que a Bíblia diz sobre fé: 412 referências — textos gerais, ordenado, exemplificado… Veja também: …'"""
+    meio, _ = no_meio(titulo, raiz)
+    n, subs, vejas = 0, [], []
     for x in linhas:
         m = re.match(r"(?i)veja(?: também)?\s+(.+)", x)
         if m:
             vejas.append(m.group(1).strip(" .,;").capitalize())
-        else:
-            partes.append(refs_por_extenso(x.rstrip(" .;"), info))
-    corpo = "; ".join(p[:1].lower() + p[1:] if p[:2] != p[:2].upper() else p for p in partes)
-    txt = f"{titulo} na Bíblia" + (f": {corpo}." if corpo else ".")
+            continue
+        n += len(re.findall(r"\d+:\d+", x)) + len(re.findall(r",\s?\d+\b(?!:)", x))
+        rot = re.sub(r"\s+(?:sobre|de|da|do|em|a|o|por)$", "", re.split(r"\b[1-3]?[A-Z]{2,3} \d", x)[0].strip(" :;,.-"))
+        if rot and "veja" not in rot.lower() and not rot.isupper() and rot.lower() not in GENERICOS and rot not in subs:
+            w = re.match(r"[^\W\d_]*", rot).group(0).lower()
+            subs.append(rot[:1].lower() + rot[1:] if len(w) <= 2 or w in palavras_comuns(raiz) else rot)
+    txt = f"O que a Bíblia diz sobre {meio}"
+    if subs:
+        txt += f": {n} referência{'s' if n > 1 else ''} — " + "; ".join(subs) + "."
+    elif n:
+        corpo = refs_por_extenso("; ".join(linhas[:1]), info)
+        txt += f": {n} referência{'s' if n > 1 else ''} — {corpo}."
+    else:
+        txt += "."
     if vejas:
-        txt += " Veja também: " + ", ".join(vejas[:8]) + "."
+        txt += " Veja também: " + ", ".join(vejas[:6]) + "."
     return txt
 
 
@@ -161,16 +220,16 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo):
                 if originais:
                     corpo.append('<details class="acv-original"><summary>Texto original (inglês)</summary>' +
                                  "".join(f"<p>{e(x)}</p>" for x in originais) + "</details>")
-                desc = cortar(f"{titulo}: {refs_por_extenso(texto_plano, info)}", 158)
-                tipo_titulo = f"{titulo} — significado e referências bíblicas | Dicionário Bíblico | Sola"
+                desc = cortar(descricao_dicionario(titulo, texto_plano, info, raiz), 158)
+                tipo_titulo = f"{natural(titulo)}: significado bíblico e versículos | Sola"
                 termo = {"@context": "https://schema.org", "@type": "DefinedTerm", "name": titulo,
                          "description": cortar(texto_plano, 300), "inDefinedTermSet": f"{site}/{pasta}/"}
                 extra = f'\n<script type="application/ld+json">{json.dumps(termo, ensure_ascii=False)}</script>'
             else:
                 corpo.append('<ul class="acv-linhas">' +
                              "".join(f"<li>{remissoes(linkar(x, info, slug_livro))}</li>" for x in linhas) + "</ul>")
-                desc = cortar(descricao_tema(titulo, linhas, info), 158)
-                tipo_titulo = f"{titulo} na Bíblia — versículos e referências | Temas bíblicos | Sola"
+                desc = cortar(descricao_tema(titulo, linhas, info, raiz), 158)
+                tipo_titulo = f"{natural(titulo)} na Bíblia: versículos sobre {no_meio(titulo, raiz)[0]} | Sola"
                 extra = ""
             ant, pro = (ordem[n - 1] if n else None), (ordem[n + 1] if n + 1 < len(ordem) else None)
             corpo.append('<nav class="lex-viz">' +
