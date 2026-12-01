@@ -121,34 +121,43 @@ def montar(modelo, *, vista, conteudo, rotulo, titulo=None, desc=None, seo=None)
     return pagina
 
 
+def abrev_curta():
+    """as abreviações dos blocos de livros da página inicial: as mesmas do app (ABREV_CURTA no app.js)"""
+    m = re.search(r"const ABREV_CURTA = \{(.*?)\};", (RAIZ / "app.js").read_text(encoding="utf-8"), re.S)
+    return dict(re.findall(r'"?([0-9A-Z]{3})"?:"([^"]+)"', m.group(1)))
+
+
 def pagina_inicial(livros):
-    por_id = {b["id"]: b for b in livros}
-    partes = [f"""<div class="inicio">
+    """a página inicial como a vê quem chega pela primeira vez (o app a refaz ao carregar, com o "Para hoje")"""
+    ab = abrev_curta()
+    destaques = [("/biblia/joao/1/1/", '<span lang="grc">λόγος</span>', "No original", "Toque na palavra",
+                  "Grego e hebraico com Strong, sentido e onde aparece."),
+                 ("/biblia/romanos/8/28/", '<svg class="ico" aria-hidden="true"><use href="#i-comentario"></use></svg>', "Comentário", "Calvino em cada versículo", "47 livros, e Matthew Henry nos outros."),
+                 ("/confissoes/", '<svg class="ico" aria-hidden="true"><use href="#i-ancora"></use></svg>', "Confissões", "A fé da Reforma", "Westminster, Heidelberg, 1689 e os credos.")]
+    blocos = lambda t: "".join(
+        f'<a href="/biblia/{slug(b["pt"])}/" title="{e(b["pt"])}"><span aria-hidden="true">{e(ab.get(b["id"], b["id"]))}</span>'
+        f'<span class="vh">{e(b["pt"])}</span></a>' for b in livros if b["t"] == t)
+    return f"""<div class="inicio">
 <section class="mesa-cabeca"><div class="mesa-topo"><div>
 <p class="mesa-sobre">Sola Scriptura</p>
 <h1>A Escritura, <em>em profundidade</em></h1>
-<p class="mesa-texto">A Bíblia completa com o grego e o hebraico palavra por palavra, léxico de Strong, comentários de Calvino e Matthew Henry, doutrinas reformadas (CFW), referências cruzadas e atlas. Gratuito, sem anúncios, em português.</p>
+<p class="mesa-texto">Bíblia, grego e hebraico, Calvino e as confissões da Reforma num só lugar. Gratuito e sem anúncios.</p>
 </div><div class="mesa-acao-col">
-<div class="mesa-acoes"><a class="btn-ouro" href="/biblia/joao/1/">Começar por João</a></div>
-</div></div></section>
+<div class="mesa-acoes"><a class="btn-ouro" href="/biblia/joao/1/">Começar por João 1</a><a class="btn-linha" href="/comece/">Seu caminho de estudo</a></div>
+</div></div>
+<div class="inicio-destaques">""" + "".join(
+        f'<a class="destaque" href="{h}"><span class="destaque-demo">{d}</span><span><span class="destaque-k">{k}</span>'
+        f'<span class="destaque-t">{t}</span><span class="destaque-x">{x}</span></span></a>' for h, d, k, t, x in destaques) + f"""</div></section>
+<section class="inicio-sec inicio-livros"><h2>Livros da Bíblia</h2>
+<h3>Antigo Testamento · 39</h3><nav class="livros-blocos" aria-label="Antigo Testamento">{blocos("AT")}</nav>
+<h3>Novo Testamento · 27</h3><nav class="livros-blocos" aria-label="Novo Testamento">{blocos("NT")}</nav>
+</section>
 <section class="conf-inicio"><div class="conf-cabeca"><div><h2>Confissões e catecismos</h2><p>Os símbolos de fé da Igreja, em português, por tradição.</p></div><a class="cm-acao" href="/confissoes/">Todas as confissões</a></div><div class="conf-grupos">
 <div class="conf-grupo"><h3>Igreja antiga</h3><a href="/confissoes/credos/">Credos antigos<span>IV–VIII</span></a><a href="/pais/agostinho/confissoes/">Confissões de Agostinho<span>c. 400</span></a></div>
 <div class="conf-grupo"><h3>Padrões de Westminster</h3><a href="/confissoes/westminster/">Confissão de Fé<span>1647</span></a><a href="/confissoes/catecismo-maior/">Catecismo Maior<span>1647</span></a><a href="/confissoes/breve-catecismo/">Breve Catecismo<span>1647</span></a></div>
 <div class="conf-grupo"><h3>Três Formas de Unidade</h3><a href="/confissoes/confissao-belga/">Confissão Belga<span>1561</span></a><a href="/confissoes/heidelberg/">Catecismo de Heidelberg<span>1563</span></a><a href="/confissoes/canones-de-dort/">Cânones de Dort<span>1619</span></a></div>
 <div class="conf-grupo"><h3>Batista reformada</h3><a href="/confissoes/confissao-batista-1644/">1ª Confissão de Londres<span>1644</span></a><a href="/confissoes/confissao-batista-1689/">2ª Confissão de Londres<span>1689</span></a><a href="/confissoes/catecismo-batista/">Catecismo Batista<span>1693</span></a></div>
-</div></section>
-<section class="canone"><div class="canone-cabeca"><h2>Índice canônico</h2></div>"""]
-    for sigla, nome in TESTAMENTO.items():
-        partes.append(f'<section class="testamento"><h2>{nome}</h2>{ORNAMENTO}<div class="grupos">')
-        for t, grupo, ids in GRUPOS:
-            if t != sigla:
-                continue
-            links = "".join(f'<a href="/biblia/{slug(por_id[i]["pt"])}/">{e(por_id[i]["pt"])}<span>{por_id[i]["ch"]}</span></a>'
-                            for i in ids.split())
-            partes.append(f'<div class="grupo-livros"><h3>{grupo}</h3>{links}</div>')
-        partes.append("</div></section>")
-    partes.append("</section></div>")
-    return "\n".join(partes)
+</div></section></div>"""
 
 
 def pagina_livro(b, ant, pro, grupo, ctx, autor):
