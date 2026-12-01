@@ -4,7 +4,7 @@
 /* ---------- textos da interface ---------- */
 const UI = {
   pt: { idioma:"Idioma", traducao:"Tradução", comparar:"Comparar com…", semComparar:"Sem comparação",
-    livros:"Livros", buscar:"Buscar", notas:"Minhas anotações", marcar:"Marcar",
+    livros:"Livros", buscar:"Buscar", notas:"Minhas anotações", marcar:"Marcar", anotar:"Anotar", tirar:"Tirar", trechosTit:"Trechos marcados nos comentários",
     cores:{ouro:"ouro", verde:"verde", azul:"azul", rosa:"rosa"},
     original:"Original", comentario:"Comentário", anotacao:"Anotação", copiar:"Copiar", copiado:"Copiado!",
     grego:"Grego — Textus Receptus", hebraico:"Hebraico — Códice de Leningrado",
@@ -152,7 +152,7 @@ const UI = {
     convites:{nota:"Sua anotação está só neste aparelho", marca:"Suas marcações estão só neste aparelho", lido:"Guarde o seu progresso", padrao:"Continue de onde parou"},
     conviteTexto:"Entre com o Google para guardar anotações, marcações e capítulos lidos e continuar em qualquer aparelho. É gratuito." },
   en: { idioma:"Language", traducao:"Translation", comparar:"Compare with…", semComparar:"No comparison",
-    livros:"Books", buscar:"Search", notas:"My notes", marcar:"Highlight",
+    livros:"Books", buscar:"Search", notas:"My notes", marcar:"Highlight", anotar:"Note", tirar:"Remove", trechosTit:"Highlighted passages in commentaries",
     cores:{ouro:"gold", verde:"green", azul:"blue", rosa:"pink"},
     original:"Original", comentario:"Commentary", anotacao:"Note", copiar:"Copy", copiado:"Copied!",
     grego:"Greek — Textus Receptus", hebraico:"Hebrew — Leningrad Codex",
@@ -300,7 +300,7 @@ const UI = {
     convites:{nota:"Your note is on this device only", marca:"Your highlights are on this device only", lido:"Keep your progress", padrao:"Pick up where you left off"},
     conviteTexto:"Sign in with Google to keep your notes, highlights and chapters read, and continue on any device. It's free." },
   es: { idioma:"Idioma", traducao:"Traducción", comparar:"Comparar con…", semComparar:"Sin comparación",
-    livros:"Libros", buscar:"Buscar", notas:"Mis notas", marcar:"Resaltar",
+    livros:"Libros", buscar:"Buscar", notas:"Mis notas", marcar:"Resaltar", anotar:"Anotar", tirar:"Quitar", trechosTit:"Fragmentos resaltados en los comentarios",
     cores:{ouro:"oro", verde:"verde", azul:"azul", rosa:"rosa"},
     original:"Original", comentario:"Comentario", anotacao:"Nota", copiar:"Copiar", copiado:"¡Copiado!",
     grego:"Griego — Textus Receptus", hebraico:"Hebreo — Códice de Leningrado",
@@ -480,8 +480,8 @@ const AJUDA = {
         ["tempo","tempo","Linha do tempo","Os grandes acontecimentos da Bíblia em ordem, da criação à igreja."],
         ["atlas","atlas","Atlas","Mais de 1.300 lugares bíblicos no mapa e as viagens missionárias de Paulo."]]],
       ["Seu estudo", [
-        ["marcar","anotacoes","Marcar, anotar e compartilhar","Toque num versículo para marcá-lo com uma das quatro cores de lápis seco, escrever uma anotação, copiar o texto ou compartilhá-lo como imagem."],
-        ["notas","anotacoes","Minhas anotações","Todas as suas anotações e marcações num só lugar, com o versículo de cada uma."],
+        ["marcar","anotacoes","Marcar, anotar e compartilhar","Toque num versículo para marcá-lo com uma das quatro cores de lápis seco, escrever uma anotação, copiar o texto ou compartilhá-lo como imagem. No comentário de Calvino ou de Henry, selecione um trecho para marcá-lo também, ou para levá-lo à anotação do versículo."],
+        ["notas","anotacoes","Minhas anotações","Todas as suas anotações e os trechos marcados nos comentários num só lugar, com o versículo de cada um."],
         ["planos","planos","Planos de leitura","A Bíblia em um ano, o plano de M'Cheyne (4 leituras por dia, com o Novo Testamento e os Salmos duas vezes), o Novo Testamento em 90 dias, Salmos e Provérbios e os catecismos: Heidelberg em 52 Domingos, Breve Catecismo e Catecismo Batista em 52 semanas (as perguntas e respostas abrem no próprio plano; o botão Memorizar esconde as respostas para você tentar lembrar antes de ver). O Sola lembra em que dia você está. Na página inicial, a pergunta do dia percorre o Breve Catecismo."],
         ["caminho","lampada","Seu caminho de estudo","Marque o que quer aprender (ler a Bíblia, a fé cristã, a teologia reformada, o grego e o hebraico, um texto a fundo, a família ou a história da Igreja) e quanto tempo tem por dia: o Sola monta um estudo diário com o acervo e ensina a usar cada ferramenta com lições curtas. Fica em Estudar › Seu caminho e no topo da página inicial."],
         ["familia","coracao","Para ler em família","Todo dia, uma leitura curta para fazer em casa: a promessa do dia com o comentário de Spurgeon (1888) e o Luz diária (1875), só versículos juntos por assunto. Fica no menu Estudar › Em família e no cartão da página inicial."],
@@ -515,7 +515,7 @@ const AJUDA = {
         ["tempo","tempo","Timeline","The great events of the Bible in order, from creation to the church."],
         ["atlas","atlas","Atlas","Over 1,300 Bible places on the map and Paul’s missionary journeys."]]],
       ["Your study", [
-        ["marcar","anotacoes","Highlight, note and share","Tap a verse to highlight it in one of four colors, write a note, copy it or share it as an image."],
+        ["marcar","anotacoes","Highlight, note and share","Tap a verse to highlight it in one of four colors, write a note, copy it or share it as an image. In Calvin's or Henry's commentary, select a passage to highlight it too, or to add it to the verse note."],
         ["notas","anotacoes","My notes","All your notes and highlights in one place, each with its verse."],
         ["planos","planos","Reading plans","The Bible in a year, M'Cheyne's plan (4 readings a day, with the New Testament and the Psalms twice), the New Testament in 90 days, Psalms and Proverbs, and the catechisms: Heidelberg in 52 Lord's Days, the Shorter Catechism and the Baptist Catechism in 52 weeks (the questions and answers open right in the plan; the Memorize button hides the answers so you can try to recall them first). Sola remembers your day. On the home page, the question of the day goes through the Shorter Catechism."],
         ["caminho","lampada","Your study path","Choose what you want to learn and how much time you have each day: Sola builds a daily study from its library and teaches each tool with short lessons (in Portuguese). In Study › Your path and at the top of the home page."],
@@ -550,7 +550,7 @@ const AJUDA = {
         ["tempo","tempo","Cronología","Los grandes acontecimientos de la Biblia en orden, de la creación a la iglesia."],
         ["atlas","atlas","Atlas","Más de 1.300 lugares bíblicos en el mapa y los viajes misioneros de Pablo."]]],
       ["Tu estudio", [
-        ["marcar","anotacoes","Resaltar, anotar y compartir","Toca un versículo para resaltarlo en uno de cuatro colores, anotar, copiarlo o compartirlo como imagen."],
+        ["marcar","anotacoes","Resaltar, anotar y compartir","Toca un versículo para resaltarlo en uno de cuatro colores, anotar, copiarlo o compartirlo como imagen. En el comentario de Calvino o de Henry, selecciona un fragmento para resaltarlo también, o para llevarlo a la nota del versículo."],
         ["notas","anotacoes","Mis notas","Todas tus notas y resaltados en un solo lugar, con su versículo."],
         ["planos","planos","Planes de lectura","La Biblia en un año, el plan de M'Cheyne (4 lecturas por día, con el Nuevo Testamento y los Salmos dos veces), el Nuevo Testamento en 90 días, Salmos y Proverbios y los catecismos: Heidelberg en 52 domingos, Catecismo Menor y Catecismo Bautista en 52 semanas (las preguntas y respuestas se abren en el propio plan; el botón Memorizar oculta las respuestas para que intentes recordarlas antes). Sola recuerda tu día. En la página de inicio, la pregunta del día recorre el Catecismo Menor."],
         ["caminho","lampada","Tu camino de estudio","Elige qué quieres aprender y cuánto tiempo tienes por día: Sola arma un estudio diario con su acervo y enseña cada herramienta con lecciones cortas (en portugués). En Estudiar › Tu camino y arriba en la página de inicio."],
@@ -657,7 +657,7 @@ const CONTA = { url:"https://rxmxxuyqvetbkjfilayc.supabase.co", chave:"sb_publis
 const est = {
   meta:null, idioma:"pt", traducao:"blivre", comparar:"",
   vista:"inicio", livro:"JHN", cap:1, alvoV:0, abrir:null, tema:"claro",
-  marcas: lerLS("logos_marcas", {}), notas: lerLS("logos_notas", {}),
+  marcas: lerLS("logos_marcas", {}), notas: lerLS("logos_notas", {}), trechos: lerLS("logos_trechos", {}),
   corrida: lerLS("logos_corrida", false), estudo: lerLS("logos_estudo", true), progresso: lerLS("logos_planos", {}),
   metaSemana: +lerLS("logos_meta_semana", 0) || 0,
   perfil: lerLS("logos_perfil", {}), prateleira: lerLS("logos_prateleira", {}),         // perfil personalizável                       // meta de capítulos por semana (0 = sem meta)
@@ -1629,7 +1629,7 @@ function htmlComentarioCorpo(com, v, x, resumir){
   const provisoria = com.__pt && ((est.livrosCom || {}).provisorio || []).includes(est.livro);
   const aviso = est.idioma==="en" ? "" : (com.__pt ? (provisoria ? x.tradProvisoria : x.tradAuto) : x.avisoIdiomaComentario);
   const henry = com.__autor === "henry" ? `<p class="aviso-idioma">${x.notaHenry}</p>` : "";
-  return `${henry}${nota}<p class="comentario-texto${longo ? " recolhido" : ""}">${linkarRefsTexto(achado.texto)}</p>
+  return `${henry}${nota}<p class="comentario-texto${longo ? " recolhido" : ""}" data-cv="${est.livro}.${est.cap}.${achado.v}" data-ca="${com.__autor === "henry" ? "henry" : "calvin"}" data-vv="${v}">${linkarRefsTexto(achado.texto)}</p>
     ${longo ? `<button type="button" class="ler-mais" aria-expanded="false">${x.lerMais}</button>` : ""}
     <p class="fonte">${x.fonte}: ${autorComentario(com, x)} · ${linkCorrecao(`Comentário, ${refStr(est.livro, est.cap, achado.v)}`, x)}</p>
     ${aviso ? `<p class="aviso-idioma">${aviso}</p>` : ""}`;
@@ -1709,6 +1709,7 @@ async function acaoVerso(el, v, acao, botao){
     if(!aberta()) return;
     gavetas.innerHTML = gaveta(x.comentario, htmlComentarioCorpo(com, v, x, true));
     ligarLerMais(gavetas, x);
+    aplicarTrechos(gavetas);
   }
   if(acao==="referencias"){
     const [refs, cits, pais] = await Promise.all([carregarRefs(est.livro, est.cap), citacoesDoVerso(est.livro, est.cap, v),
@@ -3018,6 +3019,7 @@ async function atualizarEstudo(v, focarNota){
     if(est.estudoAtual !== estado) return;
     const autor = com && com.__autor ? autorComentario(com, x).split(" (")[0] : x.comentario;
     corpo.innerHTML = `<div class="estante-cartao"><p class="estante-sub">${esc(autor)}</p>${htmlComentarioCorpo(com, v, x, false)}</div>`;
+    aplicarTrechos(corpo);
     return;
   }
 
@@ -3199,6 +3201,135 @@ function compartilharVerso(v){
     texto: (a)=>`${a.ref} — https://solabiblia.com.br${urlCapitulo(est.livro, est.cap, v)}` });
 }
 
+/* ---------- trechos marcados nos comentários ----------
+   Selecionar um trecho do comentário (Calvino ou Henry, na gaveta ou na Estante) mostra a barra com as 4 cores;
+   tocar num trecho já marcado abre a mesma barra com "Tirar". Fica em est.trechos (logos_trechos:
+   {id: {c: cor, t: o texto marcado, v: "GEN.1.2" (o versículo do bloco do comentário), a: "calvin"|"henry"}}) e sobe
+   para a conta como item "estado|trecho:<id>" (a tabela só aceita 5 tipos). Guarda o próprio texto: ao desenhar o
+   comentário, procura-o ali; se a tradução mudar e ele não for achado, continua em "Minhas anotações". */
+const AUTORES_COM = ["calvin", "henry"];
+function trechoValido(id, v){
+  if(!/^[a-z0-9]{4,20}$/.test(id) || !v || typeof v !== "object") return null;
+  if(!CORES.includes(v.c) || typeof v.t !== "string" || !v.t.trim() || v.t.length > 2000 || !chaveValida(v.v) || !AUTORES_COM.includes(v.a)) return null;
+  return { c: v.c, t: v.t, v: v.v, a: v.a };
+}
+function idTrecho(v, a, texto){
+  let h = 5381; for(const ch of v + "|" + a + "|" + texto) h = (Math.imul(h, 33) ^ ch.codePointAt(0)) >>> 0;
+  return h.toString(36) + texto.length.toString(36);
+}
+function salvarTrecho(id, valor){
+  if(valor) est.trechos[id] = valor; else delete est.trechos[id];
+  gravarLS("logos_trechos", est.trechos); tocar("estado", "trecho:" + id);
+}
+/* envolve o intervalo [ini, fim) do texto de el em marcas, atravessando os links das referências */
+function envolverTexto(el, ini, fim, criar){
+  const andar = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), partes = [];
+  let pos = 0, no;
+  while((no = andar.nextNode())){
+    const a = pos, b = pos + no.length; pos = b;
+    if(b > ini && a < fim) partes.push([no, Math.max(ini, a) - a, Math.min(fim, b) - a]);
+  }
+  for(const [n, i, j] of partes){
+    let alvo = n;
+    if(j < alvo.length) alvo.splitText(j);
+    if(i > 0) alvo = alvo.splitText(i);
+    const m = criar(); alvo.parentNode.insertBefore(m, alvo); m.appendChild(alvo);
+  }
+}
+function aplicarTrechos(raiz){
+  (raiz || document).querySelectorAll(".comentario-texto[data-cv]").forEach(el=>{
+    el.querySelectorAll("mark.mc").forEach(m=>m.replaceWith(...m.childNodes));
+    el.normalize();
+    const texto = el.textContent;
+    for(const [id, tr] of Object.entries(est.trechos)){
+      if(tr.v !== el.dataset.cv || tr.a !== el.dataset.ca) continue;
+      const i = texto.indexOf(tr.t);
+      if(i < 0) continue;
+      envolverTexto(el, i, i + tr.t.length, ()=>{
+        const m = document.createElement("mark"); m.className = "mc mc-" + tr.c; m.dataset.id = id; return m;
+      });
+    }
+  });
+}
+let barraTrecho = null, tempoSelecao = 0;
+function fecharBarraTrecho(){ if(barraTrecho){ barraTrecho.remove(); barraTrecho = null; } }
+function mostrarBarraTrecho(ret, op){
+  fecharBarraTrecho();
+  const x = t(), b = document.createElement("div");
+  b.className = "barra-trecho"; b.setAttribute("role", "toolbar"); b.setAttribute("aria-label", x.marcar);
+  b.innerHTML = CORES.map(c=>`<button type="button" class="cor${op.cor === c ? " sel" : ""}" data-cor="${c}" aria-label="${x.marcar}: ${x.cores[c]}" style="background:var(--m-${c})"></button>`).join("")
+    + `<span class="sep"></span><button type="button" class="bt-anotar">${x.anotar}</button>`
+    + (op.aoTirar ? `<button type="button" class="bt-tirar">${x.tirar}</button>` : "");
+  b.addEventListener("mousedown", (e)=>e.preventDefault());           // não desfaz a seleção no computador
+  b.addEventListener("click", (e)=>{
+    const bt = e.target.closest("button"); if(!bt) return;
+    e.stopPropagation();
+    if(bt.dataset.cor) op.aoCor(bt.dataset.cor); else if(bt.classList.contains("bt-anotar")) op.aoAnotar(); else op.aoTirar();
+    fecharBarraTrecho();
+  });
+  document.body.appendChild(b);
+  if(matchMedia("(pointer: coarse)").matches) b.classList.add("fixa");   // no toque, embaixo (o menu do sistema fica junto da seleção)
+  else {
+    const w = b.offsetWidth, h = b.offsetHeight;
+    const topo = ret.top > h + 80 ? ret.top - h - 10 : ret.bottom + 10;
+    b.style.top = (topo + scrollY) + "px";
+    b.style.left = Math.max(8, Math.min(innerWidth - w - 8, ret.left + ret.width / 2 - w / 2)) + "px";
+  }
+  barraTrecho = b;
+  return b;
+}
+function anotarTrecho(el, trecho){
+  const x = t(), v = +el.dataset.vv;
+  if(!v) return;
+  const chave = `${est.livro}.${est.cap}.${v}`;
+  const autor = (el.dataset.ca === "henry" ? x.autorHenry : x.autorCalvin).split(" (")[0];
+  const citacao = `“${trecho}” (${autor})`, antes = est.notas[chave] || "";
+  if(!antes.includes(citacao)) salvarNotaVerso(v, (antes ? antes + "\n\n" : "") + citacao + "\n\n");
+  const verso = el.closest(".verso");
+  if(verso) acaoVerso(verso, v, "anotacao");
+  else { est.estudoAba = "anotacao"; atualizarEstudo(v, true); }
+}
+function verSelecaoComentario(){
+  const s = getSelection();
+  if(!s || s.isCollapsed || !s.rangeCount){ if(barraTrecho && !barraTrecho.dataset.marca) fecharBarraTrecho(); return; }
+  const r = s.getRangeAt(0), base = r.commonAncestorContainer;
+  const el = (base.nodeType === 1 ? base : base.parentElement).closest(".comentario-texto[data-cv]");
+  if(!el){ if(barraTrecho) fecharBarraTrecho(); return; }
+  const pre = document.createRange(); pre.selectNodeContents(el); pre.setEnd(r.startContainer, r.startOffset);
+  const texto = el.textContent;
+  let ini = pre.toString().length, fim = ini + r.toString().length;
+  while(ini < fim && /\s/.test(texto[ini])) ini++;
+  while(fim > ini && /\s/.test(texto[fim - 1])) fim--;
+  if(fim - ini < 2) return;
+  const dados = { v: el.dataset.cv, a: el.dataset.ca, t: texto.slice(ini, Math.min(fim, ini + 2000)) };
+  const id = idTrecho(dados.v, dados.a, dados.t);
+  const pronto = ()=>{ s.removeAllRanges(); aplicarTrechos(); };
+  mostrarBarraTrecho(r.getBoundingClientRect(), {
+    cor: (est.trechos[id] || {}).c,
+    aoCor: (c)=>{ salvarTrecho(id, Object.assign({}, dados, { c })); pronto(); convidar("marca"); },
+    aoAnotar: ()=>{ if(!est.trechos[id]) salvarTrecho(id, Object.assign({}, dados, { c: "ouro" })); pronto(); anotarTrecho(el, dados.t); },
+  });
+}
+function ligarTrechos(){
+  document.addEventListener("selectionchange", ()=>{ clearTimeout(tempoSelecao); tempoSelecao = setTimeout(verSelecaoComentario, 250); });
+  // tocar num trecho marcado: a barra com a cor atual e "Tirar" (na captura, antes do clique do versículo)
+  document.addEventListener("click", (e)=>{
+    if(barraTrecho && barraTrecho.contains(e.target)) return;
+    const m = e.target.closest ? e.target.closest("mark.mc") : null;
+    if(!m || e.target.closest("a") || !getSelection().isCollapsed){ if(barraTrecho && barraTrecho.dataset.marca) fecharBarraTrecho(); return; }
+    const id = m.dataset.id, tr = est.trechos[id], el = m.closest(".comentario-texto");
+    if(!tr || !el) return;
+    e.stopPropagation(); e.preventDefault();
+    const b = mostrarBarraTrecho(m.getBoundingClientRect(), {
+      cor: tr.c,
+      aoCor: (c)=>{ salvarTrecho(id, Object.assign({}, tr, { c })); aplicarTrechos(); },
+      aoAnotar: ()=>anotarTrecho(el, tr.t),
+      aoTirar: ()=>{ salvarTrecho(id, null); aplicarTrechos(); },
+    });
+    b.dataset.marca = "1";
+  }, true);
+}
+
 /* ---------- anotações e backup ---------- */
 const RE_CHAVE = /^([1-3A-Z][A-Z0-9]{2})\.(\d{1,3})\.(\d{1,3})$/;
 function chaveValida(k){ const m = RE_CHAVE.exec(k); return !!(m && infoLivro(m[1]) && +m[2] >= 1 && +m[2] <= infoLivro(m[1]).ch); }
@@ -3212,10 +3343,12 @@ function limparDados(){
   if(typeof est.sinc.pend !== "object" || !est.sinc.pend) est.sinc.pend = {};
   for(const k of Object.keys(est.marcas)) if(!chaveValida(k) || !CORES.includes(est.marcas[k])) delete est.marcas[k];
   for(const k of Object.keys(est.notas)) if(!chaveValida(k) || typeof est.notas[k] !== "string") delete est.notas[k];
+  if(typeof est.trechos !== "object" || !est.trechos) est.trechos = {};
+  for(const k of Object.keys(est.trechos)){ const ok = trechoValido(k, est.trechos[k]); if(ok) est.trechos[k] = ok; else delete est.trechos[k]; }
 }
 function exportarBackup(){
   const dados = { marcas: est.marcas, notas: est.notas, planos: est.progresso, lidos: est.lidos, perfil: est.perfil,
-    prateleira: est.prateleira, meta: est.metaSemana, v: 3 };
+    prateleira: est.prateleira, meta: est.metaSemana, trechos: est.trechos, v: 3 };
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([JSON.stringify(dados, null, 1)], {type: "application/json"}));
   a.download = "sola-backup.json";
@@ -3229,13 +3362,14 @@ function importarBackup(arquivo, feito){
     let msg = t().arquivoInvalido;
     try{
       const d = JSON.parse(r.result);
-      if(d && typeof d === "object" && (d.marcas || d.notas || d.planos || d.lidos)){
+      if(d && typeof d === "object" && (d.marcas || d.notas || d.planos || d.lidos || d.trechos)){
         const nNotas = Object.keys(d.notas || {}).filter(k=>chaveValida(k) && typeof d.notas[k]==="string").length;
         const nMarcas = Object.keys(d.marcas || {}).filter(k=>chaveValida(k) && CORES.includes(d.marcas[k])).length;
         Object.assign(est.marcas, d.marcas); Object.assign(est.notas, d.notas);
         if(d.lidos && typeof d.lidos === "object") Object.assign(est.lidos, d.lidos);
         if(d.perfil && perfilValido(d.perfil)){ est.perfil = perfilValido(d.perfil); gravarLS("logos_perfil", est.perfil); tocar("estado", "perfil"); aplicarPerfil(); }
         if(d.prateleira && typeof d.prateleira === "object") for(const [id, v] of Object.entries(d.prateleira)) if(livroValido(id, v)) salvarLivro(id, v);
+        if(d.trechos && typeof d.trechos === "object") for(const [id, v] of Object.entries(d.trechos)){ const ok = trechoValido(id, v); if(ok) salvarTrecho(id, ok); }
         if(+d.meta > 0){ est.metaSemana = Math.min(500, Math.round(+d.meta)); gravarLS("logos_meta_semana", est.metaSemana); tocar("estado", "meta"); }
         if(d.planos && typeof d.planos === "object") for(const id of Object.keys(d.planos))
           est.progresso[id] = Object.assign({}, est.progresso[id], d.planos[id]);
@@ -3280,13 +3414,35 @@ function montarNotas(aviso){
     const [la,ca,va] = a.split("."), [lb,cb,vb] = b.split(".");
     return ordem.indexOf(la)-ordem.indexOf(lb) || ca-cb || va-vb;
   });
-  if(!chaves.length){ alvo.innerHTML = `<p class="vazio">${x.semNotas}</p>`; return; }
-  alvo.innerHTML = chaves.map(k=>{
+  const tr = Object.entries(est.trechos).filter(([id, v])=>trechoValido(id, v)).sort(([, a], [, b])=>{
+    const [la,ca,va] = a.v.split("."), [lb,cb,vb] = b.v.split(".");
+    return ordem.indexOf(la)-ordem.indexOf(lb) || ca-cb || va-vb;
+  });
+  const htmlTrechos = tr.length ? `<div class="trechos-lista"><h3>${x.trechosTit}</h3>` + tr.map(([id, v])=>{
+    const [usfm, cap, vs] = v.v.split("."), autor = (v.a === "henry" ? x.autorHenry : x.autorCalvin).split(" (")[0];
+    return `<div class="trecho-item" data-id="${id}"><div class="ref"><span>${linkRef(usfm, +cap, +vs, esc(refStr(usfm, +cap, +vs)), "")} · ${esc(autor)}</span><button>${x.excluir}</button></div>
+      <p><span class="mc mc-${v.c}">${esc(v.t)}</span></p></div>`;
+  }).join("") + `</div>` : "";
+  if(!chaves.length && !tr.length){ alvo.innerHTML = `<p class="vazio">${x.semNotas}</p>`; return; }
+  alvo.innerHTML = (chaves.length ? "" : `<p class="vazio">${x.semNotas}</p>`) + chaves.map(k=>{
     const [usfm, cap, v] = k.split(".");
     return `<div class="nota" data-k="${k}">
       <div class="ref">${linkRef(usfm, +cap, +v, esc(refStr(usfm,+cap,+v)), "")}<button>${x.excluir}</button></div>
       <p>${esc(est.notas[k])}</p></div>`;
-  }).join("");
+  }).join("") + htmlTrechos;
+  alvo.querySelectorAll(".trecho-item").forEach(el=>{
+    el.querySelector("button").addEventListener("click", (e)=>{
+      e.stopPropagation(); salvarTrecho(el.dataset.id, null); aplicarTrechos(); montarNotas();
+    });
+    // abre o versículo já com o comentário à mostra
+    el.addEventListener("click", (e)=>{
+      if(e.target.closest("button")) return;
+      e.preventDefault(); e.stopPropagation();
+      const [usfm, cap, vs] = est.trechos[el.dataset.id] ? est.trechos[el.dataset.id].v.split(".") : [];
+      if(!usfm) return;
+      fecharPaineis(); irPara(usfm, +cap, +vs, "comentario");
+    });
+  });
   alvo.querySelectorAll(".nota").forEach(el=>{
     el.querySelector("button").addEventListener("click", (e)=>{
       e.stopPropagation();
@@ -4719,17 +4875,21 @@ const DADOS = {
            salvar:()=>gravarLS("logos_lidos", est.lidos) },
   estado:{ chaves:()=>(lerLS("logos_ultimo", null) ? ["ultimo"] : []).concat(est.metaSemana ? ["meta"] : [])
              .concat(est.perfil && Object.keys(est.perfil).length ? ["perfil"] : []).concat(est.caminho ? ["caminho"] : [])
-             .concat(Object.keys(est.prateleira || {}).map(id=>"livro:" + id)),
+             .concat(Object.keys(est.prateleira || {}).map(id=>"livro:" + id))
+             .concat(Object.keys(est.trechos || {}).map(id=>"trecho:" + id)),
            ler:(k)=>k === "ultimo" ? lerLS("logos_ultimo", null) : k === "meta" ? (est.metaSemana ? { n: est.metaSemana } : null)
              : k === "perfil" ? (est.perfil && Object.keys(est.perfil).length ? perfilValido(est.perfil) : null)
              : k === "caminho" ? est.caminho
-             : k.startsWith("livro:") ? ((est.prateleira || {})[k.slice(6)] || null) : null,
+             : k.startsWith("livro:") ? ((est.prateleira || {})[k.slice(6)] || null)
+             : k.startsWith("trecho:") ? ((est.trechos || {})[k.slice(7)] || null) : null,
            por:(k, v)=>{ if(k === "ultimo" && v && infoLivro(v.livro) && capValido(v.livro + "." + v.cap)) gravarLS("logos_ultimo", { livro: v.livro, cap: +v.cap });
              if(k === "meta"){ est.metaSemana = v && +v.n > 0 && +v.n <= 500 ? Math.round(+v.n) : 0; gravarLS("logos_meta_semana", est.metaSemana); }
              if(k === "perfil"){ est.perfil = perfilValido(v) || {}; gravarLS("logos_perfil", est.perfil); aplicarPerfil(); }
              if(k === "caminho"){ est.caminho = caminhoValido(v); gravarLS("logos_caminho", est.caminho); gravarLS("logos_caminho_hoje", null); }
              if(k.startsWith("livro:")){ const id = k.slice(6), ok = livroValido(id, v); est.prateleira = est.prateleira || {};
-               if(ok) est.prateleira[id] = ok; else delete est.prateleira[id]; gravarLS("logos_prateleira", est.prateleira); } },
+               if(ok) est.prateleira[id] = ok; else delete est.prateleira[id]; gravarLS("logos_prateleira", est.prateleira); }
+             if(k.startsWith("trecho:")){ const id = k.slice(7), ok = trechoValido(id, v);
+               if(ok) est.trechos[id] = ok; else delete est.trechos[id]; gravarLS("logos_trechos", est.trechos); aplicarTrechos(); } },
            salvar:()=>{} },
 };
 /* Anota que um item mudou agora. Funciona sem conta também: quando a pessoa entrar, sobe com a hora certa. */
@@ -4943,6 +5103,7 @@ function lerAbrir(){
 async function iniciar(){
   est.caminho = caminhoValido(lerLS("logos_caminho", null));
   const abrirAoIniciar = lerAbrir();
+  ligarTrechos();
   est.idioma = lerLS("logos_idioma","pt"); if(!UI[est.idioma]) est.idioma = "pt";
   est.tema = document.documentElement.dataset.tema || "claro";
   await carregarVersoes();
