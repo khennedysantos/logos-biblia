@@ -55,6 +55,16 @@ const UI = {
     heroiSobre:"Sola Scriptura", heroiTitulo:"A Escritura, <em>em profundidade</em>",
     heroiTexto:"A Bíblia completa com o grego e o hebraico palavra por palavra, léxico de Strong, comentários de Calvino e Matthew Henry, doutrinas reformadas, referências cruzadas e atlas. Gratuito, sem anúncios, em português.",
     heroiCampo:"João 3:16, Sl 23, G3056 ou uma palavra…", continuar:"Continuar em", comecar:"Começar por João",
+    heroiCurto:"Bíblia, grego e hebraico, Calvino e as confissões da Reforma num só lugar. Gratuito e sem anúncios.",
+    comecarJo1:"Começar por João 1", seuCaminho:"Seu caminho de estudo", bemVindo:"Bem-vindo de volta",
+    voltaTit:"Continue <em>de onde parou</em>", continuarLeitura:"Continuar a leitura", metaSemanaCurta:"meta da semana",
+    destaques:[["No original","Toque na palavra","Grego e hebraico com Strong, sentido e onde aparece."],
+      ["Comentário","Calvino em cada versículo","47 livros, e Matthew Henry nos outros."],
+      ["Confissões","A fé da Reforma","Westminster, Heidelberg, 1689 e os credos."]],
+    paraHoje:"Para hoje", paraHojeSub:"Muda todo dia: versículo, palavra no original, Confissão, catecismo e leitura em família.",
+    livrosBiblia:"Livros da Bíblia", verIndice:"Ver o índice com os nomes e os capítulos", maisEstudar:"Mais para estudar",
+    maisItens:["Original e Strong","Comentários","Referências","Temas e dicionário","Atlas bíblico","Planos de leitura","Pais da Igreja","Em família","Linha do tempo"],
+    comoUsarSola:"Como usar o Sola",
     versoDia:"Versículo do dia",
     grupos:{pentateuco:"Pentateuco", historicos:"Históricos", poeticos:"Poéticos e sapienciais", maiores:"Profetas maiores",
       menores:"Profetas menores", evangelhos:"Evangelhos e Atos", paulo:"Cartas de Paulo", gerais:"Cartas gerais e Apocalipse"},
@@ -203,6 +213,16 @@ const UI = {
     heroiSobre:"Sola Scriptura", heroiTitulo:"Scripture, <em>in depth</em>",
     heroiTexto:"The whole Bible with Greek and Hebrew word by word, Strong's lexicon, commentaries by Calvin and Matthew Henry, cross-references and an atlas. Free, with no ads.",
     heroiCampo:"John 3:16, Ps 23, G3056 or a word…", continuar:"Continue in", comecar:"Start with John",
+    heroiCurto:"The Bible, Greek and Hebrew, Calvin and the Reformation confessions in one place. Free, with no ads.",
+    comecarJo1:"Start with John 1", seuCaminho:"Your study path", bemVindo:"Welcome back",
+    voltaTit:"Pick up <em>where you left off</em>", continuarLeitura:"Continue reading", metaSemanaCurta:"weekly goal",
+    destaques:[["In the original","Tap a word","Greek and Hebrew with Strong's, meaning and where it occurs."],
+      ["Commentary","Calvin on every verse","47 books, and Matthew Henry on the rest."],
+      ["Confessions","The faith of the Reformation","Westminster, Heidelberg, 1689 and the creeds."]],
+    paraHoje:"For today", paraHojeSub:"Changes every day: verse, word in the original, Confession, catechism and family reading.",
+    livrosBiblia:"Books of the Bible", verIndice:"See the index with names and chapters", maisEstudar:"More to study",
+    maisItens:["Original and Strong's","Commentaries","Cross-references","Topics and dictionary","Bible atlas","Reading plans","Church Fathers","Family","Timeline"],
+    comoUsarSola:"How to use Sola",
     versoDia:"Verse of the day",
     grupos:{pentateuco:"Pentateuch", historicos:"History", poeticos:"Poetry and wisdom", maiores:"Major prophets",
       menores:"Minor prophets", evangelhos:"Gospels and Acts", paulo:"Paul's letters", gerais:"General letters and Revelation"},
@@ -351,6 +371,16 @@ const UI = {
     heroiSobre:"Sola Scriptura", heroiTitulo:"La Escritura, <em>en profundidad</em>",
     heroiTexto:"La Biblia completa con el griego y el hebreo palabra por palabra, léxico de Strong, comentarios de Calvino y Matthew Henry, referencias cruzadas y atlas. Gratis y sin anuncios.",
     heroiCampo:"Juan 3:16, Sal 23, G3056 o una palabra…", continuar:"Continuar en", comecar:"Empezar por Juan",
+    heroiCurto:"La Biblia, el griego y el hebreo, Calvino y las confesiones de la Reforma en un solo lugar. Gratis y sin anuncios.",
+    comecarJo1:"Empezar por Juan 1", seuCaminho:"Tu camino de estudio", bemVindo:"Bienvenido de nuevo",
+    voltaTit:"Sigue <em>donde lo dejaste</em>", continuarLeitura:"Seguir leyendo", metaSemanaCurta:"meta de la semana",
+    destaques:[["En el original","Toca la palabra","Griego y hebreo con Strong, sentido y dónde aparece."],
+      ["Comentario","Calvino en cada versículo","47 libros, y Matthew Henry en los demás."],
+      ["Confesiones","La fe de la Reforma","Westminster, Heidelberg, 1689 y los credos."]],
+    paraHoje:"Para hoy", paraHojeSub:"Cambia cada día: versículo, palabra en el original, Confesión, catecismo y lectura en familia.",
+    livrosBiblia:"Libros de la Biblia", verIndice:"Ver el índice con los nombres y los capítulos", maisEstudar:"Más para estudiar",
+    maisItens:["Original y Strong","Comentarios","Referencias","Temas y diccionario","Atlas bíblico","Planes de lectura","Padres de la Iglesia","En familia","Línea de tiempo"],
+    comoUsarSola:"Cómo usar Sola",
     versoDia:"Versículo del día",
     grupos:{pentateuco:"Pentateuco", historicos:"Históricos", poeticos:"Poéticos y sapienciales", maiores:"Profetas mayores",
       menores:"Profetas menores", evangelhos:"Evangelios y Hechos", paulo:"Cartas de Pablo", gerais:"Cartas generales y Apocalipsis"},
@@ -993,43 +1023,57 @@ const MESES_URL = ["janeiro", "fevereiro", "marco", "abril", "maio", "junho", "j
 function renderizarInicio(){
   const x = t(), ult = lerLS("logos_ultimo", null);
   const temUlt = ult && infoLivro(ult.livro) && ult.cap >= 1 && ult.cap <= infoLivro(ult.livro).ch;
-  const icones = ["original","comentario","refs","temas","atlas","planos"];
   const resumo = resumoEstudo(), nLidos = resumo.lidos;
   const hoje = new Date(), dia = Math.floor(Date.UTC(hoje.getFullYear(), hoje.getMonth(), hoje.getDate()) / 864e5);
   const [l, c, v] = VERSOS_DIA[dia % VERSOS_DIA.length];
   const [pStrong, pl, pc, pv, pLema, pTranslit, pGlosa, pNota] = PALAVRAS_DIA[dia % PALAVRAS_DIA.length];
   const pDir = pStrong[0] === "H" ? 'dir="rtl" lang="he"' : 'lang="grc"';
-  const testamento = (tst)=>`<section class="testamento${est.filtroCanone!=="todos" && est.filtroCanone!==tst ? " oculto" : ""}" data-tst="${tst}"><h2>${tst==="AT" ? x.at : x.nt}</h2>${ornamento}
-    <div class="grupos">` + GRUPOS.filter(g=>g[0]===tst).map(g=>
-      `<div class="grupo-livros"><h3>${x.grupos[g[1]]}</h3>` + g[2].map(id=>
-        `<a href="${urlLivro(id)}">${esc(nomeLivro(id))}<span>${infoLivro(id).ch}</span></a>`).join("") + `</div>`).join("") +
-    `</div></section>`;
-  $("leitor").innerHTML = `<div class="inicio">
-    <section class="mesa-cabeca">
-      <div class="mesa-topo">
-        <div>
+  // quanto foi lido nesta semana (de domingo até hoje), para a linha de quem volta
+  const domingo = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate() - hoje.getDay()).getTime();
+  const naSemana = Object.values(est.lidos).filter(em=>+em >= domingo).length;
+  const topoNovo = `
           <p class="mesa-sobre">${x.heroiSobre}</p>
           <h1>${x.heroiTitulo}</h1>
-          <p class="mesa-texto">${x.heroiTexto}</p>
+          <p class="mesa-texto">${x.heroiCurto}</p>`;
+  const topoVolta = temUlt ? `
+          <p class="mesa-sobre">${x.bemVindo}</p>
+          <h1>${x.voltaTit}</h1>
+          <a class="volta-cartao" href="${urlCapitulo(ult.livro, ult.cap)}"><span><small>${x.continuarLeitura}</small><b>${esc(nomeLivro(ult.livro))} ${ult.cap}</b></span>${ico("seta")}</a>
+          ${nLidos ? `<p class="volta-linha"><b>${nLidos} ${nLidos === 1 ? x.capLido1 : x.capsLidos}</b>${resumo.seq > 1 ? ` · <b>${resumo.seq} ${x.diasSeguidos}</b>` : ""}${est.metaSemana ? ` · ${x.metaSemanaCurta} ${naSemana} ${x.cm.de} ${est.metaSemana}` : ""}</p>` : ""}` : "";
+  const destaques = temUlt ? "" : `<div class="inicio-destaques">` + x.destaques.map((d, i)=>
+    `<a class="destaque" href="${["/biblia/joao/1/1/", "/biblia/romanos/8/28/", "/confissoes/"][i]}" data-destaque="${i}">
+      <span class="destaque-demo">${i === 0 ? `<span lang="grc">λόγος</span>` : ico(i === 1 ? "comentario" : "ancora")}</span>
+      <span><span class="destaque-k">${d[0]}</span><span class="destaque-t">${d[1]}</span><span class="destaque-x">${d[2]}</span></span></a>`).join("") + `</div>`;
+  // livros em blocos; os lidos inteiros em verde, os começados em verde claro
+  const lidosPor = {};
+  for(const k of Object.keys(est.lidos)){ const id = k.split(".")[0]; lidosPor[id] = (lidosPor[id] || 0) + 1; }
+  const blocos = (tst)=>est.meta.books.filter(b=>b.t === tst).map(b=>{
+    const n = lidosPor[b.id] || 0, cls = n >= b.ch ? " class=\"lido\"" : n ? " class=\"lendo\"" : "";
+    return `<a href="${urlLivro(b.id)}"${cls} title="${esc(nomeLivro(b.id))}"><span aria-hidden="true">${esc(ABREV_CURTA[b.id] || b.id)}</span><span class="vh">${esc(nomeLivro(b.id))}</span></a>`;
+  }).join("");
+  const acoesMais = ["original","comentario","refs","temas","atlas","planos","pomba","coracao","tempo"];
+  $("leitor").innerHTML = `<div class="inicio${temUlt ? " volta" : ""}">
+    <section class="mesa-cabeca">
+      <div class="mesa-topo">
+        <div>${temUlt ? topoVolta : topoNovo}
         </div>
         <div class="mesa-acao-col">
           <form class="mesa-busca" id="formInicio" role="search">
             <input id="campoInicio" type="search" placeholder="${x.heroiCampo}" aria-label="${x.buscar}" autocomplete="off">
             <button type="submit">${x.buscar}</button>
           </form>
-          <div class="mesa-acoes">
-            ${temUlt ? `<a class="btn-ouro" href="${urlCapitulo(ult.livro, ult.cap)}">${x.continuar} ${esc(nomeLivro(ult.livro))} ${ult.cap} ${ico("seta")}</a>` : ""}
-            <a class="${temUlt ? "btn-linha" : "btn-ouro"}" href="${urlCapitulo("JHN", 1)}">${x.comecar}</a>
-          </div>
-          <div class="mesa-atalhos">
-            <button type="button" id="btnAjudaInicio">${ico("ajuda")} ${(AJUDA[est.idioma] || AJUDA.pt).titulo}</button>
-            ${nLidos ? `<button type="button" id="btnEstudoInicio">${ico("progresso")} ${x.meuEstudo}: ${nLidos} ${nLidos === 1 ? x.capLido1 : x.capsLidos}${resumo.seq > 1 ? ` · ${resumo.seq} ${x.diasSeguidos}` : ""}</button>` : ""}
-          </div>
+          ${temUlt ? "" : `<div class="mesa-acoes">
+            <a class="btn-ouro" href="${urlCapitulo("JHN", 1)}">${x.comecarJo1} ${ico("seta")}</a>
+            <a class="btn-linha" href="/comece/" id="btnCaminhoTopo">${x.seuCaminho}</a>
+          </div>`}
         </div>
       </div>
+      ${destaques}
     </section>
-    <section class="mesa-grade">
-      <article class="cartao-mesa cm-caminho oculto" id="caminhoInicio"></article>
+    <section class="inicio-sec">
+      <h2>${x.paraHoje}</h2><p class="inicio-sub">${x.paraHojeSub}</p>
+    <div class="hoje-faixa" id="hojeFaixa">
+      ${temUlt ? `<article class="cartao-mesa cm-caminho oculto" id="caminhoInicio"></article>` : ""}
       <article class="cartao-mesa">
         <div>
           <p class="cm-rotulo">${x.versoDia}</p>
@@ -1090,21 +1134,19 @@ function renderizarInicio(){
           <a class="cm-acao" id="famLink" href="/familia/">${x.lerFamilia} ${ico("seta")}</a>
         </div>
       </article>
+    </div>
+    <div class="hoje-pontos" id="hojePontos" aria-hidden="true"></div>
     </section>
-    <section class="recursos">` + x.recursos.map((r,i)=>
-      `<button type="button" class="recurso" data-recurso="${i}">${ico(icones[i])}<div><h3>${r[0]}</h3><p>${r[1]}</p></div></button>`).join("") +
-    `</section>
+    <section class="inicio-sec inicio-livros">
+      <h2>${x.livrosBiblia}</h2>
+      <h3>${x.at} · 39</h3><nav class="livros-blocos" aria-label="${x.at}">${blocos("AT")}</nav>
+      <h3>${x.nt} · 27</h3><nav class="livros-blocos" aria-label="${x.nt}">${blocos("NT")}</nav>
+      <button type="button" class="inicio-mais" id="btnIndiceInicio">${x.verIndice} ${ico("seta")}</button>
+    </section>
     ${htmlConfInicio(x)}
-    <section class="canone">
-      <div class="canone-cabeca">
-        <h2>${x.indiceCanonico}</h2>
-        <div class="canone-abas" role="group" aria-label="${x.indiceCanonico}">
-          <button type="button" data-canone="todos" class="${est.filtroCanone==="todos"?"ativa":""}" aria-pressed="${est.filtroCanone==="todos"}">${x.todosLivros} (66)</button>
-          <button type="button" data-canone="AT" class="${est.filtroCanone==="AT"?"ativa":""}" aria-pressed="${est.filtroCanone==="AT"}">${x.at} (39)</button>
-          <button type="button" data-canone="NT" class="${est.filtroCanone==="NT"?"ativa":""}" aria-pressed="${est.filtroCanone==="NT"}">${x.nt} (27)</button>
-        </div>
-      </div>
-      ${testamento("AT")}${testamento("NT")}
+    <section class="inicio-sec">
+      <div class="inicio-sec-cabeca"><h2>${x.maisEstudar}</h2><button type="button" class="inicio-mais" id="btnAjudaInicio">${ico("ajuda")} ${x.comoUsarSola}</button></div>
+      <div class="mais-estudar">` + x.maisItens.map((r, i)=>`<button type="button" data-mais="${i}">${ico(acoesMais[i])}<span>${r}</span></button>`).join("") + `</div>
     </section></div>`;
   const dicaInicio = document.createElement("div");
   dicaInicio.className = "dica-ref-linha"; dicaInicio.setAttribute("aria-live", "polite");
@@ -1119,22 +1161,32 @@ function renderizarInicio(){
     if(parseStrong(termo)){ abrirBusca("strong"); $("campoBusca").value = termo; return buscar(); }
     abrirBusca("texto"); $("chkBibliaToda").checked = true; $("campoBusca").value = termo; buscar();
   });
-  if($("btnEstudoInicio")) $("btnEstudoInicio").addEventListener("click", ()=>abrirMeuEstudo("estudo"));
   $("btnAjudaInicio").addEventListener("click", abrirAjuda);
+  $("btnIndiceInicio").addEventListener("click", ()=>$("btnLivros").click());
+  if($("btnCaminhoTopo")) $("btnCaminhoTopo").addEventListener("click", (e)=>{ e.preventDefault(); abrirCaminho(); });
+  document.querySelectorAll(".destaque[data-destaque]").forEach(a=>a.addEventListener("click", (e)=>{
+    const i = +a.dataset.destaque; if(i === 2) return;          // Confissões: página avulsa
+    e.preventDefault(); i === 0 ? irPara("JHN", 1, 1, "original") : irPara("ROM", 8, 28, "comentario");
+  }));
   $("btnPlanoInicio").addEventListener("click", ()=>{ montarPlanos(null); alternarPainel("painelPlanos", true); });
   $("btnPalavraDia").addEventListener("click", ()=>irPara(pl, pc, pv, "original"));
   let doutDia = null;
   $("btnDoutDia").addEventListener("click", ()=>doutDia ? abrirDoutrina(doutDia) : abrirBusca("temas"));
-  document.querySelectorAll(".canone-abas button").forEach(b=>b.addEventListener("click", ()=>{
-    est.filtroCanone = b.dataset.canone;
-    document.querySelectorAll(".canone-abas button").forEach(o=>{ o.classList.toggle("ativa", o===b); o.setAttribute("aria-pressed", o===b); });
-    document.querySelectorAll(".canone .testamento").forEach(sec=>{
-      sec.classList.toggle("oculto", est.filtroCanone !== "todos" && sec.dataset.tst !== est.filtroCanone);
-    });
-  }));
   const acoes = [()=>irPara("JHN",1,1,"original"), ()=>irPara("ROM",8,28,"comentario"), ()=>irPara("JHN",3,16,"referencias"),
-    ()=>abrirBusca("temas"), abrirAtlas, ()=>{ montarPlanos(null); alternarPainel("painelPlanos", true); }];
-  document.querySelectorAll(".recurso").forEach(b=>b.addEventListener("click", acoes[+b.dataset.recurso]));
+    ()=>abrirBusca("temas"), abrirAtlas, ()=>{ montarPlanos(null); alternarPainel("painelPlanos", true); },
+    ()=>{ location.href = "/pais/"; }, ()=>{ location.href = "/familia/"; }, ()=>$("navTempo").click()];
+  document.querySelectorAll(".mais-estudar [data-mais]").forEach(b=>b.addEventListener("click", acoes[+b.dataset.mais]));
+  // "Para hoje" no celular: carrossel de arrastar, com os pontinhos acompanhando
+  const faixa = $("hojeFaixa"), pontos = $("hojePontos");
+  const atualizarPontos = ()=>{
+    const cards = [...faixa.children].filter(c=>!c.classList.contains("oculto"));
+    faixa.dataset.n = cards.filter(c=>!c.classList.contains("cm-caminho")).length;
+    const larg = cards[0] ? cards[0].offsetWidth : 1, i = Math.round(faixa.scrollLeft / (larg + 12));
+    pontos.innerHTML = cards.map((_, j)=>`<i${j === Math.min(i, cards.length - 1) ? ` class="atual"` : ""}></i>`).join("");
+  };
+  faixa.addEventListener("scroll", ()=>requestAnimationFrame(atualizarPontos), { passive: true });
+  atualizarPontos();
+  est.atualizarPontosHoje = atualizarPontos;
   // versículo e doutrina do dia: os mesmos para todos, mudam à meia-noite
   const vez = ++est.vez;
   carregarLivro(est.traducao, l).then(livro=>{
@@ -1153,7 +1205,12 @@ function renderizarInicio(){
     $("catDiaR").textContent = encurtar((en ? q.r_en : q.r).replace(/\s*\[\d+\]/g, ""), 280);
     $("catDiaLink").href = `/confissoes/breve-catecismo/${q.n}/`;
   }).catch(()=>{});
-  trilhasDados().then(T=>{ if(vez === est.vez) preencherCaminhoInicio(T); }).catch(()=>{});
+  trilhasDados().then(T=>{
+    if(vez !== est.vez) return;
+    preencherCaminhoInicio(T);
+    if($("hojeFaixa")) $("hojeFaixa").scrollLeft = 0;     // o cartão do caminho entra antes dos outros: o carrossel volta ao começo
+    if(est.atualizarPontosHoje) est.atualizarPontosHoje();
+  }).catch(()=>{});
   // para ler em família: a promessa do dia de Spurgeon (ou, se ainda não traduzida, o versículo-tema do Luz diária)
   json("data/familia/dias.json").then(dias=>{
     const chave = `${String(hoje.getMonth() + 1).padStart(2, "0")}-${String(hoje.getDate()).padStart(2, "0")}`, f = dias[chave];
@@ -1165,6 +1222,7 @@ function renderizarInicio(){
     $("famRef").textContent = sp ? ref : x.luzDiaria;
     $("famLink").href = `/familia/${MESES_URL[hoje.getMonth()]}/${hoje.getDate()}/`;
     $("familiaDia").classList.remove("oculto");
+    if(est.atualizarPontosHoje) est.atualizarPontosHoje();
   }).catch(()=>{});
   doutrinas().then(douts=>{
     if(vez !== est.vez || !douts.length || !$("doutDiaTit")) return;
