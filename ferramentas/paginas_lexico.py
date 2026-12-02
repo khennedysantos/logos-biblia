@@ -77,6 +77,7 @@ def pagina(*, titulo, desc, css, corpo, seo=""):
 {corpo}
 </main>
 <footer class="rodape"><em>Sola Scriptura</em> · Estudo bíblico gratuito e em português · <a href="/">solabiblia.com.br</a></footer>
+<script src="/contar.js" defer></script>
 </body>
 </html>
 """

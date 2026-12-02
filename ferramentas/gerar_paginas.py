@@ -243,6 +243,7 @@ def pagina_de_texto(modelo, arq):
 <p class="texto-voltar"><a class="btn-ouro" href="/">Voltar ao Sola</a></p>
 </main>
 <footer class="rodape"><p class="rodape-legal"><em>Sola Scriptura</em> · Estudo bíblico gratuito e em português · <a href="/" style="display:inline">solabiblia.com.br</a></p></footer>
+<script src="/contar.js" defer></script>
 </body>
 </html>
 """

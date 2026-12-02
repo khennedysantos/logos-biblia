@@ -22,7 +22,7 @@ document.documentElement.dataset.tema=t;</script>
 <h1 class="titulo-cap">Transparência: os números do Sola</h1><div class="ornamento" aria-hidden="true"><i></i></div>
 </header>
 <p>O Sola é gratuito e sem fins comerciais, e por isso mostramos aqui, abertamente, como ele está sendo usado. São
-só totais por dia: o site não guarda quem visitou, de onde nem em que aparelho; não usa cookies nem identificadores.
+só totais por dia: o site não guarda quem visitou nem nada que identifique a pessoa ou o aparelho; não usa cookies nem identificadores.
 Veja abaixo <a href="#como">como contamos</a>.</p>
 
 <div id="numeros" class="nm" aria-live="polite"><p class="nm-carregando">Carregando os números…</p></div>
@@ -33,6 +33,9 @@ Veja abaixo <a href="#como">como contamos</a>.</p>
   comentário) e, ao sair, manda <strong>um único envio</strong> com esses totais.</li>
   <li>No banco só ficam contadores do tipo <em>dia · evento · quantidade</em>. Não há identificador, cookie, impressão
   digital do aparelho, endereço IP nem o id da conta de quem está logado.</li>
+  <li>De onde a pessoa veio (Google, Instagram, um link direto…) é só o <strong>nome do site</strong>, que o próprio
+  navegador informa ao abrir a página; o endereço da página de origem e o que a pessoa buscou nunca são guardados.
+  Contamos também a primeira página da visita (a Bíblia, o dicionário, o Atlas…), inclusive nas páginas do site fora do app.</li>
   <li>Quem não quiser participar pode desligar em <strong>Perfil › Preferências</strong>. O site também respeita o
   sinal “não rastrear” do navegador (Global Privacy Control e Do Not Track).</li>
   <li>Os números são aproximados: quem desligou, quem está sem internet ou fecha o navegador de repente não entra
@@ -91,6 +94,12 @@ Veja abaixo <a href="#como">como contamos</a>.</p>
   };
   var LIVROS = {GEN:"Gênesis",EXO:"Êxodo",PSA:"Salmos",PRO:"Provérbios",ISA:"Isaías",MAT:"Mateus",MRK:"Marcos",LUK:"Lucas",JHN:"João",
     ACT:"Atos",ROM:"Romanos","1CO":"1 Coríntios",GAL:"Gálatas",EPH:"Efésios",PHP:"Filipenses",HEB:"Hebreus",JAS:"Tiago","1JN":"1 João",REV:"Apocalipse"};
+  var ORIGENS = { google: "Google", bing: "Bing", duckduckgo: "DuckDuckGo", yahoo: "Yahoo", instagram: "Instagram", facebook: "Facebook",
+    x: "X (Twitter)", whatsapp: "WhatsApp", youtube: "YouTube", threads: "Threads", telegram: "Telegram", chatgpt: "ChatGPT",
+    perplexity: "Perplexity", github: "GitHub", direto: "Direto ou app", sola: "De outra página do Sola", outro: "Outros sites" };
+  var ENTRADAS = { app: "Bíblia e início (app)", biblia: "Página de versículo", dicionario: "Dicionário", temas: "Temas", lexico: "Léxico",
+    atlas: "Atlas", confissoes: "Confissões", pais: "Pais da Igreja", leituras: "Leituras", familia: "Em família", natal: "Natal",
+    transparencia: "Transparência", apoiar: "Apoiar", privacidade: "Privacidade" };
   var fmt = function(n){ return Math.round(n).toLocaleString("pt-BR"); };
   var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); };
 
@@ -107,6 +116,8 @@ Veja abaixo <a href="#como">como contamos</a>.</p>
       add("disp:celular", .71); add("disp:computador", .29); add("tema:claro", .62); add("tema:escuro", .38);
       add("idioma:pt", .96); add("idioma:en", .03); add("idioma:es", .01); add("app:instalado", .08); add("app:navegador", .92);
       ["JHN","ROM","PSA","GEN","MAT","EPH","ISA","LUK","ACT","PRO","HEB","1CO"].forEach(function(l, i){ add("livro:" + l, .5 / (i + 1.4)); });
+      add("origem:google", .38); add("origem:instagram", .27); add("origem:direto", .2); add("origem:x", .06); add("origem:whatsapp", .04); add("origem:outro", .05);
+      add("entrada:app", .45); add("entrada:dicionario", .21); add("entrada:biblia", .12); add("entrada:lexico", .08); add("entrada:atlas", .07); add("entrada:confissoes", .07);
     }
     return linhas;
   }
@@ -144,6 +155,10 @@ Veja abaixo <a href="#como">como contamos</a>.</p>
       var maxDia = Math.max.apply(null, diasLista.map(function(d){ return porDia[d] || 0; }).concat([1]));
       var dm = function(iso){ var p = iso.split("-"); return p[2] + "/" + p[1]; };
       var ferr = Object.keys(soma).filter(function(k){ return NOMES[k]; }).map(function(k){ return [NOMES[k], soma[k]]; }).sort(function(a, b){ return b[1] - a[1]; });
+      var grupo = function(prefixo, nomes){ return Object.keys(soma).filter(function(k){ return k.indexOf(prefixo) === 0; })
+        .map(function(k){ var id = k.slice(prefixo.length); return [nomes[id] || id, soma[k]]; }).sort(function(a, b){ return b[1] - a[1]; }); };
+      var origens = grupo("origem:", ORIGENS), entradas = grupo("entrada:", ENTRADAS);
+      var somaDe = function(l){ return l.reduce(function(t, i){ return t + i[1]; }, 0); };
       var livros = Object.keys(soma).filter(function(k){ return k.indexOf("livro:") === 0; }).map(function(k){ var id = k.slice(6); return [LIVROS[id] || id, soma[k]]; })
         .sort(function(a, b){ return b[1] - a[1]; }).slice(0, 10);
       alvo.innerHTML = (res.exemplo ? '<p class="nm-aviso">Prévia com números de exemplo: os de verdade aparecem aqui quando a contagem começar.</p>' : "") +
@@ -156,6 +171,10 @@ Veja abaixo <a href="#como">como contamos</a>.</p>
         "<h3>Visitas por dia</h3>" +
         '<div class="nm-dias">' + diasLista.map(function(d){ var n = porDia[d] || 0; return '<i tabindex="0" style="height:' + (n / maxDia * 100).toFixed(1) + '%" data-dica="' + dm(d) + ": " + fmt(n) + '" aria-label="' + dm(d) + ": " + fmt(n) + ' visitas"></i>'; }).join("") + "</div>" +
         '<div class="nm-eixo"><span>' + dm(diasLista[0]) + "</span><span>" + dm(diasLista[diasLista.length - 1]) + "</span></div>" +
+        (origens.length ? "<h3>De onde as pessoas vêm</h3><p class=\"nm-sub\">O site de onde cada visita chegou (só o nome do site, nunca o endereço da página).</p>" +
+          barras(origens.slice(0, 10), somaDe(origens)) : "") +
+        (entradas.length ? "<h3>Onde as pessoas chegam</h3><p class=\"nm-sub\">A primeira página de cada visita.</p>" +
+          barras(entradas.slice(0, 10), somaDe(entradas)) : "") +
         "<h3>Livros mais abertos</h3><p class=\"nm-sub\">Quantas vezes um capítulo de cada livro foi aberto.</p>" + barras(livros) +
         "<h3>Ferramentas mais usadas</h3><p class=\"nm-sub\">Quantas vezes cada uma foi usada no período.</p>" + barras(ferr.slice(0, 12)) +
         "<h3>Seu caminho de estudo</h3><p class=\"nm-sub\">Das pessoas que abriram o “Seu caminho”, quantas montaram o estudo e quantas fizeram um passo.</p>" +
@@ -176,5 +195,6 @@ Veja abaixo <a href="#como">como contamos</a>.</p>
 <p class="texto-voltar"><a class="btn-ouro" href="/">Voltar ao Sola</a></p>
 </main>
 <footer class="rodape"><p class="rodape-legal"><em>Sola Scriptura</em> · Estudo bíblico gratuito e em português · <a href="/" style="display:inline">solabiblia.com.br</a></p></footer>
+<script src="/contar.js" defer></script>
 </body>
 </html>

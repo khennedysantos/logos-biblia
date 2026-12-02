@@ -191,4 +191,4 @@ def pagina_versiculo(titulo, desc, css, corpo, seo, cabeca="", topo=None, classe
             + ('<body class="' + classe + '">' if classe else '<body>') +
             (topo or f'<header class="topo"><a class="marca" href="/" aria-label="Sola — página inicial">{LOGO}Sola</a>{NAV_PADRAO}</header>') +
             f'<main class="lex">{corpo}</main><footer class="rodape"><em>Sola Scriptura</em> · Estudo bíblico gratuito e em '
-            'português · <a href="/">solabiblia.com.br</a></footer></body></html>\n')
+            'português · <a href="/">solabiblia.com.br</a></footer><script src="/contar.js" defer></script></body></html>\n')
