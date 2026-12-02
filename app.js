@@ -5014,12 +5014,31 @@ function enviarContagem(){
       body: JSON.stringify({ eventos: ev }) }).catch(()=>{});
   }catch(e){}
 }
+/* de onde a pessoa veio (só o nome do site, nunca o endereço): a mesma função do /contar.js das páginas avulsas */
+function origemVisita(){
+  const ua = navigator.userAgent || "";
+  if(/Instagram/i.test(ua)) return "instagram";
+  if(/FBAN|FBAV|FB_IAB/.test(ua)) return "facebook";
+  let r = "";
+  try{ r = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, "") : ""; }catch(e){}
+  if(!r) return "direto";
+  if(r === location.hostname.replace(/^www\./, "")) return "sola";
+  const sites = [["google", /(^|\.)google\./], ["bing", /(^|\.)bing\.com$/], ["duckduckgo", /duckduckgo\.com$/],
+    ["yahoo", /(^|\.)yahoo\./], ["instagram", /instagram\.com$/], ["facebook", /(facebook\.com|fb\.com|fb\.me)$/],
+    ["x", /(^|\.)(t\.co|x\.com|twitter\.com)$/], ["whatsapp", /whatsapp\.(com|net)$|wa\.me$/], ["youtube", /youtube\.com$|youtu\.be$/],
+    ["threads", /threads\.(net|com)$/], ["telegram", /t\.me$|telegram\.org$/], ["chatgpt", /chatgpt\.com$|openai\.com$/],
+    ["perplexity", /perplexity\.ai$/], ["github", /github\.(com|io)$/]];
+  const achado = sites.find(([, re])=>re.test(r));
+  return achado ? achado[0] : "outro";
+}
 function ligarContagem(){
   if(!contagemLigada()) return;
   let nova = false;
   try{ nova = !sessionStorage.getItem("sola_visita"); sessionStorage.setItem("sola_visita", "1"); }catch(e){}
   if(nova){
     contar("visita");
+    contar("origem:" + origemVisita());
+    contar("entrada:app");
     contar(window.innerWidth < 760 ? "disp:celular" : "disp:computador");
     contar("tema:" + (est.tema === "escuro" ? "escuro" : "claro"));
     contar("idioma:" + (["pt", "en", "es"].includes(est.idioma) ? est.idioma : "pt"));
