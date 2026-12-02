@@ -1,5 +1,6 @@
-# Confere cada envio antes (e depois) de ir ao ar: o JavaScript tem que estar válido, os dados íntegros
-# e as páginas geradas (biblia/, index.html, sitemap, sw.js) em dia com o gerador.
+# Confere cada envio antes (e depois) de ir ao ar: o JavaScript tem que estar válido, os dados íntegros,
+# as páginas geradas (biblia/, index.html, sitemap, sw.js) em dia com o gerador e o site funcionando num navegador
+# de verdade (ferramentas/testes/navegacao.cjs, no Chromium e no WebKit, o motor do Safari).
 # Não publica nada — o site continua saindo do branch main pelo GitHub Pages.
 name: Verificar
 
@@ -33,3 +34,8 @@ jobs:
             git status --short | head -20
             exit 1
           fi
+      - name: Navegação no navegador (Chromium e WebKit)
+        run: |
+          npm install --no-save --no-package-lock playwright@1.63.0
+          npx playwright install --with-deps chromium webkit
+          node ferramentas/testes/navegacao.cjs --navegador todos

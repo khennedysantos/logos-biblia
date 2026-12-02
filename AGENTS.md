@@ -151,6 +151,7 @@ Qualquer agente que atue neste repositório **deve** cumprir rigorosamente estas
 │   ├── paginas_lexico.py       # Chamado pelo gerar_paginas.py: as páginas do léxico em lexico/
 │   ├── paginas_acervo.py       # Chamado pelo gerar_paginas.py: dicionario/, temas/ e data/{dictionary,topics}/enderecos.json
 │   ├── validar_dados.py        # Valida integridade estrutural e textual de todo o acervo em data/
+│   ├── testes/navegacao.cjs    # Testes de navegação no navegador (Playwright): o CI roda no Chromium e no WebKit
 │   ├── paginas/privacidade.html# Conteúdo-fonte da política de privacidade (/privacidade/)
 │   ├── CONTAS.md               # Passo a passo da sincronização opcional com Supabase
 │   ├── supabase.sql            # Schema SQL (tabelas public.itens, perfis_publicos e estatisticas, RLS, RPCs apagar_conta, publicar_perfil, despublicar_perfil, contar_estatisticas e estatisticas_resumo)
@@ -232,7 +233,7 @@ Qualquer agente que atue neste repositório **deve** cumprir rigorosamente estas
 │           └── entrada/        # voz.mp3 e musica.mp3 (de terceiros, FORA do git)
 │
 └── .github/workflows/
-    ├── verificar.yml           # CI em push/PR: node --check, validar_dados.py e gerar_paginas.py
+    ├── verificar.yml           # CI em push/PR: node --check, validar_dados.py, gerar_paginas.py e os testes de navegação (Chromium e WebKit)
     ├── traduzir.yml            # Execução manual (workflow_dispatch) da tradução em matriz NLLB/Argos
     └── traduzir-gemini.yml     # Diário (secret GEMINI_API_KEY): 1º o Spurgeon das leituras em família (branch traducao-gemini-familia), depois os Pais da Igreja (traducao-gemini-pais) e o Calvino provisório (traducao-gemini-calvino)
 ```
@@ -325,7 +326,14 @@ python3 ferramentas/validar_dados.py
 # 4. Regenerar páginas estáticas, sitemap e versões (OBRIGATÓRIO após tocar em index.html, app.js, style.css, sw.js ou ferramentas/paginas/)
 python3 ferramentas/gerar_paginas.py
 git status --short
+
+# 5. Testes de navegação (o CI roda em todo PR, no Chromium e no WebKit): abre o site num navegador de verdade
+node ferramentas/testes/navegacao.cjs --navegador chromium      # ~10 s; --rapido testa menos páginas avulsas
 ```
+
+### Testes de navegação (`ferramentas/testes/navegacao.cjs`, dez/2026)
+
+- Depois que uma regex com lookbehind derrubou o app inteiro nos iPhones com iOS antigo (o `node --check` não pega, porque o arquivo é válido para o Node), o CI passou a abrir o site num navegador: o script sobe o próprio servidor (porta 8765, respondendo como o GitHub Pages, com o `404.html` nos endereços que não existem), bloqueia toda conexão para fora do site e testa a página inicial, o índice → João 3, a busca por referência e por texto, o original e o comentário de um versículo no celular, a aba Bíblia do celular, o Atlas aberto num lugar, o link de um plano, o 404 e ~30 páginas avulsas (status 200, sem erro de JavaScript e sem recurso do site faltando). Qualquer erro de JavaScript reprova. No `verificar.yml` roda no **Chromium** e no **WebKit** (o motor do Safari; Playwright 1.63.0). Ao criar uma função nova importante, acrescente um teste; ao mudar um seletor usado aqui (`#btnLivros`, `#listaLivros`, `#campoBusca`, `.acao[data-acao]`, `#abasCel`, `#fichaLugar`, `#painelPlanos`), acompanhe no script. O WebKit de hoje aceita o lookbehind: o iOS antigo continua coberto pelo `validar_dados.py` (`conferir_safari`).
 
 ### Desempenho e acessibilidade (Lighthouse)
 

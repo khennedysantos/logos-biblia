@@ -1,0 +1,165 @@
+/* Testes de navegação: abre o site num navegador de verdade e usa o que as pessoas usam (índice, capítulo, busca,
+   original, comentário, abas do celular, Atlas, planos e as páginas avulsas), conferindo que nada quebra.
+
+   Nasceu de dez/2026: uma regex com lookbehind fez o app.js inteiro deixar de carregar nos iPhones com iOS antigo, e
+   o site ficou sem nenhum botão; node --check não pega isso, porque o arquivo é válido para o Node. Aqui, qualquer erro
+   de JavaScript na página reprova o teste. No CI (verificar.yml) roda no Chromium e no WebKit (o motor do Safari).
+
+   uso:  node ferramentas/testes/navegacao.cjs [--navegador chromium|webkit|todos] [--rapido]
+   Precisa do Playwright (require('playwright')); o servidor é o próprio script (porta 8765), que responde como o
+   GitHub Pages: a pasta vira index.html, e endereço que não existe devolve o 404.html (o próprio app) com status 404.
+   Toda conexão para fora do site é bloqueada: o teste não depende de rede (nem do Supabase). */
+"use strict";
+const http = require("http"), fs = require("fs"), path = require("path");
+const { chromium, webkit } = require("playwright");
+
+const RAIZ = path.resolve(__dirname, "..", ".."), PORTA = 8765, BASE = `http://127.0.0.1:${PORTA}`;
+const TIPOS = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json",
+  ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".woff2": "font/woff2", ".webmanifest": "application/manifest+json",
+  ".xml": "application/xml", ".txt": "text/plain" };
+const arg = (n) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : null; };
+
+function servidor() {
+  return http.createServer((req, res) => {
+    let p = decodeURIComponent(new URL(req.url, BASE).pathname);
+    let f = path.join(RAIZ, p);
+    if (!f.startsWith(RAIZ)) { res.writeHead(403); return res.end(); }
+    if (fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, "index.html");
+    if (!fs.existsSync(f)) {
+      res.writeHead(404, { "content-type": TIPOS[".html"] });
+      return res.end(fs.readFileSync(path.join(RAIZ, "404.html")));
+    }
+    res.writeHead(200, { "content-type": TIPOS[path.extname(f)] || "application/octet-stream" });
+    fs.createReadStream(f).pipe(res);
+  }).listen(PORTA, "127.0.0.1");
+}
+
+// páginas avulsas (geradas): têm de abrir com 200, sem erro de JavaScript e sem recurso do site faltando
+const AVULSAS = ["/biblia/joao/", "/biblia/joao/3/", "/biblia/joao/3/16/", "/lexico/", "/lexico/grego/26/", "/lexico/hebraico/2617/",
+  "/dicionario/", "/dicionario/belem/", "/temas/", "/temas/fe/", "/confissoes/", "/confissoes/canones-de-dort/",
+  "/confissoes/heidelberg/1/", "/confissoes/westminster/1/", "/confissoes/credos/niceno/", "/pais/", "/pais/agostinho/confissoes/1/1/",
+  "/leituras/spurgeon/encarnacao-e-nascimento-de-cristo/", "/familia/", "/familia/marco/1/", "/atlas/", "/atlas/belem/",
+  "/atlas/jerusalem/", "/natal/", "/planos/", "/comece/", "/transparencia/", "/apoiar/", "/privacidade/"];
+
+async function testar(motor, nomeMotor, rapido) {
+  const nav = await motor.launch();
+  const falhas = [], feitos = [];
+  // um contexto novo por teste: localStorage limpo, sem convites, sem service worker, sem rede de fora
+  async function pagina(largura) {
+    const c = await nav.newContext({ viewport: { width: largura, height: largura < 500 ? 844 : 900 }, serviceWorkers: "block",
+      reducedMotion: "reduce", hasTouch: largura < 500, isMobile: largura < 500 && nomeMotor === "chromium" });
+    await c.addInitScript(() => {
+      try { localStorage.setItem("logos_convite", JSON.stringify({ n: 9, ate: Date.now() + 9e11 }));
+        localStorage.setItem("logos_instalar", JSON.stringify({ n: 9, ate: Date.now() + 9e11 }));
+        localStorage.setItem("logos_numeros", "false"); } catch (e) {}
+    });
+    await c.route("**/*", (r) => r.request().url().startsWith(BASE) ? r.continue() : r.abort());
+    const p = await c.newPage();
+    p.setDefaultTimeout(10000);
+    p.erros = [];
+    p.on("pageerror", (e) => p.erros.push("erro de JavaScript: " + e.message));
+    p.on("response", (r) => { if (r.url().startsWith(BASE) && r.status() >= 400 && !r.url().includes("/perfil/")) p.erros.push(`${r.status()} ${r.url().slice(BASE.length)}`); });
+    return p;
+  }
+  async function teste(nome, largura, fn) {
+    const p = await pagina(largura);
+    try {
+      await fn(p);
+      if (p.erros.length) throw new Error(p.erros.slice(0, 3).join(" | "));
+      feitos.push(nome);
+    } catch (e) {
+      // se a página teve erro de JavaScript, ele é a causa (o tempo esgotado é só a consequência)
+      falhas.push(`${nome}: ${p.erros.length ? p.erros.slice(0, 2).join(" | ") : String(e.message || e).split("\n")[0]}`);
+    } finally { await p.context().close(); }
+  }
+  const esperar = (p, fn, arg, ms = 15000) => p.waitForFunction(fn, arg, { timeout: ms });
+
+  await teste("página inicial carrega o app", 1280, async (p) => {
+    await p.goto(BASE + "/");
+    await esperar(p, () => typeof iniciar === "function" && document.querySelector("#hojeFaixa > *"));
+  });
+  await teste("índice → João → capítulo 3", 1280, async (p) => {
+    await p.goto(BASE + "/");
+    await esperar(p, () => typeof iniciar === "function");
+    await p.click("#btnLivros");
+    await p.click('#listaLivros [data-livro="JHN"]');
+    await p.click('#listaCapitulos [data-cap="3"]');
+    await esperar(p, () => location.pathname === "/biblia/joao/3/" && document.querySelectorAll(".verso").length >= 36);
+  });
+  await teste("busca por referência (Rm 8:28)", 1280, async (p) => {
+    await p.goto(BASE + "/?abrir=buscar");
+    await p.waitForSelector("#campoBusca", { state: "visible" });
+    await p.fill("#campoBusca", "Rm 8:28");
+    await p.press("#campoBusca", "Enter");
+    await esperar(p, () => location.pathname === "/biblia/romanos/8/" && document.querySelectorAll(".verso").length > 30);
+  });
+  await teste("busca por texto (graça e verdade)", 1280, async (p) => {
+    await p.goto(BASE + "/?abrir=buscar");
+    await p.waitForSelector("#campoBusca", { state: "visible" });
+    await p.fill("#campoBusca", "graça e verdade");
+    await p.press("#campoBusca", "Enter");
+    await esperar(p, () => /João 1:1[47]/.test(document.querySelector("#buscaResultados").textContent), null, 30000);
+  });
+  await teste("celular: versículo → original e comentário", 390, async (p) => {
+    await p.goto(BASE + "/biblia/joao/3/");
+    await esperar(p, () => typeof iniciar === "function" && document.querySelectorAll(".verso").length >= 36);
+    await p.click('.verso[data-v="16"] > p');
+    await p.click('.verso[data-v="16"] .acao[data-acao="original"]');
+    await esperar(p, () => /[Ͱ-Ͽἀ-῿]/.test((document.querySelector('.verso[data-v="16"] .gavetas') || {}).textContent || ""));
+    await p.click('.verso[data-v="16"] .acao[data-acao="comentario"]');
+    await esperar(p, () => ((document.querySelector('.verso[data-v="16"] .gavetas') || {}).textContent || "").length > 300);
+  });
+  await teste("celular: aba Bíblia abre o índice", 390, async (p) => {
+    await p.goto(BASE + "/");
+    await esperar(p, () => typeof iniciar === "function");
+    await p.click('#abasCel [data-aba="biblia"]');
+    await esperar(p, () => !document.getElementById("painelLivros").classList.contains("oculto") && document.querySelector('#listaLivros [data-livro="GEN"]'));
+  });
+  await teste("Atlas abre num lugar (/?abrir=atlas&lugar=)", 1280, async (p) => {
+    await p.goto(BASE + "/?abrir=atlas&lugar=Jerusalem");
+    await esperar(p, () => { const f = document.getElementById("fichaLugar"); return f && !f.hidden && /Jerusalém/.test(f.textContent); }, null, 30000);
+  });
+  await teste("link do plano (/planos/advento/)", 1280, async (p) => {
+    await p.goto(BASE + "/planos/advento/");
+    await esperar(p, () => !document.getElementById("painelPlanos").classList.contains("oculto"));
+  });
+  await teste("endereço desconhecido abre o app (404.html)", 1280, async (p) => {
+    const r = await p.goto(BASE + "/nao-existe/");
+    if (r.status() !== 404) throw new Error("esperava 404, veio " + r.status());
+    p.erros = p.erros.filter((x) => !x.startsWith("404 /nao-existe"));
+    await esperar(p, () => typeof iniciar === "function" && document.querySelector(".inicio"));
+  });
+  for (const u of rapido ? AVULSAS.slice(0, 6) : AVULSAS) {
+    await teste(`página ${u}`, 390, async (p) => {
+      const r = await p.goto(BASE + u, { waitUntil: "load" });
+      if (r.status() !== 200) throw new Error("status " + r.status());
+      if (!(await p.$("h1, .verso, main"))) throw new Error("sem conteúdo");
+    });
+  }
+  await nav.close();
+  return { falhas, feitos };
+}
+
+(async () => {
+  const qual = arg("--navegador") || "todos", rapido = process.argv.includes("--rapido");
+  const motores = [["chromium", chromium], ["webkit", webkit]].filter(([n]) => qual === "todos" || qual === n);
+  const srv = servidor();
+  let erro = false;
+  for (const [nome, motor] of motores) {
+    let r;
+    try { r = await testar(motor, nome, rapido); }
+    catch (e) {
+      // o WebKit pode não estar instalado na máquina (no CI, está): sem ele, avisa e segue, a não ser que tenha sido pedido
+      if (qual === "todos" && nome === "webkit" && /Executable doesn't exist|browserType.launch/.test(String(e))) {
+        console.log(`(${nome} não instalado aqui: pulei)`); continue;
+      }
+      throw e;
+    }
+    console.log(`\n${nome}: ${r.feitos.length} ok, ${r.falhas.length} com problema`);
+    for (const f of r.falhas) console.log(`  ✗ ${f}`);
+    if (r.falhas.length) erro = true;
+  }
+  srv.close();
+  if (erro) { console.log("\nAlgum teste de navegação falhou."); process.exit(1); }
+  console.log("\nTodos os testes de navegação passaram.");
+})().catch((e) => { console.error(e); process.exit(1); });
