@@ -1,18 +1,35 @@
-# Domingo, 06/12/2026: Catecismo de Heidelberg, Domingo 3 (perguntas 6 a 8). Um bloco por cena; ~1 min.
-# Texto das respostas: tradução do Sola em data/confissoes/heidelberg.json; versículos da Bíblia Livre.
+# Domingo, 06/12/2026: Catecismo de Heidelberg, Domingo 3 (perguntas 6 a 8). Versão longa (~2 min 30).
+# Respostas: tradução do Sola em data/confissoes/heidelberg.json (provas da edição de 1879: Gn 1:27, Gn 1:31, Cl 3:10, Rm 5:12,
+# Sl 51:5, Gn 3, Gn 6:5, Gn 8:21, Jr 13:23, Jo 3:3, Ef 2:4-5). Calvino em Gn 1:27 ("de que excelência caímos, para que suscite em
+# nós o desejo de recuperá-la"), Jo 3:3 ("a primeira entrada no reino
+# de Deus consiste em tornar-se um homem novo"). A resposta 8 tem 11 palavras no inglês, uma das 5 mais curtas das 129. Citações da Bíblia Livre.
 
-Deus criou o homem mau?
+Se Deus é bom, de onde vem o mal que existe em nós? O Catecismo de Heidelberg responde em três perguntas.
 
-Domingo {3|três} do Catecismo de Heidelberg. Ainda sobre a nossa miséria: de onde ela vem?
+Domingo {3|três}. Na semana passada, a Lei mostrou a nossa miséria. Agora a pergunta vem sozinha: foi Deus que nos fez assim?
 
-Pergunta {6|seis}: Criou Deus o homem assim mau e perverso? Resposta: Não; Deus criou o homem bom e à sua imagem, em justiça e verdadeira santidade, para que o conhecesse, o amasse de coração e vivesse com ele em eterna bem-aventurança.
+Pergunta {6|seis}: Criou Deus o homem assim mau e perverso? Não; Deus criou o homem bom e à sua imagem, em justiça e verdadeira santidade, para que conhecesse corretamente a Deus, seu Criador, o amasse de coração e vivesse com ele em eterna bem-aventurança, para o louvar e glorificar.
 
-Pergunta {7|sete}: De onde vem, então, essa natureza corrompida? Da queda e desobediência dos nossos primeiros pais, Adão e Eva, no Paraíso. Por isso todos somos concebidos e nascidos em pecado.
+Gênesis {1|um}: E criou Deus o ser humano à sua imagem. E viu Deus tudo o que havia feito, e eis que era bom em grande maneira. Calvino diz que a imagem de Deus nos lembra de que excelência caímos, para despertar em nós o desejo de recuperá-la.
 
-Pergunta {8|oito}: Somos tão corrompidos que sejamos totalmente incapazes de qualquer bem? Sim, a menos que sejamos regenerados pelo Espírito de Deus.
+Repare em três verbos da resposta: conhecer, amar, viver com ele. É para isso que o homem existe. Agora veja o que a queda fez com cada um.
 
-Repare no "a menos que". O catecismo não para no pecado. Jesus disse: aquele que não voltar a nascer não pode ver o Reino de Deus. E Deus, rico em misericórdia, nos deu vida juntamente com Cristo.
+Conhecer: Deus vem ao jardim, e o homem se esconde. Onde estás? Amar: no lugar do amor, a acusação. A mulher que me deste por companheira me deu da árvore. Viver com ele: o Senhor lançou fora o homem, e pôs querubins para guardar o caminho da árvore da vida.
 
-No Sola, você acompanha o Heidelberg em {52|cinquenta e dois} Domingos.
+Pergunta {7|sete}: De onde vem, então, essa natureza corrompida? Da queda e desobediência dos nossos primeiros pais, Adão e Eva, no Paraíso, pela qual a nossa natureza ficou tão corrompida que todos somos concebidos e nascidos em pecado.
+
+Paulo: por um homem o pecado entrou no mundo, e pelo pecado a morte. E Davi: em pecado minha mãe me concebeu. O pecado não começa no que fazemos. Começa no que somos.
+
+Pergunta {8|oito}: Mas somos tão corrompidos que sejamos totalmente incapazes de qualquer bem e inclinados a todo mal? A resposta é uma das mais curtas do catecismo: Sim, a menos que sejamos regenerados pelo Espírito de Deus.
+
+Antes do dilúvio, Deus viu que todo desígnio do coração era continuamente somente o mal. Depois do dilúvio, a frase volta: o intento do coração do ser humano é mau desde sua juventude. As águas lavaram a terra, mas não o coração. Jeremias pergunta: pode o leopardo mudar suas manchas?
+
+Mas o catecismo não termina no sim. Termina no a menos que. Jesus disse a Nicodemos: aquele que não voltar a nascer não pode ver o Reino de Deus. Calvino: a primeira entrada no Reino de Deus é tornar-se um homem novo.
+
+O que o homem não pode, Deus faz. Mas Deus, que é rico em misericórdia, estando nós ainda mortos em nossas ofensas, nos deu vida juntamente com Cristo. Pela graça sois salvos.
+
+E a imagem perdida em Adão é renovada em Cristo: vos revestistes do novo, que se renova em conhecimento, conforme a imagem daquele que o criou. Conhecer, amar, viver com Deus: em Cristo, tudo volta.
+
+No Sola, leia cada pergunta com os textos de prova, e acompanhe o Heidelberg em {52|cinquenta e dois} Domingos.
 
 Acesse {solabiblia.com.br|sola bíblia ponto com ponto bê erre}. É gratuito, e sem anúncios. Sola Scriptura.
