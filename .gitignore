@@ -6,3 +6,6 @@ ferramentas/video/narrado/entrada/
 __pycache__/
 .env
 .env.*
+
+# dependências dos testes de navegação (o CI instala o Playwright aqui)
+node_modules/
