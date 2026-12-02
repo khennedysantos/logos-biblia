@@ -1,0 +1,1096 @@
+{
+ "duracao": 204.28,
+ "blocos": [
+  {
+   "ini": 0.0,
+   "fim": 10.0,
+   "texto": "Os primeiros onze capítulos da Bíblia terminam mal. E Deus começa a responder com um homem de setenta e cinco anos, sem filhos, chamado a deixar tudo."
+  },
+  {
+   "ini": 10.76,
+   "fim": 23.21,
+   "texto": "Repare numa palavra. De Gênesis 3 a 11, a maldição aparece cinco vezes: sobre a serpente, sobre a terra, sobre Caim, de novo sobre a terra nos dias de Noé, e sobre Canaã."
+  },
+  {
+   "ini": 23.87,
+   "fim": 32.38,
+   "texto": "E o capítulo 11 termina em Babel. Os homens dizem: façamo-nos um nome. E Deus os espalha sobre a face de toda a terra."
+  },
+  {
+   "ini": 33.04,
+   "fim": 42.36,
+   "texto": "É aí que Deus chama Abrão. Gênesis 12: Vai-te de tua terra e de tua parentela, e da casa de teu pai, à terra que te mostrarei."
+  },
+  {
+   "ini": 43.07,
+   "fim": 56.09,
+   "texto": "Calvino nota que Deus não diz para onde. É como se dissesse: sai de olhos fechados, e não perguntes aonde te levo. Hebreus confirma: obedeceu, e saiu sem que soubesse aonde ia."
+  },
+  {
+   "ini": 56.76,
+   "fim": 73.48,
+   "texto": "E quem era Abrão? Josué conta que a família dele servia a deuses estranhos. E Sarai era estéril. Calvino pergunta: teria Abrão antecipado Deus por algum mérito? Não. Deus estende a mão a um idólatra, para trazer de volta o errante."
+  },
+  {
+   "ini": 74.15,
+   "fim": 89.27,
+   "texto": "Então vem a promessa, e a palavra muda. Farei de ti uma grande nação, e te abençoarei, e engrandecerei teu nome, e serás bênção. E abençoarei aos que te abençoarem, e serão benditas em ti todas as famílias da terra."
+  },
+  {
+   "ini": 89.96,
+   "fim": 99.4,
+   "texto": "Contra cinco maldições, cinco vezes abençoar, em dois versículos. E o nome que Babel quis fazer para si, Deus dá de graça a Abrão."
+  },
+  {
+   "ini": 99.99,
+   "fim": 108.18,
+   "texto": "Calvino se admira: Deus faz aliança com Abrão como um rei faz com o seu igual. Os amigos de Abrão serão amigos de Deus."
+  },
+  {
+   "ini": 108.84,
+   "fim": 127.76,
+   "texto": "Mas todas as famílias da terra? Uma família só, abençoando o mundo inteiro? Calvino explica: desde a queda, todos nascemos malditos; aqui nos é oferecido um novo remédio. Abrão não seria só exemplo de bênção, mas causa dela, porque Cristo estava incluído nele."
+  },
+  {
+   "ini": 128.38,
+   "fim": 138.06,
+   "texto": "Paulo diz o mesmo: as promessas foram ditas a Abraão e à sua descendência. Não às descendências, como de muitos, mas como a um: que é Cristo."
+  },
+  {
+   "ini": 138.74,
+   "fim": 150.28,
+   "texto": "E como a maldição vira bênção? Cristo nos resgatou da maldição da Lei ao se fazer maldição para o nosso benefício, para que a bênção de Abraão chegasse aos gentios em Jesus Cristo."
+  },
+  {
+   "ini": 150.82,
+   "fim": 169.49,
+   "texto": "Por isso, quando o Natal chega, todos se lembram de Abraão. Mateus abre o Evangelho: Jesus Cristo, filho de Davi, filho de Abraão. Maria canta: como falou a Abraão, e à sua descendência, para sempre. E Zacarias louva o juramento que Deus fez a Abraão."
+  },
+  {
+   "ini": 169.98,
+   "fim": 180.72,
+   "texto": "E o fim da história é João vendo uma grande multidão, de todas as nações, e tribos, e povos, e línguas, diante do Cordeiro. Todas as famílias da terra."
+  },
+  {
+   "ini": 180.72,
+   "fim": 191.02,
+   "texto": "Se vós sois de Cristo, então sois descendência de Abraão, e herdeiros conforme a promessa. A bênção prometida a um homem sem filhos chegou até você."
+  },
+  {
+   "ini": 191.6,
+   "fim": 197.49,
+   "texto": "No Sola, leia o comentário de Calvino em Gênesis 12, e acompanhe o plano Advento com Calvino."
+  },
+  {
+   "ini": 197.82,
+   "fim": 204.28,
+   "texto": "Acesse solabiblia.com.br. É gratuito, e sem anúncios. Sola Scriptura."
+  }
+ ],
+ "frases": [
+  {
+   "ini": 0.0,
+   "fim": 3.15,
+   "texto": "Os primeiros onze capítulos da Bíblia terminam mal.",
+   "bloco": 0
+  },
+  {
+   "ini": 3.74,
+   "fim": 7.7,
+   "texto": "E Deus começa a responder com um homem de setenta e cinco anos,",
+   "bloco": 0
+  },
+  {
+   "ini": 7.7,
+   "fim": 8.39,
+   "texto": "sem filhos,",
+   "bloco": 0
+  },
+  {
+   "ini": 8.7,
+   "fim": 10.0,
+   "texto": "chamado a deixar tudo.",
+   "bloco": 0
+  },
+  {
+   "ini": 10.76,
+   "fim": 11.81,
+   "texto": "Repare numa palavra.",
+   "bloco": 1
+  },
+  {
+   "ini": 12.42,
+   "fim": 14.07,
+   "texto": "De Gênesis 3 a 11,",
+   "bloco": 1
+  },
+  {
+   "ini": 14.07,
+   "fim": 16.29,
+   "texto": "a maldição aparece cinco vezes:",
+   "bloco": 1
+  },
+  {
+   "ini": 16.7,
+   "fim": 17.86,
+   "texto": "sobre a serpente,",
+   "bloco": 1
+  },
+  {
+   "ini": 17.86,
+   "fim": 18.82,
+   "texto": "sobre a terra,",
+   "bloco": 1
+  },
+  {
+   "ini": 18.82,
+   "fim": 19.57,
+   "texto": "sobre Caim,",
+   "bloco": 1
+  },
+  {
+   "ini": 19.96,
+   "fim": 22.03,
+   "texto": "de novo sobre a terra nos dias de Noé,",
+   "bloco": 1
+  },
+  {
+   "ini": 22.39,
+   "fim": 23.21,
+   "texto": "e sobre Canaã.",
+   "bloco": 1
+  },
+  {
+   "ini": 23.87,
+   "fim": 25.98,
+   "texto": "E o capítulo 11 termina em Babel.",
+   "bloco": 2
+  },
+  {
+   "ini": 26.49,
+   "fim": 27.37,
+   "texto": "Os homens dizem:",
+   "bloco": 2
+  },
+  {
+   "ini": 27.81,
+   "fim": 29.04,
+   "texto": "façamo-nos um nome.",
+   "bloco": 2
+  },
+  {
+   "ini": 29.51,
+   "fim": 32.38,
+   "texto": "E Deus os espalha sobre a face de toda a terra.",
+   "bloco": 2
+  },
+  {
+   "ini": 33.04,
+   "fim": 34.62,
+   "texto": "É aí que Deus chama Abrão.",
+   "bloco": 3
+  },
+  {
+   "ini": 35.2,
+   "fim": 36.12,
+   "texto": "Gênesis 12:",
+   "bloco": 3
+  },
+  {
+   "ini": 36.7,
+   "fim": 39.3,
+   "texto": "Vai-te de tua terra e de tua parentela,",
+   "bloco": 3
+  },
+  {
+   "ini": 39.3,
+   "fim": 40.7,
+   "texto": "e da casa de teu pai,",
+   "bloco": 3
+  },
+  {
+   "ini": 40.7,
+   "fim": 42.36,
+   "texto": "à terra que te mostrarei.",
+   "bloco": 3
+  },
+  {
+   "ini": 43.07,
+   "fim": 45.42,
+   "texto": "Calvino nota que Deus não diz para onde.",
+   "bloco": 4
+  },
+  {
+   "ini": 45.86,
+   "fim": 46.86,
+   "texto": "É como se dissesse:",
+   "bloco": 4
+  },
+  {
+   "ini": 47.26,
+   "fim": 48.78,
+   "texto": "sai de olhos fechados,",
+   "bloco": 4
+  },
+  {
+   "ini": 48.78,
+   "fim": 50.84,
+   "texto": "e não perguntes aonde te levo.",
+   "bloco": 4
+  },
+  {
+   "ini": 51.5,
+   "fim": 52.47,
+   "texto": "Hebreus confirma:",
+   "bloco": 4
+  },
+  {
+   "ini": 52.94,
+   "fim": 53.61,
+   "texto": "obedeceu,",
+   "bloco": 4
+  },
+  {
+   "ini": 53.61,
+   "fim": 56.09,
+   "texto": "e saiu sem que soubesse aonde ia.",
+   "bloco": 4
+  },
+  {
+   "ini": 56.76,
+   "fim": 57.66,
+   "texto": "E quem era Abrão?",
+   "bloco": 5
+  },
+  {
+   "ini": 58.25,
+   "fim": 61.65,
+   "texto": "Josué conta que a família dele servia a deuses estranhos.",
+   "bloco": 5
+  },
+  {
+   "ini": 62.07,
+   "fim": 63.47,
+   "texto": "E Sarai era estéril.",
+   "bloco": 5
+  },
+  {
+   "ini": 64.07,
+   "fim": 65.01,
+   "texto": "Calvino pergunta:",
+   "bloco": 5
+  },
+  {
+   "ini": 65.52,
+   "fim": 68.19,
+   "texto": "teria Abrão antecipado Deus por algum mérito?",
+   "bloco": 5
+  },
+  {
+   "ini": 68.76,
+   "fim": 69.07,
+   "texto": "Não.",
+   "bloco": 5
+  },
+  {
+   "ini": 69.5,
+   "fim": 71.55,
+   "texto": "Deus estende a mão a um idólatra,",
+   "bloco": 5
+  },
+  {
+   "ini": 71.55,
+   "fim": 73.48,
+   "texto": "para trazer de volta o errante.",
+   "bloco": 5
+  },
+  {
+   "ini": 74.15,
+   "fim": 75.57,
+   "texto": "Então vem a promessa,",
+   "bloco": 6
+  },
+  {
+   "ini": 75.57,
+   "fim": 76.72,
+   "texto": "e a palavra muda.",
+   "bloco": 6
+  },
+  {
+   "ini": 77.31,
+   "fim": 79.38,
+   "texto": "Farei de ti uma grande nação,",
+   "bloco": 6
+  },
+  {
+   "ini": 79.38,
+   "fim": 80.52,
+   "texto": "e te abençoarei,",
+   "bloco": 6
+  },
+  {
+   "ini": 80.85,
+   "fim": 82.6,
+   "texto": "e engrandecerei teu nome,",
+   "bloco": 6
+  },
+  {
+   "ini": 82.6,
+   "fim": 83.65,
+   "texto": "e serás bênção.",
+   "bloco": 6
+  },
+  {
+   "ini": 84.09,
+   "fim": 86.23,
+   "texto": "E abençoarei aos que te abençoarem,",
+   "bloco": 6
+  },
+  {
+   "ini": 86.23,
+   "fim": 89.27,
+   "texto": "e serão benditas em ti todas as famílias da terra.",
+   "bloco": 6
+  },
+  {
+   "ini": 89.96,
+   "fim": 91.71,
+   "texto": "Contra cinco maldições,",
+   "bloco": 7
+  },
+  {
+   "ini": 91.71,
+   "fim": 93.31,
+   "texto": "cinco vezes abençoar,",
+   "bloco": 7
+  },
+  {
+   "ini": 93.31,
+   "fim": 94.75,
+   "texto": "em dois versículos.",
+   "bloco": 7
+  },
+  {
+   "ini": 95.33,
+   "fim": 97.45,
+   "texto": "E o nome que Babel quis fazer para si,",
+   "bloco": 7
+  },
+  {
+   "ini": 97.76,
+   "fim": 99.4,
+   "texto": "Deus dá de graça a Abrão.",
+   "bloco": 7
+  },
+  {
+   "ini": 99.99,
+   "fim": 101.1,
+   "texto": "Calvino se admira:",
+   "bloco": 8
+  },
+  {
+   "ini": 101.61,
+   "fim": 105.19,
+   "texto": "Deus faz aliança com Abrão como um rei faz com o seu igual.",
+   "bloco": 8
+  },
+  {
+   "ini": 105.67,
+   "fim": 108.18,
+   "texto": "Os amigos de Abrão serão amigos de Deus.",
+   "bloco": 8
+  },
+  {
+   "ini": 108.84,
+   "fim": 110.71,
+   "texto": "Mas todas as famílias da terra?",
+   "bloco": 9
+  },
+  {
+   "ini": 111.11,
+   "fim": 112.08,
+   "texto": "Uma família só,",
+   "bloco": 9
+  },
+  {
+   "ini": 112.08,
+   "fim": 113.83,
+   "texto": "abençoando o mundo inteiro?",
+   "bloco": 9
+  },
+  {
+   "ini": 114.48,
+   "fim": 115.36,
+   "texto": "Calvino explica:",
+   "bloco": 9
+  },
+  {
+   "ini": 115.91,
+   "fim": 116.91,
+   "texto": "desde a queda,",
+   "bloco": 9
+  },
+  {
+   "ini": 116.91,
+   "fim": 118.61,
+   "texto": "todos nascemos malditos;",
+   "bloco": 9
+  },
+  {
+   "ini": 119.01,
+   "fim": 121.42,
+   "texto": "aqui nos é oferecido um novo remédio.",
+   "bloco": 9
+  },
+  {
+   "ini": 121.96,
+   "fim": 124.43,
+   "texto": "Abrão não seria só exemplo de bênção,",
+   "bloco": 9
+  },
+  {
+   "ini": 124.43,
+   "fim": 125.43,
+   "texto": "mas causa dela,",
+   "bloco": 9
+  },
+  {
+   "ini": 125.43,
+   "fim": 127.76,
+   "texto": "porque Cristo estava incluído nele.",
+   "bloco": 9
+  },
+  {
+   "ini": 128.38,
+   "fim": 129.31,
+   "texto": "Paulo diz o mesmo:",
+   "bloco": 10
+  },
+  {
+   "ini": 129.77,
+   "fim": 133.2,
+   "texto": "as promessas foram ditas a Abraão e à sua descendência.",
+   "bloco": 10
+  },
+  {
+   "ini": 133.62,
+   "fim": 135.0,
+   "texto": "Não às descendências,",
+   "bloco": 10
+  },
+  {
+   "ini": 135.0,
+   "fim": 135.98,
+   "texto": "como de muitos,",
+   "bloco": 10
+  },
+  {
+   "ini": 135.98,
+   "fim": 136.9,
+   "texto": "mas como a um:",
+   "bloco": 10
+  },
+  {
+   "ini": 137.23,
+   "fim": 138.06,
+   "texto": "que é Cristo.",
+   "bloco": 10
+  },
+  {
+   "ini": 138.74,
+   "fim": 140.51,
+   "texto": "E como a maldição vira bênção?",
+   "bloco": 11
+  },
+  {
+   "ini": 141.06,
+   "fim": 146.23,
+   "texto": "Cristo nos resgatou da maldição da Lei ao se fazer maldição para o nosso benefício,",
+   "bloco": 11
+  },
+  {
+   "ini": 146.23,
+   "fim": 150.28,
+   "texto": "para que a bênção de Abraão chegasse aos gentios em Jesus Cristo.",
+   "bloco": 11
+  },
+  {
+   "ini": 150.82,
+   "fim": 151.35,
+   "texto": "Por isso,",
+   "bloco": 12
+  },
+  {
+   "ini": 151.35,
+   "fim": 152.61,
+   "texto": "quando o Natal chega,",
+   "bloco": 12
+  },
+  {
+   "ini": 152.94,
+   "fim": 154.32,
+   "texto": "todos se lembram de Abraão.",
+   "bloco": 12
+  },
+  {
+   "ini": 154.84,
+   "fim": 156.35,
+   "texto": "Mateus abre o Evangelho:",
+   "bloco": 12
+  },
+  {
+   "ini": 156.77,
+   "fim": 157.76,
+   "texto": "Jesus Cristo,",
+   "bloco": 12
+  },
+  {
+   "ini": 157.76,
+   "fim": 158.83,
+   "texto": "filho de Davi,",
+   "bloco": 12
+  },
+  {
+   "ini": 158.83,
+   "fim": 160.05,
+   "texto": "filho de Abraão.",
+   "bloco": 12
+  },
+  {
+   "ini": 160.58,
+   "fim": 161.42,
+   "texto": "Maria canta:",
+   "bloco": 12
+  },
+  {
+   "ini": 161.87,
+   "fim": 163.32,
+   "texto": "como falou a Abraão,",
+   "bloco": 12
+  },
+  {
+   "ini": 163.32,
+   "fim": 164.85,
+   "texto": "e à sua descendência,",
+   "bloco": 12
+  },
+  {
+   "ini": 164.85,
+   "fim": 165.72,
+   "texto": "para sempre.",
+   "bloco": 12
+  },
+  {
+   "ini": 166.23,
+   "fim": 169.49,
+   "texto": "E Zacarias louva o juramento que Deus fez a Abraão.",
+   "bloco": 12
+  },
+  {
+   "ini": 169.98,
+   "fim": 173.7,
+   "texto": "E o fim da história é João vendo uma grande multidão,",
+   "bloco": 13
+  },
+  {
+   "ini": 173.7,
+   "fim": 175.04,
+   "texto": "de todas as nações,",
+   "bloco": 13
+  },
+  {
+   "ini": 175.04,
+   "fim": 175.67,
+   "texto": "e tribos,",
+   "bloco": 13
+  },
+  {
+   "ini": 175.67,
+   "fim": 176.23,
+   "texto": "e povos,",
+   "bloco": 13
+  },
+  {
+   "ini": 176.23,
+   "fim": 176.93,
+   "texto": "e línguas,",
+   "bloco": 13
+  },
+  {
+   "ini": 176.93,
+   "fim": 178.26,
+   "texto": "diante do Cordeiro.",
+   "bloco": 13
+  },
+  {
+   "ini": 178.85,
+   "fim": 180.72,
+   "texto": "Todas as famílias da terra.",
+   "bloco": 13
+  },
+  {
+   "ini": 180.72,
+   "fim": 182.25,
+   "texto": "Se vós sois de Cristo,",
+   "bloco": 14
+  },
+  {
+   "ini": 182.25,
+   "fim": 184.61,
+   "texto": "então sois descendência de Abraão,",
+   "bloco": 14
+  },
+  {
+   "ini": 184.92,
+   "fim": 186.88,
+   "texto": "e herdeiros conforme a promessa.",
+   "bloco": 14
+  },
+  {
+   "ini": 187.36,
+   "fim": 191.02,
+   "texto": "A bênção prometida a um homem sem filhos chegou até você.",
+   "bloco": 14
+  },
+  {
+   "ini": 191.6,
+   "fim": 192.12,
+   "texto": "No Sola,",
+   "bloco": 15
+  },
+  {
+   "ini": 192.12,
+   "fim": 195.04,
+   "texto": "leia o comentário de Calvino em Gênesis 12,",
+   "bloco": 15
+  },
+  {
+   "ini": 195.35,
+   "fim": 197.49,
+   "texto": "e acompanhe o plano Advento com Calvino.",
+   "bloco": 15
+  },
+  {
+   "ini": 197.82,
+   "fim": 200.45,
+   "texto": "Acesse solabiblia.com.br.",
+   "bloco": 16
+  },
+  {
+   "ini": 200.77,
+   "fim": 201.71,
+   "texto": "É gratuito,",
+   "bloco": 16
+  },
+  {
+   "ini": 201.71,
+   "fim": 203.0,
+   "texto": "e sem anúncios.",
+   "bloco": 16
+  },
+  {
+   "ini": 203.0,
+   "fim": 204.28,
+   "texto": "Sola Scriptura.",
+   "bloco": 16
+  }
+ ],
+ "legendas": [
+  {
+   "ini": 0.0,
+   "fim": 3.15,
+   "texto": "Os primeiros onze capítulos da Bíblia terminam mal.",
+   "bloco": 0
+  },
+  {
+   "ini": 3.74,
+   "fim": 7.7,
+   "texto": "E Deus começa a responder com um homem de setenta e cinco anos,",
+   "bloco": 0
+  },
+  {
+   "ini": 7.7,
+   "fim": 10.0,
+   "texto": "sem filhos, chamado a deixar tudo.",
+   "bloco": 0
+  },
+  {
+   "ini": 10.76,
+   "fim": 11.81,
+   "texto": "Repare numa palavra.",
+   "bloco": 1
+  },
+  {
+   "ini": 12.42,
+   "fim": 16.29,
+   "texto": "De Gênesis 3 a 11, a maldição aparece cinco vezes:",
+   "bloco": 1
+  },
+  {
+   "ini": 16.7,
+   "fim": 19.57,
+   "texto": "sobre a serpente, sobre a terra, sobre Caim,",
+   "bloco": 1
+  },
+  {
+   "ini": 19.96,
+   "fim": 23.21,
+   "texto": "de novo sobre a terra nos dias de Noé, e sobre Canaã.",
+   "bloco": 1
+  },
+  {
+   "ini": 23.87,
+   "fim": 25.98,
+   "texto": "E o capítulo 11 termina em Babel.",
+   "bloco": 2
+  },
+  {
+   "ini": 26.49,
+   "fim": 29.04,
+   "texto": "Os homens dizem: façamo-nos um nome.",
+   "bloco": 2
+  },
+  {
+   "ini": 29.51,
+   "fim": 32.38,
+   "texto": "E Deus os espalha sobre a face de toda a terra.",
+   "bloco": 2
+  },
+  {
+   "ini": 33.04,
+   "fim": 34.62,
+   "texto": "É aí que Deus chama Abrão.",
+   "bloco": 3
+  },
+  {
+   "ini": 35.2,
+   "fim": 39.3,
+   "texto": "Gênesis 12: Vai-te de tua terra e de tua parentela,",
+   "bloco": 3
+  },
+  {
+   "ini": 39.3,
+   "fim": 42.36,
+   "texto": "e da casa de teu pai, à terra que te mostrarei.",
+   "bloco": 3
+  },
+  {
+   "ini": 43.07,
+   "fim": 45.42,
+   "texto": "Calvino nota que Deus não diz para onde.",
+   "bloco": 4
+  },
+  {
+   "ini": 45.86,
+   "fim": 48.78,
+   "texto": "É como se dissesse: sai de olhos fechados,",
+   "bloco": 4
+  },
+  {
+   "ini": 48.78,
+   "fim": 50.84,
+   "texto": "e não perguntes aonde te levo.",
+   "bloco": 4
+  },
+  {
+   "ini": 51.5,
+   "fim": 56.09,
+   "texto": "Hebreus confirma: obedeceu, e saiu sem que soubesse aonde ia.",
+   "bloco": 4
+  },
+  {
+   "ini": 56.76,
+   "fim": 57.66,
+   "texto": "E quem era Abrão?",
+   "bloco": 5
+  },
+  {
+   "ini": 58.25,
+   "fim": 61.65,
+   "texto": "Josué conta que a família dele servia a deuses estranhos.",
+   "bloco": 5
+  },
+  {
+   "ini": 62.07,
+   "fim": 63.47,
+   "texto": "E Sarai era estéril.",
+   "bloco": 5
+  },
+  {
+   "ini": 64.07,
+   "fim": 68.19,
+   "texto": "Calvino pergunta: teria Abrão antecipado Deus por algum mérito?",
+   "bloco": 5
+  },
+  {
+   "ini": 68.76,
+   "fim": 69.07,
+   "texto": "Não.",
+   "bloco": 5
+  },
+  {
+   "ini": 69.5,
+   "fim": 71.55,
+   "texto": "Deus estende a mão a um idólatra,",
+   "bloco": 5
+  },
+  {
+   "ini": 71.55,
+   "fim": 73.48,
+   "texto": "para trazer de volta o errante.",
+   "bloco": 5
+  },
+  {
+   "ini": 74.15,
+   "fim": 76.72,
+   "texto": "Então vem a promessa, e a palavra muda.",
+   "bloco": 6
+  },
+  {
+   "ini": 77.31,
+   "fim": 80.52,
+   "texto": "Farei de ti uma grande nação, e te abençoarei,",
+   "bloco": 6
+  },
+  {
+   "ini": 80.85,
+   "fim": 83.65,
+   "texto": "e engrandecerei teu nome, e serás bênção.",
+   "bloco": 6
+  },
+  {
+   "ini": 84.09,
+   "fim": 86.23,
+   "texto": "E abençoarei aos que te abençoarem,",
+   "bloco": 6
+  },
+  {
+   "ini": 86.23,
+   "fim": 89.27,
+   "texto": "e serão benditas em ti todas as famílias da terra.",
+   "bloco": 6
+  },
+  {
+   "ini": 89.96,
+   "fim": 93.31,
+   "texto": "Contra cinco maldições, cinco vezes abençoar,",
+   "bloco": 7
+  },
+  {
+   "ini": 93.31,
+   "fim": 94.75,
+   "texto": "em dois versículos.",
+   "bloco": 7
+  },
+  {
+   "ini": 95.33,
+   "fim": 99.4,
+   "texto": "E o nome que Babel quis fazer para si, Deus dá de graça a Abrão.",
+   "bloco": 7
+  },
+  {
+   "ini": 99.99,
+   "fim": 101.1,
+   "texto": "Calvino se admira:",
+   "bloco": 8
+  },
+  {
+   "ini": 101.61,
+   "fim": 105.19,
+   "texto": "Deus faz aliança com Abrão como um rei faz com o seu igual.",
+   "bloco": 8
+  },
+  {
+   "ini": 105.67,
+   "fim": 108.18,
+   "texto": "Os amigos de Abrão serão amigos de Deus.",
+   "bloco": 8
+  },
+  {
+   "ini": 108.84,
+   "fim": 110.71,
+   "texto": "Mas todas as famílias da terra?",
+   "bloco": 9
+  },
+  {
+   "ini": 111.11,
+   "fim": 113.83,
+   "texto": "Uma família só, abençoando o mundo inteiro?",
+   "bloco": 9
+  },
+  {
+   "ini": 114.48,
+   "fim": 118.61,
+   "texto": "Calvino explica: desde a queda, todos nascemos malditos;",
+   "bloco": 9
+  },
+  {
+   "ini": 119.01,
+   "fim": 121.42,
+   "texto": "aqui nos é oferecido um novo remédio.",
+   "bloco": 9
+  },
+  {
+   "ini": 121.96,
+   "fim": 125.43,
+   "texto": "Abrão não seria só exemplo de bênção, mas causa dela,",
+   "bloco": 9
+  },
+  {
+   "ini": 125.43,
+   "fim": 127.76,
+   "texto": "porque Cristo estava incluído nele.",
+   "bloco": 9
+  },
+  {
+   "ini": 128.38,
+   "fim": 129.31,
+   "texto": "Paulo diz o mesmo:",
+   "bloco": 10
+  },
+  {
+   "ini": 129.77,
+   "fim": 133.2,
+   "texto": "as promessas foram ditas a Abraão e à sua descendência.",
+   "bloco": 10
+  },
+  {
+   "ini": 133.62,
+   "fim": 136.9,
+   "texto": "Não às descendências, como de muitos, mas como a um:",
+   "bloco": 10
+  },
+  {
+   "ini": 137.23,
+   "fim": 138.06,
+   "texto": "que é Cristo.",
+   "bloco": 10
+  },
+  {
+   "ini": 138.74,
+   "fim": 140.51,
+   "texto": "E como a maldição vira bênção?",
+   "bloco": 11
+  },
+  {
+   "ini": 141.06,
+   "fim": 146.23,
+   "texto": "Cristo nos resgatou da maldição da Lei ao se fazer maldição para o nosso benefício,",
+   "bloco": 11
+  },
+  {
+   "ini": 146.23,
+   "fim": 150.28,
+   "texto": "para que a bênção de Abraão chegasse aos gentios em Jesus Cristo.",
+   "bloco": 11
+  },
+  {
+   "ini": 150.82,
+   "fim": 154.32,
+   "texto": "Por isso, quando o Natal chega, todos se lembram de Abraão.",
+   "bloco": 12
+  },
+  {
+   "ini": 154.84,
+   "fim": 158.83,
+   "texto": "Mateus abre o Evangelho: Jesus Cristo, filho de Davi,",
+   "bloco": 12
+  },
+  {
+   "ini": 158.83,
+   "fim": 160.05,
+   "texto": "filho de Abraão.",
+   "bloco": 12
+  },
+  {
+   "ini": 160.58,
+   "fim": 164.85,
+   "texto": "Maria canta: como falou a Abraão, e à sua descendência,",
+   "bloco": 12
+  },
+  {
+   "ini": 164.85,
+   "fim": 165.72,
+   "texto": "para sempre.",
+   "bloco": 12
+  },
+  {
+   "ini": 166.23,
+   "fim": 169.49,
+   "texto": "E Zacarias louva o juramento que Deus fez a Abraão.",
+   "bloco": 12
+  },
+  {
+   "ini": 169.98,
+   "fim": 173.7,
+   "texto": "E o fim da história é João vendo uma grande multidão,",
+   "bloco": 13
+  },
+  {
+   "ini": 173.7,
+   "fim": 176.93,
+   "texto": "de todas as nações, e tribos, e povos, e línguas,",
+   "bloco": 13
+  },
+  {
+   "ini": 176.93,
+   "fim": 178.26,
+   "texto": "diante do Cordeiro.",
+   "bloco": 13
+  },
+  {
+   "ini": 178.85,
+   "fim": 180.72,
+   "texto": "Todas as famílias da terra.",
+   "bloco": 13
+  },
+  {
+   "ini": 180.72,
+   "fim": 184.61,
+   "texto": "Se vós sois de Cristo, então sois descendência de Abraão,",
+   "bloco": 14
+  },
+  {
+   "ini": 184.92,
+   "fim": 186.88,
+   "texto": "e herdeiros conforme a promessa.",
+   "bloco": 14
+  },
+  {
+   "ini": 187.36,
+   "fim": 191.02,
+   "texto": "A bênção prometida a um homem sem filhos chegou até você.",
+   "bloco": 14
+  },
+  {
+   "ini": 191.6,
+   "fim": 195.04,
+   "texto": "No Sola, leia o comentário de Calvino em Gênesis 12,",
+   "bloco": 15
+  },
+  {
+   "ini": 195.35,
+   "fim": 197.49,
+   "texto": "e acompanhe o plano Advento com Calvino.",
+   "bloco": 15
+  },
+  {
+   "ini": 197.82,
+   "fim": 200.45,
+   "texto": "Acesse solabiblia.com.br.",
+   "bloco": 16
+  },
+  {
+   "ini": 200.77,
+   "fim": 203.0,
+   "texto": "É gratuito, e sem anúncios.",
+   "bloco": 16
+  },
+  {
+   "ini": 203.0,
+   "fim": 204.28,
+   "texto": "Sola Scriptura.",
+   "bloco": 16
+  }
+ ]
+}
