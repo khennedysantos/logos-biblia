@@ -1,0 +1,937 @@
+{
+ "duracao": 184.84,
+ "blocos": [
+  {
+   "ini": 0.0,
+   "fim": 5.77,
+   "texto": "O lugar onde Jesus nasceu tem um nome que já contava a história do Natal séculos antes de ele nascer."
+  },
+  {
+   "ini": 6.49,
+   "fim": 24.69,
+   "texto": "Em hebraico, Belém é Beit Lechem. Beit é casa; lechem é alimento, especialmente pão. Belém é a casa do pão. O outro nome da cidade, Efrata, vai na mesma direção: Calvino observa que os dois falam de fartura, de provisão."
+  },
+  {
+   "ini": 25.3,
+   "fim": 36.19,
+   "texto": "Mas a primeira vez que a Bíblia fala de Belém, é com lágrimas. Gênesis 35: Assim morreu Raquel, e foi sepultada no caminho de Efrata, a qual é Belém."
+  },
+  {
+   "ini": 36.73,
+   "fim": 49.81,
+   "texto": "Séculos depois, nos dias dos juízes, houve fome na terra. E uma família sai justamente da casa do pão para não morrer de fome em Moabe. Lá, Noemi perde o marido e os dois filhos."
+  },
+  {
+   "ini": 50.36,
+   "fim": 63.35,
+   "texto": "Quando volta, ela diz: Eu me fui cheia, mas vazia me fez voltar o Senhor. Mas o texto conta que ela chegou a Belém no princípio da colheita das cevadas. A casa do pão tinha pão outra vez."
+  },
+  {
+   "ini": 63.91,
+   "fim": 78.2,
+   "texto": "E com Noemi vem Rute, uma estrangeira. Boaz, um parente de Belém, resgata as duas. Nasce Obede, que é pai de Jessé, pai de Davi. A família que saiu vazia da casa do pão volta para ser a família do rei."
+  },
+  {
+   "ini": 78.73,
+   "fim": 98.01,
+   "texto": "Davi, o pastor de Belém, é ungido rei. E, séculos depois de Davi, Miqueias profetiza: Porém tu, Belém Efrata, ainda que sejas pequena entre as famílias de Judá, de ti me sairá o que será governador em Israel; e suas saídas são desde o princípio, desde os dias antigos."
+  },
+  {
+   "ini": 98.67,
+   "fim": 112.7,
+   "texto": "Calvino explica que Belém era tão pequena que mal conseguia reunir mil homens. Deus escolhe a menor cidade para o maior Rei. E esse Rei não começa em Belém: ele vem desde os dias antigos, da eternidade."
+  },
+  {
+   "ini": 113.28,
+   "fim": 129.27,
+   "texto": "Então, na cidade de Davi, nasce o Salvador. E o sinal dado aos pastores é este: um menino envolto em panos, deitado numa manjedoura. Calvino diz: quando lhe foi negada hospedagem entre os homens, foi para que o céu nos fosse aberto."
+  },
+  {
+   "ini": 129.84,
+   "fim": 144.08,
+   "texto": "E as lágrimas de Belém voltam. Herodes mata os meninos da cidade, e Mateus lembra Jeremias: Raquel chorava por seus filhos, e não quis ser consolada. O Pão de Deus nasce num mundo de fome e de morte."
+  },
+  {
+   "ini": 144.65,
+   "fim": 158.07,
+   "texto": "Anos depois, ele mesmo explica quem é: Eu sou o pão vivo, que desceu do céu; se alguém comer deste pão, para sempre viverá. E o pão que eu darei é minha carne, a qual darei pela vida do mundo."
+  },
+  {
+   "ini": 158.72,
+   "fim": 167.77,
+   "texto": "A casa do pão ficou sem pão. Mas foi ali que Deus pôs o Pão da vida. E quem chega vazio, como Noemi, não volta do mesmo jeito."
+  },
+  {
+   "ini": 168.48,
+   "fim": 177.58,
+   "texto": "No Sola, toque em Belém no original para ver a palavra em hebraico e todos os versículos, e leia o comentário de Calvino em Miqueias 5 e em Lucas 2."
+  },
+  {
+   "ini": 177.9,
+   "fim": 184.84,
+   "texto": "Acesse solabiblia.com.br. É gratuito, e sem anúncios. Sola Scriptura."
+  }
+ ],
+ "frases": [
+  {
+   "ini": 0.0,
+   "fim": 5.77,
+   "texto": "O lugar onde Jesus nasceu tem um nome que já contava a história do Natal séculos antes de ele nascer.",
+   "bloco": 0
+  },
+  {
+   "ini": 6.49,
+   "fim": 7.52,
+   "texto": "Em hebraico,",
+   "bloco": 1
+  },
+  {
+   "ini": 7.52,
+   "fim": 9.25,
+   "texto": "Belém é Beit Lechem.",
+   "bloco": 1
+  },
+  {
+   "ini": 9.75,
+   "fim": 10.9,
+   "texto": "Beit é casa;",
+   "bloco": 1
+  },
+  {
+   "ini": 11.28,
+   "fim": 12.61,
+   "texto": "lechem é alimento,",
+   "bloco": 1
+  },
+  {
+   "ini": 12.61,
+   "fim": 13.93,
+   "texto": "especialmente pão.",
+   "bloco": 1
+  },
+  {
+   "ini": 14.53,
+   "fim": 16.41,
+   "texto": "Belém é a casa do pão.",
+   "bloco": 1
+  },
+  {
+   "ini": 17.15,
+   "fim": 18.66,
+   "texto": "O outro nome da cidade,",
+   "bloco": 1
+  },
+  {
+   "ini": 18.66,
+   "fim": 19.12,
+   "texto": "Efrata,",
+   "bloco": 1
+  },
+  {
+   "ini": 19.12,
+   "fim": 20.5,
+   "texto": "vai na mesma direção:",
+   "bloco": 1
+  },
+  {
+   "ini": 21.12,
+   "fim": 23.94,
+   "texto": "Calvino observa que os dois falam de fartura,",
+   "bloco": 1
+  },
+  {
+   "ini": 23.94,
+   "fim": 24.69,
+   "texto": "de provisão.",
+   "bloco": 1
+  },
+  {
+   "ini": 25.3,
+   "fim": 27.9,
+   "texto": "Mas a primeira vez que a Bíblia fala de Belém,",
+   "bloco": 2
+  },
+  {
+   "ini": 27.9,
+   "fim": 28.75,
+   "texto": "é com lágrimas.",
+   "bloco": 2
+  },
+  {
+   "ini": 29.38,
+   "fim": 30.71,
+   "texto": "Gênesis 35:",
+   "bloco": 2
+  },
+  {
+   "ini": 31.26,
+   "fim": 32.52,
+   "texto": "Assim morreu Raquel,",
+   "bloco": 2
+  },
+  {
+   "ini": 32.86,
+   "fim": 35.23,
+   "texto": "e foi sepultada no caminho de Efrata,",
+   "bloco": 2
+  },
+  {
+   "ini": 35.23,
+   "fim": 36.19,
+   "texto": "a qual é Belém.",
+   "bloco": 2
+  },
+  {
+   "ini": 36.73,
+   "fim": 37.82,
+   "texto": "Séculos depois,",
+   "bloco": 3
+  },
+  {
+   "ini": 37.82,
+   "fim": 39.29,
+   "texto": "nos dias dos juízes,",
+   "bloco": 3
+  },
+  {
+   "ini": 39.29,
+   "fim": 40.75,
+   "texto": "houve fome na terra.",
+   "bloco": 3
+  },
+  {
+   "ini": 41.46,
+   "fim": 46.15,
+   "texto": "E uma família sai justamente da casa do pão para não morrer de fome em Moabe.",
+   "bloco": 3
+  },
+  {
+   "ini": 46.75,
+   "fim": 46.97,
+   "texto": "Lá,",
+   "bloco": 3
+  },
+  {
+   "ini": 46.97,
+   "fim": 49.81,
+   "texto": "Noemi perde o marido e os dois filhos.",
+   "bloco": 3
+  },
+  {
+   "ini": 50.36,
+   "fim": 51.25,
+   "texto": "Quando volta,",
+   "bloco": 4
+  },
+  {
+   "ini": 51.25,
+   "fim": 51.8,
+   "texto": "ela diz:",
+   "bloco": 4
+  },
+  {
+   "ini": 52.27,
+   "fim": 53.21,
+   "texto": "Eu me fui cheia,",
+   "bloco": 4
+  },
+  {
+   "ini": 53.59,
+   "fim": 55.57,
+   "texto": "mas vazia me fez voltar o Senhor.",
+   "bloco": 4
+  },
+  {
+   "ini": 56.24,
+   "fim": 60.42,
+   "texto": "Mas o texto conta que ela chegou a Belém no princípio da colheita das cevadas.",
+   "bloco": 4
+  },
+  {
+   "ini": 60.89,
+   "fim": 63.35,
+   "texto": "A casa do pão tinha pão outra vez.",
+   "bloco": 4
+  },
+  {
+   "ini": 63.91,
+   "fim": 65.3,
+   "texto": "E com Noemi vem Rute,",
+   "bloco": 5
+  },
+  {
+   "ini": 65.3,
+   "fim": 66.36,
+   "texto": "uma estrangeira.",
+   "bloco": 5
+  },
+  {
+   "ini": 66.85,
+   "fim": 67.2,
+   "texto": "Boaz,",
+   "bloco": 5
+  },
+  {
+   "ini": 67.2,
+   "fim": 68.59,
+   "texto": "um parente de Belém,",
+   "bloco": 5
+  },
+  {
+   "ini": 68.59,
+   "fim": 69.7,
+   "texto": "resgata as duas.",
+   "bloco": 5
+  },
+  {
+   "ini": 70.16,
+   "fim": 70.99,
+   "texto": "Nasce Obede,",
+   "bloco": 5
+  },
+  {
+   "ini": 70.99,
+   "fim": 72.3,
+   "texto": "que é pai de Jessé,",
+   "bloco": 5
+  },
+  {
+   "ini": 72.3,
+   "fim": 73.12,
+   "texto": "pai de Davi.",
+   "bloco": 5
+  },
+  {
+   "ini": 73.69,
+   "fim": 78.2,
+   "texto": "A família que saiu vazia da casa do pão volta para ser a família do rei.",
+   "bloco": 5
+  },
+  {
+   "ini": 78.73,
+   "fim": 79.11,
+   "texto": "Davi,",
+   "bloco": 6
+  },
+  {
+   "ini": 79.11,
+   "fim": 80.47,
+   "texto": "o pastor de Belém,",
+   "bloco": 6
+  },
+  {
+   "ini": 80.47,
+   "fim": 81.45,
+   "texto": "é ungido rei.",
+   "bloco": 6
+  },
+  {
+   "ini": 81.99,
+   "fim": 82.12,
+   "texto": "E,",
+   "bloco": 6
+  },
+  {
+   "ini": 82.12,
+   "fim": 83.67,
+   "texto": "séculos depois de Davi,",
+   "bloco": 6
+  },
+  {
+   "ini": 83.67,
+   "fim": 84.95,
+   "texto": "Miqueias profetiza:",
+   "bloco": 6
+  },
+  {
+   "ini": 85.48,
+   "fim": 86.24,
+   "texto": "Porém tu,",
+   "bloco": 6
+  },
+  {
+   "ini": 86.24,
+   "fim": 87.35,
+   "texto": "Belém Efrata,",
+   "bloco": 6
+  },
+  {
+   "ini": 87.71,
+   "fim": 90.43,
+   "texto": "ainda que sejas pequena entre as famílias de Judá,",
+   "bloco": 6
+  },
+  {
+   "ini": 90.76,
+   "fim": 93.68,
+   "texto": "de ti me sairá o que será governador em Israel;",
+   "bloco": 6
+  },
+  {
+   "ini": 94.06,
+   "fim": 96.51,
+   "texto": "e suas saídas são desde o princípio,",
+   "bloco": 6
+  },
+  {
+   "ini": 96.51,
+   "fim": 98.01,
+   "texto": "desde os dias antigos.",
+   "bloco": 6
+  },
+  {
+   "ini": 98.67,
+   "fim": 103.26,
+   "texto": "Calvino explica que Belém era tão pequena que mal conseguia reunir mil homens.",
+   "bloco": 7
+  },
+  {
+   "ini": 103.76,
+   "fim": 106.65,
+   "texto": "Deus escolhe a menor cidade para o maior Rei.",
+   "bloco": 7
+  },
+  {
+   "ini": 107.18,
+   "fim": 108.89,
+   "texto": "E esse Rei não começa em Belém:",
+   "bloco": 7
+  },
+  {
+   "ini": 109.36,
+   "fim": 111.64,
+   "texto": "ele vem desde os dias antigos,",
+   "bloco": 7
+  },
+  {
+   "ini": 111.64,
+   "fim": 112.7,
+   "texto": "da eternidade.",
+   "bloco": 7
+  },
+  {
+   "ini": 113.28,
+   "fim": 113.75,
+   "texto": "Então,",
+   "bloco": 8
+  },
+  {
+   "ini": 113.75,
+   "fim": 115.15,
+   "texto": "na cidade de Davi,",
+   "bloco": 8
+  },
+  {
+   "ini": 115.15,
+   "fim": 116.47,
+   "texto": "nasce o Salvador.",
+   "bloco": 8
+  },
+  {
+   "ini": 116.97,
+   "fim": 119.05,
+   "texto": "E o sinal dado aos pastores é este:",
+   "bloco": 8
+  },
+  {
+   "ini": 119.5,
+   "fim": 121.21,
+   "texto": "um menino envolto em panos,",
+   "bloco": 8
+  },
+  {
+   "ini": 121.21,
+   "fim": 122.74,
+   "texto": "deitado numa manjedoura.",
+   "bloco": 8
+  },
+  {
+   "ini": 123.31,
+   "fim": 124.1,
+   "texto": "Calvino diz:",
+   "bloco": 8
+  },
+  {
+   "ini": 124.57,
+   "fim": 127.02,
+   "texto": "quando lhe foi negada hospedagem entre os homens,",
+   "bloco": 8
+  },
+  {
+   "ini": 127.38,
+   "fim": 129.27,
+   "texto": "foi para que o céu nos fosse aberto.",
+   "bloco": 8
+  },
+  {
+   "ini": 129.84,
+   "fim": 131.66,
+   "texto": "E as lágrimas de Belém voltam.",
+   "bloco": 9
+  },
+  {
+   "ini": 132.17,
+   "fim": 134.43,
+   "texto": "Herodes mata os meninos da cidade,",
+   "bloco": 9
+  },
+  {
+   "ini": 134.43,
+   "fim": 136.1,
+   "texto": "e Mateus lembra Jeremias:",
+   "bloco": 9
+  },
+  {
+   "ini": 136.58,
+   "fim": 138.56,
+   "texto": "Raquel chorava por seus filhos,",
+   "bloco": 9
+  },
+  {
+   "ini": 138.56,
+   "fim": 140.16,
+   "texto": "e não quis ser consolada.",
+   "bloco": 9
+  },
+  {
+   "ini": 140.8,
+   "fim": 144.08,
+   "texto": "O Pão de Deus nasce num mundo de fome e de morte.",
+   "bloco": 9
+  },
+  {
+   "ini": 144.65,
+   "fim": 145.44,
+   "texto": "Anos depois,",
+   "bloco": 10
+  },
+  {
+   "ini": 145.44,
+   "fim": 147.07,
+   "texto": "ele mesmo explica quem é:",
+   "bloco": 10
+  },
+  {
+   "ini": 147.63,
+   "fim": 148.87,
+   "texto": "Eu sou o pão vivo,",
+   "bloco": 10
+  },
+  {
+   "ini": 148.87,
+   "fim": 150.1,
+   "texto": "que desceu do céu;",
+   "bloco": 10
+  },
+  {
+   "ini": 150.53,
+   "fim": 152.13,
+   "texto": "se alguém comer deste pão,",
+   "bloco": 10
+  },
+  {
+   "ini": 152.13,
+   "fim": 153.29,
+   "texto": "para sempre viverá.",
+   "bloco": 10
+  },
+  {
+   "ini": 153.8,
+   "fim": 156.04,
+   "texto": "E o pão que eu darei é minha carne,",
+   "bloco": 10
+  },
+  {
+   "ini": 156.04,
+   "fim": 158.07,
+   "texto": "a qual darei pela vida do mundo.",
+   "bloco": 10
+  },
+  {
+   "ini": 158.72,
+   "fim": 160.67,
+   "texto": "A casa do pão ficou sem pão.",
+   "bloco": 11
+  },
+  {
+   "ini": 161.14,
+   "fim": 163.63,
+   "texto": "Mas foi ali que Deus pôs o Pão da vida.",
+   "bloco": 11
+  },
+  {
+   "ini": 164.14,
+   "fim": 165.39,
+   "texto": "E quem chega vazio,",
+   "bloco": 11
+  },
+  {
+   "ini": 165.39,
+   "fim": 166.12,
+   "texto": "como Noemi,",
+   "bloco": 11
+  },
+  {
+   "ini": 166.12,
+   "fim": 167.77,
+   "texto": "não volta do mesmo jeito.",
+   "bloco": 11
+  },
+  {
+   "ini": 168.48,
+   "fim": 168.95,
+   "texto": "No Sola,",
+   "bloco": 12
+  },
+  {
+   "ini": 168.95,
+   "fim": 173.68,
+   "texto": "toque em Belém no original para ver a palavra em hebraico e todos os versículos,",
+   "bloco": 12
+  },
+  {
+   "ini": 173.98,
+   "fim": 177.58,
+   "texto": "e leia o comentário de Calvino em Miqueias 5 e em Lucas 2.",
+   "bloco": 12
+  },
+  {
+   "ini": 177.9,
+   "fim": 181.08,
+   "texto": "Acesse solabiblia.com.br.",
+   "bloco": 13
+  },
+  {
+   "ini": 181.08,
+   "fim": 181.89,
+   "texto": "É gratuito,",
+   "bloco": 13
+  },
+  {
+   "ini": 181.89,
+   "fim": 183.0,
+   "texto": "e sem anúncios.",
+   "bloco": 13
+  },
+  {
+   "ini": 183.38,
+   "fim": 184.84,
+   "texto": "Sola Scriptura.",
+   "bloco": 13
+  }
+ ],
+ "legendas": [
+  {
+   "ini": 0.0,
+   "fim": 5.77,
+   "texto": "O lugar onde Jesus nasceu tem um nome que já contava a história do Natal séculos antes de ele nascer.",
+   "bloco": 0
+  },
+  {
+   "ini": 6.49,
+   "fim": 9.25,
+   "texto": "Em hebraico, Belém é Beit Lechem.",
+   "bloco": 1
+  },
+  {
+   "ini": 9.75,
+   "fim": 13.93,
+   "texto": "Beit é casa; lechem é alimento, especialmente pão.",
+   "bloco": 1
+  },
+  {
+   "ini": 14.53,
+   "fim": 16.41,
+   "texto": "Belém é a casa do pão.",
+   "bloco": 1
+  },
+  {
+   "ini": 17.15,
+   "fim": 20.5,
+   "texto": "O outro nome da cidade, Efrata, vai na mesma direção:",
+   "bloco": 1
+  },
+  {
+   "ini": 21.12,
+   "fim": 24.69,
+   "texto": "Calvino observa que os dois falam de fartura, de provisão.",
+   "bloco": 1
+  },
+  {
+   "ini": 25.3,
+   "fim": 28.75,
+   "texto": "Mas a primeira vez que a Bíblia fala de Belém, é com lágrimas.",
+   "bloco": 2
+  },
+  {
+   "ini": 29.38,
+   "fim": 32.52,
+   "texto": "Gênesis 35: Assim morreu Raquel,",
+   "bloco": 2
+  },
+  {
+   "ini": 32.86,
+   "fim": 36.19,
+   "texto": "e foi sepultada no caminho de Efrata, a qual é Belém.",
+   "bloco": 2
+  },
+  {
+   "ini": 36.73,
+   "fim": 40.75,
+   "texto": "Séculos depois, nos dias dos juízes, houve fome na terra.",
+   "bloco": 3
+  },
+  {
+   "ini": 41.46,
+   "fim": 46.15,
+   "texto": "E uma família sai justamente da casa do pão para não morrer de fome em Moabe.",
+   "bloco": 3
+  },
+  {
+   "ini": 46.75,
+   "fim": 49.81,
+   "texto": "Lá, Noemi perde o marido e os dois filhos.",
+   "bloco": 3
+  },
+  {
+   "ini": 50.36,
+   "fim": 53.21,
+   "texto": "Quando volta, ela diz: Eu me fui cheia,",
+   "bloco": 4
+  },
+  {
+   "ini": 53.59,
+   "fim": 55.57,
+   "texto": "mas vazia me fez voltar o Senhor.",
+   "bloco": 4
+  },
+  {
+   "ini": 56.24,
+   "fim": 60.42,
+   "texto": "Mas o texto conta que ela chegou a Belém no princípio da colheita das cevadas.",
+   "bloco": 4
+  },
+  {
+   "ini": 60.89,
+   "fim": 63.35,
+   "texto": "A casa do pão tinha pão outra vez.",
+   "bloco": 4
+  },
+  {
+   "ini": 63.91,
+   "fim": 66.36,
+   "texto": "E com Noemi vem Rute, uma estrangeira.",
+   "bloco": 5
+  },
+  {
+   "ini": 66.85,
+   "fim": 69.7,
+   "texto": "Boaz, um parente de Belém, resgata as duas.",
+   "bloco": 5
+  },
+  {
+   "ini": 70.16,
+   "fim": 73.12,
+   "texto": "Nasce Obede, que é pai de Jessé, pai de Davi.",
+   "bloco": 5
+  },
+  {
+   "ini": 73.69,
+   "fim": 78.2,
+   "texto": "A família que saiu vazia da casa do pão volta para ser a família do rei.",
+   "bloco": 5
+  },
+  {
+   "ini": 78.73,
+   "fim": 81.45,
+   "texto": "Davi, o pastor de Belém, é ungido rei.",
+   "bloco": 6
+  },
+  {
+   "ini": 81.99,
+   "fim": 86.24,
+   "texto": "E, séculos depois de Davi, Miqueias profetiza: Porém tu,",
+   "bloco": 6
+  },
+  {
+   "ini": 86.24,
+   "fim": 90.43,
+   "texto": "Belém Efrata, ainda que sejas pequena entre as famílias de Judá,",
+   "bloco": 6
+  },
+  {
+   "ini": 90.76,
+   "fim": 93.68,
+   "texto": "de ti me sairá o que será governador em Israel;",
+   "bloco": 6
+  },
+  {
+   "ini": 94.06,
+   "fim": 98.01,
+   "texto": "e suas saídas são desde o princípio, desde os dias antigos.",
+   "bloco": 6
+  },
+  {
+   "ini": 98.67,
+   "fim": 103.26,
+   "texto": "Calvino explica que Belém era tão pequena que mal conseguia reunir mil homens.",
+   "bloco": 7
+  },
+  {
+   "ini": 103.76,
+   "fim": 106.65,
+   "texto": "Deus escolhe a menor cidade para o maior Rei.",
+   "bloco": 7
+  },
+  {
+   "ini": 107.18,
+   "fim": 111.64,
+   "texto": "E esse Rei não começa em Belém: ele vem desde os dias antigos,",
+   "bloco": 7
+  },
+  {
+   "ini": 111.64,
+   "fim": 112.7,
+   "texto": "da eternidade.",
+   "bloco": 7
+  },
+  {
+   "ini": 113.28,
+   "fim": 116.47,
+   "texto": "Então, na cidade de Davi, nasce o Salvador.",
+   "bloco": 8
+  },
+  {
+   "ini": 116.97,
+   "fim": 121.21,
+   "texto": "E o sinal dado aos pastores é este: um menino envolto em panos,",
+   "bloco": 8
+  },
+  {
+   "ini": 121.21,
+   "fim": 122.74,
+   "texto": "deitado numa manjedoura.",
+   "bloco": 8
+  },
+  {
+   "ini": 123.31,
+   "fim": 127.02,
+   "texto": "Calvino diz: quando lhe foi negada hospedagem entre os homens,",
+   "bloco": 8
+  },
+  {
+   "ini": 127.38,
+   "fim": 129.27,
+   "texto": "foi para que o céu nos fosse aberto.",
+   "bloco": 8
+  },
+  {
+   "ini": 129.84,
+   "fim": 131.66,
+   "texto": "E as lágrimas de Belém voltam.",
+   "bloco": 9
+  },
+  {
+   "ini": 132.17,
+   "fim": 136.1,
+   "texto": "Herodes mata os meninos da cidade, e Mateus lembra Jeremias:",
+   "bloco": 9
+  },
+  {
+   "ini": 136.58,
+   "fim": 140.16,
+   "texto": "Raquel chorava por seus filhos, e não quis ser consolada.",
+   "bloco": 9
+  },
+  {
+   "ini": 140.8,
+   "fim": 144.08,
+   "texto": "O Pão de Deus nasce num mundo de fome e de morte.",
+   "bloco": 9
+  },
+  {
+   "ini": 144.65,
+   "fim": 148.87,
+   "texto": "Anos depois, ele mesmo explica quem é: Eu sou o pão vivo,",
+   "bloco": 10
+  },
+  {
+   "ini": 148.87,
+   "fim": 152.13,
+   "texto": "que desceu do céu; se alguém comer deste pão,",
+   "bloco": 10
+  },
+  {
+   "ini": 152.13,
+   "fim": 153.29,
+   "texto": "para sempre viverá.",
+   "bloco": 10
+  },
+  {
+   "ini": 153.8,
+   "fim": 156.04,
+   "texto": "E o pão que eu darei é minha carne,",
+   "bloco": 10
+  },
+  {
+   "ini": 156.04,
+   "fim": 158.07,
+   "texto": "a qual darei pela vida do mundo.",
+   "bloco": 10
+  },
+  {
+   "ini": 158.72,
+   "fim": 160.67,
+   "texto": "A casa do pão ficou sem pão.",
+   "bloco": 11
+  },
+  {
+   "ini": 161.14,
+   "fim": 163.63,
+   "texto": "Mas foi ali que Deus pôs o Pão da vida.",
+   "bloco": 11
+  },
+  {
+   "ini": 164.14,
+   "fim": 167.77,
+   "texto": "E quem chega vazio, como Noemi, não volta do mesmo jeito.",
+   "bloco": 11
+  },
+  {
+   "ini": 168.48,
+   "fim": 168.95,
+   "texto": "No Sola,",
+   "bloco": 12
+  },
+  {
+   "ini": 168.95,
+   "fim": 173.68,
+   "texto": "toque em Belém no original para ver a palavra em hebraico e todos os versículos,",
+   "bloco": 12
+  },
+  {
+   "ini": 173.98,
+   "fim": 177.58,
+   "texto": "e leia o comentário de Calvino em Miqueias 5 e em Lucas 2.",
+   "bloco": 12
+  },
+  {
+   "ini": 177.9,
+   "fim": 181.08,
+   "texto": "Acesse solabiblia.com.br.",
+   "bloco": 13
+  },
+  {
+   "ini": 181.08,
+   "fim": 183.0,
+   "texto": "É gratuito, e sem anúncios.",
+   "bloco": 13
+  },
+  {
+   "ini": 183.38,
+   "fim": 184.84,
+   "texto": "Sola Scriptura.",
+   "bloco": 13
+  }
+ ]
+}
