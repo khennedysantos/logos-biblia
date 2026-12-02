@@ -2659,7 +2659,12 @@ async function abrirAtlas(){
     est.mapa.on("moveend", ()=>{ trocarNivelMapa(); trocarRelevo(); atualizarRotulos(); });
     atualizarRotulos();
   }
-  setTimeout(()=>{ est.mapa.invalidateSize(); atualizarRotulos(); }, 150);
+  setTimeout(()=>{
+    est.mapa.invalidateSize(); atualizarRotulos();
+    const l = est.lugarAbrir && est.lugares.find(x=>x.n === est.lugarAbrir);
+    est.lugarAbrir = null;
+    if(l) mostrarLugar(l);
+  }, 150);
 }
 /* Base do Atlas sem azulejos de fora: terra, litoral, lagos e rios do Natural Earth (data/mapa/base.json, gerado por
    ferramentas/gerar_mapa_base.py), desenhados com as cores do tema; os únicos nomes são os bíblicos, em português.
@@ -5350,6 +5355,8 @@ function lerAbrir(){
   const p = new URLSearchParams(location.search), id = ABRIR_TOPO[p.get("abrir")];
   if(!p.has("abrir")) return null;
   p.delete("abrir");
+  // /?abrir=atlas&lugar=Bethlehem 1 (o botão "Ver no Atlas interativo" das páginas /atlas/<lugar>/)
+  if(p.has("lugar")){ est.lugarAbrir = p.get("lugar"); p.delete("lugar"); }
   history.replaceState(history.state, "", location.pathname + (p.toString() ? "?" + p : "") + location.hash);
   return id || null;
 }
