@@ -11,7 +11,9 @@ Entrada: episodios/<episódio>/roteiro.txt e entrada/<episódio>/voz.mp3 (fora d
 Como alinha: o texto é cortado em frases nos sinais de pontuação, e as pausas que o ffmpeg acha (silencedetect) são
 casadas com os fins de frase por programação dinâmica: fim de período, dois-pontos e troca de bloco quase sempre têm
 pausa, vírgula às vezes, e a velocidade da fala (caracteres por segundo) deve ser parecida entre um trecho e outro.
-Confira a tabela que sai na tela; se um limite cair errado, ajuste o tempos.json à mão."""
+Confira a tabela que sai na tela. Se o alinhamento escorregar (voz que corre num trecho e se arrasta noutro), ponha em
+episodios/<episódio>/ancoras.json o início certo de alguns blocos ({"7": 117.08}, bloco contado de 0, segundos tirados
+das pausas do áudio) e rode de novo: cada trecho entre âncoras é alinhado à parte."""
 import json, math, re, subprocess, sys
 from pathlib import Path
 
@@ -142,7 +144,15 @@ def main():
     mp3 = AQUI / "entrada" / ep / "voz.mp3"
     dur, comeco, final, ps = pausas(mp3)
     fr = frases(blocos)
-    tempos = alinhar(fr, comeco, final, ps)
+    arq = AQUI / "episodios" / ep / "ancoras.json"
+    ancoras = sorted((int(b), float(t)) for b, t in json.loads(arq.read_text()).items()) if arq.exists() else []
+    tempos, i0, t0 = [], 0, comeco
+    for b, t in ancoras + [(None, None)]:
+        i1 = len(fr) if b is None else next(k for k, f in enumerate(fr) if f[0] == b)
+        # o trecho acaba no começo da pausa que termina na âncora (ou no fim da fala)
+        t1 = final if t is None else min((p for p in ps if abs(p[1] - t) < 0.4), key=lambda p: abs(p[1] - t), default=(t, t))[0]
+        tempos += alinhar(fr[i0:i1], t0, t1, [p for p in ps if p[0] > t0 + 0.05 and p[1] < t1 - 0.05])
+        i0, t0 = i1, t if t is not None else final
     saida = {
         "duracao": round(dur, 2),
         "blocos": [{"ini": next(t[0] for (b, _, _), t in zip(fr, tempos) if b == i),

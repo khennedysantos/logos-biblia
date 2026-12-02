@@ -5,9 +5,9 @@ profetas (Isaías, Jeremias, Miqueias, Ageu), os anúncios e o nascimento (Lucas
 encarnação (João 1, Gálatas 4, Filipenses 2, Hebreus 1). Cada dia tem um título ("titulos", nos 3 idiomas) e um
 versículo-chave ("calvino": [livro, cap, v]) que o app abre já com o comentário de Calvino; o script confere que o
 versículo existe na Bíblia Livre e que Calvino o comenta (em pt/, no próprio versículo ou num bloco que o cobre) e
-deixa de fora os livros de tradução provisória. Calvino comentou Isaías inteiro, mas o acervo não tem Isaías 49–66
-(os arquivos vieram vazios da fonte): nesses dias o versículo-chave é a passagem do Novo Testamento que cita o profeta
-(1 Pedro 2:24 para Isaías 53; Lucas 4:18 para Isaías 61). "inicio" faz o plano abrir no dia da data, enquanto nada foi marcado.
+deixa de fora os livros de tradução provisória. Isaías 49–66 veio vazio da fonte antiga e, até dez/2026, esses dias
+usavam a passagem do Novo Testamento que cita o profeta (1 Pedro 2:24, Lucas 4:18); com o inglês importado da CCEL
+(calvino_ccel.py) e traduzido pelo Gemini, o versículo-chave voltou a ser o do próprio Isaías (53:5 e 61:1). "inicio" faz o plano abrir no dia da data, enquanto nada foi marcado.
 
 uso:  python3 ferramentas/gerar_plano_advento.py      (depois: python3 ferramentas/gerar_paginas.py)"""
 import json
@@ -36,12 +36,12 @@ DIAS = [
     ([["ISA", 40, 1, 11]], ["ISA", 40, 3], "Preparai o caminho do Senhor", "Prepare the way of the Lord",
      "Preparad el camino del Señor"),
     ([["ISA", 42, 1, 9]], ["ISA", 42, 1], "Eis o meu Servo", "Behold my Servant", "He aquí mi Siervo"),
-    ([["ISA", 52, 13, 15], ["ISA", 53], ["1PE", 2, 21, 25]], ["1PE", 2, 24], "Ferido por nossas transgressões",
+    ([["ISA", 52, 13, 15], ["ISA", 53], ["1PE", 2, 21, 25]], ["ISA", 53, 5], "Ferido por nossas transgressões",
      "Wounded for our transgressions", "Herido por nuestras rebeliones"),
     ([["JER", 23, 1, 8]], ["JER", 23, 5], "O Renovo justo de Davi", "The righteous Branch of David",
      "El Renuevo justo de David"),
     ([["MIC", 5, 1, 5]], ["MIC", 5, 2], "Tu, Belém Efrata", "But you, Bethlehem Ephrathah", "Tú, Belén Efrata"),
-    ([["ISA", 61, 1, 3], ["LUK", 4, 16, 21]], ["LUK", 4, 18], "O Espírito do Senhor está sobre mim", "The Spirit of the Lord is upon me",
+    ([["ISA", 61, 1, 3], ["LUK", 4, 16, 21]], ["ISA", 61, 1], "O Espírito do Senhor está sobre mim", "The Spirit of the Lord is upon me",
      "El Espíritu del Señor está sobre mí"),
     # 3ª semana: a vinda anunciada
     ([["HAG", 2, 1, 9]], ["HAG", 2, 7], "O desejado de todas as nações", "The desire of all nations",

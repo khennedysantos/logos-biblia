@@ -1,0 +1,1062 @@
+{
+ "duracao": 245.47,
+ "blocos": [
+  {
+   "ini": 0.0,
+   "fim": 7.41,
+   "texto": "Se Deus é bom, de onde vem o mal que existe em nós? O Catecismo de Heidelberg responde em três perguntas."
+  },
+  {
+   "ini": 7.91,
+   "fim": 17.39,
+   "texto": "Domingo 3. Na semana passada, a Lei mostrou a nossa miséria. Agora a pergunta vem sozinha: foi Deus que nos fez assim?"
+  },
+  {
+   "ini": 18.2,
+   "fim": 41.51,
+   "texto": "Pergunta 6: Criou Deus o homem assim mau e perverso? Não; Deus criou o homem bom e à sua imagem, em justiça e verdadeira santidade, para que conhecesse corretamente a Deus, seu Criador, o amasse de coração e vivesse com ele em eterna bem-aventurança, para o louvar e glorificar."
+  },
+  {
+   "ini": 42.05,
+   "fim": 61.64,
+   "texto": "Gênesis 1: E criou Deus o ser humano à sua imagem. E viu Deus tudo o que havia feito, e eis que era bom em grande maneira. Calvino diz que a imagem de Deus nos lembra de que excelência caímos, para despertar em nós o desejo de recuperá-la."
+  },
+  {
+   "ini": 62.04,
+   "fim": 73.53,
+   "texto": "Repare em três verbos da resposta: conhecer, amar, viver com ele. É para isso que o homem existe. Agora veja o que a queda fez com cada um."
+  },
+  {
+   "ini": 74.18,
+   "fim": 96.7,
+   "texto": "Conhecer: Deus vem ao jardim, e o homem se esconde. Onde estás? Amar: no lugar do amor, a acusação. A mulher que me deste por companheira me deu da árvore. Viver com ele: o Senhor lançou fora o homem, e pôs querubins para guardar o caminho da árvore da vida."
+  },
+  {
+   "ini": 97.13,
+   "fim": 116.48,
+   "texto": "Pergunta 7: De onde vem, então, essa natureza corrompida? Da queda e desobediência dos nossos primeiros pais, Adão e Eva, no Paraíso, pela qual a nossa natureza ficou tão corrompida que todos somos concebidos e nascidos em pecado."
+  },
+  {
+   "ini": 117.08,
+   "fim": 132.41,
+   "texto": "Paulo: por um homem o pecado entrou no mundo, e pelo pecado a morte. E Davi: em pecado minha mãe me concebeu. O pecado não começa no que fazemos. Começa no que somos."
+  },
+  {
+   "ini": 132.76,
+   "fim": 152.38,
+   "texto": "Pergunta 8: Mas somos tão corrompidos que sejamos totalmente incapazes de qualquer bem e inclinados a todo mal? A resposta é uma das mais curtas do catecismo: Sim, a menos que sejamos regenerados pelo Espírito de Deus."
+  },
+  {
+   "ini": 152.38,
+   "fim": 176.86,
+   "texto": "Antes do dilúvio, Deus viu que todo desígnio do coração era continuamente somente o mal. Depois do dilúvio, a frase volta: o intento do coração do ser humano é mau desde sua juventude. As águas lavaram a terra, mas não o coração. Jeremias pergunta: pode o leopardo mudar suas manchas?"
+  },
+  {
+   "ini": 177.19,
+   "fim": 196.85,
+   "texto": "Mas o catecismo não termina no sim. Termina no a menos que. Jesus disse a Nicodemos: aquele que não voltar a nascer não pode ver o Reino de Deus. Calvino: a primeira entrada no Reino de Deus é tornar-se um homem novo."
+  },
+  {
+   "ini": 196.85,
+   "fim": 212.59,
+   "texto": "O que o homem não pode, Deus faz. Mas Deus, que é rico em misericórdia, estando nós ainda mortos em nossas ofensas, nos deu vida juntamente com Cristo. Pela graça sois salvos."
+  },
+  {
+   "ini": 213.01,
+   "fim": 230.31,
+   "texto": "E a imagem perdida em Adão é renovada em Cristo: vos revestistes do novo, que se renova em conhecimento, conforme a imagem daquele que o criou. Conhecer, amar, viver com Deus: em Cristo, tudo volta."
+  },
+  {
+   "ini": 230.86,
+   "fim": 238.12,
+   "texto": "No Sola, leia cada pergunta com os textos de prova, e acompanhe o Heidelberg em 52 Domingos."
+  },
+  {
+   "ini": 238.12,
+   "fim": 245.47,
+   "texto": "Acesse solabiblia.com.br. É gratuito, e sem anúncios. Sola Scriptura."
+  }
+ ],
+ "frases": [
+  {
+   "ini": 0.0,
+   "fim": 0.99,
+   "texto": "Se Deus é bom,",
+   "bloco": 0
+  },
+  {
+   "ini": 0.99,
+   "fim": 3.55,
+   "texto": "de onde vem o mal que existe em nós?",
+   "bloco": 0
+  },
+  {
+   "ini": 4.19,
+   "fim": 7.41,
+   "texto": "O Catecismo de Heidelberg responde em três perguntas.",
+   "bloco": 0
+  },
+  {
+   "ini": 7.91,
+   "fim": 9.0,
+   "texto": "Domingo 3.",
+   "bloco": 1
+  },
+  {
+   "ini": 9.54,
+   "fim": 10.71,
+   "texto": "Na semana passada,",
+   "bloco": 1
+  },
+  {
+   "ini": 10.71,
+   "fim": 12.67,
+   "texto": "a Lei mostrou a nossa miséria.",
+   "bloco": 1
+  },
+  {
+   "ini": 13.13,
+   "fim": 15.27,
+   "texto": "Agora a pergunta vem sozinha:",
+   "bloco": 1
+  },
+  {
+   "ini": 15.75,
+   "fim": 17.39,
+   "texto": "foi Deus que nos fez assim?",
+   "bloco": 1
+  },
+  {
+   "ini": 18.2,
+   "fim": 19.19,
+   "texto": "Pergunta 6:",
+   "bloco": 2
+  },
+  {
+   "ini": 19.52,
+   "fim": 22.59,
+   "texto": "Criou Deus o homem assim mau e perverso?",
+   "bloco": 2
+  },
+  {
+   "ini": 23.07,
+   "fim": 23.4,
+   "texto": "Não;",
+   "bloco": 2
+  },
+  {
+   "ini": 23.4,
+   "fim": 26.6,
+   "texto": "Deus criou o homem bom e à sua imagem,",
+   "bloco": 2
+  },
+  {
+   "ini": 26.6,
+   "fim": 29.47,
+   "texto": "em justiça e verdadeira santidade,",
+   "bloco": 2
+  },
+  {
+   "ini": 29.47,
+   "fim": 32.84,
+   "texto": "para que conhecesse corretamente a Deus,",
+   "bloco": 2
+  },
+  {
+   "ini": 32.84,
+   "fim": 33.85,
+   "texto": "seu Criador,",
+   "bloco": 2
+  },
+  {
+   "ini": 33.85,
+   "fim": 39.24,
+   "texto": "o amasse de coração e vivesse com ele em eterna bem-aventurança,",
+   "bloco": 2
+  },
+  {
+   "ini": 39.24,
+   "fim": 41.51,
+   "texto": "para o louvar e glorificar.",
+   "bloco": 2
+  },
+  {
+   "ini": 42.05,
+   "fim": 43.03,
+   "texto": "Gênesis 1:",
+   "bloco": 3
+  },
+  {
+   "ini": 43.42,
+   "fim": 46.67,
+   "texto": "E criou Deus o ser humano à sua imagem.",
+   "bloco": 3
+  },
+  {
+   "ini": 46.67,
+   "fim": 49.5,
+   "texto": "E viu Deus tudo o que havia feito,",
+   "bloco": 3
+  },
+  {
+   "ini": 49.81,
+   "fim": 52.79,
+   "texto": "e eis que era bom em grande maneira.",
+   "bloco": 3
+  },
+  {
+   "ini": 53.24,
+   "fim": 58.28,
+   "texto": "Calvino diz que a imagem de Deus nos lembra de que excelência caímos,",
+   "bloco": 3
+  },
+  {
+   "ini": 58.28,
+   "fim": 61.64,
+   "texto": "para despertar em nós o desejo de recuperá-la.",
+   "bloco": 3
+  },
+  {
+   "ini": 62.04,
+   "fim": 64.35,
+   "texto": "Repare em três verbos da resposta:",
+   "bloco": 4
+  },
+  {
+   "ini": 64.75,
+   "fim": 65.43,
+   "texto": "conhecer,",
+   "bloco": 4
+  },
+  {
+   "ini": 65.77,
+   "fim": 66.3,
+   "texto": "amar,",
+   "bloco": 4
+  },
+  {
+   "ini": 66.62,
+   "fim": 67.92,
+   "texto": "viver com ele.",
+   "bloco": 4
+  },
+  {
+   "ini": 68.28,
+   "fim": 70.32,
+   "texto": "É para isso que o homem existe.",
+   "bloco": 4
+  },
+  {
+   "ini": 70.62,
+   "fim": 73.53,
+   "texto": "Agora veja o que a queda fez com cada um.",
+   "bloco": 4
+  },
+  {
+   "ini": 74.18,
+   "fim": 74.8,
+   "texto": "Conhecer:",
+   "bloco": 5
+  },
+  {
+   "ini": 75.15,
+   "fim": 76.98,
+   "texto": "Deus vem ao jardim,",
+   "bloco": 5
+  },
+  {
+   "ini": 76.98,
+   "fim": 79.0,
+   "texto": "e o homem se esconde.",
+   "bloco": 5
+  },
+  {
+   "ini": 79.0,
+   "fim": 80.06,
+   "texto": "Onde estás?",
+   "bloco": 5
+  },
+  {
+   "ini": 80.68,
+   "fim": 81.18,
+   "texto": "Amar:",
+   "bloco": 5
+  },
+  {
+   "ini": 81.52,
+   "fim": 82.87,
+   "texto": "no lugar do amor,",
+   "bloco": 5
+  },
+  {
+   "ini": 82.87,
+   "fim": 83.74,
+   "texto": "a acusação.",
+   "bloco": 5
+  },
+  {
+   "ini": 83.74,
+   "fim": 88.09,
+   "texto": "A mulher que me deste por companheira me deu da árvore.",
+   "bloco": 5
+  },
+  {
+   "ini": 88.49,
+   "fim": 89.64,
+   "texto": "Viver com ele:",
+   "bloco": 5
+  },
+  {
+   "ini": 89.64,
+   "fim": 92.02,
+   "texto": "o Senhor lançou fora o homem,",
+   "bloco": 5
+  },
+  {
+   "ini": 92.02,
+   "fim": 96.7,
+   "texto": "e pôs querubins para guardar o caminho da árvore da vida.",
+   "bloco": 5
+  },
+  {
+   "ini": 97.13,
+   "fim": 98.35,
+   "texto": "Pergunta 7:",
+   "bloco": 6
+  },
+  {
+   "ini": 98.35,
+   "fim": 99.39,
+   "texto": "De onde vem,",
+   "bloco": 6
+  },
+  {
+   "ini": 99.39,
+   "fim": 99.92,
+   "texto": "então,",
+   "bloco": 6
+  },
+  {
+   "ini": 99.92,
+   "fim": 102.1,
+   "texto": "essa natureza corrompida?",
+   "bloco": 6
+  },
+  {
+   "ini": 102.47,
+   "fim": 108.31,
+   "texto": "Da queda e desobediência dos nossos primeiros pais,",
+   "bloco": 6
+  },
+  {
+   "ini": 108.31,
+   "fim": 109.57,
+   "texto": "Adão e Eva,",
+   "bloco": 6
+  },
+  {
+   "ini": 109.57,
+   "fim": 110.83,
+   "texto": "no Paraíso,",
+   "bloco": 6
+  },
+  {
+   "ini": 111.16,
+   "fim": 116.48,
+   "texto": "pela qual a nossa natureza ficou tão corrompida que todos somos concebidos e nascidos em pecado.",
+   "bloco": 6
+  },
+  {
+   "ini": 117.08,
+   "fim": 117.62,
+   "texto": "Paulo:",
+   "bloco": 7
+  },
+  {
+   "ini": 117.62,
+   "fim": 121.07,
+   "texto": "por um homem o pecado entrou no mundo,",
+   "bloco": 7
+  },
+  {
+   "ini": 121.07,
+   "fim": 123.06,
+   "texto": "e pelo pecado a morte.",
+   "bloco": 7
+  },
+  {
+   "ini": 123.38,
+   "fim": 124.03,
+   "texto": "E Davi:",
+   "bloco": 7
+  },
+  {
+   "ini": 124.03,
+   "fim": 127.03,
+   "texto": "em pecado minha mãe me concebeu.",
+   "bloco": 7
+  },
+  {
+   "ini": 127.4,
+   "fim": 130.59,
+   "texto": "O pecado não começa no que fazemos.",
+   "bloco": 7
+  },
+  {
+   "ini": 130.59,
+   "fim": 132.41,
+   "texto": "Começa no que somos.",
+   "bloco": 7
+  },
+  {
+   "ini": 132.76,
+   "fim": 133.94,
+   "texto": "Pergunta 8:",
+   "bloco": 8
+  },
+  {
+   "ini": 133.94,
+   "fim": 142.31,
+   "texto": "Mas somos tão corrompidos que sejamos totalmente incapazes de qualquer bem e inclinados a todo mal?",
+   "bloco": 8
+  },
+  {
+   "ini": 142.65,
+   "fim": 146.27,
+   "texto": "A resposta é uma das mais curtas do catecismo:",
+   "bloco": 8
+  },
+  {
+   "ini": 146.64,
+   "fim": 147.04,
+   "texto": "Sim,",
+   "bloco": 8
+  },
+  {
+   "ini": 147.04,
+   "fim": 152.38,
+   "texto": "a menos que sejamos regenerados pelo Espírito de Deus.",
+   "bloco": 8
+  },
+  {
+   "ini": 152.38,
+   "fim": 154.56,
+   "texto": "Antes do dilúvio,",
+   "bloco": 9
+  },
+  {
+   "ini": 154.9,
+   "fim": 160.83,
+   "texto": "Deus viu que todo desígnio do coração era continuamente somente o mal.",
+   "bloco": 9
+  },
+  {
+   "ini": 160.83,
+   "fim": 162.36,
+   "texto": "Depois do dilúvio,",
+   "bloco": 9
+  },
+  {
+   "ini": 162.36,
+   "fim": 163.55,
+   "texto": "a frase volta:",
+   "bloco": 9
+  },
+  {
+   "ini": 163.55,
+   "fim": 168.72,
+   "texto": "o intento do coração do ser humano é mau desde sua juventude.",
+   "bloco": 9
+  },
+  {
+   "ini": 168.72,
+   "fim": 170.84,
+   "texto": "As águas lavaram a terra,",
+   "bloco": 9
+  },
+  {
+   "ini": 170.84,
+   "fim": 172.36,
+   "texto": "mas não o coração.",
+   "bloco": 9
+  },
+  {
+   "ini": 172.36,
+   "fim": 173.89,
+   "texto": "Jeremias pergunta:",
+   "bloco": 9
+  },
+  {
+   "ini": 173.89,
+   "fim": 176.86,
+   "texto": "pode o leopardo mudar suas manchas?",
+   "bloco": 9
+  },
+  {
+   "ini": 177.19,
+   "fim": 180.76,
+   "texto": "Mas o catecismo não termina no sim.",
+   "bloco": 10
+  },
+  {
+   "ini": 180.76,
+   "fim": 183.1,
+   "texto": "Termina no a menos que.",
+   "bloco": 10
+  },
+  {
+   "ini": 183.42,
+   "fim": 185.51,
+   "texto": "Jesus disse a Nicodemos:",
+   "bloco": 10
+  },
+  {
+   "ini": 185.51,
+   "fim": 190.75,
+   "texto": "aquele que não voltar a nascer não pode ver o Reino de Deus.",
+   "bloco": 10
+  },
+  {
+   "ini": 190.75,
+   "fim": 191.44,
+   "texto": "Calvino:",
+   "bloco": 10
+  },
+  {
+   "ini": 191.44,
+   "fim": 196.85,
+   "texto": "a primeira entrada no Reino de Deus é tornar-se um homem novo.",
+   "bloco": 10
+  },
+  {
+   "ini": 196.85,
+   "fim": 198.99,
+   "texto": "O que o homem não pode,",
+   "bloco": 11
+  },
+  {
+   "ini": 198.99,
+   "fim": 199.83,
+   "texto": "Deus faz.",
+   "bloco": 11
+  },
+  {
+   "ini": 199.83,
+   "fim": 200.67,
+   "texto": "Mas Deus,",
+   "bloco": 11
+  },
+  {
+   "ini": 200.67,
+   "fim": 203.18,
+   "texto": "que é rico em misericórdia,",
+   "bloco": 11
+  },
+  {
+   "ini": 203.18,
+   "fim": 207.19,
+   "texto": "estando nós ainda mortos em nossas ofensas,",
+   "bloco": 11
+  },
+  {
+   "ini": 207.19,
+   "fim": 210.45,
+   "texto": "nos deu vida juntamente com Cristo.",
+   "bloco": 11
+  },
+  {
+   "ini": 210.45,
+   "fim": 212.59,
+   "texto": "Pela graça sois salvos.",
+   "bloco": 11
+  },
+  {
+   "ini": 213.01,
+   "fim": 216.47,
+   "texto": "E a imagem perdida em Adão é renovada em Cristo:",
+   "bloco": 12
+  },
+  {
+   "ini": 216.9,
+   "fim": 218.71,
+   "texto": "vos revestistes do novo,",
+   "bloco": 12
+  },
+  {
+   "ini": 218.71,
+   "fim": 220.98,
+   "texto": "que se renova em conhecimento,",
+   "bloco": 12
+  },
+  {
+   "ini": 220.98,
+   "fim": 223.85,
+   "texto": "conforme a imagem daquele que o criou.",
+   "bloco": 12
+  },
+  {
+   "ini": 224.5,
+   "fim": 225.52,
+   "texto": "Conhecer,",
+   "bloco": 12
+  },
+  {
+   "ini": 225.52,
+   "fim": 226.09,
+   "texto": "amar,",
+   "bloco": 12
+  },
+  {
+   "ini": 226.09,
+   "fim": 227.8,
+   "texto": "viver com Deus:",
+   "bloco": 12
+  },
+  {
+   "ini": 228.24,
+   "fim": 228.97,
+   "texto": "em Cristo,",
+   "bloco": 12
+  },
+  {
+   "ini": 229.41,
+   "fim": 230.31,
+   "texto": "tudo volta.",
+   "bloco": 12
+  },
+  {
+   "ini": 230.86,
+   "fim": 231.42,
+   "texto": "No Sola,",
+   "bloco": 13
+  },
+  {
+   "ini": 231.42,
+   "fim": 234.35,
+   "texto": "leia cada pergunta com os textos de prova,",
+   "bloco": 13
+  },
+  {
+   "ini": 234.35,
+   "fim": 238.12,
+   "texto": "e acompanhe o Heidelberg em 52 Domingos.",
+   "bloco": 13
+  },
+  {
+   "ini": 238.12,
+   "fim": 241.12,
+   "texto": "Acesse solabiblia.com.br.",
+   "bloco": 14
+  },
+  {
+   "ini": 241.43,
+   "fim": 242.33,
+   "texto": "É gratuito,",
+   "bloco": 14
+  },
+  {
+   "ini": 242.33,
+   "fim": 243.56,
+   "texto": "e sem anúncios.",
+   "bloco": 14
+  },
+  {
+   "ini": 243.94,
+   "fim": 245.47,
+   "texto": "Sola Scriptura.",
+   "bloco": 14
+  }
+ ],
+ "legendas": [
+  {
+   "ini": 0.0,
+   "fim": 3.55,
+   "texto": "Se Deus é bom, de onde vem o mal que existe em nós?",
+   "bloco": 0
+  },
+  {
+   "ini": 4.19,
+   "fim": 7.41,
+   "texto": "O Catecismo de Heidelberg responde em três perguntas.",
+   "bloco": 0
+  },
+  {
+   "ini": 7.91,
+   "fim": 9.0,
+   "texto": "Domingo 3.",
+   "bloco": 1
+  },
+  {
+   "ini": 9.54,
+   "fim": 12.67,
+   "texto": "Na semana passada, a Lei mostrou a nossa miséria.",
+   "bloco": 1
+  },
+  {
+   "ini": 13.13,
+   "fim": 17.39,
+   "texto": "Agora a pergunta vem sozinha: foi Deus que nos fez assim?",
+   "bloco": 1
+  },
+  {
+   "ini": 18.2,
+   "fim": 22.59,
+   "texto": "Pergunta 6: Criou Deus o homem assim mau e perverso?",
+   "bloco": 2
+  },
+  {
+   "ini": 23.07,
+   "fim": 26.6,
+   "texto": "Não; Deus criou o homem bom e à sua imagem,",
+   "bloco": 2
+  },
+  {
+   "ini": 26.6,
+   "fim": 29.47,
+   "texto": "em justiça e verdadeira santidade,",
+   "bloco": 2
+  },
+  {
+   "ini": 29.47,
+   "fim": 33.85,
+   "texto": "para que conhecesse corretamente a Deus, seu Criador,",
+   "bloco": 2
+  },
+  {
+   "ini": 33.85,
+   "fim": 39.24,
+   "texto": "o amasse de coração e vivesse com ele em eterna bem-aventurança,",
+   "bloco": 2
+  },
+  {
+   "ini": 39.24,
+   "fim": 41.51,
+   "texto": "para o louvar e glorificar.",
+   "bloco": 2
+  },
+  {
+   "ini": 42.05,
+   "fim": 46.67,
+   "texto": "Gênesis 1: E criou Deus o ser humano à sua imagem.",
+   "bloco": 3
+  },
+  {
+   "ini": 46.67,
+   "fim": 49.5,
+   "texto": "E viu Deus tudo o que havia feito,",
+   "bloco": 3
+  },
+  {
+   "ini": 49.81,
+   "fim": 52.79,
+   "texto": "e eis que era bom em grande maneira.",
+   "bloco": 3
+  },
+  {
+   "ini": 53.24,
+   "fim": 58.28,
+   "texto": "Calvino diz que a imagem de Deus nos lembra de que excelência caímos,",
+   "bloco": 3
+  },
+  {
+   "ini": 58.28,
+   "fim": 61.64,
+   "texto": "para despertar em nós o desejo de recuperá-la.",
+   "bloco": 3
+  },
+  {
+   "ini": 62.04,
+   "fim": 66.3,
+   "texto": "Repare em três verbos da resposta: conhecer, amar,",
+   "bloco": 4
+  },
+  {
+   "ini": 66.62,
+   "fim": 67.92,
+   "texto": "viver com ele.",
+   "bloco": 4
+  },
+  {
+   "ini": 68.28,
+   "fim": 70.32,
+   "texto": "É para isso que o homem existe.",
+   "bloco": 4
+  },
+  {
+   "ini": 70.62,
+   "fim": 73.53,
+   "texto": "Agora veja o que a queda fez com cada um.",
+   "bloco": 4
+  },
+  {
+   "ini": 74.18,
+   "fim": 79.0,
+   "texto": "Conhecer: Deus vem ao jardim, e o homem se esconde.",
+   "bloco": 5
+  },
+  {
+   "ini": 79.0,
+   "fim": 80.06,
+   "texto": "Onde estás?",
+   "bloco": 5
+  },
+  {
+   "ini": 80.68,
+   "fim": 83.74,
+   "texto": "Amar: no lugar do amor, a acusação.",
+   "bloco": 5
+  },
+  {
+   "ini": 83.74,
+   "fim": 88.09,
+   "texto": "A mulher que me deste por companheira me deu da árvore.",
+   "bloco": 5
+  },
+  {
+   "ini": 88.49,
+   "fim": 92.02,
+   "texto": "Viver com ele: o Senhor lançou fora o homem,",
+   "bloco": 5
+  },
+  {
+   "ini": 92.02,
+   "fim": 96.7,
+   "texto": "e pôs querubins para guardar o caminho da árvore da vida.",
+   "bloco": 5
+  },
+  {
+   "ini": 97.13,
+   "fim": 102.1,
+   "texto": "Pergunta 7: De onde vem, então, essa natureza corrompida?",
+   "bloco": 6
+  },
+  {
+   "ini": 102.47,
+   "fim": 109.57,
+   "texto": "Da queda e desobediência dos nossos primeiros pais, Adão e Eva,",
+   "bloco": 6
+  },
+  {
+   "ini": 109.57,
+   "fim": 110.83,
+   "texto": "no Paraíso,",
+   "bloco": 6
+  },
+  {
+   "ini": 111.16,
+   "fim": 116.48,
+   "texto": "pela qual a nossa natureza ficou tão corrompida que todos somos concebidos e nascidos em pecado.",
+   "bloco": 6
+  },
+  {
+   "ini": 117.08,
+   "fim": 121.07,
+   "texto": "Paulo: por um homem o pecado entrou no mundo,",
+   "bloco": 7
+  },
+  {
+   "ini": 121.07,
+   "fim": 123.06,
+   "texto": "e pelo pecado a morte.",
+   "bloco": 7
+  },
+  {
+   "ini": 123.38,
+   "fim": 127.03,
+   "texto": "E Davi: em pecado minha mãe me concebeu.",
+   "bloco": 7
+  },
+  {
+   "ini": 127.4,
+   "fim": 130.59,
+   "texto": "O pecado não começa no que fazemos.",
+   "bloco": 7
+  },
+  {
+   "ini": 130.59,
+   "fim": 132.41,
+   "texto": "Começa no que somos.",
+   "bloco": 7
+  },
+  {
+   "ini": 132.76,
+   "fim": 133.94,
+   "texto": "Pergunta 8:",
+   "bloco": 8
+  },
+  {
+   "ini": 133.94,
+   "fim": 142.31,
+   "texto": "Mas somos tão corrompidos que sejamos totalmente incapazes de qualquer bem e inclinados a todo mal?",
+   "bloco": 8
+  },
+  {
+   "ini": 142.65,
+   "fim": 147.04,
+   "texto": "A resposta é uma das mais curtas do catecismo: Sim,",
+   "bloco": 8
+  },
+  {
+   "ini": 147.04,
+   "fim": 152.38,
+   "texto": "a menos que sejamos regenerados pelo Espírito de Deus.",
+   "bloco": 8
+  },
+  {
+   "ini": 152.38,
+   "fim": 154.56,
+   "texto": "Antes do dilúvio,",
+   "bloco": 9
+  },
+  {
+   "ini": 154.9,
+   "fim": 160.83,
+   "texto": "Deus viu que todo desígnio do coração era continuamente somente o mal.",
+   "bloco": 9
+  },
+  {
+   "ini": 160.83,
+   "fim": 163.55,
+   "texto": "Depois do dilúvio, a frase volta:",
+   "bloco": 9
+  },
+  {
+   "ini": 163.55,
+   "fim": 168.72,
+   "texto": "o intento do coração do ser humano é mau desde sua juventude.",
+   "bloco": 9
+  },
+  {
+   "ini": 168.72,
+   "fim": 172.36,
+   "texto": "As águas lavaram a terra, mas não o coração.",
+   "bloco": 9
+  },
+  {
+   "ini": 172.36,
+   "fim": 176.86,
+   "texto": "Jeremias pergunta: pode o leopardo mudar suas manchas?",
+   "bloco": 9
+  },
+  {
+   "ini": 177.19,
+   "fim": 180.76,
+   "texto": "Mas o catecismo não termina no sim.",
+   "bloco": 10
+  },
+  {
+   "ini": 180.76,
+   "fim": 183.1,
+   "texto": "Termina no a menos que.",
+   "bloco": 10
+  },
+  {
+   "ini": 183.42,
+   "fim": 185.51,
+   "texto": "Jesus disse a Nicodemos:",
+   "bloco": 10
+  },
+  {
+   "ini": 185.51,
+   "fim": 190.75,
+   "texto": "aquele que não voltar a nascer não pode ver o Reino de Deus.",
+   "bloco": 10
+  },
+  {
+   "ini": 190.75,
+   "fim": 191.44,
+   "texto": "Calvino:",
+   "bloco": 10
+  },
+  {
+   "ini": 191.44,
+   "fim": 196.85,
+   "texto": "a primeira entrada no Reino de Deus é tornar-se um homem novo.",
+   "bloco": 10
+  },
+  {
+   "ini": 196.85,
+   "fim": 199.83,
+   "texto": "O que o homem não pode, Deus faz.",
+   "bloco": 11
+  },
+  {
+   "ini": 199.83,
+   "fim": 203.18,
+   "texto": "Mas Deus, que é rico em misericórdia,",
+   "bloco": 11
+  },
+  {
+   "ini": 203.18,
+   "fim": 207.19,
+   "texto": "estando nós ainda mortos em nossas ofensas,",
+   "bloco": 11
+  },
+  {
+   "ini": 207.19,
+   "fim": 210.45,
+   "texto": "nos deu vida juntamente com Cristo.",
+   "bloco": 11
+  },
+  {
+   "ini": 210.45,
+   "fim": 212.59,
+   "texto": "Pela graça sois salvos.",
+   "bloco": 11
+  },
+  {
+   "ini": 213.01,
+   "fim": 216.47,
+   "texto": "E a imagem perdida em Adão é renovada em Cristo:",
+   "bloco": 12
+  },
+  {
+   "ini": 216.9,
+   "fim": 220.98,
+   "texto": "vos revestistes do novo, que se renova em conhecimento,",
+   "bloco": 12
+  },
+  {
+   "ini": 220.98,
+   "fim": 223.85,
+   "texto": "conforme a imagem daquele que o criou.",
+   "bloco": 12
+  },
+  {
+   "ini": 224.5,
+   "fim": 230.31,
+   "texto": "Conhecer, amar, viver com Deus: em Cristo, tudo volta.",
+   "bloco": 12
+  },
+  {
+   "ini": 230.86,
+   "fim": 234.35,
+   "texto": "No Sola, leia cada pergunta com os textos de prova,",
+   "bloco": 13
+  },
+  {
+   "ini": 234.35,
+   "fim": 238.12,
+   "texto": "e acompanhe o Heidelberg em 52 Domingos.",
+   "bloco": 13
+  },
+  {
+   "ini": 238.12,
+   "fim": 241.12,
+   "texto": "Acesse solabiblia.com.br.",
+   "bloco": 14
+  },
+  {
+   "ini": 241.43,
+   "fim": 243.56,
+   "texto": "É gratuito, e sem anúncios.",
+   "bloco": 14
+  },
+  {
+   "ini": 243.94,
+   "fim": 245.47,
+   "texto": "Sola Scriptura.",
+   "bloco": 14
+  }
+ ]
+}
