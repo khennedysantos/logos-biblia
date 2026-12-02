@@ -13,6 +13,8 @@ estante."""
 import json, re
 from html import escape as e
 
+from contexto import CSS, caixa, linha, onde
+
 from paginas_versiculos import pagina_versiculo
 
 RE_MARCA = re.compile(r"\s?\[(\d+)\]")
@@ -254,6 +256,8 @@ ESTILO = """<style>
 """ + _regras_cabem() + """
 .cf-pag *{font-variant-numeric:lining-nums}   /* o "font" do lexico.css zera isto; sem ele o "1" da Cormorant parece "I" ("Pergunta I") */
 .cf-pag .lex{max-width:58rem}
+.cf-cartao p.cf-onde{margin-top:.45rem;font:600 .74rem/1.3 var(--ui);letter-spacing:.04em;color:var(--suave)}
+""" + CSS + """
 .cf-heroi{margin:.6rem 0 1.6rem;padding:1.6rem clamp(1.1rem,4vw,2.2rem);border-radius:.7rem;background:var(--noite);color:var(--marfim);
   border:1px solid rgba(212,174,106,.25);box-shadow:0 18px 40px rgba(30,22,10,.16);position:relative;overflow:hidden}
 .cf-heroi::after{content:"";position:absolute;inset:.45rem;border:1px solid rgba(212,174,106,.18);border-radius:.5rem;pointer-events:none}
@@ -389,7 +393,8 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
         d, nome = doc["id"], doc["titulo"]
         base = f"/confissoes/{d}/"
         fonte = f'<p class="fonte">{AVISOS.get(d, AVISO)}</p>'
-        topo = f'<p class="lex-sobre"><a href="/confissoes/">Confissões e catecismos</a> · <a href="{base}">{e(nome)}</a></p>'
+        topo = (f'<p class="lex-sobre"><a href="/confissoes/">Confissões e catecismos</a> · <a href="{base}">{e(nome)}</a></p>'
+                + ("" if d == "credos" else linha(d, base)))
         if doc["tipo"] == "credos":
             itens = doc["itens"]
             for i, c in enumerate(itens):
@@ -399,7 +404,7 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
                 ant = f'<span>‹ <a href="{base}{itens[i - 1]["id"]}/">{e(itens[i - 1]["titulo"])}</a></span>' if i else "<span></span>"
                 pro = f'<span><a href="{base}{itens[i + 1]["id"]}/">{e(itens[i + 1]["titulo"])}</a> ›</span>' if i + 1 < len(itens) else "<span></span>"
                 corpo = (f'{topo}<h1>{e(c["titulo"])}</h1><p class="lex-translit">{e(c["quando"][:1].upper() + c["quando"][1:])}; original em {e(c["lingua"])}</p>'
-                         f'<p class="lex-resumo">{e(c["sobre"])}</p>'
+                         f'<p class="lex-resumo">{e(c["sobre"])}</p>{caixa("credo:" + c["id"])}'
                          + "".join(f'<p class="cf-texto">{e(par)}</p>' for par in c["texto"])
                          + (f'<h2 class="cf-n">Notas</h2>{notas}' if notas else "")
                          + f'<details class="acv-original"><summary>Texto inglês de referência — {e(c["fonte_en"])}</summary>'
@@ -486,7 +491,7 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
                f'<header class="cf-heroi"><p class="lex-sobre"><a href="/confissoes/">Confissões e catecismos</a> · {e(tradicao)}</p>'
                f'<h1>{e(nome)}</h1><p class="cf-sub">{e(DESCRICAO[d])}</p><div class="cf-meta">'
                + "".join(f"<span>{e(str(x))}</span>" for x in [doc["ano"], *tamanho]) +
-               f'</div></header><ol class="cf-blocos">{lista}</ol>{fonte}',
+               f'</div></header>{caixa(d)}<ol class="cf-blocos">{lista}</ol>{fonte}',
                [("Sola", "/"), ("Confissões", "/confissoes/"), (nome, base)])
     desc = ("Os símbolos de fé em português: os credos da Igreja antiga e, da tradição reformada, os Padrões de "
             "Westminster (a Confissão de Fé, o Catecismo Maior e o Breve Catecismo) e as Três Formas de Unidade (a "
@@ -498,6 +503,7 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
            "".join(f'<h2 class="cf-trad"><b>{e(t)}</b><span>{e(sub)}</span></h2><div class="cf-cartoes">' +
                    "".join(f'<a class="cf-cartao" href="/confissoes/{x["id"]}/"><div class="cf-topo"><h3>{e(x["titulo"])}</h3>'
                            f'<span class="cf-ano">{e(str(x["ano"]))}</span></div><p>{e(RESUMO[x["id"]])}</p>'
+                           + (f'<p class="cf-onde">{e(onde(x["id"]))}</p>' if onde(x["id"]) else "") +
                            f'<span class="cf-ler">{e(tamanhos[x["id"]])} · Ler ›</span></a>'
                            for x in docs if x["id"] in ds) + "</div>"
                    for t, sub, ds in TRADICOES) +

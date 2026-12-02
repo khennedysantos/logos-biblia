@@ -1,0 +1,173 @@
+"""“Para entender”: onde, quando, quem e por quê de cada documento e obra do Sola (dez/2026).
+
+Nasceu de um leitor que disse que pouca gente no Brasil sabe onde é Dort, quanto mais o que foi o Sínodo de Dort; o
+mantenedor gostou e pediu o quadro em tudo o que o site tem. A página principal de cada documento ou obra mostra o
+quadro (caixa), e as páginas de dentro (capítulos, perguntas, dias, verbetes) levam uma linha curta com o link para ele
+(linha). Os livros da Bíblia já têm a ficha deles (data/context.json, nas páginas /biblia/<livro>/).
+
+Os textos são do Sola. Ao incluir um documento ou obra nova no site, escreva o contexto dele aqui."""
+from html import escape as e
+
+# o estilo do quadro: já vem no ESTILO das páginas de /confissoes/ (e, por ele, nas dos Pais, da família e do Atlas);
+# as páginas que usam só o lexico.css (dicionário, temas, léxico) o recebem junto com o quadro (caixa(..., estilo=True))
+CSS = """.cf-contexto{margin:0 0 1.8rem;padding:1.1rem 1.3rem 1.2rem;border:1px solid var(--borda);border-left:4px solid var(--ouro);border-radius:.6rem;background:var(--painel)}
+.cf-contexto h2{margin:0 0 .7rem;padding:0;border:0;font:600 1.25rem/1.25 var(--titulo);color:var(--tinta);letter-spacing:0;text-transform:none}
+.cf-contexto dl{display:grid;grid-template-columns:auto 1fr;gap:.55rem 1rem;margin:0}
+.cf-contexto dt{font:700 .72rem/1.9 var(--ui);letter-spacing:.12em;text-transform:uppercase;color:var(--rubrica)}
+.cf-contexto dd{margin:0;font:400 1rem/1.6 var(--escritura);color:var(--tinta)}
+@media (max-width:520px){.cf-contexto dl{grid-template-columns:1fr;gap:.1rem}.cf-contexto dd{margin-bottom:.55rem}}
+.cf-ctx{margin:-.2rem 0 .9rem;font:500 .84rem/1.4 var(--ui);color:var(--suave)}
+.cf-ctx a{color:var(--rubrica);font-weight:600}"""
+
+WESTMINSTER_QUEM = ("A mesma Assembleia que escreveu a Confissão de Fé de Westminster: ministros ingleses e membros do "
+                    "Parlamento, com comissários da Igreja da Escócia.")
+
+# chave -> (título do quadro, linha curta, [(rótulo, texto)])
+CONTEXTO = {
+    # ---- confissões e catecismos (/confissoes/<doc>/)
+    "westminster": ("A Assembleia de Westminster", "Assembleia de Westminster · Londres, Inglaterra, 1643–1649", [
+        ("Onde", "Na Abadia de Westminster, em Londres, na Inglaterra."),
+        ("Quando", "A Assembleia trabalhou de 1643 a 1649. A Confissão ficou pronta em dezembro de 1646, e os textos de prova, em abril de 1647."),
+        ("Quem", "Cerca de 120 ministros e 30 membros do Parlamento, convocados pelo Parlamento inglês, com comissários da Igreja da Escócia, que participavam dos debates mas não votavam."),
+        ("Por quê", "Em plena guerra civil, o Parlamento quis reformar a Igreja da Inglaterra e unir as igrejas da Inglaterra, da Escócia e da Irlanda numa só confissão de fé, num só catecismo e numa só forma de culto e de governo."),
+        ("Hoje", "A Igreja da Escócia a adotou em 1647. É o padrão de doutrina das igrejas presbiterianas, como a Igreja Presbiteriana do Brasil.")]),
+    "catecismo-maior": ("A Assembleia de Westminster", "Assembleia de Westminster · Londres, Inglaterra, 1647", [
+        ("Onde", "Na Abadia de Westminster, em Londres, na Inglaterra."),
+        ("Quando", "Terminado em outubro de 1647 e aprovado pela Igreja da Escócia em 1648."),
+        ("Quem", WESTMINSTER_QUEM),
+        ("Por quê", "Para os pastores: um resumo mais completo da doutrina e dos deveres cristãos, para guiar a pregação e o ensino na igreja. O Breve Catecismo ficou para as crianças e os iniciantes.")]),
+    "breve-catecismo": ("A Assembleia de Westminster", "Assembleia de Westminster · Londres, Inglaterra, 1647", [
+        ("Onde", "Na Abadia de Westminster, em Londres, na Inglaterra."),
+        ("Quando", "Terminado em novembro de 1647 e aprovado pela Igreja da Escócia em 1648."),
+        ("Quem", WESTMINSTER_QUEM),
+        ("Por quê", "Para ensinar a fé às crianças e aos que estão começando, em perguntas e respostas curtas, feitas para decorar. Por séculos, foi o catecismo das famílias presbiterianas.")]),
+    "confissao-belga": ("A Confissão Belga", "Guido de Brès · Países Baixos do Sul (hoje Bélgica), 1561", [
+        ("Onde", "Nos Países Baixos do Sul, região que hoje é a Bélgica e o norte da França, então sob o domínio do rei Filipe II da Espanha."),
+        ("Quando", "Em 1561. Foi revista pelos sínodos das igrejas reformadas holandesas e, por último, no Sínodo de Dort (1618–1619)."),
+        ("Quem", "Guido de Brès, pastor das igrejas reformadas que se reuniam escondidas na região. Ele foi enforcado por causa da fé, em Valenciennes, em 1567."),
+        ("Por quê", "Os reformados eram perseguidos como rebeldes. Em 1562, uma cópia foi jogada por cima do muro do castelo de Tournai, com uma carta ao rei: eles obedeciam às autoridades em tudo o que era justo, mas preferiam oferecer as costas aos açoites e o corpo ao fogo a negar a verdade da Palavra de Deus."),
+        ("Hoje", "É uma das Três Formas de Unidade, com o Catecismo de Heidelberg e os Cânones de Dort: os documentos de fé das igrejas reformadas de origem holandesa.")]),
+    "heidelberg": ("O Catecismo de Heidelberg", "Heidelberg, Alemanha, 1563", [
+        ("Onde", "Em Heidelberg, capital do Palatinado, no sudoeste da Alemanha."),
+        ("Quando", "Em 1563."),
+        ("Quem", "Foi encomendado pelo príncipe Frederico III, o Piedoso. A tradição atribui o texto principalmente a Zacarias Ursino, professor da Universidade de Heidelberg, com Gaspar Oleviano e outros teólogos."),
+        ("Por quê", "Luteranos e reformados discutiam muito no Palatinado. Frederico quis um só catecismo para ensinar os jovens, guiar os pastores e unir as igrejas da região. Logo foi dividido em 52 Domingos, para ser explicado nos cultos ao longo do ano."),
+        ("Hoje", "É uma das Três Formas de Unidade e talvez o catecismo reformado mais amado e traduzido.")]),
+    "canones-de-dort": ("O Sínodo de Dort", "Sínodo de Dort · Dordrecht, Holanda, 1618–1619", [
+        ("Onde", "Em Dordrecht (Dort, no nome antigo), cidade da Holanda perto de Roterdã."),
+        ("Quando", "De novembro de 1618 a maio de 1619."),
+        ("Quem", "Os delegados da Igreja Reformada dos Países Baixos e teólogos convidados de outras igrejas reformadas da Europa: da Inglaterra, do Palatinado, de Hesse, da Suíça, de Genebra, de Bremen, de Emden e de Nassau. Os franceses foram convidados, mas o rei da França os proibiu de ir."),
+        ("Por quê", "Os seguidores de Jacó Armínio, professor em Leiden, apresentaram em 1610 um protesto, a Remonstrância: Deus escolheria os que ele prevê que vão crer, Cristo teria morrido por todos e por cada um, a graça de Deus poderia ser resistida, e não era certo que o crente não pudesse cair. O Sínodo respondeu a cada ponto, em cinco capítulos de doutrina."),
+        ("Hoje", "Daí vêm os chamados “cinco pontos do calvinismo”. É uma das Três Formas de Unidade, com a Confissão Belga e o Catecismo de Heidelberg.")]),
+    "confissao-batista-1644": ("A Primeira Confissão de Londres", "Sete igrejas batistas · Londres, Inglaterra, 1644", [
+        ("Onde", "Em Londres, na Inglaterra."),
+        ("Quando", "Em 1644, com uma revisão em 1646."),
+        ("Quem", "Sete igrejas batistas particulares de Londres, chamadas assim por crerem na eleição e na redenção particular. Entre os que assinaram estavam William Kiffin e John Spilsbury."),
+        ("Por quê", "Os batistas eram confundidos com os anabatistas revolucionários do continente. A confissão mostrou que eles criam na mesma doutrina da graça das outras igrejas reformadas e explicou o batismo dos que creem, por imersão.")]),
+    "confissao-batista-1689": ("A Segunda Confissão de Londres", "Batistas particulares · Londres, Inglaterra, 1677–1689", [
+        ("Onde", "Em Londres, na Inglaterra."),
+        ("Quando", "Escrita em 1677 e publicada sem o nome dos autores, por causa da perseguição. Em 1689, depois da lei de tolerância religiosa, foi assinada por representantes de mais de cem igrejas, numa assembleia geral."),
+        ("Quem", "Os batistas particulares da Inglaterra e do País de Gales. Entre os que assinaram em 1689 estavam William Kiffin, Hanserd Knollys e Benjamin Keach."),
+        ("Por quê", "Para mostrar a sua unidade com os presbiterianos e os congregacionais, seguiram de perto a Confissão de Westminster (1647) e a Declaração de Savoy (1658), mudando o que trata da igreja e do batismo."),
+        ("Hoje", "É a confissão das igrejas batistas reformadas.")]),
+    "catecismo-batista": ("O Catecismo Batista", "Benjamin Keach · Londres, Inglaterra, 1693", [
+        ("Onde", "Em Londres, na Inglaterra."),
+        ("Quando", "Em 1693. A edição usada aqui é a da Associação Batista de Charleston, nos Estados Unidos (1813)."),
+        ("Quem", "É atribuído a Benjamin Keach, pastor batista em Londres, com William Collins."),
+        ("Por quê", "Para ensinar a fé às crianças e às famílias batistas: segue o Breve Catecismo de Westminster quase pergunta por pergunta, mudando o que trata do batismo.")]),
+    # ---- credos da Igreja antiga (/confissoes/credos/<credo>/)
+    "credos": ("Os credos da Igreja antiga", "Os credos da Igreja antiga · séculos II a VIII", [
+        ("O que são", "Resumos curtos da fé, feitos para o batismo, o culto e a defesa da verdade contra as heresias dos primeiros séculos."),
+        ("Quando", "Do credo batismal de Roma (século II) à forma atual do Credo Apostólico (por volta do século VIII), passando pelos concílios de Niceia (325), Constantinopla (381) e Calcedônia (451)."),
+        ("Por quê", "Sobretudo para dizer com clareza quem é Deus, Pai, Filho e Espírito Santo, e quem é Jesus Cristo, verdadeiro Deus e verdadeiro homem."),
+        ("Hoje", "São a fé comum de toda a Igreja: as confissões reformadas os recebem e se apoiam neles.")]),
+    "credo:apostolico": ("O Credo Apostólico", "Credo Apostólico · Igreja de Roma e do Ocidente, séculos II a VIII", [
+        ("Onde", "Na igreja de Roma e, depois, em todo o Ocidente."),
+        ("Quando", "A raiz é o credo que se confessava no batismo em Roma, no século II; a forma atual se firmou por volta do século VIII."),
+        ("Quem", "Não foi escrito pelos apóstolos: o nome vem de ele resumir a fé que os apóstolos ensinaram. A lenda de que cada apóstolo escreveu uma frase é do século IV."),
+        ("Por quê", "Era a confissão de quem ia ser batizado: em três partes, sobre o Pai, o Filho e o Espírito Santo."),
+        ("Hoje", "É o credo mais usado no culto das igrejas do Ocidente, inclusive as reformadas.")]),
+    "credo:niceno": ("O Credo Niceno", "Concílios de Niceia (325) e Constantinopla (381)", [
+        ("Onde", "Em Niceia (hoje İznik, na Turquia) e em Constantinopla (hoje Istambul)."),
+        ("Quando", "Em 325, no Concílio de Niceia, e em 381, no Concílio de Constantinopla, que o ampliou."),
+        ("Quem", "Bispos de toda a Igreja, reunidos pelos imperadores Constantino (325) e Teodósio (381)."),
+        ("Por quê", "Ário, um presbítero de Alexandria, ensinava que o Filho foi criado. O concílio confessou o Filho “da mesma substância do Pai”; em 381, o credo foi ampliado sobre o Espírito Santo, “Senhor e Vivificador”."),
+        ("Hoje", "É o credo aceito pelo maior número de igrejas: ortodoxas, católicas e protestantes.")]),
+    "credo:atanasio": ("O Credo de Atanásio", "Credo de Atanásio · provavelmente sul da Gália, séculos V ou VI", [
+        ("Onde", "Provavelmente no sul da Gália, a atual França."),
+        ("Quando", "Nos séculos V ou VI, em latim."),
+        ("Quem", "O autor é desconhecido. Leva o nome de Atanásio, bispo de Alexandria (morto em 373), porque defende a fé que ele defendeu contra Ário."),
+        ("Por quê", "Para ensinar com precisão a Trindade, um só Deus em três pessoas, e a encarnação: Cristo, Deus e homem numa só pessoa.")]),
+    "credo:calcedonia": ("A Definição de Calcedônia", "Concílio de Calcedônia · 451", [
+        ("Onde", "Em Calcedônia, cidade na margem asiática do Bósforo, hoje um bairro de Istambul, na Turquia."),
+        ("Quando", "Em 451."),
+        ("Quem", "Centenas de bispos, no quarto concílio da Igreja antiga, reunido pelo imperador Marciano."),
+        ("Por quê", "Uns separavam Cristo como se fosse duas pessoas; outros misturavam o divino e o humano como se fossem uma natureza só. O concílio confessou um só Cristo, verdadeiro Deus e verdadeiro homem, em duas naturezas, sem confusão, sem mudança, sem divisão e sem separação.")]),
+    # ---- Pais da Igreja e leituras (/pais/, /leituras/)
+    "obra:agostinho-confissoes": ("As Confissões de Agostinho", "Agostinho · Hipona, norte da África, c. 397–400", [
+        ("Onde", "Em Hipona, no norte da África (hoje Annaba, na Argélia), onde Agostinho era bispo."),
+        ("Quando", "Por volta de 397 a 400."),
+        ("Quem", "Agostinho (354–430), nascido em Tagaste. Foi professor de retórica em Cartago, Roma e Milão, converteu-se em 386 e foi batizado por Ambrósio, bispo de Milão, em 387."),
+        ("Por quê", "É uma longa oração a Deus. Nos nove primeiros livros, ele conta a própria vida para louvar a graça que o buscou; nos últimos, medita sobre a memória, o tempo e a criação."),
+        ("Hoje", "É um dos livros cristãos mais lidos de todos os tempos. Os reformadores, Calvino à frente, citam Agostinho mais do que qualquer outro Pai da Igreja.")]),
+    "obra:gregorio-nazianzeno-natal": ("O sermão de Natal de Gregório de Nazianzo", "Gregório de Nazianzo · Constantinopla, 380", [
+        ("Onde", "Em Constantinopla (hoje Istambul), capital do Império Romano do Oriente."),
+        ("Quando", "No Natal de 380."),
+        ("Quem", "Gregório de Nazianzo (c. 329–390), um dos três “Pais Capadócios”, chamado “o Teólogo”. Foi bispo de Constantinopla."),
+        ("Por quê", "A cidade estava dominada pelos arianos, que negavam que o Filho fosse Deus. Gregório pregava numa igreja pequena que defendia a fé de Niceia, e este sermão celebra a encarnação quando a festa do Natal ainda era nova no Oriente."),
+        ("Hoje", "Começa com “Cristo nasce: glorificai-o!”, frase que as igrejas ortodoxas cantam até hoje no Natal.")]),
+    "obra:spurgeon-encarnacao": ("O sermão de Natal de Spurgeon", "Charles H. Spurgeon · Londres, 23 de dezembro de 1855", [
+        ("Onde", "Em Londres, onde Spurgeon pastoreava a igreja batista de New Park Street."),
+        ("Quando", "No domingo antes do Natal, 23 de dezembro de 1855. Spurgeon tinha 21 anos."),
+        ("Quem", "Charles Haddon Spurgeon (1834–1892), pastor batista reformado, chamado “o príncipe dos pregadores”. Seus sermões eram publicados toda semana e lidos no mundo inteiro."),
+        ("Por quê", "Sobre Miqueias 5:2: de onde vem o Cristo (de Belém), para quem ele vem (para Deus) e desde quando (desde a eternidade).")]),
+    # ---- leituras em família (/familia/)
+    "familia": ("As leituras em família", "Spurgeon (1888) e Bagster (1875) · Londres", [
+        ("O que são", "Dois devocionais clássicos para cada dia do ano, em domínio público: uma promessa da Bíblia com um comentário curto de Spurgeon, e o “Luz diária”, só com versículos da Escritura."),
+        ("Spurgeon", "O “Talão de cheques do banco da fé” (Faith’s Checkbook) é de 1888, dos últimos anos de Charles H. Spurgeon (1834–1892), pastor do Tabernáculo Metropolitano, em Londres. A ideia do título: as promessas de Deus são como cheques, que o crente apresenta pela fé para receber."),
+        ("Luz diária", "O “Daily Light on the Daily Path” foi preparado em Londres pela família de Samuel Bagster, editor de Bíblias, e publicado em 1875: para cada manhã e cada noite, versículos ligados pelo mesmo assunto, sem uma palavra de comentário."),
+        ("Por quê", "Para o culto doméstico: ler em voz alta, conversar sobre o texto e orar juntos.")]),
+    # ---- acervo (/dicionario/, /temas/, /lexico/, /atlas/)
+    "easton": ("O Dicionário Bíblico de Easton", "Matthew G. Easton · Escócia, 1893–1897", [
+        ("Quem", "Matthew George Easton (1823–1894), pastor da Igreja Presbiteriana Unida da Escócia."),
+        ("Quando", "Publicado em 1893, com uma terceira edição em 1897, já depois da morte do autor."),
+        ("O que é", "Quase 4 mil verbetes curtos sobre pessoas, lugares, objetos, costumes e doutrinas da Bíblia, escritos para o leitor comum."),
+        ("No Sola", "Em domínio público, traduzido pelo Sola, com as referências ligadas aos versículos.")]),
+    "nave": ("O índice temático de Nave", "Orville J. Nave · Estados Unidos, 1896", [
+        ("Quem", "Orville James Nave (1841–1917), capelão do Exército dos Estados Unidos e pastor metodista."),
+        ("Quando", "Publicado em 1896, depois de cerca de quatorze anos de trabalho."),
+        ("O que é", "Os assuntos da Bíblia em ordem alfabética, cada um com os versículos que tratam dele, divididos em subtemas."),
+        ("No Sola", "Em domínio público, traduzido pelo Sola, com as referências ligadas aos versículos.")]),
+    "strong": ("O Léxico de Strong", "James Strong · Estados Unidos, 1890", [
+        ("Quem", "James Strong (1822–1894), professor de teologia do Seminário Drew, nos Estados Unidos."),
+        ("Quando", "A Concordância Exaustiva de Strong foi publicada em 1890."),
+        ("O que é", "Strong deu um número a cada palavra do Antigo Testamento hebraico (1 a 8674) e do Novo Testamento grego (1 a 5624). Com o número, quem não lê hebraico nem grego acha a palavra original e todos os lugares em que ela aparece."),
+        ("No Sola", "As definições em domínio público, traduzidas pelo Sola, ligadas ao interlinear da STEPBible.")]),
+    "atlas": ("O Atlas bíblico", "Os lugares da Bíblia · dados do openbible.info", [
+        ("De onde vêm", "Os lugares, as coordenadas e os versículos são do Bible Geocoding Data do openbible.info (CC BY), que reúne a identificação de cada lugar feita por estudiosos e atlas bíblicos."),
+        ("Os nomes", "Na grafia da Bíblia Livre, a tradução que o Sola usa."),
+        ("Incertos", "Muitos lugares antigos não têm identificação segura: nesses, o ponto no mapa é uma estimativa, e a página avisa."),
+        ("O mapa", "Desenhado pelo próprio Sola, com o litoral, os rios e o relevo de hoje (Natural Earth e Terrain Tiles).")]),
+}
+
+
+def caixa(chave, estilo=False):
+    """o quadro “Para entender” (com id="contexto", para o link das páginas de dentro)"""
+    if chave not in CONTEXTO:
+        return ""
+    titulo, _, itens = CONTEXTO[chave]
+    return ((f"<style>{CSS}</style>" if estilo else "") +
+            f'<section class="cf-contexto" id="contexto"><h2>Para entender: {e(titulo)}</h2><dl>' +
+            "".join(f"<dt>{e(k)}</dt><dd>{e(v)}</dd>" for k, v in itens) + "</dl></section>")
+
+
+def linha(chave, url):
+    """a linha curta das páginas de dentro, com o link para o quadro"""
+    if chave not in CONTEXTO:
+        return ""
+    return f'<p class="cf-ctx">{e(CONTEXTO[chave][1])} · <a href="{url}#contexto">Para entender ›</a></p>'
+
+
+def onde(chave):
+    """o fim da linha curta (lugar e data), para os cartões do índice"""
+    return CONTEXTO[chave][1].split(" · ")[-1] if chave in CONTEXTO else ""

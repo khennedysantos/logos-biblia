@@ -10,6 +10,8 @@ a forma original e a glosa em cada versículo) e data/bibles/blivre/ (o texto do
 import collections, hashlib, html, json, re, shutil
 from pathlib import Path
 
+from contexto import caixa
+
 e = html.escape
 IDIOMA = {"G": ("grego", "Grego", "grc", "Léxico grego do Novo Testamento"),
           "H": ("hebraico", "Hebraico", "he", "Léxico hebraico do Antigo Testamento")}
@@ -91,7 +93,7 @@ def gerar(raiz, site, livros, slug, cortar, cabeca_seo):
                 for b in livros}
     oc = ocorrencias(raiz, livros)
     fonte = ('<p class="fonte">Léxico de Strong (1890), domínio público; definições e usos em tradução automática (Claude). '
-             'Interlinear e morfologia: STEPBible/Tyndale House de Cambridge (CC BY). Texto bíblico: Bíblia Livre.</p>')
+             'Interlinear e morfologia: STEPBible/Tyndale House de Cambridge (CC BY). Texto bíblico: Bíblia Livre. <a href="/lexico/#contexto">Quem foi Strong?</a></p>')
     urls = []
 
     def gravar(caminho, conteudo):
@@ -224,7 +226,7 @@ def gerar(raiz, site, livros, slug, cortar, cabeca_seo):
     destaques = [c for c in destaques if c in resumo_idioma[c[0]][1]]
     corpo = ('<h1>Léxico de Strong</h1><p class="lex-resumo">As palavras do texto original da Bíblia, cada uma com a '
              'definição em português, como a King James a traduz, como o interlinear do Sola a traduz e os versículos onde '
-             'aparece.</p><ul class="lex-faixas">' +
+             'aparece.</p>' + caixa("strong", estilo=True) + '<ul class="lex-faixas">' +
              "".join(f'<li><a href="/lexico/{IDIOMA[L][0]}/">{IDIOMA[L][3]} · {mil(len(resumo_idioma[L][0]))} entradas</a></li>'
                      for L in IDIOMA) + '</ul><h2>Para começar</h2><ul class="lex-lista">' +
              "".join(f'<li><a href="{url_de(c)}">{c}<span class="lema" lang="{IDIOMA[c[0]][2]}">'

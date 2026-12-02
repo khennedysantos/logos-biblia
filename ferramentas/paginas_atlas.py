@@ -11,6 +11,7 @@ o mais citado fica com o endereço simples e os outros levam o número (/atlas/b
 import hashlib, json, math, re, shutil
 from html import escape as e
 
+from contexto import caixa
 from paginas_acervo import slug_url, titulo_de, linkar
 from paginas_confissoes import TOPO_CONF
 from paginas_pais import ESTILO_PAIS
@@ -378,7 +379,7 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css, so=None):
                       f'<small>{e(TIPOS.get(l["t"], "Lugar").lower())} · {l["tot"]}</small></a></li>')
     corpo = ('<p class="lex-sobre"><a href="/">Sola</a></p><h1>Atlas bíblico</h1>'
              f'<p class="lex-translit">{mil(len(lugares))} lugares da Bíblia: onde ficam, o mapa da região e todos os versículos</p>' +
-             '<a class="at-abrir" href="/?abrir=atlas">Abrir o Atlas interativo ›</a>'
+             '<a class="at-abrir" href="/?abrir=atlas">Abrir o Atlas interativo ›</a>' + caixa("atlas") +
              '<h2 class="at-sec">Os mais citados</h2><ul class="at-perto">' + "".join(item(l) for l in mais) + "</ul>" +
              '<nav class="at-letras">' + "".join(f'<a href="#letra-{k}">{k}</a>' for k in letras) + "</nav>" +
              "".join(f'<h2 class="at-sec" id="letra-{k}">{k}</h2><ul class="at-perto">' + "".join(item(l) for l in ls) + "</ul>"
