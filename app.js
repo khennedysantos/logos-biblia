@@ -2105,7 +2105,9 @@ const ABREV_EN = {gen:"GEN",exod:"EXO",lev:"LEV",num:"NUM",deut:"DEU",josh:"JOS"
   phil:"PHP",col:"COL",tit:"TIT",philem:"PHM",heb:"HEB",jas:"JAS",jude:"JUD",rev:"REV",salmo:"PSA",
   // estas só valem com o número antes ("1 Cor", "2 Sam")
   sam:"SA",kgs:"KI",chron:"CH",cor:"CO",thess:"TH",tim:"TI",pet:"PE"};
-const RE_REF_TEXTO = /(?<![\p{L}\d])(?:([1-3]|I{1,3})\s?)?(\p{Lu}\p{L}{1,13}|\p{Ll}{2,4})\.?\s(\d{1,3}):(\d{1,3})((?:\s?[-–]\s?\d{1,3}(?!:))?(?:,\s?\d{1,3}(?:[-–]\d{1,3})?(?![\d:]))*)|(?<=;\s?)(\d{1,3}):(\d{1,3})((?:[-–]\d{1,3}(?!:))?)/gu;
+/* Sem lookbehind (olhar para trás numa regex): o Safari só o aceita a partir do iOS 16.4, e uma regex com ele impede o app.js
+   inteiro de carregar nos iPhones mais antigos. O caractere de antes (ou o "; ") entra na captura 1 ou 7 e é descontado. */
+const RE_REF_TEXTO = /(^|[^\p{L}\d])(?:([1-3]|I{1,3})\s?)?(\p{Lu}\p{L}{1,13}|\p{Ll}{2,4})\.?\s(\d{1,3}):(\d{1,3})((?:\s?[-–]\s?\d{1,3}(?!:))?(?:,\s?\d{1,3}(?:[-–]\d{1,3})?(?![\d:]))*)|(;\s?)(\d{1,3}):(\d{1,3})((?:[-–]\d{1,3}(?!:))?)/gu;
 let mapaNomesLivros = null;
 function livroPorNome(num, nome){
   const n = normStr(nome);
@@ -2125,19 +2127,20 @@ function linkarRefsTexto(txt){
   let saida = "", fim = 0, ultimo = null;
   for(const m of s.matchAll(RE_REF_TEXTO)){
     let id, cap, v, resto;
-    if(m[3] !== undefined){
-      id = livroPorNome(m[1] ? ({ I:"1", II:"2", III:"3" }[m[1]] || m[1]) : "", m[2]);
+    const antes = m[1] !== undefined ? m[1] : m[7], ini = m.index + antes.length, ref = m[0].slice(antes.length);
+    if(m[4] !== undefined){
+      id = livroPorNome(m[2] ? ({ I:"1", II:"2", III:"3" }[m[2]] || m[2]) : "", m[3]);
       if(!id){ ultimo = null; continue; }
-      [cap, v, resto] = [+m[3], +m[4], m[5] || ""];
+      [cap, v, resto] = [+m[4], +m[5], m[6] || ""];
     } else {
-      if(!ultimo || !/^\s*;\s*$/.test(s.slice(fim, m.index))) continue;
-      [id, cap, v, resto] = [ultimo, +m[6], +m[7], m[8] || ""];
+      if(!ultimo || !/^\s*;\s*$/.test(s.slice(fim, ini))) continue;
+      [id, cap, v, resto] = [ultimo, +m[8], +m[9], m[10] || ""];
     }
     if(cap < 1 || cap > infoLivro(id).ch || v < 1) continue;
     const ate = +((resto.match(/^\s?[-–]\s?(\d+)/) || [])[1] || 0);
-    saida += esc(s.slice(fim, m.index)) +
-      `<a class="ref-com ref-pv" href="${urlCapitulo(id, cap, v)}" data-pv="${id}.${cap}.${v}.${ate > v ? ate : v}">${esc(m[0])}</a>`;
-    fim = m.index + m[0].length; ultimo = id;
+    saida += esc(s.slice(fim, ini)) +
+      `<a class="ref-com ref-pv" href="${urlCapitulo(id, cap, v)}" data-pv="${id}.${cap}.${v}.${ate > v ? ate : v}">${esc(ref)}</a>`;
+    fim = ini + ref.length; ultimo = id;
   }
   return saida + esc(s.slice(fim));
 }
@@ -2265,7 +2268,7 @@ function listarVerbetes(nomes, tit, abrir){
    com os seus textos de prova; em inglês, o original de 1647. */
 const doutTitulo = (d)=>est.idioma==="en" && d.te ? d.te : d.t;
 const doutTexto = (s)=>est.idioma==="en" && s.pe ? s.pe : s.p;
-const doutResumo = (d)=>est.idioma==="en" && d.sec && d.sec[0] ? d.sec[0].pe.split(/(?<=[.;:])\s/)[0] : d.r;
+const doutResumo = (d)=>est.idioma==="en" && d.sec && d.sec[0] ? (d.sec[0].pe.match(/^[\s\S]*?[.;:](?=\s)/) || [d.sec[0].pe])[0] : d.r;
 function encurtar(txt, n){ return txt.length > n ? txt.slice(0, n).replace(/\s+\S*$/, "") + "…" : txt; }
 function htmlDoutrina(d){
   const x = t();

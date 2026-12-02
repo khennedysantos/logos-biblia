@@ -30,8 +30,21 @@ def conferir_apelidos():
         erros.append("as regras do apelido (APELIDO_* no app.js) diferem das de apelido_permitido() em ferramentas/supabase.sql")
 
 
+def conferir_safari():
+    """Regex com lookbehind ((?<= e (?<!) só funciona no Safari do iOS 16.4 em diante: nos iPhones mais antigos o
+    arquivo inteiro deixa de carregar e o site fica sem nenhum botão (dez/2026, num iPhone 11). Fora do JS do site."""
+    for nome in ("app.js", "sw.js"):
+        for n, linha in enumerate((DATA.parent / nome).read_text(encoding="utf-8").splitlines(), 1):
+            if re.search(r"\(\?<[=!]", linha):
+                erros.append(f"{nome}:{n}: regex com lookbehind ((?<= ou (?<!) quebra o site inteiro no Safari antes do iOS 16.4")
+    for arq in sorted((DATA.parent / "ferramentas" / "paginas").glob("*.html")):
+        if re.search(r"\(\?<[=!]", arq.read_text(encoding="utf-8")):
+            erros.append(f"ferramentas/paginas/{arq.name}: regex com lookbehind quebra o script no Safari antes do iOS 16.4")
+
+
 def main():
     conferir_apelidos()
+    conferir_safari()
     meta = ler(DATA / "books.json")
     livros = meta["books"]
     assert len(livros) == 66, "books.json deveria ter 66 livros"
