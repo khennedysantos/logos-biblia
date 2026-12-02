@@ -384,6 +384,10 @@ def main():
     # dicionário de Easton e temas de Nave: mesmo esquema (ferramentas/paginas_acervo.py)
     from paginas_acervo import gerar as gerar_acervo
     acervo = gerar_acervo(RAIZ, SITE, livros, slug, cortar, cabeca_seo) + confissoes
+    # Atlas: uma página por lugar bíblico, com o mapa da região (ferramentas/paginas_atlas.py)
+    from paginas_atlas import gerar as gerar_atlas
+    atlas = gerar_atlas(RAIZ, SITE, livros, slug, cortar, cabeca_seo, css_leve)
+    acervo += atlas
     urls += acervo
 
     # 404: o próprio app (endereços desconhecidos abrem na página inicial), fora do Google
@@ -404,7 +408,7 @@ def main():
         encoding="utf-8")
     (RAIZ / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
     n_versoes = carimbar_dados()
-    print(f"página inicial, {len(livros)} páginas de livro, {len(ordem)} de capítulo, {len(versiculos)} de versículo, {len(lexico)} do léxico, {len(acervo) - len(confissoes)} do dicionário e dos temas, {len(confissoes) - len(pais)} das confissões, {len(pais)} dos Pais da Igreja, "
+    print(f"página inicial, {len(livros)} páginas de livro, {len(ordem)} de capítulo, {len(versiculos)} de versículo, {len(lexico)} do léxico, {len(acervo) - len(confissoes) - len(atlas)} do dicionário e dos temas, {len(confissoes) - len(pais)} das confissões, {len(pais)} dos Pais da Igreja, {len(atlas)} do Atlas, "
           f"sitemap com {len(urls)} endereços, robots.txt, 404.html e versões de {n_versoes} grupos de dados")
 
 

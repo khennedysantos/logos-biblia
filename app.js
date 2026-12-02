@@ -144,7 +144,7 @@ const UI = {
     planosTit:"Planos de leitura", tempoTit:"Linha do tempo", atlasTit:"Atlas bíblico", atlasDica:"ex.: Jericó, Betel, Corinto",
     atlasFonte:"Lugares: openbible.info Bible Geocoding (CC-BY) · Mapa: desenhado pelo Sola com dados do Natural Earth (domínio público) e relevo do Terrain Tiles (AWS Open Data)",
     lugarIncerto:"Localização incerta: os estudiosos não concordam onde ficava (openbible.info).", ocorrencias:"ocorrência(s) na Bíblia",
-    primeira:"Primeira", ultima:"Última", distancias:"Distâncias aproximadas", verFoto:"Ver foto (Wikimedia Commons)", semLeitura:"Marque os capítulos como lidos ao terminar e acompanhe aqui o seu progresso.",
+    primeira:"Primeira", ultima:"Última", distancias:"Distâncias aproximadas", verFoto:"Ver foto (Wikimedia Commons)", paginaLugar:"Página do lugar: mapa, lugares próximos e todos os versículos", semLeitura:"Marque os capítulos como lidos ao terminar e acompanhe aqui o seu progresso.",
     contaLocal:"Seu estudo fica guardado só neste aparelho. Para levar a outro, use Backup e Restaurar em “Minhas anotações”.",
     contaTitulo:"Continue em qualquer aparelho", contaTexto:"Entre para guardar anotações, marcações, capítulos lidos e planos na sua conta. É gratuito e opcional.",
     entrarGoogle:"Entrar com Google", entrarEmail:"Receber link por e-mail", linkEnviado:"Enviamos um link de acesso para", seuEmail:"seu e-mail",
@@ -302,7 +302,7 @@ const UI = {
     planosTit:"Reading plans", tempoTit:"Timeline", atlasTit:"Bible atlas", atlasDica:"e.g. Jericho, Bethel, Corinth",
     atlasFonte:"Places: openbible.info Bible Geocoding (CC-BY) · Map: drawn by Sola from Natural Earth data (public domain) with relief from Terrain Tiles (AWS Open Data)",
     lugarIncerto:"Uncertain location: scholars disagree on where it was (openbible.info).", ocorrencias:"occurrence(s) in the Bible",
-    primeira:"First", ultima:"Last", distancias:"Approximate distances", verFoto:"See photo (Wikimedia Commons)", semLeitura:"Mark chapters as read when you finish them and follow your progress here.",
+    primeira:"First", ultima:"Last", distancias:"Approximate distances", verFoto:"See photo (Wikimedia Commons)", paginaLugar:"Place page (in Portuguese): map, nearby places and every verse", semLeitura:"Mark chapters as read when you finish them and follow your progress here.",
     contaLocal:"Your study is stored on this device only. To move it, use Backup and Restore under “My notes”.",
     contaTitulo:"Pick up on any device", contaTexto:"Sign in to keep your notes, highlights, chapters read and plans in your account. Free and optional.",
     entrarGoogle:"Sign in with Google", entrarEmail:"Email me a link", linkEnviado:"We sent a sign-in link to", seuEmail:"your email",
@@ -460,7 +460,7 @@ const UI = {
     planosTit:"Planes de lectura", tempoTit:"Cronología", atlasTit:"Atlas bíblico", atlasDica:"ej.: Jericó, Betel, Corinto",
     atlasFonte:"Lugares: openbible.info Bible Geocoding (CC-BY) · Mapa: dibujado por Sola con datos de Natural Earth (dominio público) y relieve de Terrain Tiles (AWS Open Data)",
     lugarIncerto:"Ubicación incierta: los estudiosos no concuerdan dónde estaba (openbible.info).", ocorrencias:"aparición(es) en la Biblia",
-    primeira:"Primera", ultima:"Última", distancias:"Distancias aproximadas", verFoto:"Ver foto (Wikimedia Commons)", semLeitura:"Marca los capítulos como leídos al terminar y sigue aquí tu progreso.",
+    primeira:"Primera", ultima:"Última", distancias:"Distancias aproximadas", verFoto:"Ver foto (Wikimedia Commons)", paginaLugar:"Página del lugar (en portugués): mapa, lugares cercanos y todos los versículos", semLeitura:"Marca los capítulos como leídos al terminar y sigue aquí tu progreso.",
     contaLocal:"Tu estudio se guarda solo en este dispositivo. Para llevarlo a otro, usa Copia y Restaurar en “Mis notas”.",
     contaTitulo:"Continúa en cualquier dispositivo", contaTexto:"Entra para guardar notas, resaltados, capítulos leídos y planes en tu cuenta. Gratis y opcional.",
     entrarGoogle:"Entrar con Google", entrarEmail:"Recibir enlace por correo", linkEnviado:"Enviamos un enlace de acceso a", seuEmail:"tu correo",
@@ -2641,7 +2641,7 @@ async function abrirAtlas(){
   alternarPainel("painelAtlas", true);
   try{
     await carregarLeaflet();
-    if(!est.lugares){ est.lugares = await json("data/places.json"); }
+    if(!est.lugares){ [est.lugares, est.atlasEnd] = await Promise.all([json("data/places.json"), json("data/atlas/enderecos.json").catch(()=>({}))]); }
   }catch(e){ $("atlasResultados").innerHTML = `<p class="erro-leitura">${t().erroCarregar}</p>`; return; }
   montarViagens();
   if(!est.mapa){
@@ -2659,7 +2659,12 @@ async function abrirAtlas(){
     est.mapa.on("moveend", ()=>{ trocarNivelMapa(); trocarRelevo(); atualizarRotulos(); });
     atualizarRotulos();
   }
-  setTimeout(()=>{ est.mapa.invalidateSize(); atualizarRotulos(); }, 150);
+  setTimeout(()=>{
+    est.mapa.invalidateSize(); atualizarRotulos();
+    const l = est.lugarAbrir && est.lugares.find(x=>x.n === est.lugarAbrir);
+    est.lugarAbrir = null;
+    if(l) mostrarLugar(l);
+  }, 150);
 }
 /* Base do Atlas sem azulejos de fora: terra, litoral, lagos e rios do Natural Earth (data/mapa/base.json, gerado por
    ferramentas/gerar_mapa_base.py), desenhados com as cores do tema; os únicos nomes são os bíblicos, em português.
@@ -2801,6 +2806,11 @@ function distKm(a1,o1,a2,o2){
 /* nome em português, sem o número que separa os lugares homônimos ("Jezreel 2", "Afeque 3") */
 function nomeLugar(l){ return ((est.idioma === "pt" ? l.p : est.idioma === "es" ? l.e : l.n) || l.p || l.n).replace(/ \d+$/, ""); }
 function fecharLugar(){ const f = $("fichaLugar"); if(f){ f.hidden = true; f.innerHTML = ""; } }
+/* página estática do lugar (ferramentas/paginas_atlas.py): o nome em português sem o número ("Belém 1" -> /atlas/belem/);
+   os endereços que fogem disso (nomes repetidos) estão em data/atlas/enderecos.json */
+function urlLugar(l){
+  return `/atlas/${(est.atlasEnd && est.atlasEnd[l.n]) || slugAcervo(l.p.replace(/ \d+$/, "")) || slugAcervo(l.n)}/`;
+}
 function mostrarLugar(l, achados){
   const res = $("fichaLugar");
   const outros = (achados || []).filter(o=>o !== l);
@@ -2817,6 +2827,7 @@ function mostrarLugar(l, achados){
       · ${x.ultima}: ${linkRef(ultima[0], ultima[1], ultima[2])}</p>
     <p class="lugar-refs">${refs}</p>
     <p class="lugar-dist">${x.distancias} — ${dists}</p>
+    <p class="lugar-meta"><a href="${urlLugar(l)}">${x.paginaLugar} ›</a></p>
     ${l.f && /^https:\/\//.test(l.f) ? `<p class="lugar-meta"><a href="${esc(l.f)}" target="_blank" rel="noopener">${x.verFoto} ↗</a></p>` : ""}
     ${outros.length ? `<p class="lugar-outros">${t().outrosLugares}: ${outros.map(o=>`<button type="button" data-i="${achados.indexOf(o)}">${esc(nomeLugar(o))} <small>(${esc(nomeLivro(o.r[0][0]))} ${o.r[0][1]})</small></button>`).join(" · ")}</p>` : ""}`;
   res.hidden = false;
@@ -5350,6 +5361,8 @@ function lerAbrir(){
   const p = new URLSearchParams(location.search), id = ABRIR_TOPO[p.get("abrir")];
   if(!p.has("abrir")) return null;
   p.delete("abrir");
+  // /?abrir=atlas&lugar=Bethlehem 1 (o botão "Ver no Atlas interativo" das páginas /atlas/<lugar>/)
+  if(p.has("lugar")){ est.lugarAbrir = p.get("lugar"); p.delete("lugar"); }
   history.replaceState(history.state, "", location.pathname + (p.toString() ? "?" + p : "") + location.hash);
   return id || null;
 }

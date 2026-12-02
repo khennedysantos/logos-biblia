@@ -14,7 +14,7 @@
    montar({ tempos, LIVRO, tela }) devolve { css, cenas: [{ classe, ini, fim, html }], semLegenda: [blocos],
    dados, atualizar(t, dados) }. Elementos com class="e" e data-t="<segundos>" entram com um leve deslize nesse
    instante; o tempo é o do áudio original (antes de acelerar). As legendas vêm de tempos.legendas. */
-const fs = require("fs"), path = require("path"), { spawn } = require("child_process");
+const fs = require("fs"), path = require("path"), { spawn, spawnSync } = require("child_process");
 const { chromium } = require("playwright");
 const SITE = process.env.SITE || "http://localhost:8000";
 const AQUI = __dirname, SAIDA = path.join(AQUI, "..", "saida");
@@ -138,14 +138,24 @@ function definir(t, cfg) {
   // um ffmpeg só: quadros pela entrada padrão + voz acelerada (mesmo tom) + música abaixando sob a fala
   const T = (FIM / VEL).toFixed(2), saida = path.join(SAIDA, `${ep}.mp4`);
   const comMusica = musica && !process.argv.includes("--sem-musica");
+  // música mais curta que o vídeo (os vídeos longos, dez/2026): repete com 6 s de transição, sem corte seco
+  const durMus = comMusica ? +spawnSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", musica]).stdout.toString() : 0;
+  const voltas = comMusica ? Math.max(1, Math.ceil((+T + 6) / Math.max(10, durMus - 6))) : 0;
   const filtro = [`[0:v]setpts=PTS/${VEL},fps=${QPS}[v]`,
     `[1:a]aresample=44100,atempo=${VEL},apad=whole_dur=${T}${comMusica ? ",asplit=2[voz][chave]" : "[a]"}`];
+  if (comMusica && voltas > 1) {
+    // cada volta é uma entrada própria do arquivo (com asplit, a segunda cópia sai vazia no acrossfade)
+    for (let i = 0; i < voltas; i++) filtro.push(`[${2 + i}:a]aresample=44100[m${i}]`);
+    let ant = "m0";
+    for (let i = 1; i < voltas; i++) { filtro.push(`[${ant}][m${i}]acrossfade=d=6:c1=tri:c2=tri[mx${i}]`); ant = `mx${i}`; }
+    filtro.push(`[${ant}]anull[musbruta]`);
+  } else if (comMusica) filtro.push(`[2:a]anull[musbruta]`);
   if (comMusica) filtro.push(
-    `[2:a]aresample=44100,pan=mono|c0=0.5*c0+0.5*c1,afade=t=in:st=0:d=1.5,afade=t=out:st=${(T - 3.5).toFixed(2)}:d=3.5,volume=0.17[mus]`,
+    `[musbruta]aresample=44100,pan=mono|c0=0.5*c0+0.5*c1,afade=t=in:st=0:d=1.5,afade=t=out:st=${(T - 3.5).toFixed(2)}:d=3.5,volume=0.17[mus]`,
     `[mus][chave]sidechaincompress=threshold=0.03:ratio=4:attack=60:release=700:makeup=1[musd]`,
     `[voz][musd]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[a]`);
   const ff = spawn("ffmpeg", ["-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", String(QPS), "-c:v", "mjpeg", "-i", "-",
-    "-i", voz, ...(comMusica ? ["-i", musica] : []), "-filter_complex", filtro.join(";"), "-map", "[v]", "-map", "[a]", "-t", T,
+    "-i", voz, ...(comMusica ? Array.from({ length: voltas }, () => ["-i", musica]).flat() : []), "-filter_complex", filtro.join(";"), "-map", "[v]", "-map", "[a]", "-t", T,
     "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "medium", "-crf", "18", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", saida],
     { stdio: ["pipe", "inherit", "inherit"] });
   const N = Math.round(FIM * QPS);
