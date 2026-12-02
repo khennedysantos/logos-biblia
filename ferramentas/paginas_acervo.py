@@ -19,6 +19,8 @@ Google trata como redirecionamento permanente). Essas páginas não entram no si
 import json, re, shutil, unicodedata
 from html import escape as e
 
+from contexto import caixa
+
 from paginas_lexico import mil, pagina
 
 RE_REF = re.compile(r"(?:\b([1-3]?[A-Z]{2,3}) )?(\d+)(?::(\d+))?((?:[-–]\d+(?::\d+)?)?(?:, ?\d+(?:[-–]\d+)?(?![\dA-Z]))*)")
@@ -203,7 +205,9 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo):
             return RE_VEJA.sub(troca, html_txt)
 
         ordem = sorted(pt, key=lambda k: (slug_url(titulo_de(k, tit)), k))
-        fonte = f'<p class="fonte">{e(fonte_txt)}</p>'
+        chave_ctx = "easton" if pasta_dados == "dictionary" else "nave"
+        fonte = (f'<p class="fonte">{e(fonte_txt)} <a href="/{pasta}/#contexto">'
+                 f'{"Quem foi Easton?" if chave_ctx == "easton" else "Quem foi Nave?"}</a></p>')
         for n, k in enumerate(ordem):
             titulo = titulo_de(k, tit)
             caminho = f"/{pasta}/{enderecos[k]}/"
@@ -267,7 +271,7 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo):
         destaques = [k for k in destaques if k in pt]
         caminho = f"/{pasta}/"
         gravar(caminho, pagina(titulo=f"{nome_acervo} em português — {mil(len(pt))} verbetes | Sola", desc=intro, css=css,
-                               corpo=f'<h1>{nome_acervo}</h1><p class="lex-resumo">{e(intro)}</p><h2>Por letra</h2>{nav_letras}'
+                               corpo=f'<h1>{nome_acervo}</h1><p class="lex-resumo">{e(intro)}</p>{caixa(chave_ctx, estilo=True)}<h2>Por letra</h2>{nav_letras}'
                                      '<h2>Para começar</h2><ul class="lex-lista">' +
                                      "".join(f'<li><a href="/{pasta}/{enderecos[k]}/">{e(titulo_de(k, tit))}</a></li>' for k in destaques)
                                      + f"</ul>{fonte}",

@@ -6,6 +6,8 @@ dia que o cartão "Para ler em família" da página inicial do app usa."""
 import datetime, json, shutil
 from html import escape as e
 
+from contexto import caixa, linha
+
 from paginas_confissoes import TOPO_CONF
 from paginas_pais import ESTILO_PAIS
 from paginas_versiculos import pagina_versiculo
@@ -119,7 +121,7 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
         dica = ('<p class="fa-dica">Em família: leiam a promessa e os versículos em voz alta, conversem sobre uma frase que '
                 'chamou a atenção de cada um e terminem orando juntos.</p>')
         corpo = (f'<p class="lex-sobre"><a href="/familia/">Para ler em família</a></p><h1>{data}</h1>'
-                 f'<p class="lex-translit">Leitura do dia em família</p>' + "".join(blocos) + dica + nav + fonte)
+                 f'<p class="lex-translit">Leitura do dia em família</p>' + linha("familia", "/familia/") + "".join(blocos) + dica + nav + fonte)
         tit = f"{s['titulo']} — " if s and s.get("titulo") and s.get("pt") else ""
         desc = cortar(f"{data}: " + (f"{s['titulo']}. “{s['verso']}”" if s and s.get("pt") else
                                       (f"“{s['verso']}”" if s else "Leitura do dia em família.")), 158)
@@ -138,7 +140,7 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
         meses.append(f'<section class="fa-mes"><h3>{MESES[m]}</h3><div>{cel}</div></section>')
     feitos = sum(1 for x in sp.values() if x.get("pt"))
     corpo = ('<header class="cf-heroi"><p class="lex-sobre">Culto doméstico</p><h1>Para ler em <em>família</em></h1>'
-             f'<p class="cf-sub">{e(DESC)}</p><a class="fa-hoje" id="faHoje" href="/familia/">Leitura de hoje ›</a></header>'
+             f'<p class="cf-sub">{e(DESC)}</p><a class="fa-hoje" id="faHoje" href="/familia/">Leitura de hoje ›</a></header>' + caixa("familia") +
              '<div class="cf-cartoes"><div class="cf-cartao"><div class="cf-cab"><h3>Promessa do dia</h3><span class="cf-ano">1888</span>'
              '</div><p>C. H. Spurgeon, “Talão de cheques do banco da fé”: para cada dia, uma promessa da Bíblia e um comentário '
              'curto e caloroso, para ler em voz alta em uns três minutos.</p>'

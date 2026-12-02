@@ -12,6 +12,8 @@ Chamado pelo gerar_paginas.py (não rode sozinho)."""
 import json, re, shutil
 from html import escape as e
 
+from contexto import caixa, linha
+
 from paginas_confissoes import ESTILO, TOPO_CONF
 from paginas_versiculos import pagina_versiculo
 
@@ -144,7 +146,8 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
         fonte = (f'<p class="fonte">{e(obra["fonte"])} Tradução para o português feita pelo Sola com IA (pode conter '
                  f'imprecisões).{" As citações bíblicas indicadas são as das notas da edição inglesa, no texto da Bíblia Livre." if tem_provas else ""}</p>')
         topo = (f'<p class="lex-sobre"><a href="{col["url"]}">{e(col["nome"])}</a>'
-                + ("" if unica else f' · <a href="{base}">{e(obra["titulo"])}</a>') + "</p>")
+                + ("" if unica else f' · <a href="{base}">{e(obra["titulo"])}</a>') + "</p>"
+                + ("" if unica else linha("obra:" + obra["id"], base)))
         prontos = [(l, c) for l in obra["livros"] for c in l["caps"] if traduzido(c)]
         for i, (l, c) in enumerate(prontos):
             caminho = base if unica else f"{base}{l['n']}/{c['n']}/"
@@ -171,7 +174,8 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
             sub = (f"{e(obra['autor'])}, {e(obra['ano'])}" if unica else
                    f"{e(obra['autor'])}, {e(obra['titulo'])}, livro {ROMANOS[l['n']]}, capítulo {c['n']}")
             nav = "" if unica else f'<nav class="lex-viz">{ant}{pro}</nav>'
-            corpo = (f'{topo}<h1>{e(c["titulo"])}</h1><p class="lex-translit">{sub}</p>' + "".join(blocos) + original +
+            corpo = (f'{topo}<h1>{e(c["titulo"])}</h1><p class="lex-translit">{sub}</p>' + (caixa("obra:" + obra["id"]) if unica else "")
+                     + "".join(blocos) + original +
                      nav + fonte)
             primeiro = RE_MARCA.sub("", c["secoes"][0]["pt"])
             if unica:
@@ -208,7 +212,7 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
                f'<header class="cf-heroi"><p class="lex-sobre"><a href="{col["url"]}">{e(col["nome"])}</a> · {e(obra["autor"])}</p>'
                f'<h1>{e(obra["titulo"])}</h1><p class="cf-sub">{e(sobre)}</p><div class="cf-meta">' +
                "".join(f"<span>{e(str(x))}</span>" for x in meta) +
-               f'</div></header><ol class="cf-blocos">{"".join(lista)}</ol>{fonte}',
+               f'</div></header>{caixa("obra:" + obra["id"])}<ol class="cf-blocos">{"".join(lista)}</ol>{fonte}',
                [("Sola", "/"), (col["nome"], col["url"]), (obra["titulo"], base)])
         return (f'<a class="cf-cartao" href="{base}"><div class="cf-cab"><h3>{e(obra["titulo"])}</h3>'
                 f'<span class="cf-ano">{e(obra["ano"])}</span></div><p>{e(obra["autor"])}. {e(sobre)}</p>'
