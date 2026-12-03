@@ -896,7 +896,8 @@ body[data-vista="inicio"] .leitor,body[data-vista="livro"] .leitor{max-width:non
   padding-bottom:.9rem;border-bottom:1px solid var(--borda)}
 .conf-cabeca h2{font-family:var(--titulo);font-weight:600;font-size:1.75rem;margin:0}
 .conf-cabeca p{margin:.15rem 0 0;font-size:.82rem;color:var(--suave)}
-.conf-grupos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem 1.4rem;margin-top:1rem}
+.conf-grupos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1rem 1.4rem;margin-top:1rem}
+@media (max-width:1180px){.conf-grupos{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:860px){.conf-grupos{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:420px){.conf-grupos{grid-template-columns:1fr}}
 .conf-grupo h3{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--rubrica);font-weight:700;margin:0 0 .35rem}

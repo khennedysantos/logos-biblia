@@ -41,6 +41,12 @@ CONTEXTO = {
         ("Quando", "Terminado em novembro de 1647 e aprovado pela Igreja da Escócia em 1648."),
         ("Quem", WESTMINSTER_QUEM),
         ("Por quê", "Para ensinar a fé às crianças e aos que estão começando, em perguntas e respostas curtas, feitas para decorar. Por séculos, foi o catecismo das famílias presbiterianas.")]),
+    "confissao-escocesa": ("A Confissão Escocesa", "John Knox e outros · Edimburgo, Escócia, 1560", [
+        ("Onde", "Em Edimburgo, capital do reino da Escócia, então ainda independente da Inglaterra."),
+        ("Quando", "Em agosto de 1560. O Parlamento escocês pediu uma confissão da fé reformada, que foi escrita em quatro dias, lida diante dele e aprovada em 17 de agosto de 1560."),
+        ("Quem", "Seis ministros chamados “os seis Johns” (todos se chamavam John): John Knox, que tinha estudado com Calvino em Genebra, John Winram, John Spottiswoode, John Willock, John Douglas e John Row."),
+        ("Por quê", "A Escócia acabava de romper com Roma, depois de anos de guerra entre os nobres protestantes e a regente católica, Maria de Guise. O reino precisava de uma confissão de fé para a Igreja reformada; o texto é ardente, escrito no meio da luta, e foi o primeiro a pôr a disciplina como terceira marca da verdadeira Igreja (artigo 18)."),
+        ("Hoje", "Foi a confissão da Igreja da Escócia até 1647, quando os escoceses adotaram a Confissão de Westminster, que nasceu em parte dela. É a raiz do presbiterianismo escocês, de onde vieram os missionários que trouxeram a fé presbiteriana para muitos países.")]),
     "confissao-belga": ("A Confissão Belga", "Guido de Brès · Países Baixos do Sul (hoje Bélgica), 1561", [
         ("Onde", "Nos Países Baixos do Sul, região que hoje é a Bélgica e o norte da França, então sob o domínio do rei Filipe II da Espanha."),
         ("Quando", "Em 1561. Foi revista pelos sínodos das igrejas reformadas holandesas e, por último, no Sínodo de Dort (1618–1619)."),
