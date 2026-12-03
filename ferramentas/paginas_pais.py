@@ -72,7 +72,12 @@ COLECOES = {
     "pais": {"url": "/pais/", "nome": "Pais da Igreja", "chapeu": "Os primeiros séculos", "h1": "Pais da <em>Igreja</em>",
              "edicao": "Nicene and Post-Nicene Fathers",
              "desc": "Os Pais da Igreja em português: as obras dos primeiros séculos do cristianismo, em tradução do Sola a "
-                     "partir de textos em domínio público, com as citações bíblicas ligadas à Bíblia."},
+                     "partir de textos em domínio público, com as citações bíblicas ligadas à Bíblia.",
+             "nota": "Como ler os Pais: são obras de mil anos antes da Reforma, herança de toda a Igreja que os reformadores "
+                     "reivindicaram e citavam muito, mas sempre abaixo da Escritura. A Confissão Belga (art. 7) diz que não se "
+                     "deve igualar escrito humano nenhum à Escritura, e a Confissão de Westminster (1.10), que o juiz supremo "
+                     "é o Espírito falando na Escritura, e não as opiniões dos escritores antigos. Por isso cada obra tem, no "
+                     "quadro “Para entender”, uma leitura reformada: o que aproveitar e o que pesar."},
     "leituras": {"url": "/leituras/", "nome": "Leituras clássicas", "chapeu": "Clássicos da fé reformada",
                  "h1": "Leituras <em>clássicas</em>", "edicao": "edição original", "sem_numero": True,
                  "desc": "Sermões e escritos clássicos da tradição reformada e evangélica, em tradução do Sola a partir de "
@@ -280,7 +285,9 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
         cartoes_col[pasta_dados] = cartoes
         gravar(col["url"], f"{col['nome']} em português | Sola", col["desc"],
                f'<header class="cf-heroi"><p class="lex-sobre">{e(col["chapeu"])}</p><h1>{col["h1"]}</h1>'
-               f'<p class="cf-sub">{e(col["desc"])}</p></header><div class="cf-cartoes">{"".join(cartoes)}</div>',
+               f'<p class="cf-sub">{e(col["desc"])}</p></header>'
+               + (f'<p class="pa-epigrafe">{e(col["nota"])}</p>' if col.get("nota") else "") +
+               f'<div class="cf-cartoes">{"".join(cartoes)}</div>',
                [("Sola", "/"), (col["nome"], col["url"])])
     # /natal/: o plano do Advento e as leituras de Natal (os Pais e as leituras clássicas)
     natal = [c for cs in cartoes_col.values() for c in cs if any(f"/{x}/" in c for x in NATAL)]
