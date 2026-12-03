@@ -4770,8 +4770,9 @@ function caminhoValido(v){
     ini: typeof v.ini === "string" && /^\d{4}-\d\d-\d\d$/.test(v.ini) ? v.ini : diaLocal(Date.now()) };
 }
 function salvarCaminho(c){
+  const novo = !est.caminho;
   est.caminho = c ? caminhoValido(c) : null;
-  if(est.caminho) contar("cam:montado");
+  if(est.caminho && novo) contarNaVisita("cam:montado");     // só quem ainda não tinha estudo (editar não conta)
   gravarLS("logos_caminho", est.caminho); gravarLS("logos_caminho_hoje", null);
   tocar("estado", "caminho");
 }
@@ -4780,7 +4781,7 @@ function passoFeito(tr, i){ return !!(est.progresso[chaveTrilha(tr)] || {})[i]; 
 function marcarPasso(tr, i, feito){
   const k = chaveTrilha(tr);
   est.progresso[k] = est.progresso[k] || {};
-  if(feito){ est.progresso[k][i] = true; contar("cam:passo"); } else delete est.progresso[k][i];
+  if(feito){ est.progresso[k][i] = true; contarNaVisita("cam:passo"); } else delete est.progresso[k][i];
   gravarLS("logos_planos", est.progresso); tocar("plano", k + "." + i);
   const dias = lerLS("logos_caminho_dias", {}), hoje = diaLocal(Date.now());
   dias[hoje] = Math.max(0, (dias[hoje] || 0) + (feito ? 1 : -1));
@@ -4848,7 +4849,7 @@ function licaoDoDia(T, itens){
 }
 function feitoPasso(T, tr, i){ return tr === "familia" ? passoFeito("familia", i) : passoConcluido(tr, i, T.trilhas[tr][i]); }
 async function abrirCaminho(passo){
-  contar("cam:aberto");
+  if(!est.caminho) contarNaVisita("cam:aberto");              // o funil: só quem ainda não montou o estudo
   const T = await trilhasDados().catch(()=>null);
   if(!T) return;
   est.passoCaminho = passo || (est.caminho ? "hoje" : 1);
@@ -5019,6 +5020,15 @@ function contar(evento){
   if(!contagemLigada() || !/^[a-z]{2,12}(:[A-Za-z0-9_-]{1,24})?$/.test(evento)) return;
   est.eventos = est.eventos || {};
   est.eventos[evento] = Math.min(200, (est.eventos[evento] || 0) + 1);
+}
+/* conta só uma vez em cada visita (o funil do "Seu caminho" mede visitas, não cliques) */
+function contarNaVisita(evento){
+  try{
+    const ja = JSON.parse(sessionStorage.getItem("sola_contados") || "[]");
+    if(ja.includes(evento)) return;
+    sessionStorage.setItem("sola_contados", JSON.stringify(ja.concat(evento)));
+  }catch(e){}
+  contar(evento);
 }
 function enviarContagem(){
   const ev = est.eventos;

@@ -154,11 +154,25 @@ def traduzir_sozinha(en, chave):
     return None, motivos
 
 
+def fazer_lote(lote, chave):
+    """traduz um lote (de uma obra só) -> [(uid, (obra, livro, cap, seção), pt ou None, motivos)]"""
+    uids = {f"{o}|{l}|{c}|{s['n']}": (o, l, c, s) for o, l, c, s in lote}
+    certos = traduzir_lote([(u, x[3]["en"]) for u, x in uids.items()], chave) if len(lote) > 1 else {}
+    saida = []
+    for u, x in uids.items():
+        pt, motivos = (certos[u], []) if u in certos else traduzir_sozinha(x[3]["en"], chave)
+        saida.append((u, x, pt, motivos))
+    return saida
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--obras", default="")
     ap.add_argument("--minutos", type=float, default=60)
     ap.add_argument("--situacao", action="store_true")
+    ap.add_argument("--motor", default="gemini", choices=["gemini", "muse"])
+    ap.add_argument("--paralelo", type=int, default=1, help="lotes ao mesmo tempo (só com a Muse, que não tem cota por minuto)")
+    ap.add_argument("--amostra", type=int, default=0, help="traduz só N seções, mostra e não grava nada")
     a = ap.parse_args()
     obras = [x for x in a.obras.split(",") if x] or sorted(p.stem for pasta in PASTAS for p in pasta.glob("*.json"))
     feitos = ler(FEITOS, {"recusados": {}})
@@ -171,9 +185,33 @@ def main():
           f"({sum(len(s['en']) for *_, s in faltam) / 1e3:.0f} mil caracteres)")
     if a.situacao or not faltam and all(c.get("titulo") for d in docs.values() for l in d["livros"] for c in l["caps"]):
         return
-    chave = os.environ.get("GEMINI_API_KEY", "").strip()
+    if a.motor == "muse":
+        import muse
+        gc.chamar = muse.chamar                           # o mesmo prompt, os mesmos lotes e as mesmas checagens
+        gc.PEDIDOS = muse.PEDIDOS
+        chave = os.environ.get("META_API_KEY", "").strip()
+    else:
+        chave = os.environ.get("GEMINI_API_KEY", "").strip()
     if not chave:
-        sys.exit("falta a variável GEMINI_API_KEY")
+        sys.exit("falta a chave (GEMINI_API_KEY ou META_API_KEY)")
+
+    if a.amostra:                                         # só para comparar: nada é gravado
+        lote = faltam[:a.amostra]
+        usar_prompt(lote[0][0])
+        linhas = []
+        try:
+            feitos_amostra = fazer_lote(lote, chave)
+        except gc.CotaDoDia as e:
+            sys.exit(f"o motor recusou: {e}")
+        for u, x, pt, motivos in feitos_amostra:
+            linhas.append(f"### {u}\n\n**Inglês:**\n\n{x[3]['en']}\n\n**{a.motor}:**\n\n{pt or '(recusada: ' + '; '.join(motivos) + ')'}\n")
+        texto = "\n".join(linhas)
+        print(texto)
+        (RAIZ / "trabalho").mkdir(exist_ok=True)
+        (RAIZ / "trabalho" / f"amostra_{a.motor}.md").write_text(texto, encoding="utf-8")
+        print(f"pedidos: {gc.PEDIDOS}")
+        return
+
     fim = time.time() + a.minutos * 60
     agora = 0
 
@@ -182,29 +220,53 @@ def main():
             arquivo(o).write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
         FEITOS.write_text(json.dumps(feitos, ensure_ascii=False, indent=0), encoding="utf-8")
 
+    def aplicar(resultado):
+        nonlocal agora
+        for u, (o, l, c, s), pt, motivos in resultado:
+            if pt:
+                s["pt"] = pt
+                print(f"  {u}: ok ({len(s['en'])} → {len(pt)} caracteres)")
+            else:
+                feitos["recusados"][u] = motivos
+                print(f"  {u}: recusada ({'; '.join(motivos)})")
+            agora += 1
+
+    # os lotes: até gc.LOTE caracteres, sempre de uma obra só (cada obra com o seu prompt)
+    lotes, i = [], 0
+    while i < len(faltam):
+        lote, tam = [], 0
+        while i < len(faltam) and (not lote or (tam + len(faltam[i][3]["en"]) <= gc.LOTE and faltam[i][0] == lote[0][0])):
+            lote.append(faltam[i]); tam += len(faltam[i][3]["en"]); i += 1
+        lotes.append(lote)
     try:
         for o, d in docs.items():
             n = traduzir_titulos(d, chave)
             if n:
                 print(f"  {o}: {n} títulos e resumos traduzidos")
-        i = 0
-        while i < len(faltam) and time.time() < fim:
-            lote, tam = [], 0
-            while i < len(faltam) and (not lote or (tam + len(faltam[i][3]["en"]) <= gc.LOTE and faltam[i][0] == lote[0][0])):
-                lote.append(faltam[i]); tam += len(faltam[i][3]["en"]); i += 1
-            usar_prompt(lote[0][0])                       # um lote é sempre de uma obra só (cada uma com o seu prompt)
-            uids = {f"{o}|{l}|{c}|{s['n']}": (o, l, c, s) for o, l, c, s in lote}
-            certos = traduzir_lote([(u, x[3]["en"]) for u, x in uids.items()], chave) if len(lote) > 1 else {}
-            for u, (o, l, c, s) in uids.items():
-                pt, motivos = (certos[u], []) if u in certos else traduzir_sozinha(s["en"], chave)
-                if pt:
-                    s["pt"] = pt
-                    print(f"  {u}: ok ({len(s['en'])} → {len(pt)} caracteres)")
-                else:
-                    feitos["recusados"][u] = motivos
-                    print(f"  {u}: recusada ({'; '.join(motivos)})")
-                agora += 1
-            gravar()
+        if a.paralelo > 1:
+            from concurrent.futures import ThreadPoolExecutor, as_completed
+            for o in docs:
+                da_obra = [lt for lt in lotes if lt[0][0] == o]
+                if not da_obra or time.time() >= fim:
+                    continue
+                usar_prompt(o)
+                with ThreadPoolExecutor(a.paralelo) as ex:
+                    futuros = [ex.submit(fazer_lote, lt, chave) for lt in da_obra]
+                    for k, f in enumerate(as_completed(futuros)):
+                        aplicar(f.result())
+                        if k % 5 == 4:
+                            gravar()
+                        if time.time() >= fim:
+                            for g in futuros:
+                                g.cancel()
+                            break
+        else:
+            for lote in lotes:
+                if time.time() >= fim:
+                    break
+                usar_prompt(lote[0][0])
+                aplicar(fazer_lote(lote, chave))
+                gravar()
     except gc.CotaDoDia as e:
         print(f"cota do dia esgotada ({e}); continua amanhã")
     finally:

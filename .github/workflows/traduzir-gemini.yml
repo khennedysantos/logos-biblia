@@ -23,16 +23,24 @@ on:
       minutos:
         description: "Quanto tempo traduzir em cada etapa"
         default: "160"
+      motor:
+        description: "Pais e leituras: gemini (cota gratuita) ou muse (Muse Spark, da Meta; secret META_API_KEY)"
+        default: "gemini"
+      amostra:
+        description: "Pais e leituras: traduzir só N seções para comparar, sem gravar (0 = tradução normal)"
+        default: "0"
 
 permissions:
   contents: write
 
 concurrency:
-  group: traduzir-gemini
+  # a amostra roda ao lado de uma tradução em andamento (não grava nada)
+  group: traduzir-gemini-${{ inputs.amostra || '0' }}
   cancel-in-progress: false
 
 jobs:
   familia:
+    if: ${{ (inputs.motor || 'gemini') == 'gemini' && (inputs.amostra || '0') == '0' }}
     runs-on: ubuntu-latest
     timeout-minutes: 175
     env:
@@ -76,6 +84,7 @@ jobs:
     env:
       RAMO: traducao-gemini-obras
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      META_API_KEY: ${{ secrets.META_API_KEY }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -86,7 +95,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           MAIN=$(git rev-parse HEAD)
           if git fetch --depth 1 origin "$RAMO"; then git checkout -B "$RAMO" FETCH_HEAD; else git checkout -B "$RAMO"; fi
-          git checkout "$MAIN" -- ferramentas/tradutor/gemini_pais.py ferramentas/tradutor/gemini_calvino.py ferramentas/tradutor/calvino_llm.py
+          git checkout "$MAIN" -- ferramentas/tradutor/gemini_pais.py ferramentas/tradutor/gemini_calvino.py ferramentas/tradutor/calvino_llm.py ferramentas/tradutor/muse.py
           # obra nova na main (importada pelo pais_ccel.py) que o branch ainda não tem
           for f in $(git ls-tree --name-only "$MAIN" data/pais/ data/leituras/); do [ -e "$f" ] || git checkout "$MAIN" -- "$f"; done
       - uses: actions/setup-python@v5
@@ -94,10 +103,15 @@ jobs:
           python-version: "3.12"
       - name: Traduzir
         run: |
-          if [ -z "$GEMINI_API_KEY" ]; then echo "Falta o secret GEMINI_API_KEY"; exit 0; fi
-          python3 ferramentas/tradutor/gemini_pais.py --minutos "${{ inputs.minutos || '160' }}"
+          MOTOR="${{ inputs.motor || 'gemini' }}"
+          if [ "$MOTOR" = muse ] && [ -z "$META_API_KEY" ]; then echo "Falta o secret META_API_KEY"; exit 1; fi
+          if [ "$MOTOR" = gemini ] && [ -z "$GEMINI_API_KEY" ]; then echo "Falta o secret GEMINI_API_KEY"; exit 0; fi
+          PARALELO=1; [ "$MOTOR" = muse ] && PARALELO=4
+          python3 ferramentas/tradutor/gemini_pais.py --motor "$MOTOR" --paralelo "$PARALELO" \
+            --amostra "${{ inputs.amostra || '0' }}" --minutos "${{ inputs.minutos || '160' }}"
+          [ -e trabalho/amostra_$MOTOR.md ] && cat trabalho/amostra_$MOTOR.md >> "$GITHUB_STEP_SUMMARY" || true
       - name: Gravar o progresso no branch
-        if: always()
+        if: ${{ always() && (inputs.amostra || '0') == '0' }}
         run: |
           git add data/pais data/leituras ferramentas/tradutor || true
           if git diff --cached --quiet; then echo "nada novo"; exit 0; fi
@@ -107,7 +121,7 @@ jobs:
 
   calvino:
     needs: pais
-    if: always()
+    if: ${{ always() && (inputs.motor || 'gemini') == 'gemini' && (inputs.amostra || '0') == '0' }}
     runs-on: ubuntu-latest
     timeout-minutes: 175
     env:
