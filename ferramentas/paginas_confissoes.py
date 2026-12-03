@@ -34,6 +34,8 @@ DESCRICAO = {
                   "“Qual é o teu único consolo na vida e na morte?”.",
     "confissao-escocesa": "Os 25 artigos da Confissão Escocesa (1560), escrita por John Knox e outros cinco ministros "
                           "e aprovada pelo Parlamento da Escócia, com os textos de prova da edição de Schaff.",
+    "segunda-helvetica": "Os 30 capítulos da Segunda Confissão Helvética (1566), de Heinrich Bullinger, a mais extensa e "
+                         "mais aceita das confissões reformadas suíças, com os textos de prova citados no próprio texto.",
     "confissao-batista-1644": "Os 53 artigos da Primeira Confissão de Fé Batista de Londres (1644), das sete igrejas "
                               "batistas particulares de Londres, com as notas de margem do original (os textos de prova).",
     "catecismo-batista": "As 114 perguntas e respostas do Catecismo Batista de Benjamin Keach (1693), feito sobre o "
@@ -65,6 +67,9 @@ AVISOS = {"credos": AVISO_CREDOS,
                                "do Breve Catecismo nas respostas em comum (pode conter imprecisões). Textos de prova da "
                                "edição de 1813, no texto da Bíblia Livre.",
           "confissao-belga": AVISO_SCHAFF + " Textos de prova da edição francesa, no texto da Bíblia Livre.",
+          "segunda-helvetica": "Texto de domínio público, do inglês publicado por Philip Schaff (The Creeds of Christendom, "
+                               "3ª ed., 1882), em parte da tradução inglesa de 1586; tradução do Sola, feita com IA (pode conter "
+                               "imprecisões). Textos de prova citados no próprio texto, no texto da Bíblia Livre.",
           "confissao-escocesa": "Texto de domínio público, do original em escocês antigo (1560) publicado por Philip Schaff "
                                 "(The Creeds of Christendom, 1877); tradução do Sola, feita com IA (pode conter imprecisões). "
                                 "Textos de prova da edição de Schaff, no texto da Bíblia Livre; os títulos dos artigos são os "
@@ -74,7 +79,7 @@ AVISOS = {"credos": AVISO_CREDOS,
 TRADICOES = [("Igreja antiga", "A fé comum dos primeiros séculos", ["credos"]),
              ("Padrões de Westminster", "Presbiterianos, 1647", ["westminster", "catecismo-maior", "breve-catecismo"]),
              ("Três Formas de Unidade", "Reformados continentais", ["confissao-belga", "heidelberg", "canones-de-dort"]),
-             ("Outras confissões reformadas", "Escócia, século XVI", ["confissao-escocesa"]),
+             ("Outras confissões reformadas", "Escócia e Suíça, século XVI", ["confissao-escocesa", "segunda-helvetica"]),
              ("Batista reformada", "Batistas particulares, Londres", ["confissao-batista-1644", "confissao-batista-1689", "catecismo-batista"])]
 RESUMO = {"credos": "Apostólico, Niceno, Atanásio e Calcedônia: a fé que toda a Igreja confessa.",
           "westminster": "O principal símbolo de fé presbiteriano, com os textos de prova da Assembleia.",
@@ -83,6 +88,7 @@ RESUMO = {"credos": "Apostólico, Niceno, Atanásio e Calcedônia: a fé que tod
           "confissao-belga": "Escrita por Guido de Brès e revista no Sínodo de Dort.",
           "heidelberg": "Dividido em 52 Domingos, a começar pelo único consolo na vida e na morte.",
           "canones-de-dort": "Os cinco pontos da doutrina da graça e a rejeição dos erros.",
+          "segunda-helvetica": "De Heinrich Bullinger, adotada pelas igrejas reformadas da Suíça e da Europa.",
           "confissao-escocesa": "Escrita por John Knox e aprovada pelo Parlamento da Escócia.",
           "confissao-batista-1644": "A Primeira Confissão de Londres, das sete igrejas batistas particulares.",
           "confissao-batista-1689": "A Segunda Confissão de Londres, feita sobre a de Westminster.",
@@ -394,7 +400,7 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
 
     docs = [json.loads((raiz / "data" / "confissoes" / f"{d}.json").read_text(encoding="utf-8"))
             for d in ("credos", "westminster", "catecismo-maior", "breve-catecismo", "confissao-belga", "heidelberg",
-                      "canones-de-dort", "confissao-escocesa", "confissao-batista-1644", "confissao-batista-1689", "catecismo-batista")]
+                      "canones-de-dort", "confissao-escocesa", "segunda-helvetica", "confissao-batista-1644", "confissao-batista-1689", "catecismo-batista")]
     for l in info:                                       # carrega a Bíblia Livre (para o fim dos capítulos)
         texto(l, 1, 1)
     tamanhos = {}
@@ -471,6 +477,7 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
                     rot_cit = {"westminster": f"Confissão de Westminster {rot_it}", "confissao-belga": f"{nome}, {rot_it}",
                                "confissao-batista-1644": f"Confissão Batista de 1644, {rot_it}",
                                "confissao-escocesa": f"{nome}, {rot_it}",
+                               "segunda-helvetica": f"Segunda Confissão Helvética {rot_it}",
                                "canones-de-dort": f"{nome}, capítulo {n}, {rot_it[:1].lower() + rot_it[1:]}"}.get(d, f"{nome} {rot_it}")
                     rot_busca = (f"Capítulo {n}, {rot_it[:1].lower()}{rot_it[1:]}" if d == "canones-de-dort"
                                  else f"{rot_it[:1].upper()}{rot_it[1:]}")
@@ -482,7 +489,7 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
                         blocos.append(f'<div id="s{it["n"]}">{texto_it}</div>')
                     else:
                         blocos.append(f'<h2 class="cf-n" id="s{it["n"]}">{e(rot_it)}</h2>{texto_it}')
-                rot_doc = {"westminster": "Capítulo", "confissao-batista-1689": "Capítulo", "confissao-belga": "Artigo",
+                rot_doc = {"westminster": "Capítulo", "segunda-helvetica": "Capítulo", "confissao-batista-1689": "Capítulo", "confissao-belga": "Artigo",
                            "confissao-batista-1644": "Artigo", "confissao-escocesa": "Artigo"}.get(d, "Capítulo de doutrina")
                 ant = f'<span>‹ <a href="{base}{nums[i - 1]}/">{rot_doc} {nums[i - 1]}</a></span>' if i else "<span></span>"
                 pro = f'<span><a href="{base}{nums[i + 1]}/">{rot_doc} {nums[i + 1]}</a> ›</span>' if i + 1 < len(nums) else "<span></span>"
