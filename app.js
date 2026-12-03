@@ -14,8 +14,8 @@ const UI = {
     prefChave:"Palavras-chave sublinhadas", chaveTrad:"Tradução", chaveAqui:"Neste versículo", chavePalavra:"A palavra",
     chaveVer:"Ver o versículo no original", chaveFonte:"Nota de estudo do Sola", fontesRot:"Fontes", chaveDica:"palavra-chave: ver o original e a explicação",
     prefVoc:"Significado das palavras difíceis", vocSig:"Significado", vocOrig:"No original", vocFonte:"Vocabulário do Sola",
-    abaTexto:"Texto", abaStrong:"Strong", abaTemas:"Temas", abaDic:"Dicionário", abaConf:"Confissões",
-    exConf:"ex.: único consolo, batismo, fim principal", bgConf:"Nas confissões e catecismos",
+    abaTexto:"Texto", abaStrong:"Strong", abaTemas:"Temas", abaDic:"Dicionário", abaConf:"Confissões", abaPais:"Pais",
+    exConf:"ex.: único consolo, batismo, fim principal", bgConf:"Nas confissões e catecismos", exPais:"ex.: doce troca, trigo de Deus", bgPais:"Nos Pais da Igreja",
     exStrong:"ex.: G3056, H2617, logos, hesed, graça", exTema:"ex.: fé, batismo infantil, Trindade", exDic:"ex.: Abraão, altar, aliança",
     comandoBusca:"Passagem, palavra, Strong (G3056) ou doutrina…",
     emEstudo:"Em estudo", eabaOrig:"Léxico & Orig.", eabaCom:"Comentário", eabaRefs:"CFW & Refs", eabaNota:"Nota",
@@ -172,8 +172,8 @@ const UI = {
     prefChave:"Underlined key words", chaveTrad:"Translation", chaveAqui:"In this verse", chavePalavra:"The word",
     chaveVer:"See the verse in the original", chaveFonte:"Sola study note", fontesRot:"Sources", chaveDica:"key word: see the original and the explanation",
     prefVoc:"Meaning of hard words", vocSig:"Meaning", vocOrig:"In the original", vocFonte:"Sola glossary",
-    abaTexto:"Text", abaStrong:"Strong", abaTemas:"Topics", abaDic:"Dictionary", abaConf:"Confessions",
-    exConf:"in Portuguese, e.g. batismo, consolo", bgConf:"In the confessions and catechisms",
+    abaTexto:"Text", abaStrong:"Strong", abaTemas:"Topics", abaDic:"Dictionary", abaConf:"Confessions", abaPais:"Fathers",
+    exConf:"in Portuguese, e.g. batismo, consolo", bgConf:"In the confessions and catechisms", exPais:"in Portuguese, e.g. graça, Verbo", bgPais:"In the Church Fathers",
     exStrong:"e.g. G3056, H2617, logos, grace", exTema:"e.g. faith, covenant", exDic:"e.g. Abraham, altar",
     comandoBusca:"Passage, word, Strong (G3056) or doctrine…",
     emEstudo:"Studying", eabaOrig:"Lexicon & Orig.", eabaCom:"Commentary", eabaRefs:"WCF & Refs", eabaNota:"Note",
@@ -330,8 +330,8 @@ const UI = {
     prefChave:"Palabras clave subrayadas", chaveTrad:"Traducción", chaveAqui:"En este versículo", chavePalavra:"La palabra",
     chaveVer:"Ver el versículo en el original", chaveFonte:"Nota de estudio de Sola", fontesRot:"Fuentes", chaveDica:"palabra clave: ver el original y la explicación",
     prefVoc:"Significado de palabras difíciles", vocSig:"Significado", vocOrig:"En el original", vocFonte:"Vocabulario de Sola",
-    abaTexto:"Texto", abaStrong:"Strong", abaTemas:"Temas", abaDic:"Diccionario", abaConf:"Confesiones",
-    exConf:"en portugués, ej.: batismo, consolo", bgConf:"En las confesiones y catecismos",
+    abaTexto:"Texto", abaStrong:"Strong", abaTemas:"Temas", abaDic:"Diccionario", abaConf:"Confesiones", abaPais:"Padres",
+    exConf:"en portugués, ej.: batismo, consolo", bgConf:"En las confesiones y catecismos", exPais:"en portugués, ej.: graça, Verbo", bgPais:"En los Padres de la Iglesia",
     exStrong:"ej.: G3056, H2617, logos, gracia", exTema:"ej.: fe, pacto", exDic:"ej.: Abraham, altar",
     comandoBusca:"Pasaje, palabra, Strong (G3056) o doctrina…",
     emEstudo:"En estudio", eabaOrig:"Léxico y Orig.", eabaCom:"Comentario", eabaRefs:"CFW y Refs", eabaNota:"Nota",
@@ -2039,7 +2039,7 @@ async function buscar(aoDigitar){
   if(est.buscaModo==="strong") return buscarStrong();
   if(est.buscaModo==="temas") return buscarTemas();
   if(est.buscaModo==="dicionario") return buscarDic();
-  if(est.buscaModo==="confissoes") return buscarConf();
+  if(est.buscaModo==="confissoes" || est.buscaModo==="pais") return buscarConf();
   const x = t(), termo = $("campoBusca").value.trim();
   const res = $("buscaResultados"), status = $("buscaStatus");
   res.innerHTML = "";
@@ -2049,7 +2049,7 @@ async function buscar(aoDigitar){
     alternarPainel("painelBusca", false); return irParaRef(ref);
   }
   if(parseStrong(termo) && !aoDigitar){ abrirBusca("strong"); $("campoBusca").value = termo; return buscarStrong(); }
-  const vezG = ++est.vezBusca, grupos = gruposBusca(termo);
+  const vezG = ++est.vezBusca, grupos = gruposBusca(termo, !aoDigitar);
   if(termo.length < 3 || parseStrong(termo)){
     const g = await grupos;
     if(vezG !== est.vezBusca) return;
@@ -2347,9 +2347,13 @@ async function buscarDic(){
    documentos de /confissoes/, num índice só (data/confissoes/busca.json, gerado pelo paginas_confissoes.py:
    {docs: {id: nome}, itens: [[id, rótulo, endereço, texto]]}), carregado na primeira busca. A frase exata vem
    primeiro; depois, os trechos com todas as palavras. Cada resultado é um link para a página do documento. */
-const idxConf = ()=>comCache(est.cachePalavras, "confissoes", "data/confissoes/busca.json");
-async function itensConf(termo){
-  const idx = await idxConf(), frase = normStr(termo).replace(/\s+/g, " ").trim();
+/* A aba Pais (dez/2026) usa o mesmo formato: data/pais/busca/indice.json, gerado pelo paginas_pais.py (~1,8 MB, ~620 KB
+   comprimido); na busca universal ele só entra quando a pessoa aperta Buscar (ou já o carregou), não a cada letra. */
+const IDX_BUSCA = { confissoes:"data/confissoes/busca.json", pais:"data/pais/busca/indice.json" };
+const idxBusca = (qual)=>comCache(est.cachePalavras, qual, IDX_BUSCA[qual]);
+const itensConf = (termo)=>itensIdx("confissoes", termo);
+async function itensIdx(qual, termo){
+  const idx = await idxBusca(qual), frase = normStr(termo).replace(/\s+/g, " ").trim();
   if(!idx || frase.length < 3) return [];
   const palavras = frase.split(" ").filter(p=>p.length > 2), exatos = [], soltos = [];
   for(const [doc, rot, url, texto] of idx.itens){
@@ -2366,12 +2370,13 @@ function trechoConf(a){                                  // ~220 caracteres em v
   return destacar(s, a.termos);
 }
 async function buscarConf(){
+  const qual = est.buscaModo === "pais" ? "pais" : "confissoes";
   const x = t(), termo = $("campoBusca").value.trim(), vez = ++est.vezBusca;
   const res = $("buscaResultados"), status = $("buscaStatus");
   res.innerHTML = ""; status.textContent = "";
   if(termo.length < 3){ status.textContent = x.digiteBusca; return; }
   status.textContent = x.buscando;
-  const itens = await itensConf(termo);
+  const itens = await itensIdx(qual, termo);
   if(vez !== est.vezBusca) return;
   const LIMITE = 150;
   status.textContent = !itens.length ? x.nadaEncontrado
@@ -2382,14 +2387,15 @@ async function buscarConf(){
 /* Busca universal (aba Texto): acima dos versículos, os temas e doutrinas, os verbetes do dicionário e as palavras do
    original que batem com o termo. Cada item abre na aba dele já aberto; "ver todos" leva à aba com a busca feita.
    O léxico inteiro (3 MB) não é carregado aqui: só o código Strong digitado e as palavras-chave (indice.json). */
-async function gruposBusca(termo){
+async function gruposBusca(termo, comPais){
   const x = t(), alvo = normStr(termo), vazio = { html:"", ligar(){} };
   if(alvo.length < 2) return vazio;
   const cod = parseStrong(termo);
-  const [temas, dic, idxPal, conf] = await Promise.all([
+  const [temas, dic, idxPal, conf, pais] = await Promise.all([
     cod ? [] : itensTemas(termo), cod ? [] : itensDic(termo),
     emPT() ? comCache(est.cachePalavras, "indice", "data/palavras/indice.json").catch(()=>null) : null,
-    cod || alvo.length < 3 ? [] : itensConf(termo).catch(()=>[])]);
+    cod || alvo.length < 3 ? [] : itensConf(termo).catch(()=>[]),
+    cod || alvo.length < 3 || !(comPais || "pais" in est.cachePalavras) ? [] : itensIdx("pais", termo).catch(()=>[])]);
   const orig = [];
   if(cod){
     const lex = await carregarLexico(cod[0]), ent = lex && lex[cod];
@@ -2402,7 +2408,7 @@ async function gruposBusca(termo){
       if(orig.length >= 4) break;
     }
   }
-  const grupos = [["temas", x.bgTemas, temas], ["confissoes", x.bgConf, conf], ["dicionario", x.bgDic, dic],
+  const grupos = [["temas", x.bgTemas, temas], ["confissoes", x.bgConf, conf], ["pais", x.bgPais, pais], ["dicionario", x.bgDic, dic],
     ["strong", x.bgOrig, orig]].filter(g=>g[2].length);
   if(!grupos.length) return vazio;
   const html = `<div class="busca-grupos">` + grupos.map(([modo, rot, itens])=>`<div class="bg-grupo"><h4>${rot}</h4><div class="bg-itens">` +
@@ -2416,7 +2422,7 @@ async function gruposBusca(termo){
       const modo = b.dataset.modo, it = b.classList.contains("bg-item") ? porModo[modo][+b.dataset.n] : null;
       abrirBusca(modo);
       if(modo === "strong"){ if(it) $("campoBusca").value = it.cod; return buscarStrong(); }
-      if(!it) return modo === "confissoes" ? buscarConf() : buscar();
+      if(!it) return modo === "confissoes" || modo === "pais" ? buscarConf() : buscar();
       ++est.vezBusca;
       $("buscaStatus").textContent = "";
       $("buscaResultados").innerHTML = `<h3 class="res-titulo">${it.titulo}</h3>` + await it.abrir();
@@ -2434,10 +2440,10 @@ function abrirBusca(modo){
 function prepararAbas(){
   const x = t();
   const exemplo = ()=>est.buscaModo==="texto" ? x.exPlaceholder : est.buscaModo==="strong" ? x.exStrong : est.buscaModo==="temas" ? x.exTema
-    : est.buscaModo==="confissoes" ? x.exConf : x.exDic;
+    : est.buscaModo==="confissoes" ? x.exConf : est.buscaModo==="pais" ? x.exPais : x.exDic;
   document.querySelectorAll(".busca-abas .aba").forEach(b=>{
     b.textContent = b.dataset.modo==="texto" ? x.abaTexto : b.dataset.modo==="strong" ? x.abaStrong : b.dataset.modo==="temas" ? x.abaTemas
-      : b.dataset.modo==="confissoes" ? x.abaConf : x.abaDic;
+      : b.dataset.modo==="confissoes" ? x.abaConf : b.dataset.modo==="pais" ? x.abaPais : x.abaDic;
     b.onclick = ()=>{
       est.buscaModo = b.dataset.modo;
       document.querySelectorAll(".busca-abas .aba").forEach(o=>{ o.classList.toggle("ativa", o===b); o.setAttribute("aria-selected", o===b); });
@@ -2447,7 +2453,7 @@ function prepararAbas(){
       if(est.dicaBusca) est.dicaBusca();
       if(est.buscaModo==="temas" && !$("campoBusca").value.trim()) buscarTemas();
       else if(est.buscaModo==="strong" && $("campoBusca").value.trim()) buscarStrong();
-      else if(est.buscaModo==="confissoes" && $("campoBusca").value.trim()) buscarConf();
+      else if((est.buscaModo==="confissoes" || est.buscaModo==="pais") && $("campoBusca").value.trim()) buscarConf();
     };
   });
   $("campoBusca").placeholder = exemplo();

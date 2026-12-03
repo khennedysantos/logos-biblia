@@ -100,6 +100,14 @@ async function testar(motor, nomeMotor, rapido) {
     await p.press("#campoBusca", "Enter");
     await esperar(p, () => /João 1:1[47]/.test(document.querySelector("#buscaResultados").textContent), null, 30000);
   });
+  await teste("busca nos Pais da Igreja (doce troca)", 1280, async (p) => {
+    await p.goto(BASE + "/?abrir=buscar");
+    await p.waitForSelector("#campoBusca", { state: "visible" });
+    await p.click('.busca-abas .aba[data-modo="pais"]');
+    await p.fill("#campoBusca", "doce troca");
+    await p.press("#campoBusca", "Enter");
+    await esperar(p, () => !!document.querySelector('#buscaResultados a[href^="/pais/diogneto/"]'), null, 30000);
+  });
   await teste("celular: versículo → original e comentário", 390, async (p) => {
     await p.goto(BASE + "/biblia/joao/3/");
     await esperar(p, () => typeof iniciar === "function" && document.querySelectorAll(".verso").length >= 36);

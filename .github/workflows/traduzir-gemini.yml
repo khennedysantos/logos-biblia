@@ -10,8 +10,8 @@
 name: Traduzir (Gemini)
 
 on:
-  schedule:
-    - cron: "17 9 * * *"     # 06:17 em Brasília, depois da renovação diária da cota do Google
+  # dez/2026: o Calvino, o Spurgeon e os Pais ficaram completos, e o horário diário (06:17 de Brasília) foi tirado.
+  # Para traduzir de graça uma obra nova dos Pais ou outro livro, rode na mão (aba Actions -> Run workflow).
   workflow_dispatch:
     inputs:
       livros:

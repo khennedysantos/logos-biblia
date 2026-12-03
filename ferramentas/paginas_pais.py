@@ -170,6 +170,8 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
         arq.write_text(pagina_versiculo(titulo, desc, css, corpo, seo, ESTILO_PAIS, TOPO_CONF, "cf-pag"), encoding="utf-8")
         urls.append(site + caminho)
 
+    busca, nomes_busca = [], {}           # o texto de todas as obras, para a aba Pais da busca do app
+
     def obra_paginas(obra, col):
         """as páginas de uma obra: um capítulo por página e o índice; obra de capítulo único (um sermão) numa página só"""
         base = f"{col['url']}{obra['autor_id']}/{obra['obra_id']}/"
@@ -191,6 +193,7 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
                 + ("" if unica else f' · <a href="{base}">{e(obra["titulo"])}</a>') + "</p>"
                 + ("" if unica else linha("obra:" + obra["id"], base)))
         prontos = [(l, c) for l in obra["livros"] for c in l["caps"] if traduzido(c)]
+        nomes_busca[obra["id"]] = f"{autor_curto}, {obra['titulo']}" if obra["autor"] not in obra["titulo"] else obra["titulo"]
         for i, (l, c) in enumerate(prontos):
             caminho = base if unica else url_cap(l, c)
             rot_cit = (f"{obra['autor']}, {obra['titulo']}" if unica or obra["autor"] == obra["titulo"]
@@ -209,6 +212,10 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
                     cab = "" if sem_numero else (
                         f'<h2 class="cf-n" id="s{s["n"]}">{ROMANOS[int(s["n"])] if unica and int(s["n"]) < len(ROMANOS) else "§ " + s["n"]}</h2>')
                 blocos.append(cab + secao(s, f"s{s['n']}"))
+                rot_b = ((s.get("titulo") or "") if unica else f"{'cap. ' if so_caps else ''}{rot_cap(l, c)}"
+                         + (f" — {c['titulo']}" if so_caps and len(c["titulo"]) <= 40 else ""))   # as cartas: "cap. 4 — Aos Romanos"
+                busca.append([obra["id"], rot_b, caminho + (f"#s{s['n']}" if cab else ""),
+                              re.sub(r"\s+", " ", RE_MARCA.sub("", s["pt"])).strip()])
                 citar(s["provas"], rot_cit, f"{caminho}#s{s['n']}", s["pt"])
             pref = "cap. " if so_caps else ""
             ant = (f'<span>‹ <a href="{url_cap(*prontos[i - 1])}">{pref}{rot_cap(*prontos[i - 1])}</a></span>') if i else "<span></span>"
@@ -301,6 +308,11 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
            'os profetas e o nascimento de Cristo, com o comentário de Calvino no versículo-chave de cada dia.</p>'
            '<span class="cf-ler">Abrir o plano ›</span></a>' + "".join(natal) + "</div>",
            [("Sola", "/"), ("Natal", "/natal/")])
+    # o texto de todas as obras (Pais e leituras), para a aba Pais da busca do app: o mesmo formato de
+    # data/confissoes/busca.json, em data/pais/busca/indice.json ({docs: {id: nome}, itens: [[id, rótulo, endereço, texto]]})
+    (raiz / "data" / "pais" / "busca").mkdir(exist_ok=True)       # numa pasta: data/pais/*.json são as obras
+    (raiz / "data" / "pais" / "busca" / "indice.json").write_text(
+        json.dumps({"docs": nomes_busca, "itens": busca}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     # o índice também em data/, por livro, para a Estante do app
     pasta = raiz / "data" / "pais" / "citacoes"
     if pasta.exists():
