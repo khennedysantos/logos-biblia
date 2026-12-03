@@ -5396,9 +5396,9 @@ async function iniciar(){
   const abrirAoIniciar = lerAbrir();
   ligarTrechos();
   ligarModoLeitura();
-  ligarContagem();
   est.idioma = lerLS("logos_idioma","pt"); if(!UI[est.idioma]) est.idioma = "pt";
   est.tema = document.documentElement.dataset.tema || "claro";
+  ligarContagem();             // depois do tema e do idioma: antes contava sempre os valores padrão (claro, português)
   await carregarVersoes();
   try{ est.meta = await json("data/books.json"); }
   catch(e){ avisar(t().erroIniciar, t().recarregar, ()=>location.reload()); return; }
