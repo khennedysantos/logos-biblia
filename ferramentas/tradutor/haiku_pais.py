@@ -5,7 +5,7 @@ gemini_pais.py, generalizadas para qualquer obra (PROMPT), e a checagem é a mes
 [n] iguais aos do inglês, nada de inglês sobrando nem de Markdown). O que falha fica sem "pt" e volta na próxima rodada
 (ou no gemini_pais.py, de graça).
 
-uso:  ANTHROPIC_API_KEY=... python3 ferramentas/tradutor/haiku_pais.py enviar --obras diogneto,didaque
+uso:  ANTHROPIC_API_KEY=... python3 ferramentas/tradutor/haiku_pais.py enviar --obras diogneto,didaque [--lembrete]
       ANTHROPIC_API_KEY=... python3 ferramentas/tradutor/haiku_pais.py baixar     (espera o lote, valida e grava em data/pais/)"""
 import argparse, json, re, sys, time
 from pathlib import Path
@@ -66,7 +66,12 @@ def cmd_enviar(a):
                     if not s.get("pt"):
                         cid = f"{o}__{l['n']}_{c['n']}_{s['n']}"
                         mapa[cid] = [o, l["n"], c["n"], s["n"]]
-                        reqs.append({"custom_id": cid, "params": corpo(nome, s["en"])})
+                        texto = s["en"]
+                        marcas = re.findall(r"\[\d+\]", texto)
+                        if a.lembrete and marcas:       # 2ª rodada: o modelo tinha perdido marcadores
+                            texto = (f"ATENÇÃO: este texto tem os marcadores {', '.join(marcas)}. Cada um deve aparecer exatamente "
+                                     f"uma vez na tradução, colado logo depois das mesmas palavras do original.\n\n{texto}")
+                        reqs.append({"custom_id": cid, "params": corpo(nome, texto)})
         if tit:
             mapa[f"{o}__titulos"] = [o]
             reqs.append({"custom_id": f"{o}__titulos", "params": corpo(nome, TITULOS + json.dumps(tit, ensure_ascii=False, indent=0))})
@@ -136,5 +141,6 @@ if __name__ == "__main__":
     for nome in ("enviar", "baixar"):
         p = sub.add_parser(nome)
         p.add_argument("--obras", default="diogneto,didaque,atanasio-encarnacao,agostinho-enquiridio,agostinho-espirito-letra")
+        p.add_argument("--lembrete", action="store_true", help="lembra no pedido quais marcadores [n] o texto tem")
     a = ap.parse_args()
     {"enviar": cmd_enviar, "baixar": cmd_baixar}[a.cmd](a)

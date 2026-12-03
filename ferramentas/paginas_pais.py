@@ -29,6 +29,20 @@ SOBRE = {"gregorio-nazianzeno-natal": "O sermão de Natal pregado em Constantino
          "agostinho-confissoes": "O livro em que Agostinho conta a Deus, em forma de oração, a história da sua vida — a "
                                  "infância, os erros da juventude, os maniqueus, a conversão no jardim de Milão e a morte "
                                  "de Mônica — e depois medita sobre a memória, o tempo e a criação.",
+         "clemente-corintios": "A carta da igreja de Roma à igreja de Corinto, dividida por uma revolta contra os "
+                               "presbíteros: humildade, ordem e amor, escrita quando ainda vivia quem tinha ouvido os apóstolos.",
+         "inacio-cartas": "Escritas a caminho do martírio em Roma: a unidade da igreja, a verdadeira humanidade de Cristo e o "
+                          "desejo de ser “trigo de Deus, moído pelos dentes das feras”.",
+         "policarpo": "A carta do discípulo de João aos filipenses e o relato do seu martírio: “oitenta e seis anos eu o sirvo, "
+                      "e ele nunca me fez mal; como posso blasfemar do meu Rei, que me salvou?”",
+         "justino-apologia": "A defesa dos cristãos diante do imperador, com o retrato mais antigo de um culto de domingo: a "
+                             "leitura dos apóstolos e profetas, a pregação, a oração e a ceia.",
+         "vicente-commonitorio": "Como distinguir a fé verdadeira das novidades das heresias: “o que foi crido em toda parte, "
+                                 "sempre e por todos”, sempre sob a autoridade da Escritura.",
+         "leao-tomo": "A carta sobre as duas naturezas de Cristo, verdadeiro Deus e verdadeiro homem numa só pessoa, que o "
+                      "Concílio de Calcedônia (451) recebeu: “Pedro falou por Leão”.",
+         "basilio-espirito-santo": "A defesa da divindade do Espírito Santo, que deve ser adorado e glorificado com o Pai e o "
+                                   "Filho; base do que o Credo Niceno diz do Espírito em 381.",
          "diogneto": "Um cristão do século II explica a um pagão quem são os cristãos: “o que a alma é no corpo, os "
                      "cristãos são no mundo”.",
          "didaque": "O manual mais antigo das igrejas cristãs: os dois caminhos, o batismo, o jejum, a oração e a ceia.",
@@ -58,15 +72,21 @@ COLECOES = {
     "pais": {"url": "/pais/", "nome": "Pais da Igreja", "chapeu": "Os primeiros séculos", "h1": "Pais da <em>Igreja</em>",
              "edicao": "Nicene and Post-Nicene Fathers",
              "desc": "Os Pais da Igreja em português: as obras dos primeiros séculos do cristianismo, em tradução do Sola a "
-                     "partir de textos em domínio público, com as citações bíblicas ligadas à Bíblia."},
+                     "partir de textos em domínio público, com as citações bíblicas ligadas à Bíblia.",
+             "nota": "Como ler os Pais: são obras de mil anos antes da Reforma, herança de toda a Igreja que os reformadores "
+                     "reivindicaram e citavam muito, mas sempre abaixo da Escritura. A Confissão Belga (art. 7) diz que não se "
+                     "deve igualar escrito humano nenhum à Escritura, e a Confissão de Westminster (1.10), que o juiz supremo "
+                     "é o Espírito falando na Escritura, e não as opiniões dos escritores antigos. Por isso cada obra tem, no "
+                     "quadro “Para entender”, uma leitura reformada: o que aproveitar e o que pesar."},
     "leituras": {"url": "/leituras/", "nome": "Leituras clássicas", "chapeu": "Clássicos da fé reformada",
                  "h1": "Leituras <em>clássicas</em>", "edicao": "edição original", "sem_numero": True,
                  "desc": "Sermões e escritos clássicos da tradição reformada e evangélica, em tradução do Sola a partir de "
                          "textos em domínio público."},
 }
 # a ordem das obras nas páginas das coleções: pela data
-ORDEM = ["didaque", "diogneto", "atanasio-encarnacao", "gregorio-nazianzeno-natal", "agostinho-confissoes",
-         "agostinho-espirito-letra", "agostinho-enquiridio"]
+ORDEM = ["clemente-corintios", "didaque", "inacio-cartas", "policarpo", "diogneto", "justino-apologia",
+         "atanasio-encarnacao", "basilio-espirito-santo", "gregorio-nazianzeno-natal", "agostinho-confissoes",
+         "agostinho-espirito-letra", "agostinho-enquiridio", "vicente-commonitorio", "leao-tomo"]
 NATAL = ["natal", "encarnacao-e-nascimento-de-cristo"]      # obra_id das leituras de Natal, mostradas em /natal/
 DESC_NATAL = ("Para o Advento e o Natal: o plano de leitura com Calvino, o sermão de Natal de Gregório de Nazianzo (380) e "
               "o sermão de Spurgeon sobre Miqueias 5:2 (1855), em tradução do Sola a partir de textos em domínio público.")
@@ -183,7 +203,7 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
                     blocos.append('<blockquote class="pa-hino">' + e(s["pt"]).replace("\n", "<br>") + "</blockquote>")
                     continue
                 if s.get("titulo"):                   # obra curta: cada capítulo é uma seção com título
-                    num = ROMANOS[int(s["n"])] if int(s["n"]) < len(ROMANOS) else s["n"]
+                    num = s.get("rot") or (ROMANOS[int(s["n"])] if int(s["n"]) < len(ROMANOS) else s["n"])
                     cab = f'<h2 class="cf-n pa-cap" id="s{s["n"]}">{num}. {e(s["titulo"])}</h2>'
                 else:
                     cab = "" if sem_numero else (
@@ -265,7 +285,9 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
         cartoes_col[pasta_dados] = cartoes
         gravar(col["url"], f"{col['nome']} em português | Sola", col["desc"],
                f'<header class="cf-heroi"><p class="lex-sobre">{e(col["chapeu"])}</p><h1>{col["h1"]}</h1>'
-               f'<p class="cf-sub">{e(col["desc"])}</p></header><div class="cf-cartoes">{"".join(cartoes)}</div>',
+               f'<p class="cf-sub">{e(col["desc"])}</p></header>'
+               + (f'<p class="pa-epigrafe">{e(col["nota"])}</p>' if col.get("nota") else "") +
+               f'<div class="cf-cartoes">{"".join(cartoes)}</div>',
                [("Sola", "/"), (col["nome"], col["url"])])
     # /natal/: o plano do Advento e as leituras de Natal (os Pais e as leituras clássicas)
     natal = [c for cs in cartoes_col.values() for c in cs if any(f"/{x}/" in c for x in NATAL)]

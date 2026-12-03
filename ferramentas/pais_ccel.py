@@ -93,6 +93,61 @@ OBRAS = {
                  "revista por B. B. Warfield (Nicene and Post-Nicene Fathers, série 1, vol. 5, 1887), domínio público. Texto da "
                  "CCEL: https://www.ccel.org/ccel/schaff/npnf105.xi.html",
     },
+    # segunda leva de dez/2026: os Pais apostólicos e clássicos curtos
+    "clemente-corintios": {
+        "arquivo": "anf01.xml", "url": "https://www.ccel.org/ccel/schaff/anf01.xml", "id": "ii.ii", "leitor": "capitulos",
+        "cab_div": r"Chapter ([IVXL]+)\.\s*[—–-]+\s*(.+)", "autor": "Clemente de Roma", "autor_id": "clemente-de-roma",
+        "obra_id": "carta-aos-corintios", "titulo": "Carta aos Coríntios", "titulo_en": "The First Epistle of Clement to the Corinthians",
+        "ano": "c. 96",
+        "fonte": "Clemente de Roma, Primeira Carta aos Coríntios (c. 96), na tradução inglesa de Alexander Roberts e James "
+                 "Donaldson (Ante-Nicene Fathers, vol. 1, 1885), domínio público. Texto da CCEL: https://www.ccel.org/ccel/schaff/anf01.ii.ii.html",
+    },
+    "inacio-cartas": {
+        "arquivo": "anf01.xml", "url": "https://www.ccel.org/ccel/schaff/anf01.xml", "id": "v", "leitor": "cartas", "curta": True,
+        "cartas": [("v.ii", "To the Ephesians"), ("v.iii", "To the Magnesians"), ("v.iv", "To the Trallians"), ("v.v", "To the Romans"),
+                   ("v.vi", "To the Philadelphians"), ("v.vii", "To the Smyrnaeans"), ("v.viii", "To Polycarp")],
+        "autor": "Inácio de Antioquia", "autor_id": "inacio-de-antioquia", "obra_id": "cartas", "titulo": "As sete cartas",
+        "titulo_en": "The Epistles of Ignatius", "ano": "c. 107–110",
+        "fonte": "Inácio de Antioquia, as sete cartas (c. 107–110), na recensão curta e na tradução inglesa de Alexander Roberts "
+                 "e James Donaldson (Ante-Nicene Fathers, vol. 1, 1885), domínio público. Texto da CCEL: https://www.ccel.org/ccel/schaff/anf01.v.html",
+    },
+    "policarpo": {
+        "arquivo": "anf01.xml", "url": "https://www.ccel.org/ccel/schaff/anf01.xml", "id": "iv", "leitor": "cartas",
+        "cartas": [("iv.ii", "The Epistle of Polycarp to the Philippians"), ("iv.iv", "The Martyrdom of Polycarp")],
+        "autor": "Policarpo de Esmirna", "autor_id": "policarpo", "obra_id": "carta-e-martirio",
+        "titulo": "Carta aos Filipenses e o Martírio de Policarpo", "titulo_en": "Polycarp: Epistle and Martyrdom", "ano": "c. 110–156",
+        "fonte": "Policarpo de Esmirna, Carta aos Filipenses (c. 110), e o Martírio de Policarpo, da igreja de Esmirna (c. 156), "
+                 "na tradução inglesa de Alexander Roberts e James Donaldson (Ante-Nicene Fathers, vol. 1, 1885), domínio público. "
+                 "Texto da CCEL: https://www.ccel.org/ccel/schaff/anf01.iv.html",
+    },
+    "justino-apologia": {
+        "arquivo": "anf01.xml", "url": "https://www.ccel.org/ccel/schaff/anf01.xml", "id": "viii.ii", "leitor": "capitulos",
+        "cab_div": r"Chapter ([IVXL]+)\.\s*[—–-]+\s*(.+)", "autor": "Justino Mártir", "autor_id": "justino-martir",
+        "obra_id": "primeira-apologia", "titulo": "Primeira Apologia", "titulo_en": "The First Apology", "ano": "c. 155",
+        "fonte": "Justino Mártir, Primeira Apologia (c. 155), na tradução inglesa de Marcus Dods e George Reith (Ante-Nicene "
+                 "Fathers, vol. 1, 1885), domínio público. Texto da CCEL: https://www.ccel.org/ccel/schaff/anf01.viii.ii.html",
+    },
+    "vicente-commonitorio": {
+        "arquivo": "npnf211.xml", "url": "https://www.ccel.org/ccel/schaff/npnf211.xml", "id": "iii", "leitor": "capitulos",
+        "cab_div": r"Chapter ([IVXL]+)\.\s*(.+)", "autor": "Vicente de Lérins", "autor_id": "vicente-de-lerins",
+        "obra_id": "commonitorio", "paragrafo_numerado": True, "titulo": "Commonitório", "titulo_en": "The Commonitory", "ano": "434",
+        "fonte": "Vicente de Lérins, Commonitório (434), na tradução inglesa de C. A. Heurtley (Nicene and Post-Nicene Fathers, "
+                 "série 2, vol. 11, 1894), domínio público. Texto da CCEL: https://www.ccel.org/ccel/schaff/npnf211.iii.html",
+    },
+    "leao-tomo": {
+        "arquivo": "npnf212.xml", "url": "https://www.ccel.org/ccel/schaff/npnf212.xml", "id": "ii.iv.xxviii", "leitor": "tomo",
+        "autor": "Leão Magno", "autor_id": "leao-magno", "obra_id": "tomo-a-flaviano", "titulo": "Tomo a Flaviano",
+        "titulo_en": "Letter XXVIII. To Flavian, commonly called “the Tome”", "ano": "449",
+        "fonte": "Leão Magno, Carta 28, a Flaviano, chamada o Tomo (449), na tradução inglesa de Charles Lett Feltoe (Nicene and "
+                 "Post-Nicene Fathers, série 2, vol. 12, 1895), domínio público. Texto da CCEL: https://www.ccel.org/ccel/schaff/npnf212.ii.iv.xxviii.html",
+    },
+    "basilio-espirito-santo": {
+        "arquivo": "npnf208.xml", "url": "https://www.ccel.org/ccel/schaff/npnf208.xml", "id": "vii", "leitor": "capitulos",
+        "cab": r"Chapter ([IVXL]+)\.\s*$()", "autor": "Basílio de Cesareia", "autor_id": "basilio", "obra_id": "sobre-o-espirito-santo",
+        "titulo": "Sobre o Espírito Santo", "titulo_en": "On the Holy Spirit", "ano": "375",
+        "fonte": "Basílio de Cesareia, Sobre o Espírito Santo (375), na tradução inglesa de Blomfield Jackson (Nicene and "
+                 "Post-Nicene Fathers, série 2, vol. 8, 1895), domínio público. Texto da CCEL: https://www.ccel.org/ccel/schaff/npnf208.vii.html",
+    },
     # leituras clássicas fora dos Pais (data/leituras/, páginas em /leituras/)
     "spurgeon-encarnacao": {
         "arquivo": "spurgeon-sermons02.xml", "url": "https://www.ccel.org/ccel/spurgeon/sermons02.xml", "div": ("div1", "iv"),
@@ -302,11 +357,25 @@ def capitulos(obra, biblia, problemas):
         if not d.tag.startswith("div") or not d.findall("p"):
             continue
         pars, cab = list(_paragrafos(d, biblia, problemas)), None
-        for i, (txt, _) in enumerate(pars):
-            m = re.match(obra["cab"], RE_SEM_MARCA.sub("", txt), re.S)
+        if obra.get("cab_div"):                         # número e título no título da div (Vicente de Lérins)
+            m = re.match(obra["cab_div"], limpo(d.get("title", "")))
             if m:
-                cab = (int(m.group(1)), m.group(2).strip().rstrip("."), pars[i + 1:])
-                break
+                titulo = m.group(2).strip().rstrip(".")
+                corpo = [x for x in pars if limpo(RE_SEM_MARCA.sub("", x[0])).rstrip(".") != titulo]
+                # o título repetido no 1º parágrafo, às vezes com outra pontuação (Vicente: os parágrafos começam com "[n.]")
+                if obra.get("paragrafo_numerado") and len(corpo) > 1 and not corpo[0][0].startswith("[") and len(corpo[0][0]) < 250:
+                    corpo = corpo[1:]
+                cab = (_num(m.group(1)), titulo, corpo)
+        else:
+            for i, (txt, _) in enumerate(pars):
+                m = re.match(obra["cab"], RE_SEM_MARCA.sub("", txt), re.S)
+                if m:
+                    titulo = (m.group(2) or "").strip()
+                    resto = pars[i + 1:]
+                    if not titulo and resto:            # "Chapter I." e o título no parágrafo seguinte (Basílio)
+                        titulo, resto = RE_SEM_MARCA.sub("", resto[0][0]), resto[1:]
+                    cab = (_num(m.group(1)), titulo.rstrip("."), resto)
+                    break
         if not cab:
             continue                                    # nota introdutória, argumento, retratações
         n, titulo, corpo = cab
@@ -319,6 +388,48 @@ def capitulos(obra, biblia, problemas):
 
 
 RE_SEM_MARCA = re.compile(r"\[\d+\]")
+
+
+def _num(x):
+    return int(x) if x.isdigit() else romano(x)
+
+
+def cartas(obra, biblia, problemas):
+    """um livro de cartas (Inácio, Policarpo): cada carta é um capítulo (uma página) e os capítulos dela viram seções
+    com título; a saudação, antes do capítulo I, é a 1ª seção. Com "curta", fica só o 1º parágrafo de cada capítulo
+    (nas cartas de Inácio, a edição traz a recensão curta e a longa uma depois da outra)."""
+    raiz = baixar(obra)
+    caps = []
+    for k, (ident, titulo_en) in enumerate(obra["cartas"], 1):
+        div = next(x for x in raiz.iter() if x.get("id") == ident)
+        secoes = []
+        sauda = list(_paragrafos(div, biblia, problemas))
+        if sauda:
+            en, provas = _juntar(sauda[:1] if obra.get("curta") else sauda)
+            secoes.append({"n": "1", "en": en, "provas": provas})
+        for d in div:
+            m = re.match(r"Chapter ([IVXL]+)\.\s*[—–-]+\s*(.+)", limpo(d.get("title", ""))) if d.tag.startswith("div") else None
+            if not m:
+                continue
+            pars = list(_paragrafos(d, biblia, problemas))
+            en, provas = _juntar(pars[:1] if obra.get("curta") else pars)
+            secoes.append({"n": str(len(secoes) + 1), "rot": m.group(1), "titulo_en": m.group(2).rstrip("."), "en": en, "provas": provas})
+        caps.append({"n": k, "titulo_en": titulo_en, "secoes": secoes})
+    return [{"n": 1, "resumo_en": "", "caps": caps}]
+
+
+def tomo(obra, biblia, problemas):
+    """uma carta numa página só, com as seções que a edição abre com um resumo em romanos ("I. Eutyches has been…")"""
+    cap = {"n": 1, "titulo_en": obra["titulo_en"], "secoes": []}
+    for txt, provas in _paragrafos(baixar(obra), biblia, problemas):
+        m = re.match(r"([IVX]+)\.\s+(.+)", RE_SEM_MARCA.sub("", txt), re.S)
+        if m and len(txt) < 260:
+            cap["secoes"].append({"n": str(romano(m.group(1))), "titulo_en": m.group(2).strip().rstrip("."), "en": "", "provas": {}})
+        elif cap["secoes"]:
+            sec = cap["secoes"][-1]
+            en, pr = _juntar(([(sec["en"], sec["provas"])] if sec["en"] else []) + [(txt, provas)])
+            sec["en"], sec["provas"] = en, pr
+    return [{"n": 1, "resumo_en": "", "caps": [cap]}]
 
 
 def preservar(novo, antigo):
@@ -353,7 +464,7 @@ def preservar(novo, antigo):
 def main():
     biblia, problemas = bl(), []
     for oid, obra in OBRAS.items():
-        leitor = {"sermao": sermao, "spurgeon": spurgeon, "curta": curta, "capitulos": capitulos}.get(obra.get("leitor"), confissoes)
+        leitor = {"sermao": sermao, "spurgeon": spurgeon, "curta": curta, "capitulos": capitulos, "cartas": cartas, "tomo": tomo}.get(obra.get("leitor"), confissoes)
         livros = leitor(obra, biblia, problemas)
         destino = RAIZ / "data" / obra.get("destino", "pais")
         destino.mkdir(parents=True, exist_ok=True)
