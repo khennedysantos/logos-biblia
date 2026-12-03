@@ -215,6 +215,13 @@ CONTEXTO = {
         ("Por quê", "Pelágio ensinava que o homem pode cumprir a lei pelas próprias forças. Agostinho responde com 2 Coríntios 3:6 (“a letra mata, mas o Espírito vivifica”): a lei sozinha só mostra o pecado; é a graça do Espírito que derrama o amor de Deus no coração e nos faz cumprir o que ela manda."),
         ("Hoje", "Calvino e Lutero citam esta obra mais do que quase qualquer outra de Agostinho ao falar da justificação, da lei e da graça."),
         ("Leitura reformada", "Aproveite a lei que só mostra o pecado e a graça que dá o que a lei manda; Lutero amava esta obra. Pese a justificação entendida como “tornar justo” por dentro: a Reforma, lendo Paulo, ensinou que justificar é declarar justo pela justiça de Cristo imputada, e que a renovação de dentro é a santificação, que vem junto, mas é outra coisa.")]),
+    "obra:calvino-institutas": ("As Institutas de Calvino", "João Calvino · Genebra, 1536–1559", [
+        ("Onde", "A primeira edição saiu em Basileia, na Suíça, em 1536; a edição final, em Genebra, onde Calvino foi pastor até morrer, em 1564."),
+        ("Quando", "Calvino a reescreveu a vida inteira: de 6 capítulos em 1536 a 80 capítulos em 4 livros na edição latina de 1559, que ele mesmo pôs em francês em 1560. Esta é a de 1559."),
+        ("Quem", "João Calvino (1509–1564), francês de Noyon, formado em direito e convertido por volta de 1533. Escreveu a primeira edição aos 26 anos, exilado em Basileia."),
+        ("Por quê", "Para ensinar a fé aos que a buscavam e para defender os reformados franceses, perseguidos como rebeldes: a primeira edição abre com uma carta ao rei Francisco I. O título quer dizer “instrução” na religião cristã."),
+        ("Como está organizada", "Segue a ordem do Credo Apostólico: o Livro I trata de Deus Criador; o II, de Deus Redentor em Cristo; o III, do modo de receber a graça de Cristo pelo Espírito (fé, arrependimento, vida cristã, justificação, oração, eleição); o IV, da Igreja, dos sacramentos e do governo civil."),
+        ("Hoje", "É a obra mais influente da teologia reformada e a base das confissões que vieram depois. Esta tradução é do Sola, a partir do inglês de Henry Beveridge (1845); há também traduções brasileiras publicadas.")]),
     "obra:edwards-pecadores": ("Pecadores nas mãos de um Deus irado", "Jonathan Edwards · Enfield, Connecticut, 1741", [
         ("Onde", "Em Enfield, uma vila da colônia de Connecticut, na Nova Inglaterra (hoje nos Estados Unidos), ainda colônia britânica."),
         ("Quando", "Em 8 de julho de 1741, no auge do Grande Despertamento, o avivamento que atravessou as colônias inglesas da América entre 1734 e 1745."),
