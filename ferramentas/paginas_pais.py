@@ -28,7 +28,16 @@ SOBRE = {"gregorio-nazianzeno-natal": "O sermão de Natal pregado em Constantino
                                 "Miqueias 5:2: quem enviou Cristo, aonde veio, para que veio e as suas saídas desde a eternidade.",
          "agostinho-confissoes": "O livro em que Agostinho conta a Deus, em forma de oração, a história da sua vida — a "
                                  "infância, os erros da juventude, os maniqueus, a conversão no jardim de Milão e a morte "
-                                 "de Mônica — e depois medita sobre a memória, o tempo e a criação."}
+                                 "de Mônica — e depois medita sobre a memória, o tempo e a criação.",
+         "diogneto": "Um cristão do século II explica a um pagão quem são os cristãos: “o que a alma é no corpo, os "
+                     "cristãos são no mundo”.",
+         "didaque": "O manual mais antigo das igrejas cristãs: os dois caminhos, o batismo, o jejum, a oração e a ceia.",
+         "atanasio-encarnacao": "Por que o Verbo se fez carne: a criação, a queda, a morte e a ressurreição de Cristo, na "
+                                "obra clássica do defensor de Niceia.",
+         "agostinho-enquiridio": "O essencial da fé, pelo próprio Agostinho: o Credo, o Pai-Nosso e as virtudes da fé, da "
+                                 "esperança e do amor.",
+         "agostinho-espirito-letra": "A letra mata, mas o Espírito vivifica: a lei, a graça e a justificação contra "
+                                     "Pelágio — a obra de Agostinho que os reformadores mais citam."}
 ESTILO_PAIS = ESTILO + """<style>
 .cf-blocos li.pa-resumo{grid-column:1/-1;margin:-.1rem 0 .2rem;font:italic 400 1rem/1.55 var(--escritura);color:var(--tinta-2)}
 .cf-blocos .pa-falta{display:flex;gap:.7rem;align-items:flex-start;padding:.65rem .8rem;border:1px dashed var(--borda);
@@ -37,6 +46,7 @@ ESTILO_PAIS = ESTILO + """<style>
   background:var(--hover);font:700 .78rem/1 var(--ui)}
 .cf-blocos .pa-falta small{font-style:italic}
 .cf-cartao .cf-cab{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem}
+.cf-n.pa-cap{font:600 1.35rem/1.3 var(--titulo, "Cormorant Garamond", serif);margin-top:2rem}
 .pa-epigrafe{margin:1.2rem 0 1.6rem;padding:.9rem 1.1rem;border-left:3px solid var(--ouro);background:var(--painel);
   font:italic 400 1.08rem/1.6 var(--escritura);color:var(--tinta-2)}
 .pa-hino{margin:.6rem 0 1rem 1.2rem;padding-left:.9rem;border-left:2px solid var(--borda);font:italic 400 1.05rem/1.65 var(--escritura);
@@ -61,7 +71,7 @@ DESC_PAIS = ("Os Pais da Igreja em português: as obras dos primeiros séculos d
 
 
 def traduzido(cap):
-    return bool(cap.get("titulo")) and all(s.get("pt") for s in cap["secoes"])
+    return bool(cap.get("titulo")) and all(s.get("pt") and (s.get("titulo") or not s.get("titulo_en")) for s in cap["secoes"])
 
 
 def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
@@ -141,7 +151,15 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
         base = f"{col['url']}{obra['autor_id']}/{obra['obra_id']}/"
         autor_curto = obra["autor"].split(" de ")[0]
         unica = sum(len(l["caps"]) for l in obra["livros"]) == 1
-        nome = f"{obra['titulo']}, de {autor_curto}"
+        so_caps = len(obra["livros"]) == 1 and not unica          # um livro só: /pais/<autor>/<obra>/<cap>/
+        sem_numero = col.get("sem_numero") or so_caps
+
+        def url_cap(l, c):
+            return f"{base}{c['n']}/" if so_caps else f"{base}{l['n']}/{c['n']}/"
+
+        def rot_cap(l, c):
+            return str(c["n"]) if so_caps else f"{ROMANOS[l['n']]}.{c['n']}"
+        nome = obra["titulo"] if obra["autor"] in obra["titulo"] else f"{obra['titulo']}, de {autor_curto}"
         tem_provas = any(s["provas"] for l in obra["livros"] for c in l["caps"] for s in c["secoes"])
         fonte = (f'<p class="fonte">{e(obra["fonte"])} Tradução para o português feita pelo Sola com IA (pode conter '
                  f'imprecisões).{" As citações bíblicas indicadas são as das notas da edição inglesa, no texto da Bíblia Livre." if tem_provas else ""}</p>')
@@ -150,8 +168,9 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
                 + ("" if unica else linha("obra:" + obra["id"], base)))
         prontos = [(l, c) for l in obra["livros"] for c in l["caps"] if traduzido(c)]
         for i, (l, c) in enumerate(prontos):
-            caminho = base if unica else f"{base}{l['n']}/{c['n']}/"
-            rot_cit = f"{obra['autor']}, {obra['titulo']}" if unica else f"{autor_curto}, {obra['titulo']} {ROMANOS[l['n']]}.{c['n']}"
+            caminho = base if unica else url_cap(l, c)
+            rot_cit = (f"{obra['autor']}, {obra['titulo']}" if unica or obra["autor"] == obra["titulo"]
+                       else f"{autor_curto}, {obra['titulo']}") + ("" if unica else f" {rot_cap(l, c)}")
             blocos = []
             if c.get("texto"):
                 blocos.append(f'<p class="pa-epigrafe">{e(c["texto"])}</p>')
@@ -159,19 +178,25 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
                 if s.get("hino"):
                     blocos.append('<blockquote class="pa-hino">' + e(s["pt"]).replace("\n", "<br>") + "</blockquote>")
                     continue
-                cab = "" if col.get("sem_numero") else (
-                    f'<h2 class="cf-n" id="s{s["n"]}">{ROMANOS[int(s["n"])] if unica and int(s["n"]) < len(ROMANOS) else "§ " + s["n"]}</h2>')
+                if s.get("titulo"):                   # obra curta: cada capítulo é uma seção com título
+                    num = ROMANOS[int(s["n"])] if int(s["n"]) < len(ROMANOS) else s["n"]
+                    cab = f'<h2 class="cf-n pa-cap" id="s{s["n"]}">{num}. {e(s["titulo"])}</h2>'
+                else:
+                    cab = "" if sem_numero else (
+                        f'<h2 class="cf-n" id="s{s["n"]}">{ROMANOS[int(s["n"])] if unica and int(s["n"]) < len(ROMANOS) else "§ " + s["n"]}</h2>')
                 blocos.append(cab + secao(s, f"s{s['n']}"))
                 citar(s["provas"], rot_cit, f"{caminho}#s{s['n']}", s["pt"])
-            ant = (f'<span>‹ <a href="{base}{prontos[i - 1][0]["n"]}/{prontos[i - 1][1]["n"]}/">'
-                   f'{ROMANOS[prontos[i - 1][0]["n"]]}.{prontos[i - 1][1]["n"]}</a></span>') if i else "<span></span>"
-            pro = (f'<span><a href="{base}{prontos[i + 1][0]["n"]}/{prontos[i + 1][1]["n"]}/">'
-                   f'{ROMANOS[prontos[i + 1][0]["n"]]}.{prontos[i + 1][1]["n"]}</a> ›</span>') if i + 1 < len(prontos) else "<span></span>"
+            pref = "cap. " if so_caps else ""
+            ant = (f'<span>‹ <a href="{url_cap(*prontos[i - 1])}">{pref}{rot_cap(*prontos[i - 1])}</a></span>') if i else "<span></span>"
+            pro = (f'<span><a href="{url_cap(*prontos[i + 1])}">{pref}{rot_cap(*prontos[i + 1])}</a> ›</span>'
+                   ) if i + 1 < len(prontos) else "<span></span>"
             original = (f'<details class="acv-original"><summary>Texto inglês ({e(col["edicao"])})</summary>'
                         f'<p><b>{e(c["titulo_en"])}</b></p>' + (f'<p>{e(c["texto_en"])}</p>' if c.get("texto_en") else "") +
-                        "".join(f"<p>{e(RE_MARCA.sub('', p)).replace(chr(10), '<br>')}</p>"
-                                for s in c["secoes"] for p in s["en"].split("\n\n")) + "</details>")
+                        "".join((f"<p><b>{e(s['titulo_en'])}</b></p>" if p_i == 0 and s.get("titulo_en") else "") +
+                                f"<p>{e(RE_MARCA.sub('', p)).replace(chr(10), '<br>')}</p>"
+                                for s in c["secoes"] for p_i, p in enumerate(s["en"].split("\n\n"))) + "</details>")
             sub = (f"{e(obra['autor'])}, {e(obra['ano'])}" if unica else
+                   f"{e(obra['autor'])}, {e(obra['titulo'])}, capítulo {c['n']}" if so_caps else
                    f"{e(obra['autor'])}, {e(obra['titulo'])}, livro {ROMANOS[l['n']]}, capítulo {c['n']}")
             nav = "" if unica else f'<nav class="lex-viz">{ant}{pro}</nav>'
             corpo = (f'{topo}<h1>{e(c["titulo"])}</h1><p class="lex-translit">{sub}</p>' + (caixa("obra:" + obra["id"]) if unica else "")
@@ -181,6 +206,10 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
             if unica:
                 gravar(caminho, f"{c['titulo']} — {obra['autor']} | Sola", cortar(f"{obra['autor']} ({obra['ano']}): {primeiro}", 158),
                        corpo, [("Sola", "/"), (col["nome"], col["url"]), (c["titulo"], caminho)])
+            elif so_caps:
+                gravar(caminho, f"{c['titulo']} — {nome}, cap. {c['n']} | Sola",
+                       cortar(f"{nome}, cap. {c['n']}: {primeiro}", 158),
+                       corpo, [("Sola", "/"), (col["nome"], col["url"]), (obra["titulo"], base), (f"Capítulo {c['n']}", caminho)])
             else:
                 gravar(caminho, f"{c['titulo']} — {nome}, {ROMANOS[l['n']]}.{c['n']} | Sola",
                        cortar(f"{nome}, livro {ROMANOS[l['n']]}, cap. {c['n']}: {primeiro}", 158),
@@ -196,16 +225,17 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
         # índice da obra: os livros com o resumo e os capítulos (os ainda sem tradução, sem link)
         lista = []
         for l in obra["livros"]:
-            lista.append(f'<li class="cf-domingo">Livro {ROMANOS[l["n"]]}</li>')
+            if not so_caps:
+                lista.append(f'<li class="cf-domingo">Livro {ROMANOS[l["n"]]}</li>')
             if l.get("resumo"):
                 lista.append(f'<li class="pa-resumo">{e(l["resumo"])}</li>')
             for c in l["caps"]:
                 if traduzido(c):
-                    lista.append(f'<li><a href="{base}{l["n"]}/{c["n"]}/"><b>{c["n"]}</b><span>{e(c["titulo"])}</span></a></li>')
+                    lista.append(f'<li><a href="{url_cap(l, c)}"><b>{c["n"]}</b><span>{e(c["titulo"])}</span></a></li>')
                 else:
                     lista.append(f'<li><span class="pa-falta"><b>{c["n"]}</b><span>{e(c.get("titulo") or c["titulo_en"])}'
                                  f' <small>(em tradução)</small></span></span></li>')
-        meta = [obra["ano"], f"{len(obra['livros'])} livros", f"{n_caps} capítulos"]
+        meta = [obra["ano"]] + ([] if so_caps else [f"{len(obra['livros'])} livros"]) + [f"{n_caps} capítulos"]
         if len(prontos) < n_caps:
             meta.append(f"{len(prontos)} traduzidos")
         gravar(base, f"{nome}, em português | Sola", cortar(f"{nome} em português. {sobre}", 158),
