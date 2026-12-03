@@ -52,7 +52,7 @@ def chamar(texto, chave, em_json=False, outro=False):
                 print(f"    Muse: pedido recusado (400): {msg}")
                 return None
             if e.code == 402 or (e.code != 429 and ("quota" in msg.lower() or "credit" in msg.lower())):
-                raise gc.CotaDoDia(f"Muse {e.code}: {msg[:120]}")
+                raise gc.CotaDoDia(f"Muse {e.code}: {msg}")
             pausa = float(e.headers.get("Retry-After") or espera)
             print(f"    Muse: erro {e.code} ({msg[:100]}); espera {pausa:.0f}s")
             time.sleep(pausa); espera = min(espera * 2, 300)

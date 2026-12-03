@@ -199,7 +199,11 @@ def main():
         lote = faltam[:a.amostra]
         usar_prompt(lote[0][0])
         linhas = []
-        for u, x, pt, motivos in fazer_lote(lote, chave):
+        try:
+            feitos_amostra = fazer_lote(lote, chave)
+        except gc.CotaDoDia as e:
+            sys.exit(f"o motor recusou: {e}")
+        for u, x, pt, motivos in feitos_amostra:
             linhas.append(f"### {u}\n\n**Inglês:**\n\n{x[3]['en']}\n\n**{a.motor}:**\n\n{pt or '(recusada: ' + '; '.join(motivos) + ')'}\n")
         texto = "\n".join(linhas)
         print(texto)
