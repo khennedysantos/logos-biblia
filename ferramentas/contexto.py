@@ -47,6 +47,12 @@ CONTEXTO = {
         ("Quem", "Seis ministros chamados “os seis Johns” (todos se chamavam John): John Knox, que tinha estudado com Calvino em Genebra, John Winram, John Spottiswoode, John Willock, John Douglas e John Row."),
         ("Por quê", "A Escócia acabava de romper com Roma, depois de anos de guerra entre os nobres protestantes e a regente católica, Maria de Guise. O reino precisava de uma confissão de fé para a Igreja reformada; o texto é ardente, escrito no meio da luta, e foi o primeiro a pôr a disciplina como terceira marca da verdadeira Igreja (artigo 18)."),
         ("Hoje", "Foi a confissão da Igreja da Escócia até 1647, quando os escoceses adotaram a Confissão de Westminster, que nasceu em parte dela. É a raiz do presbiterianismo escocês, de onde vieram os missionários que trouxeram a fé presbiteriana para muitos países.")]),
+    "segunda-helvetica": ("A Segunda Confissão Helvética", "Heinrich Bullinger · Zurique, Suíça, 1566", [
+        ("Onde", "Em Zurique, na Suíça (a Confederação Helvética, daí o nome), a cidade onde Zuínglio começou a Reforma em 1519."),
+        ("Quando", "Bullinger a escreveu em 1561–1562 como confissão pessoal e a publicou em 1566, quando as igrejas suíças a adotaram."),
+        ("Quem", "Heinrich Bullinger (1504–1575), sucessor de Zuínglio em Zurique por 44 anos e amigo de Calvino, com quem tinha assinado o Consenso de Zurique (1549) sobre a ceia."),
+        ("Por quê", "Bullinger escreveu o texto para ser lido no seu enterro, como testamento da sua fé. Em 1566, o príncipe Frederico III do Palatinado, que tinha mandado fazer o Catecismo de Heidelberg, foi acusado de heresia diante do imperador e pediu uma confissão que mostrasse a fé reformada; Bullinger lhe mandou a sua, e as igrejas suíças a adotaram para mostrar que estavam unidas na mesma doutrina."),
+        ("Hoje", "Foi recebida pelas igrejas reformadas da Suíça, da Hungria, da Polônia, da França e da Escócia, e é a confissão reformada mais aceita depois do Catecismo de Heidelberg. É um dos padrões de fé da Igreja Presbiteriana dos Estados Unidos (PCUSA) e da Igreja Reformada da Hungria.")]),
     "confissao-belga": ("A Confissão Belga", "Guido de Brès · Países Baixos do Sul (hoje Bélgica), 1561", [
         ("Onde", "Nos Países Baixos do Sul, região que hoje é a Bélgica e o norte da França, então sob o domínio do rei Filipe II da Espanha."),
         ("Quando", "Em 1561. Foi revista pelos sínodos das igrejas reformadas holandesas e, por último, no Sínodo de Dort (1618–1619)."),

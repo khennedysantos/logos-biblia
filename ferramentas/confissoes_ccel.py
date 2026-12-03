@@ -255,6 +255,60 @@ def escocesa(biblia, problemas):
     return artigos
 
 
+def helvetica(biblia, problemas):
+    """a Segunda Confissão Helvética (1566) no inglês do apêndice de Schaff (vol. 3, 3ª ed.): um capítulo por
+    "CHAPTER N.—TÍTULO" e um item por parágrafo; as referências entre parênteses viram um marcador [n] com as provas, e
+    as soltas no meio da frase ficam no texto (e também entram nas provas do marcador seguinte do parágrafo)"""
+    s = FONTE.read_text(encoding="utf-8")
+    i = s.index('<div2 title="The Second Helvetic Confession in English.')
+    j = s.index("</div2>", i) + len("</div2>")                # é a última div2 do arquivo
+    raiz = ET.fromstring(s[i:j].replace("&nbsp;", " "))
+    caps, atual = [], None
+    for p in raiz.iter("p"):
+        cab = limpo(texto(p))
+        m = re.fullmatch(r"CHAPTER ([IVXL]+)\.\s*[—-]\s*(.+?)\.?", cab)
+        if m:
+            atual = {"n": str(romano(m.group(1))), "titulo_en": m.group(2).capitalize(), "itens": []}
+            caps.append(atual)
+            continue
+        if not atual or not cab:
+            continue
+        partes, refs = [p.text or ""], []
+
+        def andar(el):
+            for f in el:
+                if f.tag == "scripRef":
+                    refs.append(([x for parte in referencias(f) for x in converter(parte, biblia, problemas)],
+                                 re.sub(r"\s+", " ", "".join(f.itertext())).strip()))
+                    partes.append(f"\x00{len(refs) - 1}\x00")
+                elif f.tag != "note":
+                    partes.append(f.text or "")
+                    andar(f)
+                partes.append(f.tail or "")
+        andar(p)
+        bruto = re.sub(r"\s+", " ", "".join(partes)).strip()
+        provas = {}
+
+        def marcar(mm):
+            idx = [int(k) for k in re.findall(r"\x00(\d+)\x00", mm.group(0))]
+            lista = []
+            for k in idx:
+                lista += [r for r in refs[k][0] if r not in lista]
+            if not lista:
+                return mm.group(0)
+            provas[str(len(provas) + 1)] = lista
+            return f" [{len(provas)}]"
+        # "(Deut. iv. 2; Rev. xxii. 18, 19)" -> [n]; aceita "see", "and", "also" e "cf." entre as referências
+        en = re.sub(r"\s*\((?:\s*(?:see|and|also|cf\.|compare)?\s*\x00\d+\x00\s*[;,.]?\s*)+\)", marcar, bruto)
+        en = re.sub(r"\x00(\d+)\x00", lambda mm: refs[int(mm.group(1))][1], en)    # as soltas voltam ao texto impresso
+        atual["itens"].append({"en": limpo(en), "provas": provas})
+    assert [int(c["n"]) for c in caps] == list(range(1, 31)), "esperava os capítulos 1 a 30"
+    for c in caps:
+        for k, it in enumerate(c["itens"], 1):
+            it["n"] = str(k)
+    return caps
+
+
 def main():
     biblia, problemas = bl(), []
     docs = {
@@ -278,6 +332,12 @@ def main():
                                         "https://ccel.org/ccel/schaff/creeds3.iv.ix.html",
                                "partes": escocesa(biblia, problemas)},
     }
+    docs["segunda-helvetica"] = {"id": "segunda-helvetica", "titulo": "Segunda Confissão Helvética",
+                                 "titulo_en": "The Second Helvetic Confession", "ano": 1566, "tipo": "confissao",
+                                 "fonte": "Confessio Helvetica Posterior (1566), domínio público. Texto inglês do apêndice de "
+                                          "Philip Schaff, The Creeds of Christendom, vol. 3 (3ª ed., 1882), em parte da tradução "
+                                          "inglesa de 1586: https://ccel.org/ccel/schaff/creeds3.v.ix.html",
+                                 "partes": helvetica(biblia, problemas)}
     for d, doc in docs.items():
         arq = DESTINO / f"{d}.json"
         antigo = json.loads(arq.read_text(encoding="utf-8")) if arq.exists() else {}
