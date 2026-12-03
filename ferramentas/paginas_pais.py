@@ -24,6 +24,11 @@ AVISO = ("Texto de domínio público (tradução inglesa do Nicene and Post-Nice
          "inglesa, no texto da Bíblia Livre.")
 SOBRE = {"gregorio-nazianzeno-natal": "O sermão de Natal pregado em Constantinopla em 380: “Cristo nasce: glorificai-o!” — "
                                       "a encarnação do Verbo, da criação do homem à manjedoura de Belém.",
+         "edwards-pecadores": "Sermão pregado em Enfield, Connecticut, em 8 de julho de 1741, no Grande Despertamento, "
+                              "sobre Deuteronômio 32:35: só o beneplácito de Deus segura o pecador sobre o abismo — e a "
+                              "porta da misericórdia ainda está aberta.",
+         "spurgeon-graca-soberana": "Sermão de 1º de agosto de 1858, sobre Romanos 10:20-21: a graça soberana que salva e a "
+                                    "responsabilidade do homem que rejeita, “duas linhas” que se encontram junto ao trono de Deus.",
          "spurgeon-encarnacao": "Sermão pregado na New Park Street Chapel, em Londres, em 23 de dezembro de 1855, sobre "
                                 "Miqueias 5:2: quem enviou Cristo, aonde veio, para que veio e as suas saídas desde a eternidade.",
          "agostinho-confissoes": "O livro em que Agostinho conta a Deus, em forma de oração, a história da sua vida — a "
@@ -86,7 +91,8 @@ COLECOES = {
 # a ordem das obras nas páginas das coleções: pela data
 ORDEM = ["clemente-corintios", "didaque", "inacio-cartas", "policarpo", "diogneto", "justino-apologia",
          "atanasio-encarnacao", "basilio-espirito-santo", "gregorio-nazianzeno-natal", "agostinho-confissoes",
-         "agostinho-espirito-letra", "agostinho-enquiridio", "vicente-commonitorio", "leao-tomo"]
+         "agostinho-espirito-letra", "agostinho-enquiridio", "vicente-commonitorio", "leao-tomo",
+         "edwards-pecadores", "spurgeon-encarnacao", "spurgeon-graca-soberana"]
 NATAL = ["natal", "encarnacao-e-nascimento-de-cristo"]      # obra_id das leituras de Natal, mostradas em /natal/
 DESC_NATAL = ("Para o Advento e o Natal: o plano de leitura com Calvino, o sermão de Natal de Gregório de Nazianzo (380) e "
               "o sermão de Spurgeon sobre Miqueias 5:2 (1855), em tradução do Sola a partir de textos em domínio público.")

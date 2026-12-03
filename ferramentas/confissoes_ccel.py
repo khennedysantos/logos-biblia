@@ -192,6 +192,69 @@ def belga(biblia, problemas):
     return artigos
 
 
+def escocesa(biblia, problemas):
+    """a Confissão Escocesa (1560) no escocês antigo de Schaff (coluna inglesa): as notas de rodapé com os textos de prova
+    viram marcadores [n] no lugar onde estão; a célula com text-indent abre parágrafo novo, as outras continuam o
+    anterior (a tabela quebra a cada página)"""
+    artigos, atual, esperando_titulo = [], None, False
+    for tr in secao("The Scotch Confession of Faith. A.D. 1560.").iter("tr"):
+        ths, tds = tr.findall("th"), tr.findall("td")
+        if ths:
+            t = limpo(texto(ths[0]))
+            m = re.fullmatch(r"A ?rt\. ([IVXL]+)\.?", t)
+            if m:
+                atual = {"n": str(romano(m.group(1))), "titulo_en": "", "itens": []}
+                artigos.append(atual)
+                esperando_titulo = True
+            elif atual and esperando_titulo:
+                atual["titulo_en"] = t.rstrip(".").capitalize()
+                esperando_titulo = False
+            continue
+        if not atual or not tds:
+            continue
+        esperando_titulo = False
+        td = tds[0]
+        partes, provas = [td.text or ""], {}
+
+        def andar(el):
+            for f in el:
+                if f.tag == "note":
+                    refs = []
+                    for sr in f.iter("scripRef"):
+                        for parte in referencias(sr):
+                            refs += [r for r in converter(parte, biblia, problemas) if r not in refs]
+                    if refs:
+                        provas[str(len(provas) + 1)] = refs
+                        partes.append(f"[{len(provas)}]")
+                else:
+                    partes.append(f.text or "")
+                    andar(f)
+                partes.append(f.tail or "")
+        andar(td)
+        en = re.sub(r"\s*\[(\d+)\]", r" [\1]", limpo("".join(partes)))
+        if "text-indent" in td.get("style", "") or not atual["itens"]:
+            atual["itens"].append({"en": en, "provas": provas})
+        else:                                            # continuação: renumera os marcadores
+            it, k = atual["itens"][-1], len(atual["itens"][-1]["provas"])
+            it["en"] += " " + re.sub(r"\[(\d+)\]", lambda m: f"[{int(m.group(1)) + k}]", en)
+            it["provas"].update({str(int(n) + k): r for n, r in provas.items()})
+    assert [int(a["n"]) for a in artigos] == list(range(1, 26)), "esperava os artigos 1 a 25"
+    a17 = artigos[16]                                   # o título do artigo 17 vem numa célula de texto
+    if a17["itens"] and a17["itens"][0]["en"].isupper():
+        a17["titulo_en"] = a17["itens"].pop(0)["en"].rstrip(".").capitalize()
+    trocas = {("PSA", 1, 0, 0): [["PSA", 139, 1, 1]], ("PSA", 8, 0, 0): [["PSA", 139, 8, 8]],   # "Psalm cxxxix. i. 1, 8"
+              ("EXO", 5, 15, 15): [["EXO", 3, 15, 15]]}                                     # "Exod. iii. 14; v. 15"
+    for a in artigos:
+        for it in a["itens"]:
+            for k, refs in it["provas"].items():
+                it["provas"][k] = [x for r in refs for x in trocas.get(tuple(r), [r])]
+    for a in artigos:
+        for i, it in enumerate(a["itens"], 1):
+            it["n"] = str(i)
+            it["en"] = limpo(it["en"])
+    return artigos
+
+
 def main():
     biblia, problemas = bl(), []
     docs = {
@@ -208,6 +271,12 @@ def main():
                                      "em Philip Schaff, The Creeds of Christendom, vol. 3 (1877): "
                                      "https://ccel.org/ccel/schaff/creeds3.iv.viii.html",
                             "partes": belga(biblia, problemas)},
+        "confissao-escocesa": {"id": "confissao-escocesa", "titulo": "Confissão Escocesa", "titulo_en": "The Scots Confession",
+                               "ano": 1560, "tipo": "confissao",
+                               "fonte": "Scots Confession (1560), domínio público. Texto original em escocês antigo, com os "
+                                        "textos de prova, em Philip Schaff, The Creeds of Christendom, vol. 3 (1877): "
+                                        "https://ccel.org/ccel/schaff/creeds3.iv.ix.html",
+                               "partes": escocesa(biblia, problemas)},
     }
     for d, doc in docs.items():
         arq = DESTINO / f"{d}.json"

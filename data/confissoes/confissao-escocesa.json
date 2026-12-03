@@ -1,0 +1,3769 @@
+{
+ "id": "confissao-escocesa",
+ "titulo": "Confissão Escocesa",
+ "titulo_en": "The Scots Confession",
+ "ano": 1560,
+ "tipo": "confissao",
+ "fonte": "Scots Confession (1560), domínio público. Texto original em escocês antigo, com os textos de prova, em Philip Schaff, The Creeds of Christendom, vol. 3 (1877): https://ccel.org/ccel/schaff/creeds3.iv.ix.html",
+ "partes": [
+  {
+   "n": "1",
+   "titulo_en": "Of god",
+   "titulo": "De Deus",
+   "itens": [
+    {
+     "n": "1",
+     "en": "We confesse and acknawledge ane onelie God, to whom only we must cleave, whom onelie we must serve, whom onelie we must worship, and in whom onelie we must put our trust. [1] Who is Eternall, Infinit, Unmeasurable, Incomprehensible, Omnipotent, Invisible: [2] ane in substance, and zit distinct in thre personnis, the Father, the Sone, and the holie Gost. [3] Be whom we confesse and beleve all thingis in hevin and eirth, aswel Visible as Invisible, to have been created, to be reteined in their being, and to be ruled and guyded be his inscrutable Providence, to sik end, as his Eternall Wisdome, Gudnes, and Justice hes appoynted them, to the manifestatioun of his awin glorie. [4]",
+     "pt": "Confessamos e reconhecemos um só Deus, a quem somente devemos nos apegar, a quem somente devemos servir, a quem somente devemos adorar e em quem somente devemos pôr a nossa confiança. [1] Ele é eterno, infinito, imensurável, incompreensível, onipotente, invisível; [2] um só em substância e, contudo, distinto em três pessoas: o Pai, o Filho e o Espírito Santo. [3] Por ele confessamos e cremos que todas as coisas no céu e na terra, tanto visíveis como invisíveis, foram criadas, são mantidas em seu ser e são regidas e guiadas pela sua providência insondável, para o fim que a sua eterna sabedoria, bondade e justiça lhes designou, para a manifestação da sua própria glória. [4]",
+     "provas": {
+      "1": [
+       [
+        "DEU",
+        6,
+        4,
+        4
+       ],
+       [
+        "1CO",
+        8,
+        6,
+        6
+       ],
+       [
+        "DEU",
+        4,
+        35,
+        35
+       ],
+       [
+        "ISA",
+        44,
+        5,
+        5
+       ],
+       [
+        "ISA",
+        44,
+        6,
+        6
+       ]
+      ],
+      "2": [
+       [
+        "1TI",
+        1,
+        17,
+        17
+       ],
+       [
+        "1KI",
+        8,
+        27,
+        27
+       ],
+       [
+        "2CH",
+        6,
+        18,
+        18
+       ],
+       [
+        "PSA",
+        139,
+        1,
+        1
+       ],
+       [
+        "PSA",
+        139,
+        8,
+        8
+       ],
+       [
+        "GEN",
+        17,
+        1,
+        1
+       ],
+       [
+        "1TI",
+        6,
+        15,
+        15
+       ],
+       [
+        "1TI",
+        6,
+        16,
+        16
+       ],
+       [
+        "EXO",
+        3,
+        14,
+        14
+       ],
+       [
+        "EXO",
+        3,
+        15,
+        15
+       ]
+      ],
+      "3": [
+       [
+        "MAT",
+        28,
+        19,
+        19
+       ],
+       [
+        "1JN",
+        5,
+        7,
+        7
+       ]
+      ],
+      "4": [
+       [
+        "GEN",
+        1,
+        1,
+        1
+       ],
+       [
+        "ACT",
+        17,
+        28,
+        28
+       ],
+       [
+        "PRO",
+        16,
+        4,
+        4
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": "2",
+   "titulo_en": "Of the creatioun of man",
+   "titulo": "Da criação do homem",
+   "itens": [
+    {
+     "n": "1",
+     "en": "We confesse and acknawledge this our God to have created man, to wit, our first father Adam, to his awin image and similitude, to whome he gave wisdome, lordship, justice, free-wil, and cleir knawledge of himselfe, sa that in the haill nature of man there culd be noted no imperfectioun. [1] Fra quhilk honour and perfectioun, man and woman did bothe fal: the woman being deceived be the Serpent, and man obeying the voyce of the woman, both conspyring against the Soveraigne Majestie of God, who in expressed words had before threatned deith, gif they presumed to eit of the forbidden tre. [2]",
+     "pt": "Confessamos e reconhecemos que este nosso Deus criou o homem, a saber, o nosso primeiro pai Adão, à sua própria imagem e semelhança, e lhe deu sabedoria, domínio, justiça, livre-arbítrio e claro conhecimento de si mesmo, de modo que em toda a natureza do homem não se podia notar imperfeição alguma. [1] Dessa honra e perfeição caíram tanto o homem como a mulher: a mulher, enganada pela serpente, e o homem, obedecendo à voz da mulher, ambos conspirando contra a soberana majestade de Deus, que com palavras expressas os ameaçara antes com a morte, se ousassem comer da árvore proibida. [2]",
+     "provas": {
+      "1": [
+       [
+        "GEN",
+        1,
+        26,
+        26
+       ],
+       [
+        "GEN",
+        1,
+        27,
+        27
+       ],
+       [
+        "GEN",
+        1,
+        28,
+        28
+       ],
+       [
+        "COL",
+        3,
+        10,
+        10
+       ],
+       [
+        "EPH",
+        4,
+        24,
+        24
+       ]
+      ],
+      "2": [
+       [
+        "GEN",
+        3,
+        6,
+        6
+       ],
+       [
+        "GEN",
+        2,
+        17,
+        17
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": "3",
+   "titulo_en": "Of original sinne",
+   "titulo": "Do pecado original",
+   "itens": [
+    {
+     "n": "1",
+     "en": "Be quhilk transgressioun, commonlie called Original sinne, wes the Image of God utterlie defaced in man, and he and his posteritie of nature become enimies to God, slaves to Sathan, and servandis unto sin. [1] In samekle that deith everlasting hes had, and sall have power and dominioun over all that have not been, ar not, or sal not be regenerate from above: quhilk regeneratioun is wrocht be the power of the holie Gost, working in the hartes of the elect of God, ane assured faith in the promise of God, reveiled to us in his word, be quhilk faith we apprehend Christ Jesus, with the graces and benefites promised in him. [2]",
+     "pt": "Por essa transgressão, comumente chamada pecado original, a imagem de Deus foi inteiramente desfigurada no homem, e ele e a sua posteridade se tornaram por natureza inimigos de Deus, escravos de Satanás e servos do pecado. [1] De tal modo que a morte eterna teve e terá poder e domínio sobre todos os que não foram, não são ou não serão regenerados do alto. Essa regeneração é operada pelo poder do Espírito Santo, que opera no coração dos eleitos de Deus uma fé segura na promessa de Deus, revelada a nós na sua palavra; por essa fé apreendemos Cristo Jesus, com as graças e os benefícios prometidos nele. [2]",
+     "provas": {
+      "1": [
+       [
+        "PSA",
+        51,
+        3,
+        3
+       ],
+       [
+        "ROM",
+        5,
+        10,
+        10
+       ],
+       [
+        "ROM",
+        7,
+        5,
+        5
+       ],
+       [
+        "2TI",
+        2,
+        26,
+        26
+       ],
+       [
+        "EPH",
+        2,
+        1,
+        1
+       ],
+       [
+        "EPH",
+        2,
+        2,
+        2
+       ],
+       [
+        "EPH",
+        2,
+        3,
+        3
+       ]
+      ],
+      "2": [
+       [
+        "ROM",
+        5,
+        14,
+        14
+       ],
+       [
+        "ROM",
+        5,
+        21,
+        21
+       ],
+       [
+        "JHN",
+        3,
+        5,
+        5
+       ],
+       [
+        "ROM",
+        5,
+        1,
+        1
+       ],
+       [
+        "PHP",
+        1,
+        29,
+        29
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": "4",
+   "titulo_en": "Of the revelatioun of the promise",
+   "titulo": "Da revelação da promessa",
+   "itens": [
+    {
+     "n": "1",
+     "en": "For this we constantlie beleeve, that God, after the feirfull and horrible defectioun of man fra his obedience, did seek Adam againe, call upon him, rebuke his sinne, convict him of the same, and in the end made unto him ane most joyful promise, to wit, That the seed of the woman suld break down the serpents head, that is, he suld destroy the works of the Devill. Quhilk promise, as it was repeated, and made mair cleare from time to time; so was it imbraced with joy, and maist constantlie received of al the faithfull, from Adam to Noe, from Noe to Abraham, from Abraham to David, and so furth to the incarnatioun of Christ Jesus, all (we meane the faithfull Fathers under the Law) did see the joyfull daie of Christ Jesus, and did rejoyce. [1]",
+     "pt": "Pois cremos firmemente que Deus, depois da terrível e horrível deserção do homem da obediência devida a ele, buscou de novo Adão, chamou-o, repreendeu o seu pecado, convenceu-o dele e, no fim, fez-lhe uma promessa cheia de alegria, a saber: que a semente da mulher esmagaria a cabeça da serpente, isto é, destruiria as obras do diabo. Essa promessa, assim como foi repetida e tornada mais clara de tempos em tempos, foi também abraçada com alegria e recebida com toda a firmeza por todos os fiéis, de Adão a Noé, de Noé a Abraão, de Abraão a Davi, e assim por diante até a encarnação de Cristo Jesus; todos eles (falamos dos pais fiéis debaixo da lei) viram o dia alegre de Cristo Jesus e se alegraram. [1]",
+     "provas": {
+      "1": [
+       [
+        "GEN",
+        3,
+        9,
+        9
+       ],
+       [
+        "GEN",
+        3,
+        15,
+        15
+       ],
+       [
+        "GEN",
+        12,
+        3,
+        3
+       ],
+       [
+        "GEN",
+        15,
+        5,
+        5
+       ],
+       [
+        "GEN",
+        15,
+        6,
+        6
+       ],
+       [
+        "2SA",
+        7,
+        14,
+        14
+       ],
+       [
+        "ISA",
+        7,
+        14,
+        14
+       ],
+       [
+        "ISA",
+        9,
+        6,
+        6
+       ],
+       [
+        "HAG",
+        2,
+        7,
+        7
+       ],
+       [
+        "HAG",
+        2,
+        9,
+        9
+       ],
+       [
+        "JHN",
+        8,
+        56,
+        56
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": "5",
+   "titulo_en": "Of the continuance, increase, and preservatioun of the kirk",
+   "titulo": "Da continuação, crescimento e preservação da Igreja",
+   "itens": [
+    {
+     "n": "1",
+     "en": "We maist constantly beleeve, that God preserved, instructed, multiplied, honoured, decored, and from death called to life, his Kirk in all ages fra Adam, till the cumming of Christ Jesus in the flesh. [1] For Abraham he called from his Fathers cuntry, him he instructed, his seede he multiplied; [2] the same he marveilouslie preserved, and mair marveilouslie delivered from the bondage and tyrannie of Pharaoh; [3] to them he gave his lawes, constitutions and ceremonies; [4] them he possessed in the land of Canaan; [5] to them after Judges, [6] and after Saul, [7] he gave David to be king, [8] to whome hee made promise, that of the fruite of his loynes suld ane sit for ever upon his regall seat. [9] To this same people from time to time he sent prophets, to reduce them to the right way of their God: [10] from the quhilk oftentimes they declined be idolatry. [11] And albeit that for their stubborne contempt of Justice, he was compelled to give them in the hands of their enimies, [12] as befoir was threatned be the mouth of Moses, [13] in sa meikle that the haly cittie was destroyed, the temple burnt with fire, [14] and the haill land left desolate the space of lxx years: [15] zit of mercy did he reduce them againe to Jerusalem, where the cittie and temple were reedified, and they against all temptations and assaultes of Sathan did abide, till the Messias come, according to the promise. [16]",
+     "pt": "Cremos com toda a firmeza que Deus preservou, instruiu, multiplicou, honrou, adornou e chamou da morte para a vida a sua Igreja em todas as épocas, de Adão até a vinda de Cristo Jesus na carne. [1] Pois chamou Abraão da terra de seus pais, instruiu-o e multiplicou a sua descendência; [2] preservou-a maravilhosamente, e mais maravilhosamente ainda a livrou da escravidão e da tirania de Faraó; [3] deu-lhes as suas leis, ordenanças e cerimônias; [4] deu-lhes a posse da terra de Canaã; [5] depois dos juízes [6] e depois de Saul, [7] deu-lhes Davi como rei, [8] a quem prometeu que do fruto dos seus lombos haveria um que se assentaria para sempre no seu trono real. [9] A esse mesmo povo enviou de tempos em tempos profetas, para trazê-lo de volta ao caminho reto do seu Deus, [10] do qual muitas vezes se desviava pela idolatria. [11] E, ainda que, pelo seu obstinado desprezo da justiça, ele tenha sido levado a entregá-los nas mãos dos seus inimigos, [12] como antes fora ameaçado pela boca de Moisés, [13] de modo que a cidade santa foi destruída, o templo queimado a fogo [14] e toda a terra deixada desolada por setenta anos, [15] ainda assim, por misericórdia, trouxe-os de novo a Jerusalém, onde a cidade e o templo foram reconstruídos; e eles permaneceram, contra todas as tentações e assaltos de Satanás, até que veio o Messias, segundo a promessa. [16]",
+     "provas": {
+      "1": [
+       [
+        "EZK",
+        16,
+        6,
+        14
+       ]
+      ],
+      "2": [
+       [
+        "GEN",
+        12,
+        0,
+        0
+       ]
+      ],
+      "3": [
+       [
+        "EXO",
+        1,
+        0,
+        0
+       ]
+      ],
+      "4": [
+       [
+        "EXO",
+        20,
+        0,
+        0
+       ]
+      ],
+      "5": [
+       [
+        "JOS",
+        1,
+        3,
+        3
+       ],
+       [
+        "JOS",
+        23,
+        4,
+        4
+       ]
+      ],
+      "6": [
+       [
+        "JDG",
+        1,
+        0,
+        0
+       ]
+      ],
+      "7": [
+       [
+        "1SA",
+        10,
+        0,
+        0
+       ]
+      ],
+      "8": [
+       [
+        "1SA",
+        16,
+        13,
+        13
+       ]
+      ],
+      "9": [
+       [
+        "2SA",
+        7,
+        12,
+        12
+       ]
+      ],
+      "10": [
+       [
+        "2KI",
+        17,
+        13,
+        13
+       ]
+      ],
+      "11": [
+       [
+        "2KI",
+        17,
+        14,
+        14
+       ],
+       [
+        "2KI",
+        17,
+        15,
+        15
+       ]
+      ],
+      "12": [
+       [
+        "2KI",
+        24,
+        3,
+        3
+       ],
+       [
+        "2KI",
+        24,
+        4,
+        4
+       ]
+      ],
+      "13": [
+       [
+        "DEU",
+        28,
+        36,
+        36
+       ]
+      ],
+      "14": [
+       [
+        "2KI",
+        25,
+        0,
+        0
+       ]
+      ],
+      "15": [
+       [
+        "DAN",
+        9,
+        2,
+        2
+       ]
+      ],
+      "16": [
+       [
+        "JER",
+        30,
+        0,
+        0
+       ],
+       [
+        "EZR",
+        1,
+        0,
+        0
+       ],
+       [
+        "HAG",
+        1,
+        14,
+        14
+       ],
+       [
+        "HAG",
+        2,
+        7,
+        7
+       ],
+       [
+        "HAG",
+        2,
+        8,
+        8
+       ],
+       [
+        "HAG",
+        2,
+        9,
+        9
+       ],
+       [
+        "ZEC",
+        3,
+        8,
+        8
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": "6",
+   "titulo_en": "Of the incarnation of christ jesus",
+   "titulo": "Da encarnação de Cristo Jesus",
+   "itens": [
+    {
+     "n": "1",
+     "en": "Quhen the fulnes of time came, God sent his Sonne, his eternall Wisdome, the substance of his awin glory in this warld, quha tuke the nature of man-head of the substance of woman, to wit, of a virgine, and that be operatioun of the holie Ghost: and so was borne the just seede of David, the Angell of the great counsell of God, the very Messias promised, whome we confesse and acknawledge Emmanuel, very God and very man, two perfit natures united, and joyned in one persoun. [1] Be quhilk our Confessioun we condemne the damnable and pestilent heresies of Arius, Marcion, Eutyches, Nestorius, and sik uthers, as either did denie the eternitie of his God-head, or the veritie of his humaine nature, or confounded them, or zit devided them.",
+     "pt": "Quando chegou a plenitude do tempo, Deus enviou a este mundo o seu Filho, a sua eterna sabedoria, a substância da sua própria glória, que tomou a natureza humana da substância de uma mulher, a saber, de uma virgem, e isso por operação do Espírito Santo; e assim nasceu a justa semente de Davi, o Anjo do grande conselho de Deus, o verdadeiro Messias prometido, a quem confessamos e reconhecemos como Emanuel, verdadeiro Deus e verdadeiro homem, duas naturezas perfeitas unidas e juntas numa só pessoa. [1] Por esta nossa confissão condenamos as heresias condenáveis e pestilentas de Ário, Marcião, Êutiques, Nestório e outros semelhantes, que negaram a eternidade da sua divindade ou a verdade da sua natureza humana, ou as confundiram, ou ainda as dividiram.",
+     "provas": {
+      "1": [
+       [
+        "GAL",
+        4,
+        4,
+        4
+       ],
+       [
+        "LUK",
+        1,
+        31,
+        31
+       ],
+       [
+        "MAT",
+        1,
+        18,
+        18
+       ],
+       [
+        "MAT",
+        2,
+        1,
+        1
+       ],
+       [
+        "ROM",
+        1,
+        3,
+        3
+       ],
+       [
+        "MAT",
+        1,
+        23,
+        23
+       ],
+       [
+        "JHN",
+        1,
+        45,
+        45
+       ],
+       [
+        "1TI",
+        2,
+        5,
+        5
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": "7",
+   "titulo_en": "Why it behooved the mediator to be very god and very man",
+   "titulo": "Por que convinha que o Mediador fosse verdadeiro Deus e verdadeiro homem",
+   "itens": [
+    {
+     "n": "1",
+     "en": "We acknawledge and confesse, that this maist wonderous conjunction betwixt the God-head and the man-head in Christ Jesus, did proceed from the eternall and immutable decree of God, from quhilk al our salvatioun springs and depends. [1]",
+     "pt": "Reconhecemos e confessamos que esta maravilhosíssima união entre a divindade e a humanidade em Cristo Jesus procedeu do decreto eterno e imutável de Deus, do qual brota e depende toda a nossa salvação. [1]",
+     "provas": {
+      "1": [
+       [
+        "EPH",
+        1,
+        3,
+        3
+       ],
+       [
+        "EPH",
+        1,
+        4,
+        4
+       ],
+       [
+        "EPH",
+        1,
+        5,
+        5
+       ],
+       [
+        "EPH",
+        1,
+        6,
+        6
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": "8",
+   "titulo_en": "Of election",
+   "titulo": "Da eleição",
+   "itens": [
+    {
+     "n": "1",
+     "en": "For that same eternall God and Father, who of meere grace elected us in Christ Jesus his Sonne, befoir the foundatioun of the warld was laide, [1] appointed him to be our Head, [2] our Brother, [3] our Pastor, and great Bischop of our sauls. [4] Bot because that the enimitie betwixt the justice of God and our sins was sik, that na flesh be it selfe culd or might have attained unto God: [5] It behooved that the Sonne of God suld descend unto us, and tak himselfe a bodie of our bodie, flesh of our flesh, and bone of our bones, and so become the Mediator betwixt God and man, [6] giving power to so many as beleeve in him, to be the sonnes of God; [7] as himselfe dois witnesse, I passe up to my Father, and unto zour Father, to my God, and unto zour God. [8] Be quhilk maist holie fraternitie, quhatsaever wee have tynt in Adam, is restored unto us agayne. [9] And for this cause, ar we not affrayed to cal God our Father, [10] not sa meikle because he hes created us, quhilk we have common with the reprobate; [11] as for that, that he hes given to us his onely Sonue, to be our brother, [12] and given unto us grac e, to acknawledge and imbrace him for our onlie Mediatour, as before is said. It behooved farther the Messias and Redemer to be very God and very man, because he was to underlie the punischment due for our transgressiouns, and to present himselfe in the presence of his Fathers Judgment, as in our persone, to suffer for our transgression and inobedience, [13] be death to overcome him that was author of death. Bot because the onelie God-head culd not suffer death, [14] neither zit culd the onlie man-head overcome the samin, he joyned both togither in one persone, that the imbecillitie of the ane, suld suffer and be subject to death, quhilk we had deserved: And the infinit and invincible power of the uther, to wit, of the God-head, suld triumph and purchesse to us life, libertie, and perpetuall victory: [15] And so we confesse, and maist undoubtedly beleeve.",
+     "pt": "Pois esse mesmo Deus e Pai eterno, que por pura graça nos elegeu em Cristo Jesus, seu Filho, antes de lançada a fundação do mundo, [1] designou-o para ser a nossa Cabeça, [2] o nosso Irmão, [3] o nosso Pastor e grande Bispo das nossas almas. [4] Mas, porque a inimizade entre a justiça de Deus e os nossos pecados era tal que nenhuma carne podia por si mesma chegar a Deus, [5] convinha que o Filho de Deus descesse até nós e tomasse para si um corpo do nosso corpo, carne da nossa carne e osso dos nossos ossos, e assim se tornasse o Mediador entre Deus e o homem, [6] dando a todos os que creem nele o poder de serem feitos filhos de Deus, [7] como ele mesmo testemunha: “Subo para meu Pai e vosso Pai, para meu Deus e vosso Deus.” [8] Por essa santíssima fraternidade, tudo o que perdemos em Adão nos é restituído. [9] E por esta causa não temos medo de chamar Deus de nosso Pai, [10] não tanto por ele nos ter criado, o que temos em comum com os réprobos, [11] mas por nos ter dado o seu Filho unigênito para ser nosso irmão [12] e nos ter dado a graça de reconhecê-lo e abraçá-lo como nosso único Mediador, como já foi dito. Convinha ainda que o Messias e Redentor fosse verdadeiro Deus e verdadeiro homem, porque ele havia de sofrer o castigo devido às nossas transgressões e apresentar-se diante do juízo de seu Pai como em nossa pessoa, para sofrer pela nossa transgressão e desobediência, [13] e pela morte vencer aquele que era o autor da morte. Mas, porque a divindade sozinha não podia sofrer a morte, [14] nem a humanidade sozinha podia vencê-la, ele uniu as duas numa só pessoa, para que a fraqueza de uma sofresse e se sujeitasse à morte, que nós havíamos merecido, e o poder infinito e invencível da outra, a saber, da divindade, triunfasse e nos conquistasse vida, liberdade e vitória perpétua. [15] E assim confessamos e cremos sem nenhuma dúvida.",
+     "provas": {
+      "1": [
+       [
+        "EPH",
+        1,
+        11,
+        11
+       ],
+       [
+        "MAT",
+        25,
+        34,
+        34
+       ]
+      ],
+      "2": [
+       [
+        "EPH",
+        1,
+        22,
+        22
+       ],
+       [
+        "EPH",
+        1,
+        23,
+        23
+       ]
+      ],
+      "3": [
+       [
+        "HEB",
+        2,
+        7,
+        7
+       ],
+       [
+        "HEB",
+        2,
+        8,
+        8
+       ],
+       [
+        "HEB",
+        2,
+        11,
+        11
+       ],
+       [
+        "HEB",
+        2,
+        12,
+        12
+       ]
+      ],
+      "4": [
+       [
+        "HEB",
+        13,
+        20,
+        20
+       ],
+       [
+        "1PE",
+        2,
+        25,
+        25
+       ],
+       [
+        "1PE",
+        5,
+        4,
+        4
+       ]
+      ],
+      "5": [
+       [
+        "PSA",
+        130,
+        3,
+        3
+       ],
+       [
+        "PSA",
+        143,
+        2,
+        2
+       ]
+      ],
+      "6": [
+       [
+        "1TI",
+        2,
+        5,
+        5
+       ]
+      ],
+      "7": [
+       [
+        "JHN",
+        1,
+        12,
+        12
+       ]
+      ],
+      "8": [
+       [
+        "JHN",
+        20,
+        17,
+        17
+       ]
+      ],
+      "9": [
+       [
+        "ROM",
+        5,
+        17,
+        17
+       ],
+       [
+        "ROM",
+        5,
+        18,
+        18
+       ],
+       [
+        "ROM",
+        5,
+        19,
+        19
+       ]
+      ],
+      "10": [
+       [
+        "ROM",
+        8,
+        15,
+        15
+       ],
+       [
+        "GAL",
+        4,
+        5,
+        5
+       ],
+       [
+        "GAL",
+        4,
+        6,
+        6
+       ]
+      ],
+      "11": [
+       [
+        "ACT",
+        17,
+        26,
+        26
+       ]
+      ],
+      "12": [
+       [
+        "HEB",
+        2,
+        11,
+        11
+       ],
+       [
+        "HEB",
+        2,
+        12,
+        12
+       ]
+      ],
+      "13": [
+       [
+        "1PE",
+        3,
+        18,
+        18
+       ],
+       [
+        "ISA",
+        53,
+        8,
+        8
+       ]
+      ],
+      "14": [
+       [
+        "ACT",
+        2,
+        24,
+        24
+       ]
+      ],
+      "15": [
+       [
+        "1JN",
+        1,
+        2,
+        2
+       ],
+       [
+        "ACT",
+        20,
+        28,
+        28
+       ],
+       [
+        "1TI",
+        3,
+        16,
+        16
+       ],
+       [
+        "JHN",
+        3,
+        16,
+        16
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": "9",
+   "titulo_en": "Of christ's death, passion, and burial",
+   "titulo": "Da morte, paixão e sepultura de Cristo",
+   "itens": [
+    {
+     "n": "1",
+     "en": "That our Lord Jesus offered himselfe a voluntary Sacrifice unto his Father for us, [1] that he suffered contradiction of sinners, that he was wounded and plagued for our transgressiouns, [2] that hee being the cleane innocent Lambe of God, [3] was damned in the presence of an earthlie Judge, [4] that we suld be absolved befoir the tribunal seat of our God. [5] That hee suffered not onlie the cruell death of the Crosse, quhilk was accursed be the sentence of God; [6] bot also that he suffered for a season the wrath of his Father, [7] quhilk sinners had deserved. Bot zit we avow that he remained the only welbeloved and blessed Sonne of his Father, even in the middest of his anguish and torment, quhilk hee suffered in bodie and saule, to mak the full satisfaction for the sinnes of the people. [8] After the quhilk we confesse and avow, that there remaines na uther Sacrifice for sinne, [9] quhilk gif ony affirme, we nathing dout to avow, that they ar blasphemous against Christs death, and the everlasting purgatioun and satisfactioun purchased to us be the same.",
+     "pt": "Que o nosso Senhor Jesus se ofereceu ao seu Pai por nós como sacrifício voluntário; [1] que suportou a contradição dos pecadores; que foi ferido e afligido pelas nossas transgressões; [2] que ele, sendo o Cordeiro de Deus puro e inocente, [3] foi condenado diante de um juiz terreno, [4] para que nós fôssemos absolvidos diante do tribunal do nosso Deus. [5] Que ele sofreu não só a morte cruel da cruz, que era maldita pela sentença de Deus, [6] mas também sofreu por um tempo a ira de seu Pai, [7] que os pecadores haviam merecido. Ainda assim afirmamos que ele continuou sendo o único Filho amado e bendito de seu Pai, mesmo no meio da angústia e do tormento que sofreu no corpo e na alma, para fazer plena satisfação pelos pecados do povo. [8] Depois disso, confessamos e afirmamos que não resta nenhum outro sacrifício pelo pecado; [9] e, se alguém afirmar o contrário, não hesitamos em afirmar que blasfema contra a morte de Cristo e contra a purificação e a satisfação eternas que ela nos conquistou.",
+     "provas": {
+      "1": [
+       [
+        "HEB",
+        10,
+        4,
+        4
+       ],
+       [
+        "HEB",
+        10,
+        5,
+        5
+       ],
+       [
+        "HEB",
+        10,
+        6,
+        6
+       ],
+       [
+        "HEB",
+        10,
+        7,
+        7
+       ],
+       [
+        "HEB",
+        10,
+        8,
+        8
+       ],
+       [
+        "HEB",
+        10,
+        9,
+        9
+       ],
+       [
+        "HEB",
+        10,
+        10,
+        10
+       ],
+       [
+        "HEB",
+        10,
+        11,
+        11
+       ],
+       [
+        "HEB",
+        10,
+        12,
+        12
+       ]
+      ],
+      "2": [
+       [
+        "ISA",
+        53,
+        5,
+        5
+       ],
+       [
+        "HEB",
+        12,
+        3,
+        3
+       ]
+      ],
+      "3": [
+       [
+        "JHN",
+        1,
+        29,
+        29
+       ]
+      ],
+      "4": [
+       [
+        "MAT",
+        27,
+        11,
+        11
+       ],
+       [
+        "MAT",
+        27,
+        26,
+        26
+       ],
+       [
+        "MRK",
+        15,
+        0,
+        0
+       ],
+       [
+        "LUK",
+        23,
+        0,
+        0
+       ]
+      ],
+      "5": [
+       [
+        "GAL",
+        3,
+        13,
+        13
+       ]
+      ],
+      "6": [
+       [
+        "DEU",
+        21,
+        23,
+        23
+       ]
+      ],
+      "7": [
+       [
+        "MAT",
+        26,
+        38,
+        38
+       ],
+       [
+        "MAT",
+        26,
+        39,
+        39
+       ]
+      ],
+      "8": [
+       [
+        "2CO",
+        5,
+        21,
+        21
+       ]
+      ],
+      "9": [
+       [
+        "HEB",
+        9,
+        12,
+        12
+       ],
+       [
+        "HEB",
+        10,
+        14,
+        14
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": "10",
+   "titulo_en": "Of the resurrection",
+   "titulo": "Da ressurreição",
+   "itens": [
+    {
+     "n": "1",
+     "en": "We undoubtedly beleeve, that in sa mekle as it wes impossible, that the dolours of death sulde reteine in bondage the Author of life, [1] that our Lord Jesus crucified, dead and buryed, quha descended into hell, did ryse agayne for our Justificatioun, [2] and destroying of him quha wes the Author of death, brocht life againe to us, that wer subject to death, and to the bondage of the same. [3] We knaw that his Resurrectioun wes confirmed be the testimonie of his verie Enemies, [4] be the resurrectioun of the dead, quhais Sepultures did oppen, and they did ryse, and appeared to mony, within the Cittie of Jerusalem. [5] It wes also confirmed be the testimonie of his Angels, [6] and be the senses and judgements of his Apostles, and of uthers, quha had conversatioun, and did eate and dnnk with him, after his Resurrection. [7]",
+     "pt": "Cremos sem nenhuma dúvida que, visto que era impossível que as dores da morte retivessem em cativeiro o Autor da vida, [1] o nosso Senhor Jesus, crucificado, morto e sepultado, que desceu ao inferno, ressuscitou para a nossa justificação [2] e, destruindo aquele que era o autor da morte, trouxe de novo a vida a nós, que estávamos sujeitos à morte e ao seu cativeiro. [3] Sabemos que a sua ressurreição foi confirmada pelo testemunho dos seus próprios inimigos, [4] pela ressurreição dos mortos, cujos sepulcros se abriram, e eles ressuscitaram e apareceram a muitos dentro da cidade de Jerusalém. [5] Foi também confirmada pelo testemunho dos seus anjos [6] e pelos sentidos e juízos dos seus apóstolos e de outros, que conviveram com ele e comeram e beberam com ele depois da sua ressurreição. [7]",
+     "provas": {
+      "1": [
+       [
+        "ACT",
+        2,
+        24,
+        24
+       ]
+      ],
+      "2": [
+       [
+        "ACT",
+        3,
+        26,
+        26
+       ],
+       [
+        "ROM",
+        6,
+        5,
+        5
+       ],
+       [
+        "ROM",
+        6,
+        9,
+        9
+       ],
+       [
+        "ROM",
+        4,
+        25,
+        25
+       ]
+      ],
+      "3": [
+       [
+        "HEB",
+        2,
+        14,
+        14
+       ],
+       [
+        "HEB",
+        2,
+        15,
+        15
+       ]
+      ],
+      "4": [
+       [
+        "MAT",
+        28,
+        4,
+        4
+       ]
+      ],
+      "5": [
+       [
+        "MAT",
+        27,
+        52,
+        52
+       ],
+       [
+        "MAT",
+        27,
+        53,
+        53
+       ]
+      ],
+      "6": [
+       [
+        "MAT",
+        28,
+        5,
+        5
+       ],
+       [
+        "MAT",
+        28,
+        6,
+        6
+       ]
+      ],
+      "7": [
+       [
+        "JHN",
+        20,
+        27,
+        27
+       ],
+       [
+        "JHN",
+        21,
+        7,
+        7
+       ],
+       [
+        "JHN",
+        21,
+        12,
+        12
+       ],
+       [
+        "JHN",
+        21,
+        13,
+        13
+       ],
+       [
+        "LUK",
+        24,
+        41,
+        41
+       ],
+       [
+        "LUK",
+        24,
+        42,
+        42
+       ],
+       [
+        "LUK",
+        24,
+        43,
+        43
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": "11",
+   "titulo_en": "Of the ascension",
+   "titulo": "Da ascensão",
+   "itens": [
+    {
+     "n": "1",
+     "en": "We nathing doubt, bot the self same bodie, quhilk was borne of the Virgine, was crucified, dead, and buried, and quhilk did rise againe, did ascend into the heavens, for the accomplishment of all thinges: [1] Quhere in our names, and for our comfort, he hes received all power in heaven and eirth, [2] quhere he sittes at the richt hand of the Father, inaugurate in his kingdome, Advocate and onlie Mediator for us. [3] Quhilk glorie, honour, and prerogative, he alone amonges the brethren sal posses, till that all his Enimies be made his futestule, [4] as that we undoubtedlie beleeve they sall be in the finall Judgment: To the Execution whereof we certainelie beleve, that the same our Lord Jesus sall visiblie returne, as that hee was sene to ascend. [5] And then we firmely beleve, that the time of refreshing and restitutioun of all things sall cum, [6] in samekle that thir, that fra the beginning have suffered violence, injurie, and wrang, for richteousnes sake, sal inherit that blessed immortalitie promised fra the beginning. [7]",
+     "pt": "Não duvidamos de modo algum que o mesmo corpo que nasceu da virgem, foi crucificado, morreu, foi sepultado e ressuscitou subiu aos céus, para o cumprimento de todas as coisas; [1] onde, em nosso nome e para o nosso consolo, recebeu todo o poder no céu e na terra, [2] onde está assentado à direita do Pai, entronizado no seu reino, Advogado e único Mediador por nós. [3] Essa glória, honra e prerrogativa ele somente possuirá entre os irmãos, até que todos os seus inimigos sejam postos por estrado dos seus pés, [4] como cremos sem nenhuma dúvida que serão no juízo final. Para a execução dele cremos com certeza que este mesmo nosso Senhor Jesus voltará visivelmente, assim como foi visto subir. [5] E então cremos firmemente que virá o tempo do refrigério e da restauração de todas as coisas, [6] de modo que os que desde o princípio sofreram violência, injúria e injustiça por causa da justiça herdarão aquela bendita imortalidade prometida desde o princípio. [7]",
+     "provas": {
+      "1": [
+       [
+        "LUK",
+        24,
+        51,
+        51
+       ],
+       [
+        "ACT",
+        1,
+        9,
+        9
+       ]
+      ],
+      "2": [
+       [
+        "MAT",
+        28,
+        18,
+        18
+       ]
+      ],
+      "3": [
+       [
+        "1JN",
+        2,
+        1,
+        1
+       ],
+       [
+        "1TI",
+        2,
+        5,
+        5
+       ]
+      ],
+      "4": [
+       [
+        "PSA",
+        110,
+        1,
+        1
+       ],
+       [
+        "MAT",
+        22,
+        44,
+        44
+       ],
+       [
+        "LUK",
+        20,
+        42,
+        42
+       ],
+       [
+        "LUK",
+        20,
+        43,
+        43
+       ]
+      ],
+      "5": [
+       [
+        "ACT",
+        1,
+        11,
+        11
+       ]
+      ],
+      "6": [
+       [
+        "ACT",
+        3,
+        19,
+        19
+       ]
+      ],
+      "7": [
+       [
+        "MAT",
+        25,
+        34,
+        34
+       ],
+       [
+        "2TH",
+        1,
+        4,
+        4
+       ]
+      ]
+     }
+    },
+    {
+     "n": "2",
+     "en": "Bot contrariwise the stubburne, inobedient, cruell oppressours, filthie personis, idolaters, and all such sortes of unfaithfull, sal be cast in the dungeoun of utter darkenesse, where their worme sall not die, nether zit their fyre sall bee extinguished. [1] The remembrance of quhilk day, and of the Judgement to be executed in the same, is not onelie to us ane brydle, whereby our carnal lustes are refrained, bot alswa sik inestimable comfort, that nether may the threatning of worldly Princes, nether zit the feare of temporal death and present danger, move us to renounce and forsake that blessed societie, quhilk we the members have with our Head and onelie Mediator Christ Jesus: [2] Whom we confesse and avow to be the Messias promised, the onlie Head of his Kirk, our just Lawgiver, our onlie hie Priest, Advocate, and Mediator. [3] In quhilk honoures and offices, gif man or Angell presume to intruse themself, we utterlie detest and abhorre them, as blasphemous to our Soveraigne and supreme Governour Christ Jesus.",
+     "pt": "Mas, ao contrário, os obstinados, os desobedientes, os opressores cruéis, os impuros, os idólatras e toda espécie de infiéis serão lançados no calabouço das trevas exteriores, onde o seu verme não morrerá nem o seu fogo se apagará. [1] A lembrança desse dia e do juízo que nele se executará é para nós não só um freio, pelo qual são refreadas as nossas paixões carnais, mas também um consolo tão inestimável que nem as ameaças dos príncipes do mundo, nem o medo da morte temporal e do perigo presente podem nos levar a renunciar e abandonar aquela bendita comunhão que nós, os membros, temos com a nossa Cabeça e único Mediador, Cristo Jesus. [2] A ele confessamos e afirmamos ser o Messias prometido, a única Cabeça da sua Igreja, o nosso justo Legislador, o nosso único Sumo Sacerdote, Advogado e Mediador. [3] Se homem ou anjo ousar se intrometer nessas honras e ofícios, nós o detestamos e abominamos por completo, como blasfemo contra o nosso soberano e supremo Governante, Cristo Jesus.",
+     "provas": {
+      "1": [
+       [
+        "REV",
+        21,
+        27,
+        27
+       ],
+       [
+        "ISA",
+        66,
+        24,
+        24
+       ],
+       [
+        "MAT",
+        25,
+        41,
+        41
+       ],
+       [
+        "MRK",
+        9,
+        44,
+        44
+       ],
+       [
+        "MRK",
+        9,
+        46,
+        46
+       ],
+       [
+        "MRK",
+        9,
+        48,
+        48
+       ],
+       [
+        "MAT",
+        22,
+        13,
+        13
+       ]
+      ],
+      "2": [
+       [
+        "2PE",
+        3,
+        11,
+        11
+       ],
+       [
+        "2CO",
+        5,
+        9,
+        9
+       ],
+       [
+        "2CO",
+        5,
+        10,
+        10
+       ],
+       [
+        "2CO",
+        5,
+        11,
+        11
+       ],
+       [
+        "LUK",
+        21,
+        27,
+        27
+       ],
+       [
+        "LUK",
+        21,
+        28,
+        28
+       ],
+       [
+        "JHN",
+        14,
+        1,
+        1
+       ]
+      ],
+      "3": [
+       [
+        "ISA",
+        7,
+        14,
+        14
+       ],
+       [
+        "EPH",
+        1,
+        22,
+        22
+       ],
+       [
+        "COL",
+        1,
+        18,
+        18
+       ],
+       [
+        "HEB",
+        9,
+        11,
+        11
+       ],
+       [
+        "HEB",
+        9,
+        15,
+        15
+       ],
+       [
+        "HEB",
+        10,
+        21,
+        21
+       ],
+       [
+        "1JN",
+        2,
+        1,
+        1
+       ],
+       [
+        "1TI",
+        2,
+        5,
+        5
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": "12",
+   "titulo_en": "Of faith in the holy goste",
+   "titulo": "Da fé no Espírito Santo",
+   "itens": [
+    {
+     "n": "1",
+     "en": "This our Faith and the assurance of the same, proceeds not fra flesh and blude, that is to say, fra na natural poweris within us, bot is the inspiration of the holy Gost: [1] Whome we confesse God equall with the Father and with his Sonne, [2] quha sanctifyis us, and bringis us in al veritie be his awin operation, without whome we sulde remaine for ever enimies to God, and ignorant of his Sonne Christ Jesus; for of nature we are so dead, so blind, and so perverse, that nether can we feill when we ar pricked, see the licht when it shines, nor assent to the will of God when it is reveiled, unles the Spirit of the Lord Jesus quicken that quhilk is dead, remove the darknesse from our myndes, and bowe our stubburne hearts to the obedience of his blessed will. [3] And so as we confesse, that God the Father created us, when we were not, [4] as his Sonne our Lord Jesus redeemed us, when wee were enimies to him; [5] so also do we confesse that the holy Gost doth sanctifie and regenerat us, without all respect of ony merite proceeding from us, be it before, or be it after our Regeneration [6] To speak this ane thing zit in mair plaine words: As we willingly spoyle our selves of all honour and gloir of our awin Creation and Redemption, [7] so do we also of our Regeneration and Sanctification, for of our selves we ar not sufficient to think one gude thocht, bot he quha hes begun the wark in us, is onlie he that continewis us in the same, [8] to the praise and glorie of his undeserved grace. [9]",
+     "pt": "Esta nossa fé e a certeza dela não procedem da carne e do sangue, isto é, de nenhum poder natural dentro de nós, mas são inspiração do Espírito Santo, [1] a quem confessamos ser Deus, igual ao Pai e ao Filho, [2] que nos santifica e nos conduz a toda a verdade pela sua própria operação, e sem o qual permaneceríamos para sempre inimigos de Deus e ignorantes do seu Filho Cristo Jesus. Pois por natureza somos tão mortos, tão cegos e tão perversos que não podemos sentir quando somos picados, nem ver a luz quando ela brilha, nem assentir à vontade de Deus quando ela é revelada, a menos que o Espírito do Senhor Jesus vivifique o que está morto, tire as trevas da nossa mente e dobre o nosso coração obstinado à obediência da sua bendita vontade. [3] E assim, como confessamos que Deus Pai nos criou quando não existíamos, [4] e que o seu Filho, nosso Senhor Jesus, nos redimiu quando éramos inimigos dele, [5] assim também confessamos que o Espírito Santo nos santifica e regenera sem consideração alguma de qualquer mérito que proceda de nós, seja antes, seja depois da nossa regeneração. [6] Para dizer isto ainda mais claramente: assim como de boa vontade nos despojamos de toda honra e glória pela nossa própria criação e redenção, [7] assim também o fazemos pela nossa regeneração e santificação; pois por nós mesmos não somos capazes de pensar um só bom pensamento, mas aquele que começou a obra em nós é o único que nos mantém nela, [8] para louvor e glória da sua graça imerecida. [9]",
+     "provas": {
+      "1": [
+       [
+        "MAT",
+        16,
+        17,
+        17
+       ],
+       [
+        "JHN",
+        14,
+        26,
+        26
+       ],
+       [
+        "JHN",
+        15,
+        26,
+        26
+       ],
+       [
+        "JHN",
+        16,
+        13,
+        13
+       ]
+      ],
+      "2": [
+       [
+        "ACT",
+        5,
+        3,
+        3
+       ],
+       [
+        "ACT",
+        5,
+        4,
+        4
+       ]
+      ],
+      "3": [
+       [
+        "COL",
+        2,
+        13,
+        13
+       ],
+       [
+        "EPH",
+        2,
+        1,
+        1
+       ],
+       [
+        "JHN",
+        9,
+        39,
+        39
+       ],
+       [
+        "REV",
+        3,
+        17,
+        17
+       ],
+       [
+        "MAT",
+        17,
+        17,
+        17
+       ],
+       [
+        "MRK",
+        9,
+        19,
+        19
+       ],
+       [
+        "LUK",
+        9,
+        41,
+        41
+       ],
+       [
+        "JHN",
+        6,
+        63,
+        63
+       ],
+       [
+        "MIC",
+        7,
+        8,
+        8
+       ],
+       [
+        "1KI",
+        8,
+        57,
+        57
+       ],
+       [
+        "1KI",
+        8,
+        58,
+        58
+       ]
+      ],
+      "4": [
+       [
+        "PSA",
+        100,
+        3,
+        3
+       ]
+      ],
+      "5": [
+       [
+        "ROM",
+        5,
+        10,
+        10
+       ]
+      ],
+      "6": [
+       [
+        "JHN",
+        3,
+        5,
+        5
+       ],
+       [
+        "TIT",
+        3,
+        5,
+        5
+       ],
+       [
+        "ROM",
+        5,
+        8,
+        8
+       ]
+      ],
+      "7": [
+       [
+        "PHP",
+        3,
+        9,
+        9
+       ]
+      ],
+      "8": [
+       [
+        "PHP",
+        1,
+        6,
+        6
+       ],
+       [
+        "2CO",
+        3,
+        5,
+        5
+       ]
+      ],
+      "9": [
+       [
+        "EPH",
+        1,
+        6,
+        6
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": "13",
+   "titulo_en": "Of the cause of gude warkis",
+   "titulo": "Da causa das boas obras",
+   "itens": [
+    {
+     "n": "1",
+     "en": "Sa that the cause of gude warkis, we confesse to be not our free wil, bot the Spirit of the Lord Jesus, who dwelling in our hearts be trewe faith, bringis furth sik warkis, as God hes prepared for us to walke in. For this wee maist boldelie affirme, that blasphemy it is to say, that Christ abydes in the heartes of sik, as in whome there is no spirite of sanctification. [1] And therefore we feir not to affirme, that murtherers, oppressers, cruell persecuters, adulterers, huremongers, filthy persouns, Idolaters, drunkards, thieves, and al workers of iniquity, have nether trew faith, nether ony portion of the Spirit of the Lord Jesus, so long as obstinatlie they continew in their wickednes. For how soone that ever the Spirit of the Lord Jesus, quhilk Gods elect children receive be trew faith, taks possession in the heart of ony man, so soone dois he regenerate and renew the same man. So that he beginnis to hait that quhilk before he loved, and begins to love that quhilk befoir he hated; and fra thine cummis that continuall battell, quhilk is betwixt the flesh and the Spirit in Gods children, till the flesh and natural man, according to the awin corruption, lustes for things pleisand and delectable unto the self, and grudges in adversity, is lyfted up in prosperity, and at every moment is prone and reddie to offend the majestie of God. [2] Bot the spirite of God, quhilk gives witnessing to our spirite, that we are the sonnes of God, [3] makis us to resist filthie plesures, and to groane in Gods presence, for deliverance fra this bondage of corruption; [4] and finally to triumph over sin, that it reygne not in our mortal bodyis. [5] This battell hes not the carnal men, being destitute of Gods Spirite, bot dois followe and obey sinne with greedines, and without repentance, even as the Devill, and their corrupt lustes do prick them. [6] Bot the sonnes of God, as before wes said, dois fecht against sinne; dois sob and murne, when they perceive themselves tempted in iniquitie; and gif they fal, they rise againe with earnest and unfained repentance: [7] And thir thingis they do not be their awin power, bot be the power of the Lord Jesus, without whom they were able to do nothing. [8]",
+     "pt": "De modo que confessamos que a causa das boas obras não é o nosso livre-arbítrio, mas o Espírito do Senhor Jesus, que, habitando em nosso coração pela verdadeira fé, produz as obras que Deus preparou para que andássemos nelas. Pois afirmamos com toda a ousadia que é blasfêmia dizer que Cristo habita no coração daqueles em quem não há espírito de santificação. [1] E por isso não temos medo de afirmar que os assassinos, os opressores, os perseguidores cruéis, os adúlteros, os devassos, os impuros, os idólatras, os bêbados, os ladrões e todos os que praticam a iniquidade não têm verdadeira fé nem parte alguma do Espírito do Senhor Jesus, enquanto continuarem obstinadamente na sua maldade. Pois, logo que o Espírito do Senhor Jesus, que os filhos eleitos de Deus recebem pela verdadeira fé, toma posse do coração de alguém, logo regenera e renova esse mesmo homem. De modo que ele começa a odiar o que antes amava e a amar o que antes odiava; e daí vem aquela batalha contínua que há entre a carne e o Espírito nos filhos de Deus, enquanto a carne e o homem natural, segundo a sua própria corrupção, cobiça as coisas agradáveis e deleitosas para si, murmura na adversidade, se exalta na prosperidade e a todo momento está inclinado e pronto para ofender a majestade de Deus. [2] Mas o Espírito de Deus, que dá testemunho ao nosso espírito de que somos filhos de Deus, [3] nos faz resistir aos prazeres impuros e gemer na presença de Deus pela libertação deste cativeiro da corrupção, [4] e por fim triunfar sobre o pecado, para que ele não reine em nosso corpo mortal. [5] Essa batalha os homens carnais não têm, porque estão desprovidos do Espírito de Deus; antes seguem e obedecem ao pecado com avidez e sem arrependimento, conforme o diabo e as suas paixões corruptas os incitam. [6] Mas os filhos de Deus, como já foi dito, lutam contra o pecado, soluçam e choram quando se percebem tentados à iniquidade e, se caem, levantam-se de novo com arrependimento sincero e não fingido. [7] E essas coisas eles não fazem pelo seu próprio poder, mas pelo poder do Senhor Jesus, sem o qual nada poderiam fazer. [8]",
+     "provas": {
+      "1": [
+       [
+        "EPH",
+        2,
+        10,
+        10
+       ],
+       [
+        "PHP",
+        2,
+        13,
+        13
+       ],
+       [
+        "JHN",
+        15,
+        5,
+        5
+       ],
+       [
+        "ROM",
+        8,
+        9,
+        9
+       ]
+      ],
+      "2": [
+       [
+        "ROM",
+        7,
+        15,
+        15
+       ],
+       [
+        "ROM",
+        7,
+        16,
+        16
+       ],
+       [
+        "ROM",
+        7,
+        17,
+        17
+       ],
+       [
+        "ROM",
+        7,
+        18,
+        18
+       ],
+       [
+        "ROM",
+        7,
+        19,
+        19
+       ],
+       [
+        "ROM",
+        7,
+        21,
+        21
+       ],
+       [
+        "ROM",
+        7,
+        22,
+        22
+       ],
+       [
+        "ROM",
+        7,
+        23,
+        23
+       ],
+       [
+        "ROM",
+        7,
+        24,
+        24
+       ],
+       [
+        "ROM",
+        7,
+        25,
+        25
+       ],
+       [
+        "GAL",
+        5,
+        17,
+        17
+       ]
+      ],
+      "3": [
+       [
+        "ROM",
+        8,
+        16,
+        16
+       ]
+      ],
+      "4": [
+       [
+        "ROM",
+        7,
+        24,
+        24
+       ],
+       [
+        "ROM",
+        8,
+        22,
+        22
+       ]
+      ],
+      "5": [
+       [
+        "ROM",
+        6,
+        12,
+        12
+       ]
+      ],
+      "6": [
+       [
+        "EPH",
+        4,
+        17,
+        17
+       ]
+      ],
+      "7": [
+       [
+        "2TI",
+        2,
+        26,
+        26
+       ]
+      ],
+      "8": [
+       [
+        "JHN",
+        15,
+        5,
+        5
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": "14",
+   "titulo_en": "What warkis are reputit gude befoir god",
+   "titulo": "Que obras são tidas por boas diante de Deus",
+   "itens": [
+    {
+     "n": "1",
+     "en": "We confesse and acknawledge, that God hes given to man his holy Law, in quhilk not only ar forbidden all sik warkes as displeis and offend his godly Majestie, but alswa ar commanded al sik as pleis him, and as he hes promised to rewaird. [1] And thir warkes be of twa sortes. The ane are done to the honour of God, the uther to the profite of our Nichtbouris; and both have the reveiled will of God for their assurance. To have ane God, to worschip and honour him, to call upon him in all our troubles, reverence his holy name, to heare his word, to beleve the same, to communicate with his holy Sacraments, [2] are the warkes of the first Tabill. To honour Father, Mother, Princes, Rulers, and superiour powers; to love them, to support them, zea to obey their charges (not repugning to the commaundment of God), to save the lives of innocents, to represse tyrannie, to defend the oppressed, to keepe our bodies cleane and halie, to live in sobernes and temperance, to deall justlie with all men both in word and deed; and finally, to represse all appetite of our Nichtbouris hurt, [3] are the gude warkes of the secund Tabill, quhilk are maist pleising and acceptabill unto God, as thir warkes that are commanded be himselfe. The contrary quhairof is sinne maist odious, quhilk alwayes displeisis him, and provokes him to anger: As not to call upon him alone, when we have need; not to hear his word with reverence, to contemne and despise it; to have or worschip idols, to maintene and defend Idolatrie; lichtlie to esteeme the reverend name of God; to prophane, abuse, or contemne the Sacraments of Christ Jesus; to disobey or resist ony that God hes placed in authoritie (quhil they passe not over the bounds of their office); [4] to murther, or to consent thereto, to beare hatred, or to let innocent blude bee sched, gif wee may withstand it. [5] And finally, the transgression of ony uther commandement in the first or secund Tabill, we confesse and affirme to be sinne, [6] by the quhilk Gods anger and displesure is kindled against the proud unthankfull warld. So that gude warkes we affirme to be thir onlie, that are done in faith, [7] and at Gods commandment, [8] quha in his Lawe hes expressed what the thingis be that pleis him. And evill warkis we affirme not only thir that expressedly ar done against Gods commaundement: [9] bot thir alswa that in matteris of Religioun, and worschipping of God, hes na uther asaurance bot the inventioun and opinioun of man: quhilk God fra the beginning hes ever rejected, as be the Prophet Esay, [10] and be our Maister Christ Jesus we ar taught in thir words, In vaine do they worschip me, teaching the doctrines the precepts of men. [11]",
+     "pt": "Confessamos e reconhecemos que Deus deu ao homem a sua santa lei, na qual não só são proibidas todas as obras que desagradam e ofendem a sua majestade divina, mas também são ordenadas todas as que lhe agradam e que ele prometeu recompensar. [1] E essas obras são de duas espécies: umas são feitas para a honra de Deus, as outras para o proveito do nosso próximo; e ambas têm a vontade revelada de Deus como garantia. Ter um só Deus, adorá-lo e honrá-lo, invocá-lo em todas as nossas aflições, reverenciar o seu santo nome, ouvir a sua palavra, crer nela, participar dos seus santos sacramentos [2] são as obras da primeira tábua. Honrar pai, mãe, príncipes, governantes e autoridades superiores, amá-los, apoiá-los, sim, obedecer às suas ordens (quando não forem contrárias ao mandamento de Deus), salvar a vida dos inocentes, reprimir a tirania, defender os oprimidos, manter o nosso corpo limpo e santo, viver com sobriedade e temperança, agir com justiça para com todos, em palavras e em obras, e, por fim, reprimir todo desejo de prejudicar o próximo [3] são as boas obras da segunda tábua, que são agradabilíssimas e aceitáveis a Deus, como obras ordenadas por ele mesmo. O contrário disso é pecado odiosíssimo, que sempre lhe desagrada e o provoca à ira: como não invocar somente a ele quando temos necessidade; não ouvir a sua palavra com reverência, ou desprezá-la e menosprezá-la; ter ou adorar ídolos, sustentar e defender a idolatria; ter em pouca conta o reverendo nome de Deus; profanar, abusar ou desprezar os sacramentos de Cristo Jesus; desobedecer ou resistir a qualquer um que Deus pôs em autoridade (enquanto não ultrapassarem os limites do seu ofício); [4] matar ou consentir nisso, guardar ódio ou deixar derramar sangue inocente, se pudermos impedi-lo. [5] E, por fim, confessamos e afirmamos que a transgressão de qualquer outro mandamento da primeira ou da segunda tábua é pecado, [6] pelo qual a ira e o desagrado de Deus se acendem contra o mundo orgulhoso e ingrato. De modo que afirmamos que boas obras são somente as que são feitas pela fé [7] e por mandamento de Deus, [8] que na sua lei expressou quais são as coisas que lhe agradam. E afirmamos que más obras são não só as que são feitas expressamente contra o mandamento de Deus, [9] mas também as que, em matéria de religião e de culto a Deus, não têm outra garantia senão a invenção e a opinião dos homens, que Deus sempre rejeitou desde o princípio, como somos ensinados pelo profeta Isaías [10] e pelo nosso Mestre Cristo Jesus nestas palavras: “Em vão me adoram, ensinando doutrinas que são preceitos de homens.” [11]",
+     "provas": {
+      "1": [
+       [
+        "EXO",
+        20,
+        1,
+        1
+       ],
+       [
+        "DEU",
+        5,
+        6,
+        6
+       ],
+       [
+        "DEU",
+        4,
+        8,
+        8
+       ]
+      ],
+      "2": [
+       [
+        "LUK",
+        17,
+        4,
+        4
+       ],
+       [
+        "MIC",
+        6,
+        8,
+        8
+       ]
+      ],
+      "3": [
+       [
+        "EPH",
+        6,
+        1,
+        1
+       ],
+       [
+        "EPH",
+        6,
+        7,
+        7
+       ],
+       [
+        "EZK",
+        22,
+        1,
+        1
+       ],
+       [
+        "1CO",
+        6,
+        19,
+        19
+       ],
+       [
+        "1CO",
+        6,
+        20,
+        20
+       ],
+       [
+        "1TH",
+        4,
+        3,
+        3
+       ],
+       [
+        "1TH",
+        4,
+        4,
+        4
+       ],
+       [
+        "1TH",
+        4,
+        5,
+        5
+       ],
+       [
+        "1TH",
+        4,
+        6,
+        6
+       ],
+       [
+        "1TH",
+        4,
+        7,
+        7
+       ],
+       [
+        "JER",
+        22,
+        3,
+        3
+       ],
+       [
+        "ISA",
+        50,
+        1,
+        1
+       ]
+      ],
+      "4": [
+       [
+        "1TH",
+        4,
+        6,
+        6
+       ],
+       [
+        "ROM",
+        13,
+        2,
+        2
+       ]
+      ],
+      "5": [
+       [
+        "EZK",
+        22,
+        13,
+        13
+       ]
+      ],
+      "6": [
+       [
+        "1JN",
+        3,
+        4,
+        4
+       ]
+      ],
+      "7": [
+       [
+        "ROM",
+        14,
+        23,
+        23
+       ],
+       [
+        "HEB",
+        11,
+        6,
+        6
+       ]
+      ],
+      "8": [
+       [
+        "1SA",
+        15,
+        22,
+        22
+       ],
+       [
+        "1CO",
+        10,
+        31,
+        31
+       ]
+      ],
+      "9": [
+       [
+        "1JN",
+        3,
+        4,
+        4
+       ]
+      ],
+      "10": [
+       [
+        "ISA",
+        29,
+        13,
+        13
+       ]
+      ],
+      "11": [
+       [
+        "MAT",
+        11,
+        9,
+        9
+       ],
+       [
+        "MRK",
+        7,
+        7,
+        7
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": "15",
+   "titulo_en": "Of the perfectioun of the law, and the imperfectioun of man",
+   "titulo": "Da perfeição da lei e da imperfeição do homem",
+   "itens": [
+    {
+     "n": "1",
+     "en": "The Law of God we confesse and acknawledge maist just, maist equall, maist halie, and maist perfite, commaunding thir thingis, quhilk being wrocht in perfectioun, were abill to give life, and abill to bring man to eternall felicitie. [1] Bot our nature is sa corrupt, sa weake, and sa unperfite, that we ar never abill to fulfill the warkes of the Law in perfectioun. [2] Zea, gif we say we have na sinne, evin after we ar regenerate, we deceive our selves, and the veritie of God is not in us. [3] And therfore, it behovis us to apprehend Christ Jesus with his justice and satisfaction, quha is the end and accomplishment of the Law, be quhome we ar set at this liberty, that the curse and malediction of God fall not upon us, albeit we fulfill not the same in al pointes. [4] For God the Father beholding us, in the body of his Sonne Christ Jesus, acceptis our imperfite obedience, as it were perfite, [5] and covers our warks, quhilk ar defyled with mony spots, [6] with the justice of his Sonne. We do not meane that we ar so set at liberty, that we awe na obedience to the Law (for that before wee have plainly confessed), bot this we affirme, that na man in eird (Christ Jesus onlie except) hes given, gives, or sall give in worke, that obedience to the Law, quhilk the Law requiris. Bot when we have done all things, we must falle down and unfeinedly confesse, that we are unprofitable servands. [7] And therefore, quhosoever boastis themselves of the merits of their awin works, or put their trust in the works of Supererogation, boast themselves in that quhilk is nocht, and pnt their trust in damnable Idolatry.",
+     "pt": "Confessamos e reconhecemos que a lei de Deus é justíssima, equíssima, santíssima e perfeitíssima, e ordena coisas que, se fossem cumpridas com perfeição, poderiam dar vida e levar o homem à felicidade eterna. [1] Mas a nossa natureza é tão corrupta, tão fraca e tão imperfeita que nunca somos capazes de cumprir as obras da lei com perfeição. [2] Sim, se dissermos que não temos pecado, mesmo depois de regenerados, enganamos a nós mesmos, e a verdade de Deus não está em nós. [3] E por isso é necessário que apreendamos Cristo Jesus com a sua justiça e satisfação, ele que é o fim e o cumprimento da lei, por quem somos postos nesta liberdade: que a maldição de Deus não caia sobre nós, ainda que não cumpramos a lei em todos os pontos. [4] Pois Deus Pai, olhando para nós no corpo de seu Filho Cristo Jesus, aceita a nossa obediência imperfeita como se fosse perfeita [5] e cobre as nossas obras, que estão manchadas de muitas máculas, [6] com a justiça de seu Filho. Não queremos dizer que estamos de tal modo livres que não devemos obediência alguma à lei (pois isso já confessamos claramente acima); mas afirmamos isto: que nenhum homem na terra (exceto somente Cristo Jesus) prestou, presta ou prestará por obra aquela obediência à lei que a lei exige. Mas, quando tivermos feito todas as coisas, devemos prostrar-nos e confessar sinceramente que somos servos inúteis. [7] E por isso, quem quer que se glorie nos méritos das suas próprias obras ou ponha a sua confiança em obras de supererrogação gloria-se naquilo que nada é e põe a sua confiança numa idolatria condenável.",
+     "provas": {
+      "1": [
+       [
+        "LEV",
+        18,
+        5,
+        5
+       ],
+       [
+        "GAL",
+        3,
+        12,
+        12
+       ],
+       [
+        "1TI",
+        1,
+        8,
+        8
+       ],
+       [
+        "ROM",
+        7,
+        12,
+        12
+       ],
+       [
+        "PSA",
+        19,
+        6,
+        6
+       ],
+       [
+        "PSA",
+        19,
+        7,
+        7
+       ],
+       [
+        "PSA",
+        19,
+        8,
+        8
+       ],
+       [
+        "PSA",
+        19,
+        10,
+        10
+       ]
+      ],
+      "2": [
+       [
+        "DEU",
+        5,
+        29,
+        29
+       ],
+       [
+        "ROM",
+        10,
+        3,
+        3
+       ]
+      ],
+      "3": [
+       [
+        "1KI",
+        8,
+        46,
+        46
+       ],
+       [
+        "2CH",
+        6,
+        36,
+        36
+       ],
+       [
+        "PRO",
+        20,
+        9,
+        9
+       ],
+       [
+        "ECC",
+        7,
+        22,
+        22
+       ],
+       [
+        "1JN",
+        1,
+        8,
+        8
+       ]
+      ],
+      "4": [
+       [
+        "ROM",
+        10,
+        4,
+        4
+       ],
+       [
+        "GAL",
+        3,
+        18,
+        18
+       ],
+       [
+        "DEU",
+        27,
+        26,
+        26
+       ]
+      ],
+      "5": [
+       [
+        "PHP",
+        2,
+        15,
+        15
+       ]
+      ],
+      "6": [
+       [
+        "ISA",
+        64,
+        6,
+        6
+       ]
+      ],
+      "7": [
+       [
+        "LUK",
+        17,
+        10,
+        10
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": "16",
+   "titulo_en": "Of the kirk",
+   "titulo": "Da Igreja",
+   "itens": [
+    {
+     "n": "1",
+     "en": "As we beleve in ane God, Father, Sonne, and haly Ghaist; sa do we maist constantly beleeve, that from the beginning there hes bene, and now is, and to the end of the warld sall be, ane Kirk, that is to say, ane company and multitude of men chosen of God, who richtly worship and imbrace him be trew faith in Christ Jesus, [1] quha is the only head of the same Kirk, quhiik alswa is the bodie and spouse of Christ Jesus, quhilk Kirk is catholike, that is, universal, because it conteinis the Elect of all ages, of all realmes, nations, and tongues, be they of the Jewes, or be they of the Gentiles, quha have communion and societie with God the Father, and with his Son Christ Jesus, throw the sanctificatioun of his haly Spirit: [2] and therefore it is called the communioun, not of prophane persounes, bot of Saincts, quha as citizenis of the heavenly Jerusalem, [3] have the fruitioun of the maist inestimable benefites, to wit, of ane God, ane Lord Jesus, ane faith, and ane baptisme: [4] Out of the quhilk Kirk, there is nouther lyfe, nor eternall felicitie. And therefore we utterly abhorre the blasphemie of them that affirme, that men quhilk live according to equitie and justice, sal be saved, quhat Religioun that ever they have professed. For as without Christ Jesus there is nouther life nor salvation; [5] so sal there nane be participant therof, bot sik as the Father hes given unto his Sonne Christ Jesus, and they that in time cum unto him, avowe his doctrine, and beleeve into him, [6] we comprehend the children with the faithfull parentes. [7] This Kirk is invisible, knawen onelie to God, quha alane knawis whome he hes chosen; [8] and comprehends as weill (as said is) the Elect that be departed, commonlie called the Kirk Triumphant, and they that zit live and fecht against sinne and Sathan as sall live hereafter. [9]",
+     "pt": "Assim como cremos em um só Deus, Pai, Filho e Espírito Santo, assim cremos com toda a firmeza que desde o princípio houve, agora há e até o fim do mundo haverá uma só Igreja, isto é, uma companhia e multidão de homens escolhidos por Deus, que corretamente o adoram e o abraçam pela verdadeira fé em Cristo Jesus, [1] que é a única Cabeça dessa mesma Igreja, a qual é também o corpo e a esposa de Cristo Jesus. Essa Igreja é católica, isto é, universal, porque contém os eleitos de todas as épocas, de todos os reinos, nações e línguas, sejam judeus, sejam gentios, que têm comunhão e sociedade com Deus Pai e com seu Filho Cristo Jesus, pela santificação do seu Espírito Santo; [2] e por isso é chamada a comunhão, não de pessoas profanas, mas de santos, que, como cidadãos da Jerusalém celestial, [3] desfrutam dos benefícios mais inestimáveis, a saber, de um só Deus, um só Senhor Jesus, uma só fé e um só batismo. [4] Fora dessa Igreja não há vida nem felicidade eterna. E por isso abominamos por completo a blasfêmia dos que afirmam que os homens que vivem segundo a equidade e a justiça serão salvos, seja qual for a religião que tenham professado. Pois, assim como sem Cristo Jesus não há vida nem salvação, [5] assim também ninguém terá parte nela senão aqueles que o Pai deu a seu Filho Cristo Jesus e que, a seu tempo, vêm a ele, abraçam a sua doutrina e creem nele [6] (e incluímos os filhos com os pais fiéis). [7] Essa Igreja é invisível, conhecida somente de Deus, o único que sabe a quem escolheu; [8] e abrange tanto (como foi dito) os eleitos que já partiram, comumente chamados de Igreja triunfante, como os que ainda vivem e lutam contra o pecado e Satanás, e os que hão de viver depois. [9]",
+     "provas": {
+      "1": [
+       [
+        "MAT",
+        28,
+        20,
+        20
+       ],
+       [
+        "EPH",
+        1,
+        4,
+        4
+       ]
+      ],
+      "2": [
+       [
+        "COL",
+        1,
+        18,
+        18
+       ],
+       [
+        "EPH",
+        5,
+        23,
+        23
+       ],
+       [
+        "EPH",
+        5,
+        24,
+        24
+       ],
+       [
+        "REV",
+        7,
+        9,
+        9
+       ]
+      ],
+      "3": [
+       [
+        "EPH",
+        2,
+        19,
+        19
+       ]
+      ],
+      "4": [
+       [
+        "EPH",
+        4,
+        5,
+        5
+       ]
+      ],
+      "5": [
+       [
+        "JHN",
+        3,
+        36,
+        36
+       ]
+      ],
+      "6": [
+       [
+        "JHN",
+        6,
+        37,
+        37
+       ],
+       [
+        "JHN",
+        6,
+        39,
+        39
+       ],
+       [
+        "JHN",
+        6,
+        65,
+        65
+       ],
+       [
+        "JHN",
+        17,
+        6,
+        6
+       ]
+      ],
+      "7": [
+       [
+        "ACT",
+        2,
+        39,
+        39
+       ]
+      ],
+      "8": [
+       [
+        "2TI",
+        2,
+        19,
+        19
+       ],
+       [
+        "JHN",
+        13,
+        18,
+        18
+       ]
+      ],
+      "9": [
+       [
+        "EPH",
+        1,
+        10,
+        10
+       ],
+       [
+        "1CO",
+        1,
+        20,
+        20
+       ],
+       [
+        "HEB",
+        12,
+        4,
+        4
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": "17",
+   "titulo_en": "Of the immortalitie of the saules",
+   "titulo": "Da imortalidade das almas",
+   "itens": [
+    {
+     "n": "1",
+     "en": "The Elect departed are in peace and rest fra their labours: [1] Not that they sleep, and come to a certaine oblivion, as some Phantastickes do affirtne; bot that they are delivered fra all feare and torment, and all temptatioun, to quhilk we and all Goddis Elect are subject in this life, [2] and therfore do beare the name of the Kirk Militant: As contrariwise, the reprobate and unfaithfull departed have anguish, torment, and paine, that cannot be expressed. [3] Sa that nouther are the ane nor the uther in sik sleepe that they feele not joy or torment, as the Parable of Christ Jesus in the 16th of Luke, [4] his words to the thiefe, [5] and thir wordes of the saules crying under the Altar, [6] O Lord, thou that art righteous and just, How lang sall thou not revenge our blude upon thir that dwellis in the Eird? dois testifie.",
+     "pt": "Os eleitos que partiram estão em paz e descanso dos seus trabalhos; [1] não que durmam e caiam numa espécie de esquecimento, como afirmam alguns fantasiosos, mas estão livres de todo medo e tormento e de toda tentação, a que nós e todos os eleitos de Deus estamos sujeitos nesta vida [2] e pelos quais levamos o nome de Igreja militante. Ao contrário, os réprobos e infiéis que partiram têm angústia, tormento e dor que não se podem expressar. [3] De modo que nem uns nem outros estão num sono tal que não sintam alegria ou tormento, como o testemunham a parábola de Cristo Jesus no capítulo 16 de Lucas, [4] as suas palavras ao ladrão [5] e estas palavras das almas que clamam debaixo do altar: [6] “Ó Senhor, tu que és reto e justo, até quando não vingarás o nosso sangue nos que habitam sobre a terra?”",
+     "provas": {
+      "1": [
+       [
+        "REV",
+        14,
+        13,
+        13
+       ]
+      ],
+      "2": [
+       [
+        "ISA",
+        25,
+        8,
+        8
+       ],
+       [
+        "REV",
+        7,
+        14,
+        14
+       ],
+       [
+        "REV",
+        7,
+        15,
+        15
+       ],
+       [
+        "REV",
+        7,
+        16,
+        16
+       ],
+       [
+        "REV",
+        7,
+        17,
+        17
+       ],
+       [
+        "REV",
+        21,
+        4,
+        4
+       ]
+      ],
+      "3": [
+       [
+        "REV",
+        16,
+        10,
+        10
+       ],
+       [
+        "REV",
+        16,
+        11,
+        11
+       ],
+       [
+        "ISA",
+        66,
+        24,
+        24
+       ],
+       [
+        "MRK",
+        9,
+        44,
+        44
+       ],
+       [
+        "MRK",
+        9,
+        46,
+        46
+       ],
+       [
+        "MRK",
+        9,
+        48,
+        48
+       ]
+      ],
+      "4": [
+       [
+        "LUK",
+        16,
+        23,
+        23
+       ],
+       [
+        "LUK",
+        16,
+        24,
+        24
+       ],
+       [
+        "LUK",
+        16,
+        25,
+        25
+       ]
+      ],
+      "5": [
+       [
+        "LUK",
+        23,
+        43,
+        43
+       ]
+      ],
+      "6": [
+       [
+        "REV",
+        6,
+        9,
+        9
+       ],
+       [
+        "REV",
+        6,
+        10,
+        10
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": "18",
+   "titulo_en": "Of the notis, be the quhilk the trewe kirk is decernit fra the false, and quha sall be judge of the doctrine",
+   "titulo": "Dos sinais pelos quais a verdadeira Igreja se distingue da falsa, e de quem será juiz da doutrina",
+   "itens": [
+    {
+     "n": "1",
+     "en": "Because that Sathan from the beginning hes laboured to deck his pestilent Synagoge with the title of the Kirk of God, and hes inflamed the hertes of cruell murtherers to persecute, trouble, and molest the trewe Kirk and members thereof, as Cain did Abell, [1] Ismael Isaac, [2] Esau Jacob, [3] and the haill Priesthead of the Jewes Christ Jesus himselfe, and his Apostles after him. [4] It is ane thing maist requisite, that the true Kirk be decerned fra the filthie Synagogues, be cleare and perfite notes, least we being deceived, receive and imbrace, to our awin condemnatioun, the ane for the uther. The notes, signes, and assured takens whereby the immaculate Spouse of Christ Jesus is knawen fra the horrible harlot, the Kirk malignant, we affirme, are nouther Antiquitie, Title usurpit, lineal Descence, Place appointed, nor multitude of men approving ane error. For Cain, in age and title, was preferred to Abel and Seth: [5] Jerusalem had prerogative above all places of the eird, [6] where alswa were the Priests lineally descended fra Aaron, and greater number followed the Scribes, Pharisies, and Priestes, then unfainedly beleeved and approved Christ Jesus and his doctrine: [7] And zit, as we suppose, no man of sound judgment will grant, that ony of the forenamed were the Kirk of God. The notes therefore of the trew Kirk of God we beleeve, confesse, and avow to be, first, the trew preaching of the Worde of God, into the quhilk God hes revealed himselfe unto us, as the writings of the Prophets and Apostles dois declair. Secundly, the right administration of the Sacraments of Christ Jesus, quhilk man be annexed unto the word and promise of God, to seale and confirme the same in our hearts. [8] Last, Ecclesiastical discipline uprightlie ministred, as Goddis Worde prescribes, whereby vice is repressed, and vertew nurished. [9] Wheresoever then thir former notes are seene, and of ony time continue (be the number never so fewe, about two or three), there, without all doubt, is the trew Kirk of Christ: Who, according unto his promise, is in the middis of them. [10] Not that universall, of quhilk we have before spoken, bot particular, sik as wes in Corinthusf, [11] Galatia, [12] Ephesus, [13] and uther places, in quhilk the rninistrie wes planted be Paull, and were of himselfe named the kirks of God. And sik kirks, we the inhabitantis of the Realme of Scotland, professoris of Christ Jesus, professis our selfis to have in our citties, townes, and places reformed, for the doctrine taucht in our Kirkis, conteined in the writen Worde of God, to wit, in the buiks of the Auld and New Testamentis, in those buikis we meane quhilk of the ancient have been reputed canonicall. In the quhilk we affirme, that all thingis necessary to be beleeved for the salvation of mankinde is sufficiently expressed. [14] The interpretation quhairof, we confesse, neither appertaines to private nor publick persone, nether zit to ony Kirk, for ony preheminence or prerogative, personallie or locallie, quhilk ane hes above ane uther, bot apperteines to the Spirite of God, be the quhilk also the Scripture was written. [15] When controversie then happines, for the right understanding of ony place or sentence of Scripture, or for the reformation of ony abuse within the Kirk of God, we ought not sa meikle to luke what men before us have said or done, as unto that quhilk the haly Ghaist uniformelie speakes within the body of the Scriptures, and unto that quhilk Christ Jesus himselfe did, and commanded to be done. [16] For this is ane thing universallie granted, that the Spirite of God, quhilk is the Spirite of unitie, is in nathing contrarious unto himselfe. [17] Gif then the interpretation, determination, or sentence of ony Doctor, Kirk, or Councell, repugne to the plaine Worde of God, written in ony uther place of the Scripture, it is a thing maist certaine, that there is not the true understanding and meaning of the haly Ghaist, although that Councels, Realmes, and Nations have approved and received the same. For we dare non receive or admit ony interpretation quhilk repugnes to ony principall point of our faith, or to ony uther plaine text of Scripture, or zit unto the rule of charitie.",
+     "pt": "Porque Satanás, desde o princípio, tem se esforçado para enfeitar a sua sinagoga pestilenta com o título de Igreja de Deus, e tem inflamado o coração de assassinos cruéis para perseguir, afligir e molestar a verdadeira Igreja e os seus membros, como Caim fez com Abel, [1] Ismael com Isaque, [2] Esaú com Jacó, [3] e todo o sacerdócio dos judeus com o próprio Cristo Jesus e, depois dele, com os seus apóstolos, [4] é coisa muitíssimo necessária que a verdadeira Igreja seja distinguida das sinagogas imundas por sinais claros e perfeitos, para que não sejamos enganados e recebamos e abracemos, para a nossa própria condenação, uma pela outra. Os sinais, marcas e indícios seguros pelos quais a esposa imaculada de Cristo Jesus é distinguida da horrível prostituta, a igreja maligna, afirmamos que não são a antiguidade, o título usurpado, a sucessão em linha direta, o lugar designado nem a multidão de homens que aprovam um erro. Pois Caim, em idade e título, foi preferido a Abel e a Sete; [5] Jerusalém tinha prerrogativa sobre todos os lugares da terra, [6] onde também estavam os sacerdotes descendentes em linha direta de Arão; e um número maior seguia os escribas, os fariseus e os sacerdotes do que cria sinceramente em Cristo Jesus e aprovava a sua doutrina; [7] e, no entanto, como supomos, nenhum homem de juízo são admitirá que algum desses fosse a Igreja de Deus. Os sinais, portanto, da verdadeira Igreja de Deus cremos, confessamos e afirmamos que são: primeiro, a verdadeira pregação da palavra de Deus, na qual Deus se revelou a nós, como declaram os escritos dos profetas e dos apóstolos; segundo, a correta administração dos sacramentos de Cristo Jesus, que devem estar unidos à palavra e à promessa de Deus, para selá-las e confirmá-las em nosso coração; [8] por último, a disciplina eclesiástica corretamente aplicada, como a palavra de Deus prescreve, pela qual o vício é reprimido e a virtude é nutrida. [9] Onde, pois, esses sinais são vistos e continuam por algum tempo (seja o número tão pequeno quanto dois ou três), ali, sem dúvida alguma, está a verdadeira Igreja de Cristo, que, segundo a sua promessa, está no meio deles. [10] Não aquela universal, de que falamos acima, mas a particular, como a que havia em Corinto, [11] na Galácia, [12] em Éfeso [13] e em outros lugares, nos quais o ministério foi plantado por Paulo e que ele mesmo chamou de igrejas de Deus. E tais igrejas nós, habitantes do reino da Escócia, que professamos Cristo Jesus, declaramos ter em nossas cidades, vilas e lugares reformados, por causa da doutrina ensinada em nossas igrejas, contida na palavra escrita de Deus, a saber, nos livros do Antigo e do Novo Testamento, falamos daqueles livros que desde antigamente foram tidos por canônicos. Neles afirmamos que tudo o que é necessário crer para a salvação da humanidade está suficientemente expresso. [14] A interpretação deles, confessamos, não pertence a pessoa particular nem pública, nem a igreja alguma, por qualquer preeminência ou prerrogativa, pessoal ou de lugar, que uma tenha sobre outra, mas pertence ao Espírito de Deus, pelo qual também a Escritura foi escrita. [15] Quando, pois, surge controvérsia sobre o correto entendimento de alguma passagem ou frase da Escritura, ou sobre a reforma de algum abuso dentro da Igreja de Deus, não devemos olhar tanto para o que os homens antes de nós disseram ou fizeram, quanto para aquilo que o Espírito Santo fala de modo uniforme em todo o corpo das Escrituras e para aquilo que o próprio Cristo Jesus fez e mandou fazer. [16] Pois isto é coisa universalmente admitida: que o Espírito de Deus, que é o Espírito de unidade, em nada é contrário a si mesmo. [17] Se, pois, a interpretação, determinação ou sentença de algum doutor, igreja ou concílio contradiz a palavra clara de Deus escrita em qualquer outro lugar da Escritura, é coisa certíssima que ali não estão o verdadeiro entendimento e o sentido do Espírito Santo, ainda que concílios, reinos e nações os tenham aprovado e recebido. Pois não ousamos receber nem admitir interpretação alguma que contradiga algum ponto principal da nossa fé, ou algum outro texto claro da Escritura, ou ainda a regra da caridade.",
+     "provas": {
+      "1": [
+       [
+        "GEN",
+        4,
+        8,
+        8
+       ]
+      ],
+      "2": [
+       [
+        "GEN",
+        21,
+        9,
+        9
+       ]
+      ],
+      "3": [
+       [
+        "GEN",
+        27,
+        41,
+        41
+       ]
+      ],
+      "4": [
+       [
+        "MAT",
+        23,
+        34,
+        34
+       ],
+       [
+        "JHN",
+        15,
+        18,
+        18
+       ],
+       [
+        "JHN",
+        15,
+        19,
+        19
+       ],
+       [
+        "JHN",
+        15,
+        20,
+        20
+       ],
+       [
+        "JHN",
+        15,
+        24,
+        24
+       ],
+       [
+        "JHN",
+        11,
+        47,
+        47
+       ],
+       [
+        "JHN",
+        11,
+        53,
+        53
+       ],
+       [
+        "ACT",
+        4,
+        1,
+        1
+       ],
+       [
+        "ACT",
+        4,
+        2,
+        2
+       ],
+       [
+        "ACT",
+        4,
+        3,
+        3
+       ],
+       [
+        "ACT",
+        5,
+        17,
+        17
+       ],
+       [
+        "ACT",
+        5,
+        18,
+        18
+       ]
+      ],
+      "5": [
+       [
+        "GEN",
+        4,
+        0,
+        0
+       ]
+      ],
+      "6": [
+       [
+        "PSA",
+        48,
+        1,
+        1
+       ],
+       [
+        "PSA",
+        48,
+        2,
+        2
+       ],
+       [
+        "MAT",
+        5,
+        35,
+        35
+       ]
+      ],
+      "7": [
+       [
+        "JHN",
+        12,
+        42,
+        42
+       ]
+      ],
+      "8": [
+       [
+        "EPH",
+        2,
+        20,
+        20
+       ],
+       [
+        "ACT",
+        2,
+        42,
+        42
+       ],
+       [
+        "JHN",
+        10,
+        27,
+        27
+       ],
+       [
+        "JHN",
+        18,
+        37,
+        37
+       ],
+       [
+        "1CO",
+        1,
+        23,
+        23
+       ],
+       [
+        "1CO",
+        1,
+        24,
+        24
+       ],
+       [
+        "MAT",
+        28,
+        19,
+        19
+       ],
+       [
+        "MAT",
+        28,
+        20,
+        20
+       ],
+       [
+        "MRK",
+        16,
+        15,
+        15
+       ],
+       [
+        "MRK",
+        16,
+        16,
+        16
+       ],
+       [
+        "1CO",
+        11,
+        23,
+        23
+       ],
+       [
+        "1CO",
+        11,
+        24,
+        24
+       ],
+       [
+        "1CO",
+        11,
+        25,
+        25
+       ],
+       [
+        "1CO",
+        11,
+        26,
+        26
+       ],
+       [
+        "ROM",
+        4,
+        11,
+        11
+       ]
+      ],
+      "9": [
+       [
+        "MAT",
+        18,
+        15,
+        15
+       ],
+       [
+        "MAT",
+        18,
+        16,
+        16
+       ],
+       [
+        "MAT",
+        18,
+        17,
+        17
+       ],
+       [
+        "MAT",
+        18,
+        18,
+        18
+       ],
+       [
+        "1CO",
+        5,
+        4,
+        4
+       ],
+       [
+        "1CO",
+        5,
+        5,
+        5
+       ]
+      ],
+      "10": [
+       [
+        "MAT",
+        18,
+        19,
+        19
+       ],
+       [
+        "MAT",
+        18,
+        20,
+        20
+       ]
+      ],
+      "11": [
+       [
+        "1CO",
+        1,
+        2,
+        2
+       ],
+       [
+        "2CO",
+        1,
+        2,
+        2
+       ]
+      ],
+      "12": [
+       [
+        "GAL",
+        1,
+        2,
+        2
+       ]
+      ],
+      "13": [
+       [
+        "ACT",
+        20,
+        17,
+        17
+       ]
+      ],
+      "14": [
+       [
+        "JHN",
+        20,
+        31,
+        31
+       ],
+       [
+        "2TI",
+        3,
+        16,
+        16
+       ],
+       [
+        "2TI",
+        3,
+        17,
+        17
+       ]
+      ],
+      "15": [
+       [
+        "2PE",
+        1,
+        20,
+        21
+       ]
+      ],
+      "16": [
+       [
+        "JHN",
+        5,
+        39,
+        39
+       ]
+      ],
+      "17": [
+       [
+        "EPH",
+        4,
+        3,
+        3
+       ],
+       [
+        "EPH",
+        4,
+        4,
+        4
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": "19",
+   "titulo_en": "Of the authoritie of the scriptures",
+   "titulo": "Da autoridade das Escrituras",
+   "itens": [
+    {
+     "n": "1",
+     "en": "As we beleeve and confesse the Scriptures of God sufficient to instruct and make the man of God perfite, so do we affirme and avow the authoritie of the same to be of God, and nether to depend on men nor angelis. [1] We affirme, therefore, that sik as allege the Scripture to have na uther authoritie bot that quhilk it hes received from the Kirk, to be blasphemous against God, and injurious to the trew Kirk, quhilk alwaies heares and obeyis the voice of her awin Spouse and Pastor; [2] bot takis not upon her to be maistres over the samin.",
+     "pt": "Assim como cremos e confessamos que as Escrituras de Deus são suficientes para instruir e tornar perfeito o homem de Deus, assim afirmamos e declaramos que a autoridade delas vem de Deus e não depende de homens nem de anjos. [1] Afirmamos, portanto, que os que alegam que a Escritura não tem outra autoridade senão a que recebeu da Igreja são blasfemos contra Deus e injuriosos à verdadeira Igreja, que sempre ouve e obedece à voz do seu próprio Esposo e Pastor, [2] mas não pretende ser senhora sobre ela.",
+     "provas": {
+      "1": [
+       [
+        "2TI",
+        3,
+        16,
+        16
+       ],
+       [
+        "2TI",
+        3,
+        17,
+        17
+       ]
+      ],
+      "2": [
+       [
+        "JHN",
+        10,
+        27,
+        27
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": "20",
+   "titulo_en": "Of generall councellis, of their power, authoritie, and cause of their convention",
+   "titulo": "Dos concílios gerais, do seu poder, da sua autoridade e da causa da sua convocação",
+   "itens": [
+    {
+     "n": "1",
+     "en": "As we do not rashlie damne that quhilk godly men, assembled togither in generall Councel lawfully gathered, have proponed unto us; so without just examination dare we not receive quhatsoever is obtruded unto men under the name of generall Councellis: For plaine it is, as they wer men, so have some of them manifestlie erred, and that in matters of great weight and importance. [1] So farre then as the conncell previs the determination and commandement that it gives bee the plaine Worde of God, so soone do we reverence and imbrace the same. Bot gif men, under the name of a councel, pretend to forge unto us new artickles of our faith, or to make constitutionis repugning to the Word of God; then utterlie we must refuse the same as the doctrine of Devils, quhilk drawis our saules from the voyce of our onlie God to follow the doctrines and constitutiones of men. [2] The cause then quhy that generall Councellis convened, was nether to make ony perpetual Law, quhilk God before had not maid, nether zit to forge new Artickles of our beleife, nor to give the Word of God authoritie; meikle les to make that to be his Word, or zit the trew interpretation of the same, quhilk wes not before be his haly will expressed in his Word [3] Bot the cause of Councellis (we meane of sik as merite the name of Councellis) wes partlie for confutation of heresies, [4] and for giving publick confession of their faith to the posteritie following, quhilk baith they did by the authoritie of Goddis written Word, and not by ony opinion or prerogative that they culd not erre, be reasson of their generall assemblie: And this we judge to have bene the chiefe cause of general Councellis. The uther wes for gude policie, and ordour to be constitute and observed in the Kirk, quhilk, as in the house of God, [5] it becummis al things to be done decently and in ordour. [6] Not that we think that any policie and an ordour in ceremonies can be appoynted for al ages, times, and places: For as ceremonies, sik as men have devised, ar bot temporall; so may and aucht they to be changed, when they rather foster superstition then that they edifie the Kirk using the same.",
+     "pt": "Assim como não condenamos precipitadamente o que homens piedosos, reunidos em concílio geral legitimamente convocado, nos propuseram, assim também não ousamos receber sem justo exame tudo o que é imposto aos homens sob o nome de concílios gerais. Pois é claro que, sendo eles homens, alguns erraram manifestamente, e isso em assuntos de grande peso e importância. [1] Na medida, pois, em que o concílio prova pela palavra clara de Deus a determinação e a ordem que dá, nessa mesma medida a reverenciamos e abraçamos. Mas, se homens, sob o nome de concílio, pretendem forjar para nós novos artigos de fé ou fazer ordenanças contrárias à palavra de Deus, então devemos recusá-los por completo, como doutrina de demônios, que afasta as nossas almas da voz do nosso único Deus para seguir as doutrinas e ordenanças dos homens. [2] A causa, pois, por que os concílios gerais se reuniram não foi fazer alguma lei perpétua que Deus não tivesse feito antes, nem forjar novos artigos da nossa fé, nem dar autoridade à palavra de Deus; muito menos fazer passar por palavra dele, ou por verdadeira interpretação dela, o que antes não estava expresso pela sua santa vontade na sua palavra. [3] Mas a causa dos concílios (falamos dos que merecem o nome de concílios) foi, em parte, a refutação das heresias [4] e a confissão pública da sua fé para a posteridade seguinte; ambas as coisas fizeram pela autoridade da palavra escrita de Deus, e não por alguma opinião ou prerrogativa de que não podiam errar por serem uma assembleia geral. E julgamos que esta foi a causa principal dos concílios gerais. A outra foi estabelecer e observar na Igreja uma boa ordem e governo, pois, como na casa de Deus, [5] convém que todas as coisas sejam feitas com decência e ordem. [6] Não que pensemos que alguma ordem e governo nas cerimônias possam ser estabelecidos para todas as épocas, tempos e lugares; pois, como as cerimônias inventadas pelos homens são apenas temporais, assim podem e devem ser mudadas quando antes fomentam a superstição do que edificam a Igreja que as usa.",
+     "provas": {
+      "1": [
+       [
+        "GAL",
+        2,
+        11,
+        11
+       ],
+       [
+        "GAL",
+        2,
+        12,
+        12
+       ],
+       [
+        "GAL",
+        2,
+        13,
+        13
+       ],
+       [
+        "GAL",
+        2,
+        14,
+        14
+       ]
+      ],
+      "2": [
+       [
+        "1TI",
+        4,
+        1,
+        1
+       ],
+       [
+        "1TI",
+        4,
+        2,
+        2
+       ],
+       [
+        "1TI",
+        4,
+        3,
+        3
+       ]
+      ],
+      "3": [
+       [
+        "COL",
+        2,
+        16,
+        16
+       ],
+       [
+        "COL",
+        2,
+        18,
+        18
+       ],
+       [
+        "COL",
+        2,
+        19,
+        19
+       ],
+       [
+        "COL",
+        2,
+        20,
+        20
+       ],
+       [
+        "COL",
+        2,
+        21,
+        21
+       ],
+       [
+        "COL",
+        2,
+        22,
+        22
+       ]
+      ],
+      "4": [
+       [
+        "ACT",
+        15,
+        0,
+        0
+       ]
+      ],
+      "5": [
+       [
+        "1TI",
+        3,
+        15,
+        15
+       ],
+       [
+        "HEB",
+        3,
+        2,
+        2
+       ]
+      ],
+      "6": [
+       [
+        "1CO",
+        14,
+        40,
+        40
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": "21",
+   "titulo_en": "Of the sacramentis",
+   "titulo": "Dos sacramentos",
+   "itens": [
+    {
+     "n": "1",
+     "en": "As the Fatheris under the Law, besides the veritie of the Sacrifices, had twa chiefe Sacramentes, to wit, Circumcision and the Passeover, the despisers and contemners whereof were not reputed for Gods people; [1] sa do we acknawledge and confesse that we now in the time of the Evangell have twa chiefe Sacramentes, onelie instituted be the Lord Jesus, and commanded to be used of all they that will be reputed members of his body, to wit, Baptisme and the Supper or Table of the Lord Jesus, called the Communion of his Body and his Blude. [2] And thir Sacramentes, as weil of Auld as of New Testament, now instituted of God, not onelie to make ane visible difference betwixt his people and they that wes without his league: Bot also to exerce the faith of his Children, and, be participation of the same Sacramentes, to seill in their hearts the assurance of his promise, and of that most blessed conjunction, union and societie, quhilk the elect have with their head Christ Jesus. And this we utterlie damne the vanitie of thay that affirme Saeramentes to be nathing ellis bot naked and baire signes. No, wee assuredlie beleeve that be Baptisine we ar ingrafted in Christ Jesus, to be made partakers of his justice, be quhilk our sinnes ar covered and remitted. And alswa, that in the Supper richtlie used, Christ Jesus is so joined with us, that hee becummis very nurishment and fude of our saules. [3] Not that we imagine anie transubstantiation of bread into Christes body, and of wine into his naturall blude, as the Papistes have perniciouslie taucht and damnablie beleeved; bot this unioun and conjunction, quhilk we have with the body and blude of Christ Jesus in the richt use of the Sacraments, wrocht be operatioun of the haly Ghaist, who by trew faith carryis us above al things that are visible, carnal, and earthly, and makes us to feede upon the body and blude of Christ Jesus, quhilk wes anes broken and shed for us, quhilk now is in heaven, and appearis in the presence of his Father for us: [4] And zit notwithstanding the far distance of place quhilk is betwixt his body now glorified in heaven and us now mortal in this eird, zit we man assuredly beleve that the bread quhilk wee break, is the communion of Christes bodie, and the cupe quhilk we blesse, is the communion of his blude. [5] So that we confesse, and undoubtedlie beleeve, that the faithfull, in the richt use of the Lords Table, do so eat the bodie and drinke the blude of the Lord Jesus, that he remaines in them, and they in him: Zea, they are so maid flesh of his flesh, and bone of his bones; [6] that as the eternall God-head hes given to the flesh of Christ Jesus (quhilk of the awin conditioun and nature wes mortal and corruptible [7]) life and immortalitie; so dois Christ Jesus his flesh and blude eattin and drunkin be us, give unto us the same prerogatives. Quhilk, albeit we confesse are nether given unto us at that time onelie, nether zit be the proper power and vertue of the Sacrament onelie; zit we affirme that the faithfull, in the richt use of the Lords Table, hes conjunctioun with Christ Jesus, [8] as the naturall man can not apprehend: Zea, and farther we affirme, that albeit the faithfull, oppressed be negligence and manlie infirmitie, dois not profite sameikle as they wald, in the verie instant action of the Supper; zit sall it after bring frute furth, as livelie seid sawin in gude ground. For the haly Spirite, quhilk can never be divided fra the richt institution of the Lord Jesus, wil not frustrat the faithfull of the fruit of that mysticall action: Bot all thir, we say, cummis of trew faith, quhilk apprehendis Christ Jesus, who only makis this Sacrament effectuall unto us. And therefore, whosoever sclanders us, as that we affirme or beleeve Sacraments to be naked and bair Signes, do injurie unto us, and speaks against the manifest trueth. Bot this liberallie and franklie we confesse, that we make ane distinctioun betwixt Christ Jesus in his eternall substance, and betwixt the Elements of the Sacratnentall Signes. So that wee will nether worship the Signes, in place of that quhilk is signified be them, nether zit doe we dispise, and interpret them as unprofitable and vaine, bot do use them with all reverence, examining our selves diligentlie before that so we do; because we are assured be the month of the Apostle, That sik as eat of that bread, and drink of that coup unworthelie, are guiltie of the bodie and blude of Christ Jesus. [9]",
+     "pt": "Assim como os pais debaixo da lei, além da realidade dos sacrifícios, tinham dois sacramentos principais, a saber, a circuncisão e a páscoa, e os que os desprezavam e menosprezavam não eram tidos como povo de Deus, [1] assim reconhecemos e confessamos que nós, agora no tempo do evangelho, temos dois sacramentos principais, instituídos somente pelo Senhor Jesus e ordenados para uso de todos os que querem ser tidos como membros do seu corpo, a saber, o batismo e a ceia ou mesa do Senhor Jesus, chamada comunhão do seu corpo e do seu sangue. [2] E esses sacramentos, tanto do Antigo como do Novo Testamento, foram instituídos por Deus não só para fazer uma diferença visível entre o seu povo e os que estavam fora da sua aliança, mas também para exercitar a fé dos seus filhos e, pela participação nesses sacramentos, selar em seu coração a certeza da sua promessa e daquela bendita conjunção, união e comunhão que os eleitos têm com a sua Cabeça, Cristo Jesus. E assim condenamos por completo a vaidade dos que afirmam que os sacramentos não são nada mais que sinais nus e vazios. Não; cremos com certeza que pelo batismo somos enxertados em Cristo Jesus, para sermos feitos participantes da sua justiça, pela qual os nossos pecados são cobertos e perdoados; e também que na ceia, corretamente usada, Cristo Jesus se une de tal modo a nós que se torna verdadeiro alimento e sustento das nossas almas. [3] Não que imaginemos alguma transubstanciação do pão no corpo de Cristo e do vinho no seu sangue natural, como os papistas perniciosamente ensinaram e condenavelmente creram; mas esta união e conjunção que temos com o corpo e o sangue de Cristo Jesus no uso correto dos sacramentos é operada pelo Espírito Santo, que pela verdadeira fé nos eleva acima de todas as coisas visíveis, carnais e terrenas e nos faz alimentar-nos do corpo e do sangue de Cristo Jesus, que uma vez foi partido e derramado por nós, que agora está no céu e aparece por nós na presença de seu Pai. [4] E, apesar da grande distância de lugar que há entre o seu corpo, agora glorificado no céu, e nós, agora mortais nesta terra, devemos crer com certeza que o pão que partimos é a comunhão do corpo de Cristo e o cálice que abençoamos é a comunhão do seu sangue. [5] De modo que confessamos e cremos sem nenhuma dúvida que os fiéis, no uso correto da mesa do Senhor, comem de tal modo o corpo e bebem o sangue do Senhor Jesus que ele permanece neles e eles nele; sim, eles se tornam de tal modo carne da sua carne e osso dos seus ossos [6] que, assim como a eterna divindade deu vida e imortalidade à carne de Cristo Jesus (que, por sua própria condição e natureza, era mortal e corruptível), [7] assim também a carne e o sangue de Cristo Jesus, comidos e bebidos por nós, nos dão as mesmas prerrogativas. Embora confessemos que estas não nos são dadas somente naquele momento, nem somente pelo poder e virtude próprios do sacramento, afirmamos que os fiéis, no uso correto da mesa do Senhor, têm com Cristo Jesus uma união [8] que o homem natural não pode compreender. Sim, e afirmamos ainda que, embora os fiéis, oprimidos pela negligência e pela fraqueza humana, não tirem tanto proveito quanto gostariam no próprio instante da ceia, ela produzirá fruto depois, como semente viva lançada em boa terra. Pois o Espírito Santo, que nunca pode ser separado da correta instituição do Senhor Jesus, não privará os fiéis do fruto daquela ação mística. Mas tudo isso, dizemos, vem da verdadeira fé, que apreende Cristo Jesus, o único que torna este sacramento eficaz para nós. E por isso, quem quer que nos calunie, como se afirmássemos ou crêssemos que os sacramentos são sinais nus e vazios, nos faz injúria e fala contra a verdade manifesta. Mas isto confessamos aberta e francamente: fazemos distinção entre Cristo Jesus na sua substância eterna e os elementos dos sinais sacramentais. De modo que não adoramos os sinais em lugar do que eles significam, nem tampouco os desprezamos e tratamos como inúteis e vãos, mas os usamos com toda a reverência, examinando-nos diligentemente antes de fazê-lo; porque estamos certos, pela boca do apóstolo, de que os que comem desse pão e bebem desse cálice indignamente são culpados do corpo e do sangue de Cristo Jesus. [9]",
+     "provas": {
+      "1": [
+       [
+        "GEN",
+        17,
+        10,
+        10
+       ],
+       [
+        "GEN",
+        17,
+        11,
+        11
+       ],
+       [
+        "EXO",
+        21,
+        0,
+        0
+       ],
+       [
+        "GEN",
+        17,
+        14,
+        14
+       ],
+       [
+        "NUM",
+        9,
+        13,
+        13
+       ]
+      ],
+      "2": [
+       [
+        "MAT",
+        28,
+        19,
+        19
+       ],
+       [
+        "MRK",
+        16,
+        15,
+        15
+       ],
+       [
+        "MRK",
+        16,
+        16,
+        16
+       ],
+       [
+        "MAT",
+        26,
+        26,
+        26
+       ],
+       [
+        "MAT",
+        26,
+        27,
+        27
+       ],
+       [
+        "MAT",
+        26,
+        28,
+        28
+       ],
+       [
+        "MRK",
+        14,
+        22,
+        22
+       ],
+       [
+        "MRK",
+        14,
+        23,
+        23
+       ],
+       [
+        "MRK",
+        14,
+        24,
+        24
+       ],
+       [
+        "LUK",
+        22,
+        19,
+        19
+       ],
+       [
+        "LUK",
+        22,
+        20,
+        20
+       ],
+       [
+        "1CO",
+        11,
+        23,
+        23
+       ],
+       [
+        "1CO",
+        11,
+        24,
+        24
+       ],
+       [
+        "1CO",
+        11,
+        25,
+        25
+       ],
+       [
+        "1CO",
+        11,
+        26,
+        26
+       ]
+      ],
+      "3": [
+       [
+        "1CO",
+        10,
+        16,
+        16
+       ],
+       [
+        "ROM",
+        6,
+        3,
+        3
+       ],
+       [
+        "ROM",
+        6,
+        4,
+        4
+       ],
+       [
+        "ROM",
+        6,
+        5,
+        5
+       ],
+       [
+        "GAL",
+        3,
+        27,
+        27
+       ]
+      ],
+      "4": [
+       [
+        "MRK",
+        16,
+        19,
+        19
+       ],
+       [
+        "LUK",
+        24,
+        51,
+        51
+       ],
+       [
+        "ACT",
+        1,
+        11,
+        11
+       ],
+       [
+        "ACT",
+        3,
+        21,
+        21
+       ]
+      ],
+      "5": [
+       [
+        "1CO",
+        10,
+        16,
+        16
+       ]
+      ],
+      "6": [
+       [
+        "EPH",
+        5,
+        30,
+        30
+       ]
+      ],
+      "7": [
+       [
+        "MAT",
+        27,
+        50,
+        50
+       ],
+       [
+        "MRK",
+        15,
+        37,
+        37
+       ],
+       [
+        "LUK",
+        23,
+        46,
+        46
+       ],
+       [
+        "JHN",
+        19,
+        30,
+        30
+       ]
+      ],
+      "8": [
+       [
+        "JHN",
+        6,
+        51,
+        51
+       ]
+      ],
+      "9": [
+       [
+        "1CO",
+        11,
+        28,
+        28
+       ],
+       [
+        "1CO",
+        11,
+        29,
+        29
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": "22",
+   "titulo_en": "Of the richt administratioun of the sacramentis",
+   "titulo": "Da correta administração dos sacramentos",
+   "itens": [
+    {
+     "n": "1",
+     "en": "That Sacramentis be richtlie ministrat, we judgetwa things requisite: The ane, that they be ministrat be lauchful Ministers, whom we affirme to be only they that ar appoynted to the preaching of the word, into quhais mouthes God hes put sum Sermon of exhortation, they being men lauchfullie chosen thereto be sum Kirk. The uther, that they be ministrat in sik elements, and in sik sort, as God hes appoynted; else, we affirme, that they cease to be the richt Sacraments of Christ Jesus. And therfore it is that we flee the doctrine of the Papistical Kirk, in participatioun of their sacraments; first, because their Ministers are na Ministers of Christ Jesus; zea (quhilk is mair horrible) they suffer wemen, whome the haly Ghaist will not suffer to teache in the Congregatioun, to baptize: And secundly, because they have so adulterate both the one Sacrament and the uther with their awin inventions, that no part of Christs action abydes in the originall puritie: For Oyle, Salt, Spittill, and sik lyke in Baptisme, ar bot mennis inventiounis. Adoration,Veneration, bearing throw streitis and townes, and keiping of bread in boxis or buistis, ar prophanatioun of Christs Sacramentis, and na use of the same: For Christ Jesus saide, Take, eat, &c., do ze this in remembrance of me. [1] Be quhilk words and charge he sanctifyed bread and wine, to the Sacrament of his halie bodie and blude, to the end that the ane suld be eaten, and that all suld drinke of the uther, and not that thay suld be keiped to be worshipped and honoured as God, as the Papistes have done heirtofore. Who also committed Sacrilege, steilling from the people the ane parte of the Sacrament, to wit, the blessed coupe. Moreover, that the Sacramentis be richtly used, it is required, that the end and cause why the Sacramentis were institute, be understanded and observed, asweil of the minister as of the receiveris: For gif the opinion be changed in the receiver, the richt use ceassis; quhilk is maist evident be the rejection of the sacrifices: As also gif the teacher planely teache fals doctrine, quhilk were odious and abhominable before God (albeit they were his awin ordinance) because that wicked men use them to an uther end than God hes ordaned. The same affirme we of the Sacraments in the Papistical kirk; in quhilk, we affirme, the haill action of the lord Jesus to be adulterated, asweill in the external forme, as in the end and opinion. Quhat Christ Jesus did, and commanded to be done, is evident be the Evangelistes and be Saint Paull: quhat the Preist dois at his altar we neid not to rehearse. The end and cause of Christs institution, and why the selfesame suld be used, is expressed in thir words, Doe ze this in remembrance of me, als oft as ze sall eit of this bread, and drinke of this coupe, ze sall shaw furth, that is, extoll, preach, magnifie and praise the Lords death, till he cum. [2] Bot to quhat end, and in what opinioun the Preistes say their Messe, let the wordes of the same, their awin Doctouris and wrytings witnes: To wit, that they, as Mediatoris betwix Christ and his Kirk, do offer unto God the Father, a Sacrifice propitiatorie for the sinnes of the quick and the dead. Quhilk doctrine, as blasphemous to Christ Jesus, and making derogation to the sufficiencie of his only Sacrifice, once offered for purgatioun of all they hat sall be sanctifyed, [3] we utterly abhorre, detest and renounce.",
+     "pt": "Para que os sacramentos sejam corretamente ministrados, julgamos necessárias duas coisas. Primeira: que sejam ministrados por ministros legítimos, que afirmamos serem somente os designados para a pregação da palavra, em cuja boca Deus pôs alguma pregação de exortação, sendo homens legitimamente escolhidos para isso por alguma igreja. Segunda: que sejam ministrados com os elementos e da maneira que Deus designou; de outro modo, afirmamos, deixam de ser os verdadeiros sacramentos de Cristo Jesus. E é por isso que fugimos da doutrina da igreja papista e da participação nos seus sacramentos: primeiro, porque os seus ministros não são ministros de Cristo Jesus; sim (o que é mais horrível), eles permitem que mulheres, a quem o Espírito Santo não permite ensinar na congregação, batizem; e, segundo, porque adulteraram tanto um sacramento como o outro com as suas próprias invenções, de modo que nenhuma parte da ação de Cristo permanece na pureza original. Pois o óleo, o sal, a saliva e coisas semelhantes no batismo não passam de invenções de homens. A adoração, a veneração, o carregar pelas ruas e vilas e o guardar o pão em caixas ou relicários são profanação dos sacramentos de Cristo, e não uso deles. Pois Cristo Jesus disse: “Tomai, comei” etc.; “fazei isto em memória de mim”. [1] Por essas palavras e esse mandado ele santificou o pão e o vinho para serem o sacramento do seu santo corpo e sangue, a fim de que um fosse comido e todos bebessem do outro, e não para que fossem guardados para ser adorados e honrados como Deus, como os papistas fizeram até agora; e eles também cometeram sacrilégio, roubando do povo uma parte do sacramento, a saber, o bendito cálice. Além disso, para que os sacramentos sejam corretamente usados, é necessário que o fim e a causa pelos quais foram instituídos sejam entendidos e observados, tanto pelo ministro como pelos que os recebem. Pois, se a intenção do que recebe muda, cessa o uso correto, o que é evidentíssimo pela rejeição dos sacrifícios; assim também se o mestre ensina abertamente falsa doutrina, eles se tornam odiosos e abomináveis diante de Deus (ainda que fossem ordenança dele), porque homens ímpios os usam para outro fim que não o que Deus ordenou. O mesmo afirmamos dos sacramentos na igreja papista, na qual afirmamos que toda a ação do Senhor Jesus está adulterada, tanto na forma externa como no fim e na intenção. O que Cristo Jesus fez e mandou fazer é evidente pelos evangelistas e por São Paulo; o que o sacerdote faz no seu altar não precisamos repetir. O fim e a causa da instituição de Cristo, e por que ela mesma deve ser usada, estão expressos nestas palavras: “Fazei isto em memória de mim; todas as vezes que comerdes deste pão e beberdes deste cálice, anunciareis”, isto é, exaltareis, pregareis, engrandecereis e louvareis “a morte do Senhor, até que ele venha”. [2] Mas para que fim e com que intenção os sacerdotes dizem a sua missa, que o testemunhem as palavras dela, os seus próprios doutores e escritos: a saber, que eles, como mediadores entre Cristo e a sua Igreja, oferecem a Deus Pai um sacrifício propiciatório pelos pecados dos vivos e dos mortos. Essa doutrina, como blasfema contra Cristo Jesus e como derrogação da suficiência do seu único sacrifício, oferecido uma vez para a purificação de todos os que hão de ser santificados, [3] nós a abominamos, detestamos e renunciamos por completo.",
+     "provas": {
+      "1": [
+       [
+        "MAT",
+        26,
+        26,
+        26
+       ],
+       [
+        "MRK",
+        14,
+        22,
+        22
+       ],
+       [
+        "LUK",
+        22,
+        19,
+        19
+       ],
+       [
+        "1CO",
+        11,
+        24,
+        24
+       ]
+      ],
+      "2": [
+       [
+        "1CO",
+        11,
+        25,
+        25
+       ],
+       [
+        "1CO",
+        11,
+        26,
+        26
+       ]
+      ],
+      "3": [
+       [
+        "HEB",
+        9,
+        27,
+        27
+       ],
+       [
+        "HEB",
+        9,
+        28,
+        28
+       ],
+       [
+        "HEB",
+        10,
+        14,
+        14
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": "23",
+   "titulo_en": "To whome sacramentis apperteine",
+   "titulo": "A quem pertencem os sacramentos",
+   "itens": [
+    {
+     "n": "1",
+     "en": "We confesse & acknawledge that Baptisme apperteinis asweil to the infants of the faithfull, as unto them that be of age and discretion: And so we damne the error of the Anabaptists, who denies baptisme to apperteine to Children, before that they have faith and understanding. [1] Bot the Supper of the Lord, we confesse to appertaine to sik onely as be of the houshald of Faith, and can trie and examine themselves, asweil in their faith, as in their dewtie towards their Nichtbouris; sik as eite and drink at that haly Table without faith, or being at dissension and division with their brethren, do eat unworthelie: [2] And therefore it is, that in our Kirk our Ministers tak publick & particular examination, of the knawledge and conversation of sik as are to be admitted to the Table of the Lord Jesus.",
+     "pt": "Confessamos e reconhecemos que o batismo pertence tanto aos filhos pequenos dos fiéis como aos que têm idade e discernimento; e assim condenamos o erro dos anabatistas, que negam que o batismo pertença às crianças antes que tenham fé e entendimento. [1] Mas a ceia do Senhor, confessamos que pertence somente aos que são da família da fé e podem provar e examinar a si mesmos, tanto na sua fé como no seu dever para com o próximo; os que comem e bebem naquela santa mesa sem fé, ou estando em dissensão e divisão com os seus irmãos, comem indignamente. [2] E é por isso que em nossa igreja os nossos ministros fazem exame público e particular do conhecimento e da conduta dos que devem ser admitidos à mesa do Senhor Jesus.",
+     "provas": {
+      "1": [
+       [
+        "COL",
+        2,
+        11,
+        12
+       ],
+       [
+        "ROM",
+        4,
+        11,
+        11
+       ],
+       [
+        "GEN",
+        17,
+        10,
+        10
+       ],
+       [
+        "MAT",
+        28,
+        19,
+        19
+       ]
+      ],
+      "2": [
+       [
+        "1CO",
+        11,
+        28,
+        28
+       ],
+       [
+        "1CO",
+        11,
+        29,
+        29
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": "24",
+   "titulo_en": "Of the civile magistrate",
+   "titulo": "Do magistrado civil",
+   "itens": [
+    {
+     "n": "1",
+     "en": "We confesse and acknawledge Empyres, Kingdomes, Dominiounis, and Citties to be distincted and ordained be God; the powers and authoritie in the same, be it of Emperours in their Empyres, of Kingis in their Realmes, Dukes and Princes in their Dominionis, and of utheris Magistrates in the Citties, to be Gods haly ordinance, ordained for manifestatioun of his awin glory, and for the singular profite and commoditie of mankind: [1] So that whosoever goeth about to take away, or to confound the haill state of Civile policies, now long established; we affirme the same men not onely to be enimies to mankinde, but also wickedly to fecht against Goddis expressed will. [2] Wee farther confesse and acknawledge, that sik persouns as are placed in authoritie ar to be loved, honoured, feared, and halden in most reverent estimatioun; [3] because that they are the Lieu -tennents of God, in whose Sessiouns God himself dois sit and judge: [4] Zea, even the Judges & Princes themselves, to whome be God is given the sword, to the praise and defence of gude men, and to revenge and punish all open malefactors. [5] Mairover, to Kings, Princes, Rulers and Magistrates, wee affirme that chieflie and most principallie the conservation and purgation of the Religioun apperteinis; so that not onlie they are appointed for Civill policie, bot also for maintenance of the trew Religioun, and for suppressing of Idolatrie and Superstitioun whatsoever: As in David, [6] Josaphat, [7] Ezechias, [8] Josias, [9] and utheris highlie commended for their zeale in that caise, may be espyed.",
+     "pt": "Confessamos e reconhecemos que impérios, reinos, domínios e cidades foram distinguidos e ordenados por Deus; e que os poderes e a autoridade neles, seja dos imperadores em seus impérios, dos reis em seus reinos, dos duques e príncipes em seus domínios e dos outros magistrados nas cidades, são santa ordenança de Deus, ordenada para a manifestação da sua própria glória e para o singular proveito e bem da humanidade. [1] De modo que, quem quer que procure abolir ou confundir toda a ordem dos governos civis, há muito estabelecida, afirmamos que esses homens não só são inimigos da humanidade, mas também lutam perversamente contra a vontade expressa de Deus. [2] Confessamos e reconhecemos ainda que as pessoas postas em autoridade devem ser amadas, honradas, temidas e tidas na mais reverente estima, [3] porque são lugar-tenentes de Deus, em cujas sessões o próprio Deus se assenta e julga; [4] sim, os próprios juízes e príncipes, a quem Deus deu a espada para louvor e defesa dos bons e para vingar e punir todos os malfeitores manifestos. [5] Além disso, afirmamos que aos reis, príncipes, governantes e magistrados pertence, de modo principal e acima de tudo, a conservação e a purificação da religião; de modo que não são designados somente para o governo civil, mas também para a manutenção da verdadeira religião e para a supressão de toda idolatria e superstição, como se pode ver em Davi, [6] Josafá, [7] Ezequias, [8] Josias [9] e outros, muito louvados pelo seu zelo nesse caso.",
+     "provas": {
+      "1": [
+       [
+        "ROM",
+        13,
+        1,
+        1
+       ],
+       [
+        "TIT",
+        3,
+        1,
+        1
+       ],
+       [
+        "1PE",
+        2,
+        13,
+        13
+       ],
+       [
+        "1PE",
+        2,
+        14,
+        14
+       ]
+      ],
+      "2": [
+       [
+        "ROM",
+        13,
+        2,
+        2
+       ]
+      ],
+      "3": [
+       [
+        "ROM",
+        13,
+        7,
+        7
+       ],
+       [
+        "1PE",
+        2,
+        17,
+        17
+       ]
+      ],
+      "4": [
+       [
+        "PSA",
+        8,
+        1,
+        1
+       ]
+      ],
+      "5": [
+       [
+        "1PE",
+        2,
+        14,
+        14
+       ]
+      ],
+      "6": [
+       [
+        "1CH",
+        22,
+        0,
+        0
+       ],
+       [
+        "1CH",
+        23,
+        0,
+        0
+       ],
+       [
+        "1CH",
+        24,
+        0,
+        0
+       ],
+       [
+        "1CH",
+        25,
+        0,
+        0
+       ],
+       [
+        "1CH",
+        26,
+        0,
+        0
+       ]
+      ],
+      "7": [
+       [
+        "2CH",
+        17,
+        6,
+        6
+       ],
+       [
+        "2CH",
+        19,
+        8,
+        8
+       ]
+      ],
+      "8": [
+       [
+        "2CH",
+        29,
+        0,
+        0
+       ],
+       [
+        "2CH",
+        30,
+        0,
+        0
+       ],
+       [
+        "2CH",
+        31,
+        0,
+        0
+       ]
+      ],
+      "9": [
+       [
+        "2CH",
+        34,
+        0,
+        0
+       ],
+       [
+        "2CH",
+        35,
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "n": "2",
+     "en": "And therefore wee confesse and avow, that sik as resist the supreme power, doing that thing quhilk appertains to his charge, do resist Goddis ordinance; and therefore cannot be guiltles. And farther we affirme, that whosoever denies unto them ayde, their counsell and comfort, quhiles the Princes and Rulers vigilantly travell in execution of their office, that the same men deny their helpe, support and counsell to God, quha, be the presence of his Lieu-tennent, dois crave it of them.",
+     "pt": "E por isso confessamos e afirmamos que os que resistem ao poder supremo, quando ele faz o que pertence ao seu cargo, resistem à ordenança de Deus e por isso não podem ser inocentes. E afirmamos ainda que quem quer que lhes negue ajuda, conselho e apoio, enquanto os príncipes e governantes se esforçam vigilantemente no cumprimento do seu ofício, esses mesmos homens negam ajuda, apoio e conselho a Deus, que, pela presença do seu lugar-tenente, os pede deles.",
+     "provas": {}
+    }
+   ]
+  },
+  {
+   "n": "25",
+   "titulo_en": "Of the guiftes freely given to the kirk",
+   "titulo": "Dos dons dados gratuitamente à Igreja",
+   "itens": [
+    {
+     "n": "1",
+     "en": "Albeit that the Worde of God trewly preached, and the Sacraments richtlie ministred, and Discipline executed according to the Worde of God, be the certaine and infallible Signes of the trew Kirk, we meane not that everie particular persoun joyned with sik company, be ane elect member of Christ Jesus: [1] For we acknawledge and confesse, that Dornell, Cockell, and Caffe may be sawen, grow, and in great aboundance lie in the middis of the Wheit, that is, the Reprobate may be joyned in the societie of the Elect, and may externally use with them the benefites of the worde and Sacraments: Bot sik being bot temporall professoures in mouth, but not in heart, do fall backe, and continew not to the end. [2] And therefore have they na fruite of Christs death, Resurrection nor Ascension. Bot sik as with heart unfainedly beleeve, and with mouth bauldly confesse the Lord Jesus, as before we have said, sall most assuredly receive their guiftes: [3] First, in this life, remission of sinnes, and that be only faith in Christs blude; in samekle, that albeit sinne remaine and continuallie abyde in thir our mortall bodies, zit it is not imputed unto us, bot is remitted, and covered with Christs Justice. [4] Secundly, in the general Judgement, there sall be given to every man and woman resurrection of the flesh: [5] For the Sea sall give her dead; the Earth, they that therin be inclosed; zea, the Eternall our God sall stretche out his hand on the dust, and the dead sall arise uncorruptible, [6] and that in the substance of the selfe same flesh that every man now beiris, [7] to receive according to their warkis, glory or punishment: [8] For sik as now delyte in vanity, cruelty, filthynes, superstition or Idolatry, sal be adjudged to the fire unquencheable: In quhilk they sall be tormented for ever, asweill in their awin bodyes, as in their saules, quhilk now they give to serve the Devill in all abhomination. Bot sik as continew in weil doing to the end, bauldely professing the Lord Jesus, we constantly beleve, that they sall receive glorie, honor, and immortality, to reigne for ever in life everlasting with Christ Jesus [9] to whose glorified body all his Elect sall be made lyke, [10] when he sall appeir againe in judgement, and sall rander up the kingdome to God his Father, who then sall bee, and ever sall remaine all in all things God blessed for ever: [11] To whome, with the Sonne and with the haly Ghaist, be all honour and glorie, now and ever. So be it.",
+     "pt": "Embora a palavra de Deus verdadeiramente pregada, os sacramentos corretamente ministrados e a disciplina exercida segundo a palavra de Deus sejam os sinais certos e infalíveis da verdadeira Igreja, não queremos dizer que toda pessoa particular unida a tal companhia seja um membro eleito de Cristo Jesus. [1] Pois reconhecemos e confessamos que o joio, a cizânia e a palha podem ser semeados, crescer e estar em grande abundância no meio do trigo, isto é, os réprobos podem estar unidos à sociedade dos eleitos e usar exteriormente com eles os benefícios da palavra e dos sacramentos; mas esses, sendo apenas professos temporários, de boca, mas não de coração, caem para trás e não perseveram até o fim. [2] E por isso não têm fruto algum da morte, ressurreição e ascensão de Cristo. Mas os que de coração creem sinceramente e com a boca confessam ousadamente o Senhor Jesus, como dissemos acima, receberão com toda a certeza os seus dons: [3] primeiro, nesta vida, a remissão dos pecados, e isso somente pela fé no sangue de Cristo; de modo que, embora o pecado permaneça e continue sempre em nosso corpo mortal, não nos é imputado, mas é perdoado e coberto com a justiça de Cristo. [4] Segundo, no juízo geral, será dada a todo homem e mulher a ressurreição da carne. [5] Pois o mar entregará os seus mortos, e a terra os que nela estão encerrados; sim, o Eterno, nosso Deus, estenderá a sua mão sobre o pó, e os mortos ressuscitarão incorruptíveis, [6] e isso na substância da mesma carne que cada um agora traz, [7] para receber, segundo as suas obras, glória ou castigo. [8] Pois os que agora se deleitam na vaidade, na crueldade, na impureza, na superstição ou na idolatria serão condenados ao fogo inextinguível, no qual serão atormentados para sempre, tanto no seu próprio corpo como na sua alma, que agora entregam ao serviço do diabo em toda abominação. Mas os que perseveram em fazer o bem até o fim, confessando ousadamente o Senhor Jesus, cremos firmemente que receberão glória, honra e imortalidade, para reinar para sempre na vida eterna com Cristo Jesus, [9] a cujo corpo glorificado todos os seus eleitos serão feitos semelhantes, [10] quando ele aparecer de novo em juízo e entregar o reino a Deus, seu Pai, que então será e para sempre permanecerá tudo em todas as coisas, Deus bendito para sempre. [11] A ele, com o Filho e com o Espírito Santo, seja toda honra e glória, agora e para sempre. Assim seja.",
+     "provas": {
+      "1": [
+       [
+        "MAT",
+        13,
+        24,
+        24
+       ]
+      ],
+      "2": [
+       [
+        "MAT",
+        13,
+        20,
+        20
+       ],
+       [
+        "MAT",
+        13,
+        21,
+        21
+       ]
+      ],
+      "3": [
+       [
+        "ROM",
+        10,
+        9,
+        9
+       ],
+       [
+        "ROM",
+        10,
+        13,
+        13
+       ]
+      ],
+      "4": [
+       [
+        "ROM",
+        7,
+        0,
+        0
+       ],
+       [
+        "2CO",
+        5,
+        21,
+        21
+       ]
+      ],
+      "5": [
+       [
+        "JHN",
+        5,
+        28,
+        28
+       ],
+       [
+        "JHN",
+        5,
+        29,
+        29
+       ]
+      ],
+      "6": [
+       [
+        "REV",
+        20,
+        13,
+        13
+       ],
+       [
+        "1CO",
+        15,
+        52,
+        52
+       ],
+       [
+        "1CO",
+        15,
+        53,
+        53
+       ],
+       [
+        "1CO",
+        15,
+        54,
+        54
+       ]
+      ],
+      "7": [
+       [
+        "JOB",
+        19,
+        25,
+        25
+       ],
+       [
+        "JOB",
+        19,
+        26,
+        26
+       ],
+       [
+        "JOB",
+        19,
+        27,
+        27
+       ]
+      ],
+      "8": [
+       [
+        "MAT",
+        25,
+        31,
+        31
+       ]
+      ],
+      "9": [
+       [
+        "REV",
+        14,
+        10,
+        10
+       ],
+       [
+        "ROM",
+        2,
+        6,
+        6
+       ],
+       [
+        "ROM",
+        2,
+        7,
+        7
+       ],
+       [
+        "ROM",
+        2,
+        8,
+        8
+       ],
+       [
+        "ROM",
+        2,
+        9,
+        9
+       ],
+       [
+        "ROM",
+        2,
+        10,
+        10
+       ]
+      ],
+      "10": [
+       [
+        "PHP",
+        3,
+        21,
+        21
+       ]
+      ],
+      "11": [
+       [
+        "1CO",
+        15,
+        24,
+        24
+       ],
+       [
+        "1CO",
+        15,
+        28,
+        28
+       ]
+      ]
+     }
+    },
+    {
+     "n": "2",
+     "en": "Arise (O Lord) and let thy enimies be confounded; let them flee from thy presence that hate thy godlie Name. Give thy servands strenth to speake thy word in bauldnesse, and let all Natiouns cleave to thy trew knawledge. Amen. Thir Acts and Artickles ar red in the face of Parliament, and ratifyd be the thre Estatis, at Edinburgh the 17 day of August, the Zeir of GOD 1560 Zeiris.",
+     "pt": "Levanta-te, ó Senhor, e sejam confundidos os teus inimigos; fujam da tua presença os que odeiam o teu santo nome. Dá aos teus servos força para falar a tua palavra com ousadia, e que todas as nações se apeguem ao teu verdadeiro conhecimento. Amém. Estes atos e artigos foram lidos diante do Parlamento e ratificados pelos três Estados, em Edimburgo, no dia 17 de agosto do ano de Deus de 1560.",
+     "provas": {}
+    }
+   ]
+  }
+ ]
+}

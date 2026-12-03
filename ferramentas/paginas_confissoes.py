@@ -32,6 +32,8 @@ DESCRICAO = {
                        "(1619), com os textos de prova da edição francesa.",
     "heidelberg": "As 129 perguntas e respostas do Catecismo de Heidelberg (1563), nos 52 Domingos, a começar por "
                   "“Qual é o teu único consolo na vida e na morte?”.",
+    "confissao-escocesa": "Os 25 artigos da Confissão Escocesa (1560), escrita por John Knox e outros cinco ministros "
+                          "e aprovada pelo Parlamento da Escócia, com os textos de prova da edição de Schaff.",
     "confissao-batista-1644": "Os 53 artigos da Primeira Confissão de Fé Batista de Londres (1644), das sete igrejas "
                               "batistas particulares de Londres, com as notas de margem do original (os textos de prova).",
     "catecismo-batista": "As 114 perguntas e respostas do Catecismo Batista de Benjamin Keach (1693), feito sobre o "
@@ -41,6 +43,7 @@ DESCRICAO = {
                               "adotada em 1689), o principal símbolo de fé batista reformado, feita sobre a Confissão "
                               "de Westminster.",
 }
+ARTIGOS = ("confissao-belga", "confissao-escocesa", "confissao-batista-1644")   # artigos sem parágrafos numerados
 AVISO_CREDOS = ("Textos antigos, em domínio público. Tradução do Sola, feita com IA a partir do latim e do grego e "
                 "conferida com textos ingleses em domínio público (pode conter imprecisões).")
 AVISO = ("Texto de domínio público; tradução automática do original inglês, feita pelo Sola (pode conter "
@@ -61,12 +64,17 @@ AVISOS = {"credos": AVISO_CREDOS,
                                "transcrição do The Reformed Reader; tradução do Sola, feita com IA a partir da tradução "
                                "do Breve Catecismo nas respostas em comum (pode conter imprecisões). Textos de prova da "
                                "edição de 1813, no texto da Bíblia Livre.",
-          "confissao-belga": AVISO_SCHAFF + " Textos de prova da edição francesa, no texto da Bíblia Livre."}
+          "confissao-belga": AVISO_SCHAFF + " Textos de prova da edição francesa, no texto da Bíblia Livre.",
+          "confissao-escocesa": "Texto de domínio público, do original em escocês antigo (1560) publicado por Philip Schaff "
+                                "(The Creeds of Christendom, 1877); tradução do Sola, feita com IA (pode conter imprecisões). "
+                                "Textos de prova da edição de Schaff, no texto da Bíblia Livre; os títulos dos artigos são os "
+                                "do original."}
 # as páginas das confissões se vestem como o app (topo com a marca e botões, cartões por tradição); o estilo vai só nelas,
 # num <style> no <head>, para não mudar o lexico.css (que reescreveria as ~55 mil páginas avulsas)
 TRADICOES = [("Igreja antiga", "A fé comum dos primeiros séculos", ["credos"]),
              ("Padrões de Westminster", "Presbiterianos, 1647", ["westminster", "catecismo-maior", "breve-catecismo"]),
              ("Três Formas de Unidade", "Reformados continentais", ["confissao-belga", "heidelberg", "canones-de-dort"]),
+             ("Outras confissões reformadas", "Escócia, século XVI", ["confissao-escocesa"]),
              ("Batista reformada", "Batistas particulares, Londres", ["confissao-batista-1644", "confissao-batista-1689", "catecismo-batista"])]
 RESUMO = {"credos": "Apostólico, Niceno, Atanásio e Calcedônia: a fé que toda a Igreja confessa.",
           "westminster": "O principal símbolo de fé presbiteriano, com os textos de prova da Assembleia.",
@@ -75,6 +83,7 @@ RESUMO = {"credos": "Apostólico, Niceno, Atanásio e Calcedônia: a fé que tod
           "confissao-belga": "Escrita por Guido de Brès e revista no Sínodo de Dort.",
           "heidelberg": "Dividido em 52 Domingos, a começar pelo único consolo na vida e na morte.",
           "canones-de-dort": "Os cinco pontos da doutrina da graça e a rejeição dos erros.",
+          "confissao-escocesa": "Escrita por John Knox e aprovada pelo Parlamento da Escócia.",
           "confissao-batista-1644": "A Primeira Confissão de Londres, das sete igrejas batistas particulares.",
           "confissao-batista-1689": "A Segunda Confissão de Londres, feita sobre a de Westminster.",
           "catecismo-batista": "O catecismo de Benjamin Keach, feito sobre o Breve Catecismo, com o batismo dos que creem."}
@@ -385,7 +394,7 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
 
     docs = [json.loads((raiz / "data" / "confissoes" / f"{d}.json").read_text(encoding="utf-8"))
             for d in ("credos", "westminster", "catecismo-maior", "breve-catecismo", "confissao-belga", "heidelberg",
-                      "canones-de-dort", "confissao-batista-1644", "confissao-batista-1689", "catecismo-batista")]
+                      "canones-de-dort", "confissao-escocesa", "confissao-batista-1644", "confissao-batista-1689", "catecismo-batista")]
     for l in info:                                       # carrega a Bíblia Livre (para o fim dos capítulos)
         texto(l, 1, 1)
     tamanhos = {}
@@ -455,12 +464,13 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
                     rot_it = it["n"]
                     if d == "canones-de-dort":
                         rot_it = ("Artigo " if it["n"].startswith("A") else "Rejeição dos erros ") + it["n"][1:]
-                    elif d in ("confissao-belga", "confissao-batista-1644"):
+                    elif d in ARTIGOS:
                         rot_it = f"artigo {n}"
                     else:
                         rot_it = f"{n}.{it['n']}"
                     rot_cit = {"westminster": f"Confissão de Westminster {rot_it}", "confissao-belga": f"{nome}, {rot_it}",
                                "confissao-batista-1644": f"Confissão Batista de 1644, {rot_it}",
+                               "confissao-escocesa": f"{nome}, {rot_it}",
                                "canones-de-dort": f"{nome}, capítulo {n}, {rot_it[:1].lower() + rot_it[1:]}"}.get(d, f"{nome} {rot_it}")
                     rot_busca = (f"Capítulo {n}, {rot_it[:1].lower()}{rot_it[1:]}" if d == "canones-de-dort"
                                  else f"{rot_it[:1].upper()}{rot_it[1:]}")
@@ -468,12 +478,12 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
                     citar(it["provas"], rot_cit, caminho,
                           it.get("pt") or it["en"])
                     texto_it = paragrafo(it.get("pt") or it["en"], it["provas"], f"s{it['n']}")
-                    if d in ("confissao-belga", "confissao-batista-1644"):   # os parágrafos de um artigo, sem título cada um
+                    if d in ARTIGOS:   # os parágrafos de um artigo, sem título cada um
                         blocos.append(f'<div id="s{it["n"]}">{texto_it}</div>')
                     else:
                         blocos.append(f'<h2 class="cf-n" id="s{it["n"]}">{e(rot_it)}</h2>{texto_it}')
                 rot_doc = {"westminster": "Capítulo", "confissao-batista-1689": "Capítulo", "confissao-belga": "Artigo",
-                           "confissao-batista-1644": "Artigo"}.get(d, "Capítulo de doutrina")
+                           "confissao-batista-1644": "Artigo", "confissao-escocesa": "Artigo"}.get(d, "Capítulo de doutrina")
                 ant = f'<span>‹ <a href="{base}{nums[i - 1]}/">{rot_doc} {nums[i - 1]}</a></span>' if i else "<span></span>"
                 pro = f'<span><a href="{base}{nums[i + 1]}/">{rot_doc} {nums[i + 1]}</a> ›</span>' if i + 1 < len(nums) else "<span></span>"
                 corpo = (f'{topo}<h1>{e(titulo)}</h1><p class="lex-translit">{e(nome)}, {rot_doc.lower()} {n}</p>'
@@ -484,7 +494,7 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
             lista = "".join(f'<li><a href="{base}{n}/"><b>{n}</b><span>{e(p.get("titulo") or p["titulo_en"])}</span></a></li>'
                             for p, n in zip(partes, nums))
             tamanho = (["5 capítulos de doutrina"] if d == "canones-de-dort" else
-                       [f"{len(partes)} artigos" if d in ("confissao-belga", "confissao-batista-1644") else f"{len(partes)} capítulos"])
+                       [f"{len(partes)} artigos" if d in ARTIGOS else f"{len(partes)} capítulos"])
         tamanhos[d] = tamanho[0]
         tradicao = next(t for t, _, ds in TRADICOES if d in ds)
         gravar(base, f"{nome} ({doc['ano']}) em português | Sola", DESCRICAO[d],
