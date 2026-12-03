@@ -618,7 +618,17 @@ mark.mc,span.mc{color:inherit;border-radius:.15rem;padding:.04rem 0;-webkit-box-
 .plano-link{display:inline-flex;align-items:center;gap:.3rem;border:0;background:none;color:var(--rubrica);font-weight:600;cursor:pointer;font-size:.76rem;padding:0}.plano-link .ico{width:1em;height:1em}
 
 /* ---------- linha do tempo ---------- */
-.era h3{font-family:var(--titulo);font-weight:600;font-size:1.3rem;color:var(--rubrica);margin:1.2rem 0 .4rem}
+.era h4{font-family:var(--titulo);font-weight:600;font-size:1.3rem;color:var(--rubrica);margin:1.2rem 0 .4rem}
+.tempo-saltos{display:flex;flex-wrap:wrap;gap:.4rem;margin:.2rem 0 .4rem}
+.botao-sec{padding:.35rem .8rem;border:1px solid var(--borda);border-radius:999px;background:var(--painel);color:var(--tinta-2);
+  font:600 .76rem/1.2 var(--ui);cursor:pointer}
+.botao-sec:hover{border-color:var(--rubrica);color:var(--rubrica)}
+.tempo-secao{font:600 .72rem var(--ui);letter-spacing:.12em;text-transform:uppercase;color:var(--suave);
+  margin:1.8rem 0 -.4rem;padding-top:.9rem;border-top:1px solid var(--fio);scroll-margin-top:.5rem}
+.tempo-secao:first-of-type{margin-top:1rem;border-top:0;padding-top:0}
+.ev-pag{color:var(--tinta);text-decoration:underline;text-decoration-color:var(--ouro);text-underline-offset:.18em;
+  text-decoration-thickness:1.5px}
+.ev-pag:hover{color:var(--rubrica)}
 .evento{display:flex;gap:.8rem;padding:.45rem 0 .45rem .9rem;border-left:1px solid var(--fio);margin-left:.3rem;position:relative}
 .evento::before{content:"";position:absolute;left:-.22rem;top:.85rem;width:.38rem;height:.38rem;border-radius:50%;background:var(--rubrica)}
 .evento .data{min-width:6.2rem;font-size:.66rem;font-weight:600;letter-spacing:.04em;color:var(--suave);padding-top:.15rem}
