@@ -108,6 +108,14 @@ async function testar(motor, nomeMotor, rapido) {
     await p.press("#campoBusca", "Enter");
     await esperar(p, () => !!document.querySelector('#buscaResultados a[href^="/pais/diogneto/"]'), null, 30000);
   });
+  await teste("linha do tempo: história da Igreja", 1280, async (p) => {
+    await p.goto(BASE + "/");
+    await esperar(p, () => typeof montarTempo === "function");
+    await p.evaluate(() => { montarTempo(); alternarPainel("painelTempo", true); });
+    await p.waitForSelector('#conteudoTempo [data-salto="1"]', { state: "visible" });
+    await p.click('#conteudoTempo [data-salto="1"]');
+    await esperar(p, () => !!document.querySelector('#conteudoTempo a.ev-pag[href="/confissoes/credos/niceno/"]'));
+  });
   await teste("celular: versículo → original e comentário", 390, async (p) => {
     await p.goto(BASE + "/biblia/joao/3/");
     await esperar(p, () => typeof iniciar === "function" && document.querySelectorAll(".verso").length >= 36);

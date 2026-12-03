@@ -507,7 +507,7 @@ const AJUDA = {
         ["lexicoPaginas","original","Uma página para cada palavra, verbete e tema","Cada entrada do léxico tem uma página própria (como /lexico/grego/26/, ἀγάπη) com a definição, como a KJV e o interlinear a traduzem e todos os versículos onde aparece; o dicionário e os temas também (como /dicionario/alianca/ e /temas/fe/). Cada versículo também tem a sua (como /biblia/joao/3/16/), com as três traduções, o original, o começo do comentário e as referências. Abra pelo link “Página completa” ou “Página do verbete”."],
         ["temas","temas","Temas e doutrinas","Mais de 5.000 temas bíblicos (Nave), os 33 capítulos da Confissão de Fé de Westminster (1647), cada um com os textos de prova da própria Assembleia, e os credos antigos (Apostólico, Niceno, Atanásio e Calcedônia). Em “Todas as confissões e catecismos” estão também os Catecismos de Westminster, a Confissão Belga, o Catecismo de Heidelberg, os Cânones de Dort, as Confissões Batistas de Londres de 1644 e de 1689 e o Catecismo Batista."],
         ["dicionario","dicionario","Dicionário","Os verbetes do dicionário bíblico de Easton: pessoas, lugares, objetos e costumes."],
-        ["tempo","tempo","Linha do tempo","Os grandes acontecimentos da Bíblia em ordem, da criação à igreja."],
+        ["tempo","tempo","Linha do tempo","Os grandes acontecimentos da Bíblia em ordem, da criação à igreja, e a história da Igreja até o século XIX: os Pais, a Reforma, as confissões e o evangelho no Brasil."],
         ["atlas","atlas","Atlas","Mais de 1.300 lugares bíblicos no mapa e as viagens missionárias de Paulo."]]],
       ["Seu estudo", [
         ["marcar","anotacoes","Marcar, anotar e compartilhar","Toque num versículo para marcá-lo com uma das quatro cores de lápis seco, escrever uma anotação, copiar o texto ou compartilhá-lo como imagem. No comentário de Calvino ou de Henry, selecione um trecho para marcá-lo também, ou para levá-lo à anotação do versículo."],
@@ -542,7 +542,7 @@ const AJUDA = {
         ["lexicoPaginas","original","A page for every word, entry and topic","Each lexicon entry has its own page (such as /lexico/grego/26/, ἀγάπη) with the definition, how the KJV and the interlinear render it and every verse where it occurs; so do the dictionary and the topics (such as /dicionario/alianca/ and /temas/fe/). Every verse has one too (such as /biblia/joao/3/16/), with the three translations, the original, the start of the commentary and the cross-references. All in Portuguese; open them from the “Full page” or “Entry page” link."],
         ["temas","temas","Topics and doctrines","Over 5,000 Bible topics (Nave), the 33 chapters of the Westminster Confession of Faith (1647), each with the Assembly's own proof texts, and the ancient creeds (Apostles', Nicene, Athanasian and Chalcedon). The confessions page also has the Westminster Catechisms, the Belgic Confession, the Heidelberg Catechism, the Canons of Dort, the 1644 and 1689 London Baptist Confessions and the Baptist Catechism (in Portuguese)."],
         ["dicionario","dicionario","Dictionary","Easton’s Bible Dictionary: people, places, objects and customs."],
-        ["tempo","tempo","Timeline","The great events of the Bible in order, from creation to the church."],
+        ["tempo","tempo","Timeline","The great events of the Bible in order, from creation to the church, and church history to the 19th century: the Fathers, the Reformation, the confessions."],
         ["atlas","atlas","Atlas","Over 1,300 Bible places on the map and Paul’s missionary journeys."]]],
       ["Your study", [
         ["marcar","anotacoes","Highlight, note and share","Tap a verse to highlight it in one of four colors, write a note, copy it or share it as an image. In Calvin's or Henry's commentary, select a passage to highlight it too, or to add it to the verse note."],
@@ -577,7 +577,7 @@ const AJUDA = {
         ["lexicoPaginas","original","Una página por palabra, entrada y tema","Cada entrada del léxico tiene su propia página (como /lexico/grego/26/, ἀγάπη) con la definición, cómo la traducen la KJV y el interlineal y todos los versículos donde aparece; también el diccionario y los temas (como /dicionario/alianca/ y /temas/fe/). Cada versículo también tiene la suya (como /biblia/joao/3/16/), con las tres traducciones, el original, el inicio del comentario y las referencias. Todo en portugués; ábrelas desde el enlace “Página completa” o “Página de la entrada”."],
         ["temas","temas","Temas y doctrinas","Más de 5.000 temas bíblicos (Nave), los 33 capítulos de la Confesión de Fe de Westminster (1647), con los textos de prueba de la propia Asamblea, y los credos antiguos (Apostólico, Niceno, Atanasio y Calcedonia), en portugués. En la página de confesiones están también los Catecismos de Westminster, la Confesión Belga, el Catecismo de Heidelberg, los Cánones de Dort, las Confesiones Bautistas de Londres de 1644 y de 1689 y el Catecismo Bautista."],
         ["dicionario","dicionario","Diccionario","El diccionario bíblico de Easton: personas, lugares, objetos y costumbres."],
-        ["tempo","tempo","Cronología","Los grandes acontecimientos de la Biblia en orden, de la creación a la iglesia."],
+        ["tempo","tempo","Cronología","Los grandes acontecimientos de la Biblia en orden, de la creación a la iglesia, y la historia de la Iglesia hasta el siglo XIX: los Padres, la Reforma, las confesiones."],
         ["atlas","atlas","Atlas","Más de 1.300 lugares bíblicos en el mapa y los viajes misioneros de Pablo."]]],
       ["Tu estudio", [
         ["marcar","anotacoes","Resaltar, anotar y compartir","Toca un versículo para resaltarlo en uno de cuatro colores, anotar, copiarlo o compartirlo como imagen. En el comentario de Calvino o de Henry, selecciona un fragmento para resaltarlo también, o para llevarlo a la nota del versículo."],
@@ -2608,9 +2608,9 @@ async function montarPlanos(planoAberto, diaAbrir){
    viram BC/AD ("c. 1446 a.C." -> "c. 1446 BC", "30–95 d.C." -> "AD 30–95"). */
 const DATAS_TRAD = {
   en: [["No princípio","In the beginning"],["Incerta","Uncertain"],["ambientação patriarcal","patriarchal setting"],
-       ["(debatida)","(debated)"],["(provável)","(probable)"],[" ou "," or "]],
+       ["(debatida)","(debated)"],["(provável)","(probable)"],[" ou "," or "],["séc. V–VI","5th–6th c."],["séc. II","2nd c."]],
   es: [["No princípio","En el principio"],["Incerta","Incierta"],["ambientação patriarcal","ambientación patriarcal"],
-       ["(debatida)","(debatida)"],["(provável)","(probable)"],[" ou "," o "]]
+       ["(debatida)","(debatida)"],["(provável)","(probable)"],[" ou "," o "],["séc.","s."]]
 };
 function dataLocal(d){
   if(emPT() || !d) return d;
@@ -2622,11 +2622,21 @@ function dataLocal(d){
 const local = (o, campo)=> (!emPT() && o[campo + "_" + est.idioma]) || o[campo];
 async function montarTempo(){
   if(!est.tempo){ est.tempo = await json("data/timeline.json"); }
-  $("conteudoTempo").innerHTML = est.tempo.eras.map(era=>
-    `<div class="era"><h3>${esc(local(era, "nome"))}</h3>` + era.eventos.map(ev=>
-      `<div class="evento"><span class="data">${esc(dataLocal(ev.d))}</span>
-       <span class="corpo">${esc(local(ev, "t"))} — ` + ev.r.map(([l,c])=>linkRef(l, c)).join(", ") +
-      `</span></div>`).join("") + `</div>`).join("");
+  // duas partes: a história na Bíblia e a história da Igreja (eras com "secao"), com botões para saltar de uma à outra;
+  // um evento com "u" leva à página do Sola (confissão, Pais, leituras), fora do app
+  const secoes = est.tempo.eras.filter(e=>e.secao);
+  $("conteudoTempo").innerHTML = `<div class="tempo-saltos">` + secoes.map((e, i)=>
+      `<button type="button" class="botao-sec" data-salto="${i}">${esc(local(e, "secao"))}</button>`).join("") + `</div>` +
+    est.tempo.eras.map(era=>
+    (era.secao ? `<h3 class="tempo-secao" id="tempoSec${secoes.indexOf(era)}">${esc(local(era, "secao"))}</h3>` : "") +
+    `<div class="era"><h4>${esc(local(era, "nome"))}</h4>` + era.eventos.map(ev=>{
+      const tit = ev.u ? `<a class="ev-pag" href="${ev.u}">${esc(local(ev, "t"))}</a>` : esc(local(ev, "t"));
+      const refs = (ev.r || []).map(([l,c])=>linkRef(l, c)).join(", ");
+      return `<div class="evento"><span class="data">${esc(dataLocal(ev.d))}</span>
+       <span class="corpo">${tit}${refs ? " — " + refs : ""}</span></div>`;
+    }).join("") + `</div>`).join("");
+  $("conteudoTempo").querySelectorAll("[data-salto]").forEach(b=>b.addEventListener("click", ()=>
+    $("tempoSec" + b.dataset.salto).scrollIntoView({ behavior: "smooth", block: "start" })));
 }
 
 /* ---------- atlas ---------- */

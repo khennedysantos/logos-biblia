@@ -114,6 +114,14 @@ def main():
                         erros.append(f"{tipo}/pt/{arq.name}: o verbete {k} não é uma lista de linhas")
     for nome in ("context.json", "plans.json", "timeline.json", "places.json", "journeys.json"):
         ler(DATA / nome)
+    # linha do tempo: um evento com "u" leva a uma página do Sola (confissão, Pais, leituras), que precisa existir
+    for era in (ler(DATA / "timeline.json") or {}).get("eras", []):
+        for ev in era["eventos"]:
+            u = ev.get("u")
+            if u and not (u.startswith("/") and u.endswith("/") and (DATA.parent / u.strip("/") / "index.html").exists()):
+                erros.append(f"timeline.json: {ev['d']} {ev['t'][:40]}: a página {u} não existe")
+            if not (ev.get("r") or u) and not era.get("igreja"):
+                erros.append(f"timeline.json: {ev['d']} {ev['t'][:40]}: sem referência nem página")
 
     # Confissão de Westminster (doutrinas.json, gerado de data/confissoes/ por gerar_doutrinas.py): cada prova existe
     # na Bíblia Livre ("b" = 999 é até o fim do capítulo)
