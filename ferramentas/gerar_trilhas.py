@@ -23,7 +23,7 @@ OBJETIVOS = [
     ("original", "α", "Conhecer o grego e o hebraico", "Palavra por palavra, sem precisar saber a língua"),
     ("fundo", "¶", "Estudar um texto a fundo", "Comentário de Calvino, referências e confissões"),
     ("familia", "♥", "Ler com a família", "Promessa do dia e Luz diária, todos os dias"),
-    ("historia", "◈", "Conhecer a história da Igreja", "Os credos antigos e as Confissões de Agostinho"),
+    ("historia", "◈", "Conhecer a história da Igreja", "Os credos e os Pais da Igreja, do século I ao V"),
 ]
 
 # (lição, objetivo ou tipo de passo que a mostra, título, parágrafos, botão, ação)
@@ -86,10 +86,12 @@ LICOES = [
       "sobre Cristo, verdadeiro Deus e verdadeiro homem."],
      "Abrir o Credo Apostólico", ["url", "/confissoes/credos/apostolico/"]),
     ("pais", "pais", "Quem foram os Pais da Igreja",
-     ["São os pastores e mestres dos primeiros séculos do cristianismo. Agostinho de Hipona (354–430) é o mais lido "
-      "deles: as suas Confissões são a história da sua conversão, escrita como uma oração a Deus.",
-      "Os reformadores liam muito os Pais, sobretudo Agostinho, mas sempre os conferiam com a Escritura."],
-     "Abrir as Confissões de Agostinho", ["url", "/pais/agostinho/confissoes/"]),
+     ["São os pastores e mestres dos primeiros séculos do cristianismo, de Clemente de Roma, que ainda conheceu os "
+      "apóstolos, a Agostinho de Hipona (354–430) e Leão Magno. A trilha passa por eles em ordem de data, com os credos "
+      "no meio do caminho.",
+      "Os reformadores liam muito os Pais, sobretudo Agostinho, mas sempre os conferiam com a Escritura. Por isso cada "
+      "obra tem, no quadro “Para entender”, uma leitura reformada: o que aproveitar e o que pesar."],
+     "Ver os Pais da Igreja", ["url", "/pais/"]),
     ("familia", "familia", "O culto em família",
      ["Não precisa ser longo nem solene: leiam em voz alta a promessa e os versículos do dia, deixem cada um dizer uma "
       "frase que chamou a atenção e terminem orando juntos.",
@@ -116,6 +118,9 @@ A_FUNDO = [("GEN", 3, 15), ("JHN", 1, 14), ("JHN", 3, 16), ("ROM", 8, 28), ("EPH
            ("GAL", 2, 20), ("PHP", 2, 7), ("HEB", 11, 1), ("JHN", 14, 6), ("MAT", 5, 3), ("MAT", 6, 9),
            ("ROM", 12, 1), ("2CO", 5, 17), ("JHN", 10, 11), ("GEN", 12, 3), ("ISA", 40, 31), ("ROM", 3, 24),
            ("COL", 1, 15), ("1PE", 1, 3), ("HEB", 4, 15), ("JAS", 1, 22), ("1JN", 1, 9)]
+
+
+ROM = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII"]
 
 
 def ler(p):
@@ -199,19 +204,62 @@ def main():
             continue
         passos.append({"t": "verso", "l": l, "c": c, "v": v, "min": 10})
     trilhas["fundo"] = passos
-    # 6. família: um passo por dia (o app usa a data); 7. história: os credos e as Confissões de Agostinho
+    # 6. família: um passo por dia (o app usa a data); 7. história: os credos e os Pais da Igreja
     trilhas["familia"] = []
-    passos = [{"t": "credo", "id": x["id"], "tit": x["titulo"], "sub": "Credo da Igreja antiga",
-               "url": f"/confissoes/credos/{x['id']}/", "min": 4} for x in credos]
-    ag = ler(DATA / "pais" / "agostinho-confissoes.json")
-    rom = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII"]
-    for lv in ag["livros"]:
-        for cp in lv["caps"]:
-            if not cp.get("titulo") or not all(s.get("pt") for s in cp["secoes"]):
-                continue
-            pal = sum(len(s["pt"].split()) for s in cp["secoes"])
-            passos.append({"t": "pais", "tit": f"Agostinho, Confissões {rom[lv['n']]}.{cp['n']}", "sub": cp["titulo"],
-                           "url": f"/pais/agostinho/confissoes/{lv['n']}/{cp['n']}/", "min": minutos(pal, 160)})
+    # em ordem de data: os Pais (capítulos curtos juntados até ~8 min, sem passar de um livro para outro) e os credos
+    # no tempo deles (o Apostólico antes de tudo; o Niceno antes de Atanásio; Calcedônia e o Atanasiano no fim)
+    cred = {x["id"]: x for x in credos}
+    passos = []
+
+    def credo(i):
+        x = cred[i]
+        passos.append({"t": "credo", "id": i, "tit": x["titulo"], "sub": "Credo da Igreja antiga",
+                       "url": f"/confissoes/credos/{i}/", "min": 4})
+
+    def obra(o):
+        d = ler(DATA / "pais" / f"{o}.json")
+        base = f"/pais/{d['autor_id']}/{d['obra_id']}/"
+        caps = [(l, c) for l in d["livros"] for c in l["caps"]
+                if c.get("titulo") and all(s.get("pt") for s in c["secoes"])]
+        nome = d["titulo"] if d["autor"] in d["titulo"] else f"{d['autor'].split(' de ')[0]}, {d['titulo']}"
+        if sum(len(l["caps"]) for l in d["livros"]) == 1:
+            pal = sum(len(s["pt"].split()) for _, c in caps for s in c["secoes"])
+            passos.append({"t": "pais", "tit": nome, "sub": d["ano"], "url": base, "min": minutos(pal, 160)})
+            return
+        so_caps = len(d["livros"]) == 1
+        rot = (lambda l, c: str(c["n"])) if so_caps else (lambda l, c: f"{ROM[l['n']]}.{c['n']}")
+        grupo = []
+
+        def fechar():
+            if not grupo:
+                return
+            (l0, c0), (_, c1) = grupo[0], grupo[-1]
+            pal = sum(len(s["pt"].split()) for _, c in grupo for s in c["secoes"])
+            faixa = rot(l0, c0) + ("" if len(grupo) == 1 else f"–{c1['n']}")
+            carta = o in ("inacio-cartas", "policarpo")          # cada capítulo é uma carta: o título dela no lugar do número
+            tit = (f"{d['autor'].split(' de ')[0]}: {c0['titulo'].replace(' de Policarpo', '')}" if carta
+                   else f"{nome}, cap. {faixa}" if so_caps else f"{nome} {faixa}")
+            passos.append({"t": "pais", "tit": tit, "sub": d["ano"] if carta or len(c0["titulo"]) > 90 else c0["titulo"],
+                           "url": f"{base}{c0['n']}/" if so_caps else f"{base}{l0['n']}/{c0['n']}/",
+                           "min": minutos(pal, 160)})
+            grupo.clear()
+        for l, c in caps:
+            if grupo and grupo[-1][0]["n"] != l["n"]:
+                fechar()
+            grupo.append((l, c))
+            if minutos(sum(len(s["pt"].split()) for _, x in grupo for s in x["secoes"]), 160) >= 8:
+                fechar()
+        fechar()
+
+    credo("apostolico")
+    for o in ["didaque", "clemente-corintios", "inacio-cartas", "policarpo", "diogneto", "justino-apologia"]:
+        obra(o)
+    credo("niceno")
+    for o in ["atanasio-encarnacao", "basilio-espirito-santo", "gregorio-nazianzeno-natal", "agostinho-confissoes",
+              "agostinho-espirito-letra", "agostinho-enquiridio", "vicente-commonitorio", "leao-tomo"]:
+        obra(o)
+    credo("calcedonia")
+    credo("atanasio")
     trilhas["historia"] = passos
 
     doc = {"objetivos": [{"id": i, "ic": ic, "nome": n, "desc": d, "passos": len(trilhas[i])} for i, ic, n, d in OBJETIVOS],
