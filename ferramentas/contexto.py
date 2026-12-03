@@ -202,6 +202,20 @@ CONTEXTO = {
         ("Por quê", "Pelágio ensinava que o homem pode cumprir a lei pelas próprias forças. Agostinho responde com 2 Coríntios 3:6 (“a letra mata, mas o Espírito vivifica”): a lei sozinha só mostra o pecado; é a graça do Espírito que derrama o amor de Deus no coração e nos faz cumprir o que ela manda."),
         ("Hoje", "Calvino e Lutero citam esta obra mais do que quase qualquer outra de Agostinho ao falar da justificação, da lei e da graça."),
         ("Leitura reformada", "Aproveite a lei que só mostra o pecado e a graça que dá o que a lei manda; Lutero amava esta obra. Pese a justificação entendida como “tornar justo” por dentro: a Reforma, lendo Paulo, ensinou que justificar é declarar justo pela justiça de Cristo imputada, e que a renovação de dentro é a santificação, que vem junto, mas é outra coisa.")]),
+    "obra:edwards-pecadores": ("Pecadores nas mãos de um Deus irado", "Jonathan Edwards · Enfield, Connecticut, 1741", [
+        ("Onde", "Em Enfield, uma vila da colônia de Connecticut, na Nova Inglaterra (hoje nos Estados Unidos), ainda colônia britânica."),
+        ("Quando", "Em 8 de julho de 1741, no auge do Grande Despertamento, o avivamento que atravessou as colônias inglesas da América entre 1734 e 1745."),
+        ("Quem", "Jonathan Edwards (1703–1758), pastor congregacional puritano em Northampton, Massachusetts, e um dos maiores teólogos que a América já teve; morreu presidente do College of New Jersey (hoje Princeton)."),
+        ("Por quê", "Em Enfield o avivamento não tinha chegado, e a igreja estava indiferente. Edwards leu o sermão em tom calmo, mas o povo gemia e clamava tanto que ele não conseguiu terminar. O alvo não é aterrorizar por aterrorizar: é mostrar ao pecador fora de Cristo onde ele está, para que fuja para Cristo enquanto a porta da misericórdia está aberta."),
+        ("Hoje", "É o sermão mais famoso da história americana, lido até nas escolas como literatura."),
+        ("Leitura reformada", "Edwards é da própria tradição reformada: calvinista, puritano, herdeiro da Confissão de Westminster. O sermão ensina a ira justa de Deus, a depravação do homem e a soberania de Deus, mas termina no chamado do evangelho. Leia-o inteiro, sem tirar só as imagens fortes do contexto, e junto com outros sermões dele sobre o amor e a beleza de Deus, para não achar que Edwards pregava só o inferno.")]),
+    "obra:spurgeon-graca-soberana": ("Graça soberana e responsabilidade humana", "Charles H. Spurgeon · Londres, 1º de agosto de 1858", [
+        ("Onde", "No Music Hall dos Royal Surrey Gardens, em Londres, um salão de concertos alugado porque a capela de Spurgeon não cabia mais o povo; ali ele pregava para cerca de dez mil pessoas."),
+        ("Quando", "Na manhã de domingo, 1º de agosto de 1858. Spurgeon tinha 24 anos."),
+        ("Quem", "Charles Haddon Spurgeon (1834–1892), pastor batista reformado, chamado “o príncipe dos pregadores”."),
+        ("Por quê", "Spurgeon lutava em duas frentes: contra os arminianos, que negavam a graça soberana, e contra os hipercalvinistas, que diziam que não se deve chamar todo pecador ao arrependimento. O sermão sustenta as duas verdades da Escritura ao mesmo tempo: a salvação é toda da graça, e a condenação é toda culpa do homem."),
+        ("Hoje", "A imagem das “duas linhas” quase paralelas, que se encontram junto ao trono de Deus, é das mais citadas de Spurgeon sobre a predestinação e a pregação do evangelho."),
+        ("Leitura reformada", "É a fé dos Cânones de Dort (capítulos 1 e 2: a eleição é graça, e a culpa da incredulidade é do homem) e da Confissão de Westminster (3.8: a doutrina da predestinação tratada com prudência e cuidado). Spurgeon era batista, e a diferença com os presbiterianos está no batismo, não nesta doutrina.")]),
     "obra:spurgeon-encarnacao": ("O sermão de Natal de Spurgeon", "Charles H. Spurgeon · Londres, 23 de dezembro de 1855", [
         ("Onde", "Em Londres, onde Spurgeon pastoreava a igreja batista de New Park Street."),
         ("Quando", "No domingo antes do Natal, 23 de dezembro de 1855. Spurgeon tinha 21 anos."),

@@ -149,6 +149,24 @@ OBRAS = {
                  "Post-Nicene Fathers, série 2, vol. 8, 1895), domínio público. Texto da CCEL: https://www.ccel.org/ccel/schaff/npnf208.vii.html",
     },
     # leituras clássicas fora dos Pais (data/leituras/, páginas em /leituras/)
+    "edwards-pecadores": {
+        "arquivo": "edwards-sermons.xml", "url": "https://www.ccel.org/ccel/edwards/sermons.xml", "div": ("div1", "sinners"),
+        "leitor": "spurgeon", "destino": "leituras", "texto_ini": "Their foot shall slide",
+        "autor": "Jonathan Edwards", "autor_id": "jonathan-edwards", "obra_id": "pecadores-nas-maos-de-um-deus-irado",
+        "titulo": "Pecadores nas mãos de um Deus irado", "titulo_en": "Sinners in the Hands of an Angry God", "ano": "1741",
+        "fonte": "Jonathan Edwards, Sinners in the Hands of an Angry God, sermão pregado em Enfield, Connecticut, em 8 de "
+                 "julho de 1741, domínio público. Texto da CCEL: https://www.ccel.org/ccel/edwards/sermons.sinners.html",
+    },
+    "spurgeon-graca-soberana": {
+        "arquivo": "spurgeon-sermons04.xml", "url": "https://www.ccel.org/ccel/spurgeon/sermons04.xml", "div": ("div1", "xliii"),
+        "leitor": "spurgeon", "destino": "leituras", "texto_ini": "“But Esaias is very bold",
+        "autor": "Charles H. Spurgeon", "autor_id": "spurgeon", "obra_id": "graca-soberana-e-responsabilidade-humana",
+        "titulo": "Graça soberana e responsabilidade humana", "titulo_en": "Sovereign Grace and Man’s Responsibility",
+        "ano": "1858",
+        "fonte": "Charles H. Spurgeon, Sovereign Grace and Man’s Responsibility, sermão nº 207, pregado na manhã de domingo, "
+                 "1º de agosto de 1858, no Music Hall dos Royal Surrey Gardens, Londres (The New Park Street Pulpit, vol. 4), "
+                 "domínio público. Texto da CCEL: https://www.ccel.org/ccel/spurgeon/sermons04.xliii.html",
+    },
     "spurgeon-encarnacao": {
         "arquivo": "spurgeon-sermons02.xml", "url": "https://www.ccel.org/ccel/spurgeon/sermons02.xml", "div": ("div1", "iv"),
         "leitor": "spurgeon", "destino": "leituras", "autor": "Charles H. Spurgeon", "autor_id": "spurgeon",
@@ -294,18 +312,24 @@ def sermao(obra, biblia, problemas):
 
 
 def spurgeon(obra, biblia, problemas):
-    """um sermão de Spurgeon: o texto bíblico do título fica em "texto_en" e cada parágrafo vira uma seção numerada"""
+    """um sermão (Spurgeon, Edwards): o texto bíblico do título fica em "texto_en" e cada parágrafo vira uma seção
+    numerada; os itens de lista (<li>, os pontos numerados de Edwards) levam o número na frente"""
     raiz = baixar(obra)
     cap = {"n": 1, "titulo_en": obra["titulo_en"], "secoes": []}
     verso = False                                       # a linha anterior era de um hino (linhas curtas seguidas)
+    pai = {f: el for el in raiz.iter() for f in el}
     for p in raiz.iter("p"):
         txt, provas = secao_com_marcas(p, biblia, problemas)
-        if not txt or re.match(r"(\(No\. \d+\)|A Sermon|The Incarnation and Birth of Christ$|Delivered on|At New Park|"
-                               r"(by the )?REV\. C\.H\.)", txt, re.I):
+        if not txt or re.match(r"(\(No\. \d+\)|A Sermon|Delivered on|At New Park|at the Music Hall|"
+                               r"(by the )?REV\. C\.H\.)", txt, re.I) or txt == obra["titulo_en"]:
             continue
-        if not cap["secoes"] and txt.startswith("“But thou, Beth"):
-            cap["texto_en"] = txt                         # Miqueias 5:2, o texto do sermão
+        if not cap["secoes"] and txt.startswith(obra.get("texto_ini", "“But thou, Beth")):
+            cap["texto_en"] = txt                         # o texto bíblico do sermão
             continue
+        li = pai.get(p)
+        if li is not None and li.tag == "li" and li.find("p") is p:
+            lista = pai[li]
+            txt = f"{[x for x in lista if x.tag == 'li'].index(li) + 1}. {txt}"
         linha_de_hino = len(txt) < 70
         if linha_de_hino and verso:
             cap["secoes"][-1]["en"] += "\n" + txt          # as estrofes citadas ficam juntas, linha a linha
