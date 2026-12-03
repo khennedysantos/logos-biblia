@@ -47,6 +47,7 @@ ESTILO_PAIS = ESTILO + """<style>
 .cf-blocos .pa-falta small{font-style:italic}
 .cf-cartao .cf-cab{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem}
 .cf-n.pa-cap{font:600 1.35rem/1.3 var(--titulo, "Cormorant Garamond", serif);margin-top:2rem}
+.pa-resumo-cap{margin:-.3rem 0 .6rem;font:italic 400 1.08rem/1.55 var(--escritura);color:var(--tinta-2)}
 .pa-epigrafe{margin:1.2rem 0 1.6rem;padding:.9rem 1.1rem;border-left:3px solid var(--ouro);background:var(--painel);
   font:italic 400 1.08rem/1.6 var(--escritura);color:var(--tinta-2)}
 .pa-hino{margin:.6rem 0 1rem 1.2rem;padding-left:.9rem;border-left:2px solid var(--borda);font:italic 400 1.05rem/1.65 var(--escritura);
@@ -63,6 +64,9 @@ COLECOES = {
                  "desc": "Sermões e escritos clássicos da tradição reformada e evangélica, em tradução do Sola a partir de "
                          "textos em domínio público."},
 }
+# a ordem das obras nas páginas das coleções: pela data
+ORDEM = ["didaque", "diogneto", "atanasio-encarnacao", "gregorio-nazianzeno-natal", "agostinho-confissoes",
+         "agostinho-espirito-letra", "agostinho-enquiridio"]
 NATAL = ["natal", "encarnacao-e-nascimento-de-cristo"]      # obra_id das leituras de Natal, mostradas em /natal/
 DESC_NATAL = ("Para o Advento e o Natal: o plano de leitura com Calvino, o sermão de Natal de Gregório de Nazianzo (380) e "
               "o sermão de Spurgeon sobre Miqueias 5:2 (1855), em tradução do Sola a partir de textos em domínio público.")
@@ -199,7 +203,10 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
                    f"{e(obra['autor'])}, {e(obra['titulo'])}, capítulo {c['n']}" if so_caps else
                    f"{e(obra['autor'])}, {e(obra['titulo'])}, livro {ROMANOS[l['n']]}, capítulo {c['n']}")
             nav = "" if unica else f'<nav class="lex-viz">{ant}{pro}</nav>'
-            corpo = (f'{topo}<h1>{e(c["titulo"])}</h1><p class="lex-translit">{sub}</p>' + (caixa("obra:" + obra["id"]) if unica else "")
+            # título longo (os resumos de Atanásio): "Capítulo N" no h1 e o resumo logo abaixo
+            h1 = (f'<h1>Capítulo {c["n"]}</h1><p class="pa-resumo-cap">{e(c["titulo"])}</p>' if so_caps and len(c["titulo"]) > 90
+                  else f'<h1>{e(c["titulo"])}</h1>')
+            corpo = (f'{topo}{h1}<p class="lex-translit">{sub}</p>' + (caixa("obra:" + obra["id"]) if unica else "")
                      + "".join(blocos) + original +
                      nav + fonte)
             primeiro = RE_MARCA.sub("", c["secoes"][0]["pt"])
@@ -220,7 +227,7 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
         if unica:
             ler = "Ler ›" if prontos else "Em tradução"
             return (f'<a class="cf-cartao" href="{base}"><div class="cf-cab"><h3>{e(obra["titulo"])}</h3>'
-                    f'<span class="cf-ano">{e(obra["ano"])}</span></div><p>{e(obra["autor"])}. {e(sobre)}</p>'
+                    f'<span class="cf-ano">{e(obra["ano"])}</span></div><p>{"" if obra["autor"] in obra["titulo"] else e(obra["autor"]) + ". "}{e(sobre)}</p>'
                     f'<span class="cf-ler">{ler}</span></a>') if prontos else ""
         # índice da obra: os livros com o resumo e os capítulos (os ainda sem tradução, sem link)
         lista = []
@@ -245,7 +252,7 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
                f'</div></header>{caixa("obra:" + obra["id"])}<ol class="cf-blocos">{"".join(lista)}</ol>{fonte}',
                [("Sola", "/"), (col["nome"], col["url"]), (obra["titulo"], base)])
         return (f'<a class="cf-cartao" href="{base}"><div class="cf-cab"><h3>{e(obra["titulo"])}</h3>'
-                f'<span class="cf-ano">{e(obra["ano"])}</span></div><p>{e(obra["autor"])}. {e(sobre)}</p>'
+                f'<span class="cf-ano">{e(obra["ano"])}</span></div><p>{"" if obra["autor"] in obra["titulo"] else e(obra["autor"]) + ". "}{e(sobre)}</p>'
                 f'<span class="cf-ler">{len(prontos)} de {n_caps} capítulos · Ler ›</span></a>')
 
     cartoes_col = {}
@@ -253,6 +260,7 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
         if (raiz / col["url"].strip("/")).is_dir():      # página que deixou de existir não fica para trás
             shutil.rmtree(raiz / col["url"].strip("/"))
         obras = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((raiz / "data" / pasta_dados).glob("*.json"))]
+        obras.sort(key=lambda o: ORDEM.index(o["id"]) if o["id"] in ORDEM else len(ORDEM))
         cartoes = [x for x in (obra_paginas(o, col) for o in obras) if x]
         cartoes_col[pasta_dados] = cartoes
         gravar(col["url"], f"{col['nome']} em português | Sola", col["desc"],
