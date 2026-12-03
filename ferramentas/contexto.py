@@ -116,6 +116,48 @@ CONTEXTO = {
         ("Quem", "Gregório de Nazianzo (c. 329–390), um dos três “Pais Capadócios”, chamado “o Teólogo”. Foi bispo de Constantinopla."),
         ("Por quê", "A cidade estava dominada pelos arianos, que negavam que o Filho fosse Deus. Gregório pregava numa igreja pequena que defendia a fé de Niceia, e este sermão celebra a encarnação quando a festa do Natal ainda era nova no Oriente."),
         ("Hoje", "Começa com “Cristo nasce: glorificai-o!”, frase que as igrejas ortodoxas cantam até hoje no Natal.")]),
+    "obra:clemente-corintios": ("A Carta de Clemente aos Coríntios", "Clemente de Roma · Roma, c. 96", [
+        ("Onde", "Escrita em Roma para a igreja de Corinto, na Grécia, a mesma igreja das duas cartas de Paulo."),
+        ("Quando", "Por volta de 96, no fim do reinado de Domiciano: um dos textos cristãos mais antigos fora do Novo Testamento."),
+        ("Quem", "Clemente, um dos presbíteros que dirigiam a igreja de Roma. Irineu diz que ele tinha visto os apóstolos Pedro e Paulo."),
+        ("Por quê", "Alguns jovens de Corinto tinham deposto os presbíteros da igreja. Clemente chama ao arrependimento, à humildade e à ordem, com exemplos do Antigo Testamento e de Pedro e Paulo, martirizados pouco antes."),
+        ("Hoje", "É a primeira vez, depois do Novo Testamento, que se cita a carta de Paulo aos Coríntios pelo nome. Algumas igrejas antigas a liam no culto.")]),
+    "obra:inacio-cartas": ("As cartas de Inácio de Antioquia", "Inácio · a caminho de Roma, c. 107–110", [
+        ("Onde", "Escritas em Esmirna e em Trôade (na atual Turquia), durante a viagem de Inácio, preso, de Antioquia até Roma."),
+        ("Quando", "Por volta de 107 a 110, no reinado de Trajano."),
+        ("Quem", "Inácio, bispo de Antioquia da Síria, a cidade em que os discípulos foram chamados cristãos pela primeira vez. Morreu devorado pelas feras no Coliseu."),
+        ("Por quê", "Para fortalecer as igrejas que o receberam no caminho: guardar a unidade em torno dos presbíteros e do bispo, fugir dos que negavam que Cristo veio em carne (os docetas) e, aos romanos, pedir que não impedissem o seu martírio."),
+        ("Hoje", "São sete cartas. Aqui está a recensão curta, tida como a original; as versões longas e outras cartas com o nome dele foram acrescentadas séculos depois.")]),
+    "obra:policarpo": ("Policarpo: a carta e o martírio", "Policarpo · Esmirna, c. 110 e 156", [
+        ("Onde", "Em Esmirna (hoje Izmir, na Turquia), uma das sete igrejas do Apocalipse."),
+        ("Quando", "A carta, por volta de 110; o martírio, por volta de 156."),
+        ("Quem", "Policarpo, bispo de Esmirna, discípulo do apóstolo João, segundo Irineu, que o ouviu quando menino. O relato do martírio é da própria igreja de Esmirna."),
+        ("Por quê", "A carta aos filipenses responde a um pedido deles e é quase toda feita de citações do Novo Testamento. O martírio conta como Policarpo, aos 86 anos, recusou negar a Cristo e foi queimado no estádio."),
+        ("Hoje", "O Martírio de Policarpo é o relato de martírio mais antigo que temos fora da Bíblia.")]),
+    "obra:justino-apologia": ("A Primeira Apologia de Justino", "Justino Mártir · Roma, c. 155", [
+        ("Onde", "Em Roma, onde Justino ensinava."),
+        ("Quando", "Por volta de 155, no reinado de Antonino Pio."),
+        ("Quem", "Justino, filósofo nascido na Samaria, convertido depois de passar pelas escolas gregas. Foi decapitado em Roma por volta de 165, por isso “Mártir”."),
+        ("Por quê", "“Apologia” quer dizer defesa. Os cristãos eram condenados só pelo nome e acusados de ateísmo e crimes secretos; Justino escreve ao imperador para mostrar o que os cristãos creem e como vivem."),
+        ("Hoje", "Os capítulos 61 a 67 trazem a descrição mais antiga de um culto cristão de domingo: a leitura das Escrituras, a pregação, as orações, a ceia e a oferta para os pobres.")]),
+    "obra:vicente-commonitorio": ("O Commonitório de Vicente de Lérins", "Vicente de Lérins · Lérins, sul da Gália, 434", [
+        ("Onde", "No mosteiro da ilha de Lérins, na costa sul da Gália (hoje França, perto de Cannes)."),
+        ("Quando", "Em 434, três anos depois do Concílio de Éfeso."),
+        ("Quem", "Vicente, monge de Lérins. Assinou com o pseudônimo de Peregrino."),
+        ("Por quê", "Para ter um “lembrete” (commonitorium) de como reconhecer a heresia: a Escritura basta, mas como os hereges também a citam, a interpretação deve seguir o que foi crido “em toda parte, sempre e por todos”."),
+        ("Hoje", "A fórmula de Vicente é citada por católicos, ortodoxos e protestantes. Os reformadores a usavam para mostrar que as novidades eram as de Roma, e não a fé que eles pregavam.")]),
+    "obra:leao-tomo": ("O Tomo de Leão", "Leão Magno · Roma, 449", [
+        ("Onde", "Escrita em Roma para Flaviano, bispo de Constantinopla."),
+        ("Quando", "Em 13 de junho de 449."),
+        ("Quem", "Leão, bispo de Roma de 440 a 461, chamado Magno."),
+        ("Por quê", "Eutiques, um monge de Constantinopla, ensinava que depois da encarnação Cristo tinha uma só natureza. Leão responde que Cristo é uma só pessoa em duas naturezas, divina e humana, cada uma com o que lhe é próprio."),
+        ("Hoje", "Lida no Concílio de Calcedônia em 451, a carta foi recebida com a aclamação “Pedro falou por Leão”, e sua doutrina entrou na definição de Calcedônia, que está no Sola em Credos.")]),
+    "obra:basilio-espirito-santo": ("Sobre o Espírito Santo, de Basílio", "Basílio · Cesareia da Capadócia, 375", [
+        ("Onde", "Em Cesareia da Capadócia (hoje Kayseri, na Turquia)."),
+        ("Quando", "Em 375."),
+        ("Quem", "Basílio (c. 330–379), bispo de Cesareia, o mais velho dos três Pais Capadócios, com o irmão Gregório de Nissa e o amigo Gregório de Nazianzo. Escreve ao amigo Anfilóquio."),
+        ("Por quê", "Basílio foi criticado por louvar a Deus “com o Filho, junto com o Espírito Santo”. Ele mostra, pela Escritura e pela tradição, que o Espírito não é criatura e deve ser adorado e glorificado com o Pai e o Filho."),
+        ("Hoje", "Preparou o Concílio de Constantinopla (381), que acrescentou ao Credo Niceno que o Espírito Santo “com o Pai e o Filho é adorado e glorificado”.")]),
     "obra:diogneto": ("A Carta a Diogneto", "Autor anônimo · século II", [
         ("Onde", "Não se sabe. O texto chegou até nós num único manuscrito, achado em Constantinopla por volta de 1436 e destruído num incêndio em Estrasburgo em 1870; restaram as cópias feitas antes."),
         ("Quando", "Provavelmente no século II, uns cem anos depois dos apóstolos."),

@@ -1,0 +1,973 @@
+{
+ "id": "policarpo",
+ "autor": "Policarpo de Esmirna",
+ "autor_id": "policarpo",
+ "obra_id": "carta-e-martirio",
+ "titulo": "Carta aos Filipenses e o Martírio de Policarpo",
+ "titulo_en": "Polycarp: Epistle and Martyrdom",
+ "ano": "c. 110–156",
+ "fonte": "Policarpo de Esmirna, Carta aos Filipenses (c. 110), e o Martírio de Policarpo, da igreja de Esmirna (c. 156), na tradução inglesa de Alexander Roberts e James Donaldson (Ante-Nicene Fathers, vol. 1, 1885), domínio público. Texto da CCEL: https://www.ccel.org/ccel/schaff/anf01.iv.html",
+ "livros": [
+  {
+   "n": 1,
+   "resumo_en": "",
+   "caps": [
+    {
+     "n": 1,
+     "titulo_en": "The Epistle of Polycarp to the Philippians",
+     "secoes": [
+      {
+       "n": "1",
+       "en": "Polycarp, and the presbyters with him, to the Church of God sojourning at Philippi: Mercy to you, and peace from God Almighty, and from the Lord Jesus Christ, our Saviour, be multiplied.",
+       "provas": {},
+       "pt": "Policarpo, e os presbíteros que estão com ele, à Igreja de Deus peregrina em Filipos: misericórdia a vós, e paz da parte de Deus Todo-Poderoso e do Senhor Jesus Cristo, nosso Salvador, sejam multiplicadas."
+      },
+      {
+       "n": "2",
+       "rot": "I",
+       "titulo_en": "Praise of the Philippians",
+       "en": "I have greatly rejoiced with you in our Lord Jesus Christ, because ye have followed the example of true love [as displayed by God], and have accompanied, as became you, those who were bound in chains, the fitting ornaments of saints, and which are indeed the diadems of the true elect of God and our Lord; and because the strong root of your faith, spoken of in days[1] long gone by, endureth even until now, and bringeth forth fruit to our Lord Jesus Christ, who for our sins suffered even unto death, [but] “whom God raised from the dead, having loosed the bands of the grave.” “In whom, though now ye see Him not, ye believe, and believing, rejoice with joy unspeakable and full of glory;”[2] into which joy many desire to enter, knowing that “by grace ye are saved, not of works,”[3] but by the will of God through Jesus Christ.",
+       "provas": {
+        "1": [
+         [
+          "PHP",
+          1,
+          5,
+          5
+         ]
+        ],
+        "2": [
+         [
+          "1PE",
+          1,
+          8,
+          8
+         ]
+        ],
+        "3": [
+         [
+          "EPH",
+          2,
+          8,
+          9
+         ]
+        ]
+       },
+       "pt": "Muito me alegrei convosco em nosso Senhor Jesus Cristo, porque seguistes o exemplo do amor verdadeiro [tal como manifestado por Deus], e acompanhastes, como convinha, aqueles que estavam presos em correntes, adornos dignos dos santos, que são, de fato, os diademas dos verdadeiros eleitos de Deus e de nosso Senhor; e porque a forte raiz da vossa fé, mencionada em dias[1] há muito passados, permanece até agora e produz fruto para nosso Senhor Jesus Cristo, que por nossos pecados sofreu até a morte, [mas] “a quem Deus ressuscitou dentre os mortos, desatando as ataduras do sepulcro.” “A quem, embora agora não o vejais, crede; e crendo, exultais com alegria inefável e cheia de glória;”[2] alegria na qual muitos desejam entrar, sabendo que “pela graça sois salvos, não por obras,”[3] mas pela vontade de Deus por meio de Jesus Cristo.",
+       "titulo": "Louvor aos filipenses"
+      },
+      {
+       "n": "3",
+       "rot": "II",
+       "titulo_en": "An exhortation to virtue",
+       "en": "“Wherefore, girding up your loins,”[1] “serve the Lord in fear”[2] and truth, as those who have forsaken the vain, empty talk and error of the multitude, and “believed in Him who raised up our Lord Jesus Christ from the dead, and gave Him glory,”[3] and a throne at His right hand. To Him all things[4] in heaven and on earth are subject. Him every spirit serves. He comes as the Judge of the living and the dead.[5] His blood will God require of those who do not believe in Him. But He who raised Him up from the dead will raise[6] up us also, if we do His will, and walk in His commandments, and love what He loved, keeping ourselves from all unrighteousness, covetousness, love of money, evil speaking, false witness; “not rendering evil for evil, or railing for railing,”[7] or blow for blow, or cursing for cursing, but being mindful of what the Lord said in His teaching: “Judge not, that ye be not judged;[8] forgive, and it shall be forgiven unto you;[9] be merciful, that ye may obtain mercy;[10] with what measure ye mete, it shall be measured to you again;”[11] and once more, “Blessed are the poor, and those that are persecuted for righteousness’ sake, for theirs is the kingdom of God.”[12]",
+       "provas": {
+        "1": [
+         [
+          "1PE",
+          1,
+          13,
+          13
+         ],
+         [
+          "EPH",
+          6,
+          14,
+          14
+         ]
+        ],
+        "2": [
+         [
+          "PSA",
+          2,
+          11,
+          11
+         ]
+        ],
+        "3": [
+         [
+          "1PE",
+          1,
+          21,
+          21
+         ]
+        ],
+        "4": [
+         [
+          "1PE",
+          3,
+          22,
+          22
+         ],
+         [
+          "PHP",
+          2,
+          10,
+          10
+         ]
+        ],
+        "5": [
+         [
+          "ACT",
+          17,
+          31,
+          31
+         ]
+        ],
+        "6": [
+         [
+          "1CO",
+          6,
+          14,
+          14
+         ],
+         [
+          "2CO",
+          4,
+          14,
+          14
+         ],
+         [
+          "ROM",
+          8,
+          11,
+          11
+         ]
+        ],
+        "7": [
+         [
+          "1PE",
+          3,
+          9,
+          9
+         ]
+        ],
+        "8": [
+         [
+          "MAT",
+          7,
+          1,
+          1
+         ]
+        ],
+        "9": [
+         [
+          "MAT",
+          6,
+          12,
+          12
+         ],
+         [
+          "MAT",
+          6,
+          14,
+          14
+         ],
+         [
+          "LUK",
+          6,
+          37,
+          37
+         ]
+        ],
+        "10": [
+         [
+          "LUK",
+          6,
+          36,
+          36
+         ]
+        ],
+        "11": [
+         [
+          "MAT",
+          7,
+          2,
+          2
+         ],
+         [
+          "LUK",
+          6,
+          38,
+          38
+         ]
+        ],
+        "12": [
+         [
+          "MAT",
+          5,
+          3,
+          3
+         ],
+         [
+          "MAT",
+          5,
+          10,
+          10
+         ],
+         [
+          "LUK",
+          6,
+          20,
+          20
+         ]
+        ]
+       },
+       "pt": "Por isso, cingindo os vossos lombos,[1] “servi ao Senhor em temor”[2] e na verdade, como aqueles que abandonaram o vão e vazio falatório e o erro da multidão, e “creram Naquele que ressuscitou dentre os mortos a Nosso Senhor Jesus Cristo, e lhe deu glória”,[3] e um trono à sua direita. A ele estão sujeitas todas as coisas[4] no céu e na terra. Dele serve todo espírito. Ele vem como Juiz dos vivos e dos mortos.[5] Deus pedirá contas do seu sangue àqueles que não creem nele. Mas aquele que o ressuscitou dentre os mortos nos ressuscitará[6] também a nós, se fizermos a sua vontade, e andarmos nos seus mandamentos, e amarmos o que ele amou, guardando-nos de toda injustiça, cobiça, amor ao dinheiro, maledicência e falso testemunho; “não retribuindo mal por mal, nem injúria por injúria”,[7] nem golpe por golpe, nem maldição por maldição, mas lembrando-nos do que disse o Senhor em seu ensino: “Não julgueis, para que não sejais julgados;[8] perdoai, e vos será perdoado;[9] sede misericordiosos, para que alcanceis misericórdia;[10] com a medida com que medirdes, vos será medido de volta;”[11] e outra vez: “Bem-aventurados os pobres e os que são perseguidos por causa da justiça, pois deles é o reino de Deus.”[12]",
+       "titulo": "Uma exortação à virtude"
+      },
+      {
+       "n": "4",
+       "rot": "III",
+       "titulo_en": "Expressions of personal unworthiness",
+       "en": "These things, brethren, I write to you concerning righteousness, not because I take anything upon myself, but because ye have invited me to do so. For neither I, nor any other such one, can come up to the wisdom[1] of the blessed and glorified Paul. He, when among you, accurately and stedfastly taught the word of truth in the presence of those who were then alive. And when absent from you, he wrote you a letter, which, if you carefully study, you will find to be the means of building you up in that faith which has been given you, and which, being followed by hope, and preceded by love towards God, and Christ, and our neighbour, “is the mother of us all.”[2] For if any one be inwardly possessed of these graces, he hath fulfilled the command of righteousness, since he that hath love is far from all sin.",
+       "provas": {
+        "1": [
+         [
+          "2PE",
+          3,
+          15,
+          15
+         ]
+        ],
+        "2": [
+         [
+          "GAL",
+          4,
+          26,
+          26
+         ]
+        ]
+       },
+       "pt": "Estas coisas, irmãos, escrevo-vos acerca da justiça, não porque eu tome sobre mim alguma coisa, mas porque vós me convidastes a fazê-lo. Pois nem eu, nem nenhum outro semelhante a mim, podemos alcançar a sabedoria[1] do bendito e glorificado Paulo. Ele, quando esteve entre vós, ensinou com exatidão e firmeza a palavra da verdade na presença daqueles que então estavam vivos. E, ausente de vós, escreveu-vos uma carta, a qual, se a estudardes com cuidado, achareis ser o meio de vos edificar naquela fé que vos foi dada, e que, seguida pela esperança e precedida pelo amor para com Deus, e Cristo, e o nosso próximo, “é a mãe de todos nós”.[2] Pois se alguém possui interiormente essas graças, cumpriu o mandamento da justiça, visto que aquele que tem amor está longe de todo pecado.",
+       "titulo": "Expressões de indignidade pessoal"
+      },
+      {
+       "n": "5",
+       "rot": "IV",
+       "titulo_en": "Various exhortations",
+       "en": "“But the love of money is the root of all evils.”[1] Knowing, therefore, that “as we brought nothing into the world, so we can carry nothing out,”[2] let us arm ourselves with the armour of righteousness;[3] and let us teach, first of all, ourselves to walk in the commandments of the Lord. Next, [teach] your wives [to walk] in the faith given to them, and in love and purity tenderly loving their own husbands in all truth, and loving all [others] equally in all chastity; and to train up their children in the knowledge and fear of God. Teach the widows to be discreet as respects the faith of the Lord, praying continually[4] for all, being far from all slandering, evil-speaking, false-witnessing, love of money, and every kind of evil; knowing that they are the altar of God, that He clearly perceives all things, and that nothing is hid from Him, neither reasonings, nor reflections, nor any one of the secret things of the heart.",
+       "provas": {
+        "1": [
+         [
+          "1TI",
+          6,
+          10,
+          10
+         ]
+        ],
+        "2": [
+         [
+          "1TI",
+          6,
+          7,
+          7
+         ]
+        ],
+        "3": [
+         [
+          "EPH",
+          6,
+          11,
+          11
+         ]
+        ],
+        "4": [
+         [
+          "1TH",
+          5,
+          17,
+          17
+         ]
+        ]
+       },
+       "pt": "Pois “o amor ao dinheiro é a raiz de todos os males”.[1] Sabendo, portanto, que “assim como nada trouxemos para este mundo, nada podemos levar daqui”,[2] armemo-nos com a armadura da justiça;[3] e ensinemos, antes de tudo, a nós mesmos a andar nos mandamentos do Senhor. Em seguida, [ensinai] às vossas mulheres [a andar] na fé que lhes foi dada, e no amor e na pureza, amando ternamente os seus próprios maridos em toda verdade, e amando igualmente a todos em toda castidade; e educar seus filhos no conhecimento e no temor de Deus. Ensinai as viúvas a serem discretas no que respeita à fé do Senhor, orando continuamente[4] por todos, afastadas de toda calúnia, de toda murmuração, de falso testemunho, do amor ao dinheiro e de toda espécie de mal; sabendo que elas são o altar de Deus, que ele percebe claramente todas as coisas, e que nada lhe é oculto, nem raciocínios, nem reflexões, nem qualquer uma das coisas secretas do coração.",
+       "titulo": "Diversas exortações"
+      },
+      {
+       "n": "6",
+       "rot": "V",
+       "titulo_en": "The duties of deacons, youths, and virgins",
+       "en": "Knowing, then, that “God is not mocked,”[1] we ought to walk worthy of His commandment and glory. In like manner should the deacons be blameless before the face of His righteousness, as being the servants of God and Christ, and not of men. They must not be slanderers, double-tongued,[2] or lovers of money, but temperate in all things, compassionate, industrious, walking according to the truth of the Lord, who was the servant[3] of all. If we please Him in this present world, we shall receive also the future world, according as He has promised to us that He will raise us again from the dead, and that if we live worthily of Him, “we shall also reign together with Him,”[4] provided only we believe. In like manner, let the young men also be blameless in all things, being especially careful to preserve purity, and keeping themselves in, as with a bridle, from every kind of evil. For it is well that they should be cut off from the lusts that are in the world, since “every lust warreth against the spirit;”[5] and “neither fornicators, nor effeminate, nor abusers of themselves with mankind, shall inherit the kingdom of God,”[6] nor those who do things inconsistent and unbecoming. Wherefore, it is needful to abstain from all these things, being subject to the presbyters and deacons, as unto God and Christ. The virgins also must walk in a blameless and pure conscience.",
+       "provas": {
+        "1": [
+         [
+          "GAL",
+          6,
+          7,
+          7
+         ]
+        ],
+        "2": [
+         [
+          "1TI",
+          3,
+          8,
+          8
+         ]
+        ],
+        "3": [
+         [
+          "MAT",
+          20,
+          28,
+          28
+         ]
+        ],
+        "4": [
+         [
+          "2TI",
+          2,
+          12,
+          12
+         ]
+        ],
+        "5": [
+         [
+          "1PE",
+          2,
+          11,
+          11
+         ]
+        ],
+        "6": [
+         [
+          "1CO",
+          6,
+          9,
+          10
+         ]
+        ]
+       },
+       "pt": "Sabendo, pois, que “Deus não se deixa escarnecer”,[1] devemos andar de modo digno do seu mandamento e da sua glória. Igualmente, os diáconos devem ser irrepreensíveis diante da face da sua justiça, como servos de Deus e de Cristo, e não dos homens. Não devem ser difamadores, de língua dobre,[2] nem amigos do dinheiro, mas temperantes em todas as coisas, compassivos, diligentes, andando segundo a verdade do Senhor, que foi o servo[3] de todos. Se o agradarmos neste mundo presente, receberemos também o mundo futuro, conforme ele nos prometeu, de que nos ressuscitará dentre os mortos, e de que, se vivermos de modo digno dele, “também reinaremos com ele”,[4] desde que tão somente creiamos. Igualmente, também os jovens devem ser irrepreensíveis em todas as coisas, tendo especial cuidado em preservar a pureza e refreando-se, como com rédea, de toda espécie de mal. Pois convém que se afastem das concupiscências que há no mundo, já que “toda concupiscência milita contra o espírito”;[5] e “nem os fornicadores, nem os efeminados, nem os que abusam de si mesmos com homens herdarão o reino de Deus”,[6] nem aqueles que fazem coisas incoerentes e indecorosas. Por isso, é necessário abster-se de todas estas coisas, sendo submissos aos presbíteros e diáconos, como a Deus e a Cristo. As virgens também devem andar em consciência irrepreensível e pura.",
+       "titulo": "Os deveres dos diáconos, dos jovens e das virgens"
+      },
+      {
+       "n": "7",
+       "rot": "VI",
+       "titulo_en": "The duties of presbyters and others",
+       "en": "And let the presbyters be compassionate and merciful to all, bringing back those that wander, visiting all the sick, and not neglecting the widow, the orphan, or the poor, but always “providing for that which is becoming in the sight of God and man;”[1] abstaining from all wrath, respect of persons, and unjust judgment; keeping far off from all covetousness, not quickly crediting [an evil report] against any one, not severe in judgment, as knowing that we are all under a debt of sin. If then we entreat the Lord to forgive us, we ought also ourselves to forgive;[2] for we are before the eyes of our Lord and God, and “we must all appear at the judgment-seat of Christ, and must every one give an account of himself.”[3] Let us then serve Him in fear, and with all reverence, even as He Himself has commanded us, and as the apostles who preached the Gospel unto us, and the prophets who proclaimed beforehand the coming of the Lord [have alike taught us]. Let us be zealous in the pursuit of that which is good, keeping ourselves from causes of offence, from false brethren, and from those who in hypocrisy bear the name of the Lord, and draw away vain men into error.",
+       "provas": {
+        "1": [
+         [
+          "ROM",
+          12,
+          17,
+          17
+         ]
+        ],
+        "2": [
+         [
+          "MAT",
+          6,
+          12,
+          14
+         ]
+        ],
+        "3": [
+         [
+          "ROM",
+          14,
+          10,
+          12
+         ],
+         [
+          "2CO",
+          5,
+          10,
+          10
+         ]
+        ]
+       },
+       "pt": "E que os presbíteros sejam compassivos e misericordiosos para com todos, trazendo de volta os que se desviam, visitando todos os enfermos e não negligenciando a viúva, o órfão ou o pobre, mas sempre “providenciando o que é honroso diante de Deus e dos homens”[1]; abstendo-se de toda ira, de acepção de pessoas e de juízo injusto; mantendo-se longe de toda cobiça, não dando crédito depressa [a um relato mau] contra quem quer que seja, não severos no juízo, sabendo que todos estamos sob a dívida do pecado. Se, pois, suplicamos ao Senhor que nos perdoe, devemos também nós mesmos perdoar[2]; pois estamos diante dos olhos do nosso Senhor e Deus, e “todos devemos comparecer ao tribunal de Cristo, e cada um deve dar conta de si mesmo”[3]. Sirvamos, pois, a ele com temor e com toda reverência, assim como ele mesmo nos ordenou, e como os apóstolos que nos pregaram o Evangelho e os profetas que anunciaram de antemão a vinda do Senhor [igualmente nos ensinaram]. Sejamos zelosos na busca do que é bom, guardando-nos de ocasiões de escândalo, dos falsos irmãos e dos que, em hipocrisia, levam o nome do Senhor e desviam homens vãos para o erro.",
+       "titulo": "Os deveres dos presbíteros e de outros"
+      },
+      {
+       "n": "8",
+       "rot": "VII",
+       "titulo_en": "Avoid the Docetæ, and persevere in fasting and prayer",
+       "en": "“For whosoever does not confess that Jesus Christ has come in the flesh, is antichrist;”[1] and whosoever does not confess the testimony of the cross, is of the devil; and whosoever perverts the oracles of the Lord to his own lusts, and says that there is neither a resurrection nor a judgment, he is the first-born of Satan. Wherefore, forsaking the vanity of many, and their false doctrines, let us return to the word which has been handed down to us from[2] the beginning; “watching unto prayer,”[3] and persevering in fasting; beseeching in our supplications the all-seeing God “not to lead us into temptation,”[4] as the Lord has said: “The spirit truly is willing, but the flesh is weak.”[5]",
+       "provas": {
+        "1": [
+         [
+          "1JN",
+          4,
+          3,
+          3
+         ]
+        ],
+        "2": [
+         [
+          "JUD",
+          1,
+          3,
+          3
+         ]
+        ],
+        "3": [
+         [
+          "1PE",
+          4,
+          7,
+          7
+         ]
+        ],
+        "4": [
+         [
+          "MAT",
+          6,
+          13,
+          13
+         ],
+         [
+          "MAT",
+          26,
+          41,
+          41
+         ]
+        ],
+        "5": [
+         [
+          "MAT",
+          26,
+          41,
+          41
+         ],
+         [
+          "MRK",
+          14,
+          38,
+          38
+         ]
+        ]
+       },
+       "pt": "Pois todo aquele que não confessa que Jesus Cristo veio em carne é anticristo;[1] e todo aquele que não confessa o testemunho da cruz é do diabo; e aquele que distorce os oráculos do Senhor segundo as suas próprias concupiscências, e diz que não há ressurreição nem juízo, esse é o primogênito de Satanás. Portanto, deixando a vaidade de muitos e as suas falsas doutrinas, voltemos à palavra que nos foi transmitida desde o princípio;[2] “vigiando em oração,”[3] e perseverando no jejum; suplicando em nossas súplicas ao Deus que tudo vê “que não nos conduza à tentação,”[4] como disse o Senhor: “O espírito, na verdade, está pronto, mas a carne é fraca.”[5]",
+       "titulo": "Evitar os docetas e perseverar no jejum e na oração"
+      },
+      {
+       "n": "9",
+       "rot": "VIII",
+       "titulo_en": "Persevere in hope and patience",
+       "en": "Let us then continually persevere in our hope, and the earnest of our righteousness, which is Jesus Christ, “who bore our sins in His own body on the tree,”[1] “who did no sin, neither was guile found in His mouth,”[2] but endured all things for us, that we might live in Him.[3] Let us then be imitators of His patience; and if we suffer[4] for His name’s sake, let us glorify Him. For He has set us this example[5] in Himself, and we have believed that such is the case.",
+       "provas": {
+        "1": [
+         [
+          "1PE",
+          2,
+          24,
+          24
+         ]
+        ],
+        "2": [
+         [
+          "1PE",
+          2,
+          22,
+          22
+         ]
+        ],
+        "3": [
+         [
+          "1JN",
+          4,
+          9,
+          9
+         ]
+        ],
+        "4": [
+         [
+          "ACT",
+          5,
+          41,
+          41
+         ],
+         [
+          "1PE",
+          4,
+          16,
+          16
+         ]
+        ],
+        "5": [
+         [
+          "1PE",
+          2,
+          21,
+          21
+         ]
+        ]
+       },
+       "pt": "Continuemos, pois, a perseverar continuamente em nossa esperança e no penhor da nossa justiça, que é Jesus Cristo, “que levou os nossos pecados em seu próprio corpo sobre o madeiro”,[1] “que não cometeu pecado, nem se achou engano em sua boca”,[2] mas suportou todas as coisas por nós, para que vivamos nele.[3] Sejamos, pois, imitadores da sua paciência; e se padecermos[4] por causa do seu nome, glorifiquemos a ele. Pois ele nos deu este exemplo[5] em si mesmo, e nós cremos que assim é.",
+       "titulo": "Perseverar na esperança e na paciência"
+      },
+      {
+       "n": "10",
+       "rot": "IX",
+       "titulo_en": "Patience inculcated",
+       "en": "I exhort you all, therefore, to yield obedience to the word of righteousness, and to exercise all patience, such as ye have seen [set] before your eyes, not only in the case of the blessed Ignatius, and Zosimus, and Rufus, but also in others among yourselves, and in Paul himself, and the rest of the apostles. [This do] in the assurance that all these have not run[1] in vain, but in faith and righteousness, and that they are [now] in their due place in the presence of the Lord, with whom also they suffered. For they loved not this present world, but Him who died for us, and for our sakes was raised again by God from the dead.",
+       "provas": {
+        "1": [
+         [
+          "PHP",
+          2,
+          16,
+          16
+         ],
+         [
+          "GAL",
+          2,
+          2,
+          2
+         ]
+        ]
+       },
+       "pt": "Exorto-vos, portanto, a todos a que obedeçais à palavra da justiça e a que exerciteis toda paciência, tal como a tendes visto diante dos vossos olhos, não somente no caso do bem-aventurado Inácio, de Zósimo e de Rufo, mas também em outros dentre vós mesmos, e no próprio Paulo e nos demais apóstolos. Fazei isto na certeza de que todos estes não correram[1] em vão, mas na fé e na justiça, e de que estão agora em seu devido lugar na presença do Senhor, com quem também sofreram. Pois não amaram este mundo presente, mas aquele que morreu por nós e que, por amor de nós, foi ressuscitado por Deus dentre os mortos.",
+       "titulo": "Inculca-se a paciência"
+      },
+      {
+       "n": "11",
+       "rot": "X",
+       "titulo_en": "Exhortation to the practice of virtue",
+       "en": "Stand fast, therefore, in these things, and follow the example of the Lord, being firm and unchangeable in the faith, loving the brotherhood,[1] and being attached to one another, joined together in the truth, exhibiting the meekness of the Lord in your intercourse with one another, and despising no one. When you can do good, defer it not, because “alms delivers from death.” Be all of you subject one to another[2] “having your conduct blameless among the Gentiles,”[3] that ye may both receive praise for your good works, and the Lord may not be blasphemed through you. But woe to him by whom the name of the Lord is blasphemed![4] Teach, therefore, sobriety to all, and manifest it also in your own conduct.",
+       "provas": {
+        "1": [
+         [
+          "1PE",
+          2,
+          17,
+          17
+         ]
+        ],
+        "2": [
+         [
+          "1PE",
+          5,
+          5,
+          5
+         ]
+        ],
+        "3": [
+         [
+          "1PE",
+          2,
+          12,
+          12
+         ]
+        ],
+        "4": [
+         [
+          "ISA",
+          52,
+          5,
+          5
+         ]
+        ]
+       },
+       "pt": "Permanecei, portanto, firmes nestas coisas e segui o exemplo do Senhor, sendo firmes e imutáveis na fé, amando a fraternidade,[1] e sendo unidos uns aos outros, ligados na verdade, exibindo a mansidão do Senhor em vosso trato mútuo, e não desprezando ninguém. Quando puderdes fazer o bem, não o adieis, porque “a esmola livra da morte”. Sede todos submissos uns aos outros,[2] “tendo vosso procedimento irrepreensível entre os gentios”,[3] para que recebais louvor por vossas boas obras e o Senhor não seja blasfemado por causa de vós. Mas ai daquele por quem o nome do Senhor é blasfemado![4] Ensinai, pois, a sobriedade a todos, e manifestai-a também em vossa própria conduta.",
+       "titulo": "Exortação à prática da virtude"
+      },
+      {
+       "n": "12",
+       "rot": "XI",
+       "titulo_en": "Expression of grief on account of Valens",
+       "en": "I am greatly grieved for Valens, who was once a presbyter among you, because he so little understands the place that was given him [in the Church]. I exhort you, therefore, that ye abstain from covetousness, and that ye be chaste and truthful. “Abstain from every form of evil.”[1] For if a man cannot govern himself in such matters, how shall he enjoin them on others? If a man does not keep himself from covetousness, he shall be defiled by idolatry, and shall be judged as one of the heathen. But who of us are ignorant of the judgment of the Lord? “Do we not know that the saints shall judge the world?”[2] as Paul teaches. But I have neither seen nor heard of any such thing among you, in the midst of whom the blessed Paul laboured, and who are commended in the beginning of his Epistle. For he boasts of you in all those Churches which alone then knew the Lord; but we [of Smyrna] had not yet known Him. I am deeply grieved, therefore, brethren, for him (Valens) and his wife; to whom may the Lord grant true repentance! And be ye then moderate in regard to this matter, and “do not count such as enemies,”[3] but call them back as suffering and straying members, that ye may save your whole body. For by so acting ye shall edify yourselves.[4]",
+       "provas": {
+        "1": [
+         [
+          "1TH",
+          5,
+          22,
+          22
+         ]
+        ],
+        "2": [
+         [
+          "1CO",
+          6,
+          2,
+          2
+         ]
+        ],
+        "3": [
+         [
+          "2TH",
+          3,
+          15,
+          15
+         ]
+        ],
+        "4": [
+         [
+          "1CO",
+          12,
+          26,
+          26
+         ]
+        ]
+       },
+       "pt": "Lamento profundamente por Valens, que outrora foi presbítero entre vós, porque tão pouco compreende o lugar que lhe foi confiado [na Igreja]. Exorto-vos, portanto, a que vos abstenhais da cobiça, e a que sejais castos e verdadeiros. “Abstende-vos de toda forma de mal.”[1] Pois, se alguém não consegue governar-se nessas matérias, como poderá impô-las aos outros? Se um homem não se guarda da cobiça, será contaminado pela idolatria e será julgado como um dos gentios. Mas quem de nós ignora o juízo do Senhor? “Não sabeis que os santos hão de julgar o mundo?”[2], como ensina Paulo. Contudo, não vi nem ouvi coisa alguma dessa natureza entre vós, no meio de quem o bem-aventurado Paulo trabalhou, e que são louvados no início de sua Epístola. Pois ele se gloria de vós em todas aquelas Igrejas que então somente conheciam o Senhor; nós [de Esmirna] ainda não o conhecíamos. Estou, pois, profundamente aflito, irmãos, por ele (Valens) e por sua mulher; a quem o Senhor conceda o verdadeiro arrependimento! E sede então moderados nesta matéria, e “não os tenhais como inimigos”[3], mas chamai-os de volta como membros que sofrem e se desviam, para que salveis todo o vosso corpo. Pois, agindo assim, edificareis a vós mesmos.[4]",
+       "titulo": "Expressão de pesar por causa de Valente"
+      },
+      {
+       "n": "13",
+       "rot": "XII",
+       "titulo_en": "Exhortation to various graces",
+       "en": "For I trust that ye are well versed in the Sacred Scriptures, and that nothing is hid from you; but to me this privilege is not yet granted. It is declared then in these Scriptures, “Be ye angry, and sin not,”[1] and, “Let not the sun go down upon your wrath.”[2] Happy is he who remembers this, which I believe to be the case with you. But may the God and Father of our Lord Jesus Christ, and Jesus Christ Himself, who is the Son of God, and our everlasting High Priest, build you up in faith and truth, and in all meekness, gentleness, patience, long-suffering, forbearance, and purity; and may He bestow on you a lot and portion among His saints, and on us with you, and on all that are under heaven, who shall believe in our Lord Jesus Christ, and in His Father, who “raised Him from the dead.”[3] Pray for all the saints. Pray also for kings,[4] and potentates, and princes, and for those that persecute and hate you,[5] and for the enemies of the cross, that your fruit may be manifest to all, and that ye may be perfect in Him.",
+       "provas": {
+        "1": [
+         [
+          "PSA",
+          4,
+          5,
+          5
+         ]
+        ],
+        "2": [
+         [
+          "EPH",
+          4,
+          26,
+          26
+         ]
+        ],
+        "3": [
+         [
+          "GAL",
+          1,
+          1,
+          1
+         ]
+        ],
+        "4": [
+         [
+          "1TI",
+          2,
+          2,
+          2
+         ]
+        ],
+        "5": [
+         [
+          "MAT",
+          5,
+          44,
+          44
+         ]
+        ]
+       },
+       "pt": "Pois confio que vós sois bem versados nas Sagradas Escrituras, e que nada vos é oculto; mas a mim ainda não foi concedido este privilégio. Declara-se, pois, nessas Escrituras: “Irai-vos, e não pequeis”,[1] e: “Não se ponha o sol sobre a vossa ira”.[2] Feliz é aquele que se lembra disso, o que creio ser o caso de vós. Mas que o Deus e Pai de nosso Senhor Jesus Cristo, e o próprio Jesus Cristo, que é o Filho de Deus e o nosso Sumo Sacerdote eterno, vos edifique na fé e na verdade, e em toda mansidão, brandura, paciência, longanimidade, tolerância e pureza; e que ele vos conceda uma sorte e porção entre os seus santos, e a nós convosco, e a todos os que estão sob o céu, os que crerem em nosso Senhor Jesus Cristo, e em seu Pai, que “o ressuscitou dentre os mortos”.[3] Orai por todos os santos. Orai também pelos reis,[4] pelos potentados e pelos príncipes, e pelos que vos perseguem e odeiam,[5] e pelos inimigos da cruz, para que o vosso fruto seja manifesto a todos, e para que sejais perfeitos nele.",
+       "titulo": "Exortação a diversas graças"
+      },
+      {
+       "n": "14",
+       "rot": "XIII",
+       "titulo_en": "Concerning the transmission of epistles",
+       "en": "Both you and Ignatius wrote to me, that if any one went [from this] into Syria, he should carry your letter with him; which request I will attend to if I find a fitting opportunity, either personally, or through some other acting for me, that your desire may be fulfilled. The Epistles of Ignatius written by him to us, and all the rest [of his Epistles] which we have by us, we have sent to you, as you requested. They are subjoined to this Epistle, and by them ye may be greatly profited; for they treat of faith and patience, and all things that tend to edification in our Lord. Any more certain information you may have obtained respecting both Ignatius himself, and those that were with him, have the goodness to make known to us.",
+       "provas": {},
+       "pt": "Tanto você como Inácio escreveram-me que, se alguém partisse daqui para a Síria, deveria levar consigo a vossa carta; pedido que atenderei, se encontrar oportunidade adequada, seja pessoalmente, seja por intermédio de algum outro que aja em meu nome, a fim de que o vosso desejo seja cumprido. As Epístolas de Inácio, escritas por ele para nós, e todas as demais [de suas Epístolas] que temos em nosso poder, enviamo-las a vós, como pedistes. Elas vão anexas a esta Epístola, e por meio delas podeis ser grandemente beneficiados; pois tratam da fé e da paciência, e de tudo o que tende à edificação em nosso Senhor. Quaisquer informações mais certas que possais ter obtido, tanto a respeito do próprio Inácio como daqueles que estavam com ele, tende a bondade de dar-nos a conhecer.",
+       "titulo": "Sobre a transmissão das epístolas"
+      },
+      {
+       "n": "15",
+       "rot": "XIV",
+       "titulo_en": "Conclusion",
+       "en": "These things I have written to you by Crescens, whom up to the present time I have recommended unto you, and do now recommend. For he has acted blamelessly among us, and I believe also among you. Moreover, ye will hold his sister in esteem when she comes to you. Be ye safe in the Lord Jesus Christ. Grace be with you all. Amen.",
+       "provas": {},
+       "pt": "Estas coisas vos escrevi por meio de Crescente, a quem até o presente momento vos recomendei, e agora vos recomendo de novo. Pois ele se portou irrepreensivelmente entre nós, e creio que também entre vós. Além disso, tereis em estima a irmã dele quando ela chegar até vós. Estai seguros no Senhor Jesus Cristo. A graça esteja com todos vós. Amém.",
+       "titulo": "Conclusão"
+      }
+     ],
+     "titulo": "Carta de Policarpo aos Filipenses"
+    },
+    {
+     "n": 2,
+     "titulo_en": "The Martyrdom of Polycarp",
+     "secoes": [
+      {
+       "n": "1",
+       "en": "The Church of God which sojourns at Smyrna, to the Church of God sojourning in Philomelium, and to all the congregations of the Holy and Catholic Church in every place: Mercy, peace, and love from God the Father, and our Lord Jesus Christ, be multiplied.",
+       "provas": {},
+       "pt": "A Igreja de Deus que peregrina em Esmirna, à Igreja de Deus que peregrina em Filomélio, e a todas as congregações da Santa e Católica Igreja em todo lugar: misericórdia, paz e amor de Deus Pai e de nosso Senhor Jesus Cristo sejam multiplicados."
+      },
+      {
+       "n": "2",
+       "rot": "I",
+       "titulo_en": "Subject of which we write",
+       "en": "We have written to you, brethren, as to what relates to the martyrs, and especially to the blessed Polycarp, who put an end to the persecution, having, as it were, set a seal upon it by his martyrdom. For almost all the events that happened previously [to this one], took place that the Lord might show us from above a martyrdom becoming the Gospel. For he waited to be delivered up, even as the Lord had done, that we also might become his followers, while we look not merely at what concerns ourselves but have regard also to our neighbours. For it is the part of a true and well-founded love, not only to wish one’s self to be saved, but also all the brethren.",
+       "provas": {},
+       "pt": "Escrevemos a vós, irmãos, acerca dos mártires, e especialmente do bem-aventurado Policarpo, que pôs fim à perseguição, selando-a, por assim dizer, com o seu martírio. Pois quase todos os acontecimentos anteriores a este ocorreram para que o Senhor nos mostrasse do alto um martírio conforme ao Evangelho. Pois ele esperou ser entregue, assim como o Senhor o fizera, para que também nós nos tornássemos seus seguidores, olhando não somente para o que nos concerne, mas tendo também em vista o nosso próximo. Pois é próprio de um amor verdadeiro e bem fundado não somente desejar a própria salvação, mas também a de todos os irmãos.",
+       "titulo": "Assunto sobre o qual escrevemos"
+      },
+      {
+       "n": "3",
+       "rot": "II",
+       "titulo_en": "The wonderful constancy of the martyrs",
+       "en": "All the martyrdoms, then, were blessed and noble which took place according to the will of God. For it becomes us who profess greater piety than others, to ascribe the authority over all things to God. And truly, who can fail to admire their nobleness of mind, and their patience, with that love towards their Lord which they displayed?—who, when they were so torn with scourges, that the frame of their bodies, even to the very inward veins and arteries, was laid open, still patiently endured, while even those that stood by pitied and bewailed them. But they reached such a pitch of magnanimity, that not one of them let a sigh or a groan escape them; thus proving to us all that those holy martyrs of Christ, at the very time when they suffered such torments, were absent from the body, or rather, that the Lord then stood by them, and communed with them. And, looking to the grace of Christ, they despised all the torments of this world, redeeming themselves from eternal punishment by [the suffering of] a single hour. For this reason the fire of their savage executioners appeared cool to them. For they kept before their view escape from that fire which is eternal and never shall be quenched, and looked forward with the eyes of their heart to those good things which are laid up for such as endure; things “which ear hath not heard, nor eye seen, neither have entered into the heart of man,”[1] but were revealed by the Lord to them, inasmuch as they were no longer men, but had already become angels. And, in like manner, those who were condemned to the wild beasts endured dreadful tortures, being stretched out upon beds full of spikes, and subjected to various other kinds of torments, in order that, if it were possible, the tyrant might, by their lingering tortures, lead them to a denial [of Christ].",
+       "provas": {
+        "1": [
+         [
+          "1CO",
+          2,
+          9,
+          9
+         ]
+        ]
+       },
+       "pt": "Todos os martírios, portanto, foram abençoados e nobres quando ocorreram segundo a vontade de Deus. Pois convém a nós, que professamos uma piedade maior que a dos outros, atribuir a Deus a autoridade sobre todas as coisas. E, de fato, quem poderia deixar de admirar a nobreza de ânimo e a paciência daqueles que, com o amor que demonstraram por seu Senhor? Eles, quando foram tão dilacerados por açoites que a estrutura de seus corpos, até as veias e artérias mais internas, ficou exposta, ainda assim suportaram pacientemente, enquanto até mesmo os que estavam por perto se compadeciam e lamentavam por eles. Mas chegaram a tal grau de magnanimidade que nenhum deles deixou escapar um suspiro ou um gemido; provando assim a todos nós que aqueles santos mártires de Cristo, no próprio momento em que sofriam tais tormentos, estavam ausentes do corpo, ou melhor, que o Senhor então estava com eles e conversava com eles. E, olhando para a graça de Cristo, desprezaram todos os tormentos deste mundo, resgatando-se da punição eterna [pelo sofrimento de] uma única hora. Por essa razão, o fogo de seus cruéis carrascos lhes pareceu fresco. Pois mantinham diante dos olhos a fuga daquele fogo que é eterno e nunca se apagará, e olhavam adiante, com os olhos de seu coração, para aqueles bens que estão reservados aos que perseveram; bens “que olho não viu, nem ouvido ouviu, nem subiram ao coração do homem”,[1] mas que lhes foram revelados pelo Senhor, visto que já não eram homens, mas já se haviam tornado anjos. E, de modo semelhante, aqueles que foram condenados às feras suportaram terríveis torturas, sendo estendidos sobre leitos cheios de espinhos e submetidos a vários outros tipos de tormentos, a fim de que, se possível, o tirano, por meio de suas torturas prolongadas, os levasse à negação [de Cristo].",
+       "titulo": "A admirável constância dos mártires"
+      },
+      {
+       "n": "4",
+       "rot": "III",
+       "titulo_en": "The constancy of Germanicus. The death of Polycarp is demanded",
+       "en": "For the devil did indeed invent many things against them; but thanks be to God, he could not prevail over all. For the most noble Germanicus strengthened the timidity of others by his own patience, and fought heroically with the wild beasts. For, when the proconsul sought to persuade him, and urged him to take pity upon his age, he attracted the wild beast towards himself, and provoked it, being desirous to escape all the more quickly from an unrighteous and impious world. But upon this the whole multitude, marvelling at the nobility of mind displayed by the devout and godly race of Christians, cried out, “Away with the Atheists; let Polycarp be sought out!”",
+       "provas": {},
+       "pt": "Pois o diabo, de fato, inventou muitas coisas contra eles; mas graças a Deus, não pôde prevalecer sobre todos. Pois o nobilíssimo Germânico fortaleceu a timidez dos outros por meio de sua própria paciência, e lutou heroicamente contra as feras. Pois, quando o procônsul procurou persuadi-lo e lhe pediu que tivesse piedade de sua idade, ele atraiu a fera para si mesmo e a provocou, desejoso de escapar com maior rapidez de um mundo injusto e ímpio. Mas diante disso, toda a multidão, admirando a nobreza de espírito demonstrada pela raça devota e piedosa dos cristãos, gritou: “Fora com os ateus; procurem Policarpo!”",
+       "titulo": "A constância de Germânico. A morte de Policarpo é exigida"
+      },
+      {
+       "n": "5",
+       "rot": "IV",
+       "titulo_en": "Quintus the apostate",
+       "en": "Now one named Quintus, a Phrygian, who was but lately come from Phrygia, when he saw the wild beasts, became afraid. This was the man who forced himself and some others to come forward voluntarily [for trial]. Him the proconsul, after many entreaties, persuaded to swear and to offer sacrifice. Wherefore, brethren, we do not commend those who give themselves up [to suffering], seeing the Gospel does not teach so to do.[1]",
+       "provas": {
+        "1": [
+         [
+          "MAT",
+          10,
+          23,
+          23
+         ]
+        ]
+       },
+       "pt": "Mas um certo Quinto, frígio, recém-chegado da Frígia, ao ver as feras, sentiu medo. Este foi o homem que se obrigou a si mesmo, e a alguns outros, a apresentar-se voluntariamente [para o julgamento]. A este o procônsul, depois de muitas súplicas, persuadiu a jurar e a oferecer sacrifício. Por isso, irmãos, não louvamos os que se entregam [ao sofrimento], visto que o Evangelho não ensina a proceder assim.[1]",
+       "titulo": "Quinto, o apóstata"
+      },
+      {
+       "n": "6",
+       "rot": "V",
+       "titulo_en": "The departure and vision of Polycarp",
+       "en": "But the most admirable Polycarp, when he first heard [that he was sought for], was in no measure disturbed, but resolved to continue in the city. However, in deference to the wish of many, he was persuaded to leave it. He departed, therefore, to a country house not far distant from the city. There he stayed with a few [friends], engaged in nothing else night and day than praying for all men, and for the Churches throughout the world, according to his usual custom. And while he was praying, a vision presented itself to him three days before he was taken; and, behold, the pillow under his head seemed to him on fire. Upon this, turning to those that were with him, he said to them prophetically, “I must be burnt alive.”",
+       "provas": {},
+       "pt": "Mas o admirável Policarpo, quando ouviu pela primeira vez que o procuravam, não se perturbou em nada, mas resolveu permanecer na cidade. No entanto, cedendo ao desejo de muitos, deixou-se persuadir a sair. Partiu, pois, para uma casa de campo não muito distante da cidade. Ali permaneceu com alguns [amigos], ocupado noite e dia em nada mais do que orar por todos os homens e pelas Igrejas do mundo inteiro, segundo o seu costume habitual. E enquanto orava, três dias antes de ser preso, apresentou-se-lhe uma visão; e eis que o travesseiro sob a sua cabeça lhe pareceu estar em chamas. Diante disso, voltando-se para os que estavam com ele, disse-lhes profeticamente: “Devo ser queimado vivo.”",
+       "titulo": "A partida e a visão de Policarpo"
+      },
+      {
+       "n": "7",
+       "rot": "VI",
+       "titulo_en": "Polycarp is betrayed by a servant",
+       "en": "And when those who sought for him were at hand, he departed to another dwelling, whither his pursuers immediately came after him. And when they found him not, they seized upon two youths [that were there], one of whom, being subjected to torture, confessed. It was thus impossible that he should continue hid, since those that betrayed him were of his own household. The Irenarch then (whose office is the same as that of the Cleronomus), by name Herod, hastened to bring him into the stadium. [This all happened] that he might fulfil his special lot, being made a partaker of Christ, and that they who betrayed him might undergo the punishment of Judas himself.",
+       "provas": {},
+       "pt": "E quando os que o procuravam chegaram perto, ele partiu para outra habitação, para onde seus perseguidores logo foram atrás dele. E, não o encontrando, apoderaram-se de dois jovens [que ali estavam], um dos quais, submetido à tortura, confessou. Assim, era impossível que ele continuasse escondido, visto que os que o traíram eram de sua própria casa. O Irenarca então (cujo ofício é o mesmo que o do Cleronomo), de nome Herodes, apressou-se em levá-lo ao estádio. [Tudo isso aconteceu] para que ele cumprisse a sua sorte especial, sendo feito participante de Cristo, e para que os que o traíram sofressem o castigo do próprio Judas.",
+       "titulo": "Policarpo é traído por um servo"
+      },
+      {
+       "n": "8",
+       "rot": "VII",
+       "titulo_en": "Polycarp is found by his pursuers",
+       "en": "His pursuers then, along with horsemen, and taking the youth with them, went forth at supper-time on the day of the preparation with their usual weapons, as if going out against a robber.[1] And being come about evening [to the place where he was], they found him lying down in the upper room of a certain little house, from which he might have escaped into another place; but he refused, saying, “The will of God be done.”[2] So when he heard that they were come, he went down and spake with them. And as those that were present marvelled at his age and constancy, some of them said. “Was so much effort made to capture such a venerable man?” Immediately then, in that very hour, he ordered that something to eat and drink should be set before them, as much indeed as they cared for, while he besought them to allow him an hour to pray without disturbance. And on their giving him leave, he stood and prayed, being full of the grace of God, so that he could not cease for two full hours, to the astonishment of them that heard him, insomuch that many began to repent that they had come forth against so godly and venerable an old man.",
+       "provas": {
+        "1": [
+         [
+          "MAT",
+          26,
+          55,
+          55
+         ]
+        ],
+        "2": [
+         [
+          "MAT",
+          6,
+          10,
+          10
+         ],
+         [
+          "ACT",
+          21,
+          14,
+          14
+         ]
+        ]
+       },
+       "pt": "Os seus perseguidores, então, junto com cavaleiros, e levando consigo o jovem, saíram à hora da ceia, no dia da preparação, com as suas armas habituais, como se fossem em busca de um salteador.[1] E chegando ao cair da tarde, encontraram-no deitado no quarto superior de uma certa casinha, da qual poderia ter fugido para outro lugar; mas recusou, dizendo: “Faça-se a vontade de Deus.”[2] Assim, quando soube que tinham chegado, desceu e falou com eles. E como os presentes se admiravam da sua idade e da sua constância, alguns deles disseram: “Foi feito tanto esforço para capturar um homem tão venerável?” Imediatamente, então, naquela mesma hora, mandou que se pusesse diante deles algo para comer e beber, tanto quanto desejassem, enquanto lhes suplicava que lhe concedessem uma hora para orar sem perturbação. E tendo eles concedido a permissão, pôs-se de pé e orou, cheio da graça de Deus, de modo que não pôde cessar por duas horas inteiras, para espanto dos que o ouviam, a ponto de muitos começarem a arrepender-se de terem saído contra um ancião tão piedoso e venerável.",
+       "titulo": "Policarpo é encontrado por seus perseguidores"
+      },
+      {
+       "n": "9",
+       "rot": "VIII",
+       "titulo_en": "Polycarp is brought into the city",
+       "en": "Now, as soon as he had ceased praying, having made mention of all that had at any time come in contact with him, both small and great, illustrious and obscure, as well as the whole Catholic Church throughout the world, the time of his departure having arrived, they set him upon an ass, and conducted him into the city, the day being that of the great Sabbath. And the Irenarch Herod, accompanied by his father Nicetes (both riding in a chariot), met him, and taking him up into the chariot, they seated themselves beside him, and endeavoured to persuade him, saying, “What harm is there in saying, Lord Cæsar, and in sacrificing, with the other ceremonies observed on such occasions, and so make sure of safety?” But he at first gave them no answer; and when they continued to urge him, he said, “I shall not do as you advise me.” So they, having no hope of persuading him, began to speak bitter words unto him, and cast him with violence out of the chariot, insomuch that, in getting down from the carriage, he dislocated his leg [by the fall]. But without being disturbed, and as if suffering nothing, he went eagerly forward with all haste, and was conducted to the stadium, where the tumult was so great, that there was no possibility of being heard.",
+       "provas": {},
+       "pt": "Agora, assim que ele cessou de orar, tendo feito menção de tudo o que em algum tempo chegara ao seu conhecimento, tanto as coisas pequenas quanto as grandes, as ilustres e as obscuras, bem como a Igreja Católica em todo o mundo, tendo chegado o tempo de sua partida, colocaram-no sobre um jumento e o conduziram à cidade, sendo aquele dia o grande Sábado. E o irenarca Herodes, acompanhado de seu pai Nicetes (ambos montados numa carruagem), foi ao seu encontro e, tomando-o consigo na carruagem, sentaram-se ao seu lado e procuraram persuadi-lo, dizendo: “Que mal há em dizer ‘Senhor César’ e em sacrificar, com as demais cerimônias observadas em tais ocasiões, e assim garantir a segurança?” Mas ele, a princípio, não lhes deu resposta; e quando continuaram a insistir, disse: “Não farei o que me aconselhais.” eles, então, sem esperança de o persuadir, começaram a dirigir-lhe palavras amargas e, com violência, lançaram-no para fora da carruagem, a tal ponto que, ao descer do veículo, deslocou a perna [com a queda]. Mas, sem se perturbar, e como se nada sofresse, avançou com ardor e com toda pressa, e foi conduzido ao estádio, onde o tumulto era tão grande que não havia possibilidade de ser ouvido.",
+       "titulo": "Policarpo é levado para dentro da cidade"
+      },
+      {
+       "n": "10",
+       "rot": "IX",
+       "titulo_en": "Polycarp refuses to revile Christ",
+       "en": "Now, as Polycarp was entering into the stadium, there came to him a voice from heaven, saying, “Be strong, and show thyself a man, O Polycarp!” No one saw who it was that spoke to him; but those of our brethren who were present heard the voice. And as he was brought forward, the tumult became great when they heard that Polycarp was taken. And when he came near, the proconsul asked him whether he was Polycarp. On his confessing that he was, [the proconsul] sought to persuade him to deny [Christ], saying, “Have respect to thy old age,” and other similar things, according to their custom, [such as], “Swear by the fortune of Cæsar; repent, and say, Away with the Atheists.” But Polycarp, gazing with a stern countenance on all the multitude of the wicked heathen then in the stadium, and waving his hand towards them, while with groans he looked up to heaven, said, “Away with the Atheists.” Then, the proconsul urging him, and saying, “Swear, and I will set thee at liberty, reproach Christ;” Polycarp declared, “Eighty and six years have I served Him, and He never did me any injury: how then can I blaspheme my King and my Saviour?”",
+       "provas": {},
+       "pt": "Ora, quando Policarpo entrava no estádio, veio até ele uma voz do céu, dizendo: “Sê forte, e mostra-te homem, ó Policarpo!” Ninguém viu quem falava com ele; mas os de nossos irmãos que estavam presentes ouviram a voz. E, à medida que era trazido à frente, o tumulto tornou-se grande ao ouvirem que Policarpo fora preso. E, quando se aproximou, o procônsul perguntou-lhe se era Policarpo. Confessando ele que o era, [o procônsul] procurou persuadi-lo a negar [Cristo], dizendo: “Tem respeito à tua idade avançada”, e outras coisas semelhantes, segundo o seu costume, [como]: “Jura pela fortuna de César; arrepende-te e dize: Fora com os ateus.” Mas Policarpo, fitando com semblante severo toda a multidão dos pagãos ímpios que então estavam no estádio, e acenando com a mão em direção a eles, enquanto com gemidos erguia os olhos ao céu, disse: “Fora com os ateus.” Então, instando-o o procônsul e dizendo: “Jura, e eu te darei a liberdade; injuria Cristo”, Policarpo declarou: “Oitenta e seis anos tenho servido a ele, e ele nunca me fez mal algum: como, pois, poderia blasfemar contra o meu Rei e o meu Salvador?”",
+       "titulo": "Policarpo recusa-se a blasfemar contra Cristo"
+      },
+      {
+       "n": "11",
+       "rot": "X",
+       "titulo_en": "Polycarp confesses himself a Christian",
+       "en": "And when the proconsul yet again pressed him, and said, “Swear by the fortune of Cæsar,” he answered, “Since thou art vainly urgent that, as thou sayest, I should swear by the fortune of Cæsar, and pretendest not to know who and what I am, hear me declare with boldness, I am a Christian. And if you wish to learn what the doctrines of Christianity are, appoint me a day, and thou shalt hear them.” The proconsul replied, “Persuade the people.” But Polycarp said, “To thee I have thought it right to offer an account [of my faith]; for we are taught to give all due honour (which entails no injury upon ourselves) to the powers and authorities which are ordained of God.[1] But as for these, I do not deem them worthy of receiving any account from me.”",
+       "provas": {
+        "1": [
+         [
+          "ROM",
+          13,
+          1,
+          7
+         ],
+         [
+          "TIT",
+          3,
+          1,
+          1
+         ]
+        ]
+       },
+       "pt": "E quando o procônsul, de novo, o pressionou e disse: “Jura pela fortuna de César”, ele respondeu: “Já que insistes em vão, como dizes, para que eu jure pela fortuna de César, e finges não saber quem e o que eu sou, ouve-me declarar com franqueza: sou cristão. E se desejas saber quais são as doutrinas do cristianismo, marca-me um dia, e as ouvirás.” O procônsul replicou: “Persuade o povo.” Mas Policarpo disse: “A ti julguei justo oferecer uma exposição [de minha fé]; pois somos ensinados a prestar toda honra devida (que não nos traz dano algum) aos poderes e autoridades ordenados por Deus.[1] Mas quanto a estes, não os considero dignos de receber de mim qualquer exposição.”",
+       "titulo": "Policarpo confessa-se cristão"
+      },
+      {
+       "n": "12",
+       "rot": "XI",
+       "titulo_en": "No threats have any effect on Polycarp",
+       "en": "The proconsul then said to him, “I have wild beasts at hand; to these will I cast thee, except thou repent.” But he answered, “Call them then, for we are not accustomed to repent of what is good in order to adopt that which is evil; and it is well for me to be changed from what is evil to what is righteous.” But again the proconsul said to him, “I will cause thee to be consumed by fire, seeing thou despisest the wild beasts, if thou wilt not repent.” But Polycarp said, “Thou threatenest me with fire which burneth for an hour, and after a little is extinguished, but art ignorant of the fire of the coming judgment and of eternal punishment, reserved for the ungodly. But why tarriest thou? Bring forth what thou wilt.”",
+       "provas": {},
+       "pt": "Então o procônsul lhe disse: “Tenho à mão feras selvagens; a elas te lançarei, a não ser que te arrependas.” Mas ele respondeu: “Chama-as, pois não costumamos arrepender-nos do que é bom para passar ao que é mau; e é bom para mim mudar do que é mau para o que é justo.” Mas o procônsul lhe disse de novo: “Farei com que sejas consumido pelo fogo, visto que desprezas as feras, se não te arrependeres.” Mas Policarpo disse: “Ameaças-me com um fogo que arde por uma hora e, depois de pouco, se apaga; mas ignoras o fogo do juízo vindouro e do castigo eterno, reservado aos ímpios. Mas por que tardas? Traze o que quiseres.”",
+       "titulo": "Nenhuma ameaça tem efeito sobre Policarpo"
+      },
+      {
+       "n": "13",
+       "rot": "XII",
+       "titulo_en": "Polycarp is sentenced to be burned",
+       "en": "While he spoke these and many other like things, he was filled with confidence and joy, and his countenance was full of grace, so that not merely did it not fall as if troubled by the things said to him, but, on the contrary, the proconsul was astonished, and sent his herald to proclaim in the midst of the stadium thrice, “Polycarp has confessed that he is a Christian.” This proclamation having been made by the herald, the whole multitude both of the heathen and Jews, who dwelt at Smyrna, cried out with uncontrollable fury, and in a loud voice, “This is the teacher of Asia, the father of the Christians, and the overthrower of our gods, he who has been teaching many not to sacrifice, or to worship the gods.” Speaking thus, they cried out, and besought Philip the Asiarch to let loose a lion upon Polycarp. But Philip answered that it was not lawful for him to do so, seeing the shows of wild beasts were already finished. Then it seemed good to them to cry out with one consent, that Polycarp should be burnt alive. For thus it behooved the vision which was revealed to him in regard to his pillow to be fulfilled, when, seeing it on fire as he was praying, he turned about and said prophetically to the faithful that were with him, “I must be burnt alive.”",
+       "provas": {},
+       "pt": "Enquanto dizia essas e muitas outras coisas semelhantes, ele se encheu de confiança e alegria, e seu semblante estava cheio de graça, de modo que não somente não desfaleceu, como se perturbado pelas coisas que lhe eram ditas, mas, pelo contrário, o procônsul ficou admirado, e enviou seu arauto para proclamar no meio do estádio, três vezes: “Policarpo confessou que é cristão.” Feita essa proclamação pelo arauto, toda a multidão, tanto de pagãos como de judeus, que habitavam em Esmirna, gritou com fúria incontrolável e em alta voz: “Este é o mestre da Ásia, o pai dos cristãos, e o destruidor dos nossos deuses, aquele que tem ensinado a muitos a não sacrificar nem a adorar os deuses.” Assim falando, gritavam e suplicavam a Filipe, o asiarca, que soltasse um leão contra Policarpo. Mas Filipe respondeu que não lhe era lícito fazê-lo, visto que os espetáculos de feras já haviam terminado. Então lhes pareceu bem gritar unânimes que Policarpo fosse queimado vivo. Pois assim era necessário que se cumprisse a visão que lhe fora revelada a respeito do seu travesseiro, quando, vendo-o em chamas enquanto orava, voltou-se e disse profeticamente aos fiéis que estavam com ele: “Devo ser queimado vivo.”",
+       "titulo": "Policarpo é condenado a ser queimado"
+      },
+      {
+       "n": "14",
+       "rot": "XIII",
+       "titulo_en": "The funeral pile is erected",
+       "en": "This, then, was carried into effect with greater speed than it was spoken, the multitudes immediately gathering together wood and fagots out of the shops and baths; the Jews especially, according to custom, eagerly assisting them in it. And when the funeral pile was ready, Polycarp, laying aside all his garments, and loosing his girdle, sought also to take off his sandals,—a thing he was not accustomed to do, inasmuch as every one of the faithful was always eager who should first touch his skin. For, on account of his holy life, he was, even before his martyrdom, adorned with every kind of good. Immediately then they surrounded him with those substances which had been prepared for the funeral pile. But when they were about also to fix him with nails, he said, “Leave me as I am; for He that giveth me strength to endure the fire, will also enable me, without your securing me by nails, to remain without moving in the pile.”",
+       "provas": {},
+       "pt": "Isto, então, foi posto em execução com maior rapidez do que fora pronunciado, pois a multidão reuniu imediatamente lenha e feixes de gravetos das oficinas e dos banhos; os judeus, sobretudo, conforme o costume, auxiliavam com ardor nisso. Quando a pira fúnebre ficou pronta, Policarpo, despojando-se de todas as suas vestes e desatando o cinto, procurou também tirar as sandálias — coisa que não costumava fazer, visto que cada um dos fiéis estava sempre ansioso por ser o primeiro a tocar-lhe a pele. Pois, por causa da sua santa vida, ele fora adornado com toda espécie de bem, mesmo antes do seu martírio. Imediatamente, então, cercaram-no com aquelas substâncias que tinham sido preparadas para a pira fúnebre. Mas, quando estavam prestes também a fixá-lo com pregos, ele disse: “Deixai-me como estou; pois aquele que me concede forças para suportar o fogo também me capacitará a permanecer imóvel na pira, sem que me prendais com pregos.”",
+       "titulo": "A pira funerária é erguida"
+      },
+      {
+       "n": "15",
+       "rot": "XIV",
+       "titulo_en": "The prayer of Polycarp",
+       "en": "They did not nail him then, but simply bound him. And he, placing his hands behind him, and being bound like a distinguished ram [taken] out of a great flock for sacrifice, and prepared to be an acceptable burnt-offering unto God, looked up to heaven, and said, “O Lord God Almighty, the Father of thy beloved and blessed Son Jesus Christ, by whom we have received the knowledge of Thee, the God of angels and powers, and of every creature, and of the whole race of the righteous who live before thee, I give Thee thanks that Thou hast counted me worthy of this day and this hour, that I should have a part in the number of Thy martyrs, in the cup[1] of thy Christ, to the resurrection of eternal life, both of soul and body, through the incorruption [imparted] by the Holy Ghost. Among whom may I be accepted this day before Thee as a fat and acceptable sacrifice, according as Thou, the ever-truthful God, hast foreordained, hast revealed beforehand to me, and now hast fulfilled. Wherefore also I praise Thee for all things, I bless Thee, I glorify Thee, along with the everlasting and heavenly Jesus Christ, Thy beloved Son, with whom, to Thee, and the Holy Ghost, be glory both now and to all coming ages. Amen.”",
+       "provas": {
+        "1": [
+         [
+          "MAT",
+          20,
+          22,
+          22
+         ],
+         [
+          "MAT",
+          26,
+          39,
+          39
+         ],
+         [
+          "MRK",
+          10,
+          38,
+          38
+         ]
+        ]
+       },
+       "pt": "Não o pregaram então, mas simplesmente o amarraram. E ele, pondo as mãos para trás e sendo atado como um carneiro insigne [tirado] de um grande rebanho para o sacrifício, e preparado para ser um holocausto aceitável a Deus, levantou os olhos ao céu e disse: “Ó Senhor Deus Todo-Poderoso, Pai do teu amado e bendito Filho Jesus Cristo, por quem recebemos o conhecimento de Ti, Deus dos anjos e das potestades, e de toda criatura, e de toda a raça dos justos que vivem diante de Ti, dou-Te graças por me teres julgado digno deste dia e desta hora, para que eu tenha parte no número dos Teus mártires, no cálice[1] do Teu Cristo, para a ressurreição da vida eterna, tanto da alma como do corpo, pela incorrupção [concedida] pelo Espírito Santo. Entre eles seja eu hoje aceito diante de Ti como um sacrifício gordo e aceitável, conforme Tu, o Deus sempre verdadeiro, preordenaste, me revelaste antecipadamente e agora cumpriste. Por isso também Te louvo por todas as coisas, Te bendigo, Te glorifico, juntamente com o eterno e celestial Jesus Cristo, Teu amado Filho, com quem seja a Ti, e ao Espírito Santo, a glória, agora e por todas as eras vindouras. Amém.”",
+       "titulo": "A oração de Policarpo"
+      },
+      {
+       "n": "16",
+       "rot": "XV",
+       "titulo_en": "Polycarp is not injured by the fire",
+       "en": "When he had pronounced this amen, and so finished his prayer, those who were appointed for the purpose kindled the fire. And as the flame blazed forth in great fury, we, to whom it was given to witness it, beheld a great miracle, and have been preserved that we might report to others what then took place. For the fire, shaping itself into the form of an arch, like the sail of a ship when filled with the wind, encompassed as by a circle the body of the martyr. And he appeared within not like flesh which is burnt, but as bread that is baked, or as gold and silver glowing in a furnace. Moreover, we perceived such a sweet odour [coming from the pile], as if frankincense or some such precious spices had been smoking there.",
+       "provas": {},
+       "pt": "Quando ele pronunciou este amém, e assim concluiu sua oração, aqueles que para isso haviam sido designados acenderam o fogo. E quando a chama irrompeu com grande fúria, nós, a quem foi concedido testemunhar, contemplamos um grande milagre, e fomos preservados para que pudéssemos relatar aos outros o que então aconteceu. Pois o fogo, tomando a forma de um arco, semelhante à vela de um navio quando cheia pelo vento, envolveu como em um círculo o corpo do mártir. E ele apareceu em seu interior não como carne que se queima, mas como pão que se assa, ou como ouro e prata que brilham numa fornalha. Além disso, percebemos um odor tão doce [vindo da pira], como se incenso ou algum outro perfume precioso estivesse ali a exalar fumaça.",
+       "titulo": "Policarpo não é ferido pelo fogo"
+      },
+      {
+       "n": "17",
+       "rot": "XVI",
+       "titulo_en": "Polycarp is pierced by a dagger",
+       "en": "At length, when those wicked men perceived that his body could not be consumed by the fire, they commanded an executioner to go near and pierce him through with a dagger. And on his doing this, there came forth a dove, and a great quantity of blood, so that the fire was extinguished; and all the people wondered that there should be such a difference between the unbelievers and the elect, of whom this most admirable Polycarp was one, having in our own times been an apostolic and prophetic teacher, and bishop of the Catholic Church which is in Smyrna. For every word that went out of his mouth either has been or shall yet be accomplished.",
+       "provas": {},
+       "pt": "Por fim, quando aqueles homens ímpios perceberam que o corpo dele não podia ser consumido pelo fogo, ordenaram a um carrasco que se aproximasse e o traspassasse com um punhal. E, ao fazer ele isso, saiu uma pomba, e uma grande quantidade de sangue, de modo que o fogo se extinguiu; e todo o povo se maravilhou de que houvesse tamanha diferença entre os incrédulos e os eleitos, dos quais este admirabilíssimo Policarpo era um, tendo sido, em nossos próprios tempos, mestre apostólico e profético e bispo da Igreja Católica que está em Esmirna. Pois toda palavra que saiu de sua boca ou já se cumpriu ou ainda se cumprirá.",
+       "titulo": "Policarpo é trespassado por um punhal"
+      },
+      {
+       "n": "18",
+       "rot": "XVII",
+       "titulo_en": "The Christians are refused Polycarp’s body",
+       "en": "But when the adversary of the race of the righteous, the envious, malicious, and wicked one, perceived the impressive nature of his martyrdom, and [considered] the blameless life he had led from the beginning, and how he was now crowned with the wreath of immortality, having beyond dispute received his reward, he did his utmost that not the least memorial of him should be taken away by us, although many desired to do this, and to become possessors of his holy flesh. For this end he suggested it to Nicetes, the father of Herod and brother of Alce, to go and entreat the governor not to give up his body to be buried, “lest,” said he, “forsaking Him that was crucified, they begin to worship this one.” This he said at the suggestion and urgent persuasion of the Jews, who also watched us, as we sought to take him out of the fire, being ignorant of this, that it is neither possible for us ever to forsake Christ, who suffered for the salvation of such as shall be saved throughout the whole world (the blameless one for sinners), nor to worship any other. For Him indeed, as being the Son of God, we adore; but the martyrs, as disciples and followers of the Lord, we worthily love on account of their extraordinary affection towards their own King and Master, of whom may we also be made companions and fellow-disciples!",
+       "provas": {},
+       "pt": "Mas quando o adversário da raça dos justos, o invejoso, malicioso e perverso, percebeu a grandeza do seu martírio, e considerou a vida irrepreensível que ele levara desde o princípio, e como agora ele era coroado com a guirlanda da imortalidade, tendo indisputavelmente recebido a sua recompensa, empenhou-se ao máximo para que nem a menor lembrança dele fosse tirada de nós, embora muitos desejassem fazê-lo e tornar-se possuidores de sua santa carne. Para este fim, sugeriu isso a Nicetes, pai de Herodes e irmão de Alce, para que fosse e suplicasse ao governador que não entregasse o seu corpo para ser sepultado, “para que”, disse ele, “abandonando aquele que foi crucificado, não comecem a adorar este.” Isso ele disse por sugestão e persuasão insistente dos judeus, que também nos vigiavam, quando procurávamos retirá-lo do fogo, ignorando isto: que não nos é possível jamais abandonar Cristo, que sofreu pela salvação dos que serão salvos em todo o mundo (o irrepreensível pelos pecadores), nem adorar qualquer outro. Pois a ele, como Filho de Deus, nós adoramos; mas aos mártires, como discípulos e seguidores do Senhor, amamos com justo merecimento, por causa da sua extraordinária afeição para com o seu próprio Rei e Mestre, de quem possamos nós também ser feitos companheiros e condiscípulos!",
+       "titulo": "Os cristãos são impedidos de receber o corpo de Policarpo"
+      },
+      {
+       "n": "19",
+       "rot": "XVIII",
+       "titulo_en": "The body of Polycarp is burned",
+       "en": "The centurion then, seeing the strife excited by the Jews, placed the body in the midst of the fire, and consumed it. Accordingly, we afterwards took up his bones, as being more precious than the most exquisite jewels, and more purified than gold, and deposited them in a fitting place, whither, being gathered together, as opportunity is allowed us, with joy and rejoicing, the Lord shall grant us to celebrate the anniversary of his martyrdom, both in memory of those who have already finished their course, and for the exercising and preparation of those yet to walk in their steps.",
+       "provas": {},
+       "pt": "Então o centurião, vendo a contenda suscitada pelos judeus, colocou o corpo no meio do fogo e o consumiu. Assim, depois, recolhemos os seus ossos, como sendo mais preciosos do que as mais exquisitas joias e mais purificados do que o ouro, e os depositamos em um lugar apropriado, para onde, reunidos, como nos é permitido pela oportunidade, com alegria e regozijo, o Senhor nos conceda celebrar o aniversário de seu martírio, tanto em memória dos que já terminaram o seu curso quanto para o exercício e preparação dos que ainda hão de andar em seus passos.",
+       "titulo": "O corpo de Policarpo é queimado"
+      },
+      {
+       "n": "20",
+       "rot": "XIX",
+       "titulo_en": "Praise of the martyr Polycarp",
+       "en": "This, then, is the account of the blessed Polycarp, who, being the twelfth that was martyred in Smyrna (reckoning those also of Philadelphia), yet occupies a place of his own in the memory of all men, insomuch that he is everywhere spoken of by the heathen themselves. He was not merely an illustrious teacher, but also a pre-eminent martyr, whose martyrdom all desire to imitate, as having been altogether consistent with the Gospel of Christ. For, having through patience overcome the unjust governor, and thus acquired the crown of immortality, he now, with the apostles and all the righteous [in heaven], rejoicingly glorifies God, even the Father, and blesses our Lord Jesus Christ, the Saviour of our souls, the Governor of our bodies, and the Shepherd of the Catholic Church throughout the world.",
+       "provas": {},
+       "pt": "Este, pois, é o relato do bem-aventurado Policarpo, que, sendo o décimo segundo a ser martirizado em Esmirna (contando também os de Filadélfia), ocupa, no entanto, um lugar próprio na memória de todos os homens, a ponto de ser mencionado em toda parte até pelos próprios pagãos. Ele não foi apenas um mestre ilustre, mas também um mártir eminente, cujo martírio todos desejam imitar, por ter sido em tudo conforme ao Evangelho de Cristo. Pois, tendo, pela paciência, vencido o governador injusto e assim adquirido a coroa da imortalidade, ele agora, com os apóstolos e com todos os justos [no céu], glorifica alegremente a Deus, o próprio Pai, e bendiz a nosso Senhor Jesus Cristo, o Salvador de nossas almas, o Governador de nossos corpos e o Pastor da Igreja Católica espalhada por todo o mundo.",
+       "titulo": "Louvor ao mártir Policarpo"
+      },
+      {
+       "n": "21",
+       "rot": "XX",
+       "titulo_en": "This epistle is to be transmitted to the brethren",
+       "en": "Since, then, ye requested that we would at large make you acquainted with what really took place, we have for the present sent you this summary account through our brother Marcus. When, therefore, ye have yourselves read this Epistle, be pleased to send it to the brethren at a greater distance, that they also may glorify the Lord, who makes such choice of His own servants. To Him who is able to bring us all by His grace and goodness into his everlasting kingdom, through His only-begotten Son Jesus Christ, to Him be glory, and honour, and power, and majesty, for ever. Amen. Salute all the saints. They that are with us salute you, and Evarestus, who wrote this Epistle, with all his house.",
+       "provas": {},
+       "pt": "Visto que, pois, nos pedistes que vos déssemos conhecimento detalhado do que realmente aconteceu, enviamo-vos, por ora, este relato resumido por intermédio de nosso irmão Márcio. Quando, portanto, tiverdes lido esta Epístola, tende a bondade de a enviar aos irmãos mais distantes, para que também eles glorifiquem o Senhor, que assim escolhe os seus próprios servos. A aquele que é capaz de conduzir a todos nós, por sua graça e bondade, ao seu reino eterno, por meio de seu Filho unigênito, Jesus Cristo, a ele seja a glória, a honra, o poder e a majestade, para sempre. Amém. Saudai todos os santos. Saúdam-vos os que estão conosco, e Evaristo, que escreveu esta Epístola, com toda a sua casa.",
+       "titulo": "Esta epístola deve ser transmitida aos irmãos"
+      },
+      {
+       "n": "22",
+       "rot": "XXI",
+       "titulo_en": "The date of the martyrdom",
+       "en": "Now, the blessed Polycarp suffered martyrdom on the second day of the month Xanthicus just begun, the seventh day before the Kalends of May, on the great Sabbath, at the eighth hour. He was taken by Herod, Philip the Trallian being high priest, Statius Quadratus being proconsul, but Jesus Christ being King for ever, to whom be glory, honour, majesty, and an everlasting throne, from generation to generation. Amen.",
+       "provas": {},
+       "pt": "Ora, o abençoado Policarpo sofreu o martírio no segundo dia do mês de Xântico, recém-começado, sete dias antes das Calendas de maio, no grande sábado, à oitava hora. Foi preso por Herodes, sendo sumo sacerdote Filipe de Trales, e procônsul Estácio Quadrato, mas Jesus Cristo sendo Rei para sempre, a quem seja a glória, a honra, a majestade e um trono eterno, de geração em geração. Amém.",
+       "titulo": "A data do martírio"
+      },
+      {
+       "n": "23",
+       "rot": "XXII",
+       "titulo_en": "Salutation",
+       "en": "We wish you, brethren, all happiness, while you walk according to the doctrine of the Gospel of Jesus Christ; with whom be glory to God the Father and the Holy Spirit, for the salvation of His holy elect, after whose example the blessed Polycarp suffered, following in whose steps may we too be found in the kingdom of Jesus Christ!\n\nThese things Caius transcribed from the copy of Irenæus (who was a disciple of Polycarp), having himself been intimate with Irenæus. And I Socrates transcribed them at Corinth from the copy of Caius. Grace be with you all.\n\nAnd I again, Pionius, wrote them from the previously written copy, having carefully searched into them, and the blessed Polycarp having manifested them to me through a revelation, even as I shall show in what follows. I have collected these things, when they had almost faded away through the lapse of time, that the Lord Jesus Christ may also gather me along with His elect into His heavenly kingdom, to whom, with the Father and the Holy Spirit, be glory for ever and ever. Amen.",
+       "provas": {},
+       "pt": "Desejamos a vós, irmãos, toda felicidade, enquanto andais segundo a doutrina do Evangelho de Jesus Cristo; com quem seja a glória a Deus Pai e ao Espírito Santo, para a salvação dos seus santos eleitos, segundo cujo exemplo o bem-aventurado Policarpo sofreu, seguindo cujos passos possamos também nós ser achados no reino de Jesus Cristo!\n\nEstas coisas transcreveu Caio, a partir do exemplar de Irineu (que foi discípulo de Policarpo), tendo ele mesmo convivido de perto com Irineu. E eu, Sócrates, transcrevi-as em Corinto, a partir do exemplar de Caio. A graça esteja com todos vós.\n\nE eu, de novo, Pionio, escrevi-as a partir do exemplar anteriormente escrito, tendo-as examinado com cuidado, e o bem-aventurado Policarpo se me manifestou a respeito delas mediante uma revelação, como mostrarei no que segue. Reuni estas coisas, quando já quase se haviam apagado pelo decurso do tempo, para que o Senhor Jesus Cristo também me recolha, juntamente com os seus eleitos, no seu reino celestial, a quem, com o Pai e o Espírito Santo, seja a glória para todo o sempre. Amém.",
+       "titulo": "Saudação"
+      }
+     ],
+     "titulo": "O Martírio de Policarpo"
+    }
+   ]
+  }
+ ]
+}

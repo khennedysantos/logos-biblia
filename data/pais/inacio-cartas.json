@@ -1,0 +1,1312 @@
+{
+ "id": "inacio-cartas",
+ "autor": "Inácio de Antioquia",
+ "autor_id": "inacio-de-antioquia",
+ "obra_id": "cartas",
+ "titulo": "As sete cartas",
+ "titulo_en": "The Epistles of Ignatius",
+ "ano": "c. 107–110",
+ "fonte": "Inácio de Antioquia, as sete cartas (c. 107–110), na recensão curta e na tradução inglesa de Alexander Roberts e James Donaldson (Ante-Nicene Fathers, vol. 1, 1885), domínio público. Texto da CCEL: https://www.ccel.org/ccel/schaff/anf01.v.html",
+ "livros": [
+  {
+   "n": 1,
+   "resumo_en": "",
+   "caps": [
+    {
+     "n": 1,
+     "titulo_en": "To the Ephesians",
+     "secoes": [
+      {
+       "n": "1",
+       "en": "Ignatius, who is also called Theophorus, to the Church which is at Ephesus, in Asia, deservedly most happy, being blessed in the greatness and fulness of God the Father, and predestinated before the beginning of time, that it should be always for an enduring and unchangeable glory, being united and elected through the true passion by the will of the Father, and Jesus Christ, our God: Abundant happiness through Jesus Christ, and His undefiled grace.",
+       "provas": {},
+       "pt": "Inácio, também chamado Teóforo, à Igreja que está em Éfeso, na Ásia, merecidamente bem-aventurada, sendo abençoada na grandeza e plenitude de Deus Pai, e predestinada antes do começo dos tempos, para ser sempre para uma glória duradoura e imutável, sendo unida e eleita pela verdadeira paixão, pela vontade do Pai e de Jesus Cristo, nosso Deus: felicidade abundante por meio de Jesus Cristo e de sua graça imaculada."
+      },
+      {
+       "n": "2",
+       "rot": "I",
+       "titulo_en": "Praise of the Ephesians",
+       "en": "I have become acquainted with your name, much-beloved in God, which ye have acquired by the habit of righteousness, according to the faith and love in Jesus Christ our Saviour. Being the followers of God, and stirring up yourselves by the blood of God, ye have perfectly accomplished the work which was beseeming to you. For, on hearing that I came bound from Syria for the common name and hope, trusting through your prayers to be permitted to fight with beasts at Rome, that so by martyrdom I may indeed become the disciple of Him “who gave Himself for us, an offering and sacrifice to God,”[1] [ye hastened to see me]. I received, therefore, your whole multitude in the name of God, through Onesimus, a man of inexpressible love, and your bishop in the flesh, whom I pray you by Jesus Christ to love, and that you would all seek to be like him. And blessed be He who has granted unto you, being worthy, to obtain such an excellent bishop.",
+       "provas": {
+        "1": [
+         [
+          "EPH",
+          5,
+          2,
+          2
+         ]
+        ]
+       },
+       "pt": "Tendo tomado conhecimento do vosso nome, tão amado em Deus, que adquiristes pelo hábito da justiça, segundo a fé e o amor em Jesus Cristo, nosso Salvador. Sendo seguidores de Deus, e reanimando-vos pelo sangue de Deus, levastes a bom termo a obra que vos convinha. Pois, ao ouvir que eu vinha acorrentado da Síria pelo nome e esperança comuns, confiando, por vossas orações, em ser concedido lutar contra feras em Roma, a fim de que, pelo martírio, eu me torne de fato discípulo daquele “que se entregou por nós, como oferta e sacrifício a Deus”,[1] [vós vos apressastes em ver-me]. Recebi, portanto, toda a vossa multidão em nome de Deus, por intermédio de Onésimo, homem de amor inexprimível, e o vosso bispo segundo a carne, a quem vos peço, por Jesus Cristo, que ameis, e que todos procureis ser semelhantes a ele. E bendito seja aquele que vos concedeu, sendo vós dignos, obter um bispo tão excelente.",
+       "titulo": "Louvor aos efésios"
+      },
+      {
+       "n": "3",
+       "rot": "II",
+       "titulo_en": "Congratulations and entreaties",
+       "en": "As to my fellow-servant Burrhus, your deacon in regard to God and blessed in all things, I beg that he may continue longer, both for your honour and that of your bishop. And Crocus also, worthy both of God and you, whom I have received as the manifestation of your love, hath in all things refreshed me, as the Father of our Lord Jesus Christ shall also refresh him; together with Onesimus, and Burrhus, and Euplus, and Fronto, by means of whom, I have, as to love, beheld all of you. May I always have joy of you, if indeed I be worthy of it. It is therefore befitting that you should in every way glorify Jesus Christ, who hath glorified you, that by a unanimous obedience “ye may be perfectly joined together in the same mind, and in the same judgment, and may all speak the same thing concerning the same thing,”[1] and that, being subject to the bishop and the presbytery, ye may in all respects be sanctified.",
+       "provas": {
+        "1": [
+         [
+          "1CO",
+          1,
+          10,
+          10
+         ]
+        ]
+       },
+       "pt": "Quanto ao meu companheiro de serviço Burro, vosso diácono em relação a Deus e bendito em todas as coisas, peço que ele permaneça por mais tempo, tanto para a vossa honra como para a do vosso bispo. E também Croco, digno tanto de Deus como de vós, a quem recebi como manifestação do vosso amor, em tudo me refrescou, como também o Pai de nosso Senhor Jesus Cristo o refrescará; juntamente com Onésimo, Burro, Eupli e Fronto, por meio dos quais, com amor, contemplei todos vós. Possa eu sempre ter alegria em vós, se é que sou digno dela. Convém, portanto, que glorifiqueis em tudo a Jesus Cristo, que vos glorificou, para que, por uma obediência unânime, “vos torneis perfeitamente unidos no mesmo sentir e no mesmo parecer, e todos vós digais a mesma coisa acerca da mesma coisa”,[1] e para que, estando sujeitos ao bispo e ao presbitério, sejais santificados em todos os aspectos.",
+       "titulo": "Congratulações e súplicas"
+      },
+      {
+       "n": "4",
+       "rot": "III",
+       "titulo_en": "Exhortations to unity",
+       "en": "I do not issue orders to you, as if I were some great person. For though I am bound for the name [of Christ], I am not yet perfect in Jesus Christ. For now I begin to be a disciple, and I speak to you as fellow-disciples with me. For it was needful for me to have been stirred up by you in faith, exhortation, patience, and long-suffering. But inasmuch as love suffers me not to be silent in regard to you, I have therefore taken[1] upon me first to exhort you that ye would all run together in accordance with the will of God. For even Jesus Christ, our inseparable life, is the [manifested] will of the Father; as also bishops, settled everywhere to the utmost bounds [of the earth], are so by the will of Jesus Christ.",
+       "provas": {
+        "1": [
+         [
+          "PHM",
+          1,
+          8,
+          8
+         ],
+         [
+          "PHM",
+          1,
+          9,
+          9
+         ]
+        ]
+       },
+       "pt": "Não vos dou ordens, como se eu fosse alguma grande personalidade. Pois, embora esteja preso pelo nome [de Cristo], ainda não estou aperfeiçoado em Jesus Cristo. Pois agora começo a ser discípulo, e falo a vós como a companheiros de discipulado comigo. Pois era necessário que eu tivesse sido despertado por vós na fé, na exortação, na paciência e na longanimidade. Mas, visto que o amor não me permite calar-me a respeito de vós, tomei[1] sobre mim, em primeiro lugar, exortar-vos a que todos corrais juntos de acordo com a vontade de Deus. Pois até Jesus Cristo, nossa vida inseparável, é a vontade [manifestada] do Pai; assim como os bispos, estabelecidos em toda parte até os limites extremos [da terra], o são pela vontade de Jesus Cristo.",
+       "titulo": "Exortações à unidade"
+      },
+      {
+       "n": "5",
+       "rot": "IV",
+       "titulo_en": "The same continued",
+       "en": "Wherefore it is fitting that ye should run together in accordance with the will of your bishop, which thing also ye do. For your justly renowned presbytery, worthy of God, is fitted as exactly to the bishop as the strings are to the harp. Therefore in your concord and harmonious love, Jesus Christ is sung. And do ye, man by man, become a choir, that being harmonious in love, and taking up the song of God in unison, ye may with one voice sing to the Father through Jesus Christ, so that He may both hear you, and perceive by your works that ye are indeed the members of His Son. It is profitable, therefore, that you should live in an unblameable unity, that thus ye may always enjoy communion with God.",
+       "provas": {},
+       "pt": "Convém, portanto, que vós corraís juntos de acordo com a vontade do vosso bispo, o que também fazeis. Pois o vosso presbitério, justamente renomado e digno de Deus, está ajustado ao bispo tão exatamente quanto as cordas à cítara. Por isso, na vossa concórdia e no vosso amor harmonioso, canta-se Jesus Cristo. E tornai-vos, homem por homem, um coro, para que, sendo harmoniosos no amor e entoando em uníssono o cântico de Deus, possais com uma só voz cantar ao Pai por meio de Jesus Cristo, a fim de que ele vos ouça e perceba, pelas vossas obras, que sois de fato membros do seu Filho. É proveitoso, pois, que vivais em uma unidade irrepreensível, para que assim possais sempre desfrutar de comunhão com Deus.",
+       "titulo": "O mesmo, continuado"
+      },
+      {
+       "n": "6",
+       "rot": "V",
+       "titulo_en": "The praise of unity",
+       "en": "For if I in this brief space of time, have enjoyed such fellowship with your bishop —I mean not of a mere human, but of a spiritual nature—how much more do I reckon you happy who are so joined to him as the Church is to Jesus Christ, and as Jesus Christ is to the Father, that so all things may agree in unity! Let no man deceive himself: if any one be not within the altar, he is deprived of the bread of God. For if the prayer of one or two possesses[1] such power, how much more that of the bishop and the whole Church! He, therefore, that does not assemble with the Church, has even by this manifested his pride, and condemned himself. For it is written, “God resisteth the proud.”[2] Let us be careful, then, not to set ourselves in opposition to the bishop, in order that we may be subject to God.",
+       "provas": {
+        "1": [
+         [
+          "MAT",
+          18,
+          19,
+          19
+         ]
+        ],
+        "2": [
+         [
+          "PRO",
+          3,
+          34,
+          34
+         ],
+         [
+          "JAS",
+          4,
+          6,
+          6
+         ],
+         [
+          "1PE",
+          5,
+          5,
+          5
+         ]
+        ]
+       },
+       "pt": "Pois se eu, neste breve espaço de tempo, desfrutei de tal comunhão com o vosso bispo — refiro-me não a um mero homem, mas a alguém de natureza espiritual —, quanto mais venturosos vos considero vós, que estais a tal ponto unidos a ele como a Igreja o está a Jesus Cristo, e como Jesus Cristo o está ao Pai, de modo que todas as coisas concordem na unidade! Ninguém se engane a si mesmo: se alguém não estiver dentro do altar, está privado do pão de Deus. Pois se a oração de um ou dois possui[1] tal poder, quanto mais a do bispo e de toda a Igreja! Aquele, portanto, que não se reúne com a Igreja, já por isso manifestou o seu orgulho e condenou a si mesmo. Pois está escrito: “Deus resiste aos soberbos.”[2] Tenhamos cuidado, pois, para não nos opormos ao bispo, a fim de que estejamos submissos a Deus.",
+       "titulo": "O louvor da unidade"
+      },
+      {
+       "n": "7",
+       "rot": "VI",
+       "titulo_en": "Have respect to the bishop as to Christ Himself",
+       "en": "Now the more any one sees the bishop keeping silence, the more ought he to revere him. For we ought to receive every one whom the Master of the house sends to be over His household,[1] as we would do Him that sent him. It is manifest, therefore, that we should look upon the bishop even as we would upon the Lord Himself. And indeed Onesimus himself greatly commends your good order in God, that ye all live according to the truth, and that no sect has any dwelling-place among you. Nor, indeed, do ye hearken to any one rather than to Jesus Christ speaking in truth.",
+       "provas": {
+        "1": [
+         [
+          "MAT",
+          24,
+          25,
+          25
+         ]
+        ]
+       },
+       "pt": "Quanto mais alguém vê o bispo calado, tanto mais deve reverenciá-lo. Pois devemos receber a todo aquele que o Senhor da casa envia para governar a sua família,[1] como receberíamos aquele que o enviou. É manifesto, portanto, que devemos olhar para o bispo como olharíamos para o próprio Senhor. E, de fato, o próprio Onésimo muito elogia a vossa boa ordem em Deus, pois todos vós viveis segundo a verdade, e nenhuma seita tem morada entre vós. Nem, com efeito, dais ouvidos a quem quer que seja antes do que a Jesus Cristo, que fala na verdade.",
+       "titulo": "Respeitai o bispo como ao próprio Cristo"
+      },
+      {
+       "n": "8",
+       "rot": "VII",
+       "titulo_en": "Beware of false teachers",
+       "en": "For some are in the habit of carrying about the name [of Jesus Christ] in wicked guile, while yet they practise things unworthy of God, whom ye must flee as ye would wild beasts. For they are ravening dogs, who bite secretly, against whom ye must be on your guard, inasmuch as they are men who can scarcely be cured. There is one Physician who is possessed both of flesh and spirit; both made and not made; God existing in flesh; true life in death; both of Mary and of God; first possible and then impossible,— even Jesus Christ our Lord.",
+       "provas": {},
+       "pt": "Pois há alguns que têm o hábito de carregar consigo o nome [de Jesus Cristo] em astuta maldade, enquanto praticam coisas indignas de Deus, aos quais deveis fugir como se fossem feras selvagens. Pois são cães raivosos, que mordem às escondidas, contra os quais deveis estar de sobreaviso, visto que são homens que dificilmente podem ser curados. Há um só Médico, que é possuidor tanto da carne quanto do espírito; tanto gerado quanto não gerado; Deus existindo em carne; vida verdadeira na morte; tanto de Maria quanto de Deus; primeiro passível e depois impassível — a saber, Jesus Cristo, nosso Senhor.",
+       "titulo": "Acautelai-vos dos falsos mestres"
+      },
+      {
+       "n": "9",
+       "rot": "VIII",
+       "titulo_en": "Renewed praise of the Ephesians",
+       "en": "Let not then any one deceive you, as indeed ye are not deceived, inasmuch as ye are wholly devoted to God. For since there is no strife raging among you which might distress you, ye are certainly living in accordance with God’s will. I am far inferior to you, and require to be sanctified by your Church of Ephesus, so renowned throughout the world. They that are carnal cannot do those things which are spiritual, nor they that are spiritual the things which are carnal; even as faith cannot do the works of unbelief, nor unbelief the works of faith. But even those things which ye do according to the flesh are spiritual; for ye do all things in Jesus Christ.",
+       "provas": {},
+       "pt": "Que ninguém, pois, vos engane, como de fato não sois enganados, visto que sois inteiramente devotados a Deus. Pois, como não há entre vós nenhuma contenda que vos possa afligir, vós certamente viveis em conformidade com a vontade de Deus. Eu sou muito inferior a vós, e necessito ser santificado pela vossa Igreja de Éfeso, tão renomada em todo o mundo. Os que são carnais não podem fazer as coisas que são espirituais, nem os que são espirituais as coisas que são carnais, assim como a fé não pode produzir as obras da incredulidade, nem a incredulidade as obras da fé. Mas mesmo aquelas coisas que fazeis segundo a carne são espirituais, pois fazeis todas as coisas em Jesus Cristo.",
+       "titulo": "Novo louvor aos efésios"
+      },
+      {
+       "n": "10",
+       "rot": "IX",
+       "titulo_en": "Ye have given no heed to false teachers",
+       "en": "Nevertheless, I have heard of some who have passed on from this to you, having false doctrine, whom ye did not suffer to sow among you, but stopped your ears, that ye might not receive those things which were sown by them, as being stones[1] of the temple of the Father, prepared for the building of God the Father, and drawn up on high by the instrument of Jesus Christ, which is the cross,[2] making use of the Holy Spirit as a rope, while your faith was the means by which you ascended, and your love the way which led up to God. Ye, therefore, as well as all your fellow-travellers, are God-bearers, temple-bearers, Christ-bearers, bearers of holiness, adorned in all respects with the commandments of Jesus Christ, in whom also I exult that I have been thought worthy, by means of this Epistle, to converse and rejoice with you, because with respect to your Christian life ye love nothing but God only.",
+       "provas": {
+        "1": [
+         [
+          "1PE",
+          2,
+          5,
+          5
+         ]
+        ],
+        "2": [
+         [
+          "JHN",
+          12,
+          32,
+          32
+         ]
+        ]
+       },
+       "pt": "Todavia, ouvi dizer que alguns que daqui passaram a vós trazem doutrina falsa, os quais não permitistes semear entre vós, mas tapastes os ouvidos, para não receberdes aquelas coisas que por eles foram semeadas, como sendo pedras[1] do templo do Pai, preparadas para a edificação de Deus Pai, e elevadas às alturas pelo instrumento de Jesus Cristo, que é a cruz,[2] servindo-se do Espírito Santo como de uma corda, sendo a vossa fé o meio pelo qual subistes, e o vosso amor, o caminho que conduz a Deus. Vós, portanto, assim como todos os vossos companheiros de viagem, sois portadores de Deus, portadores de templo, portadores de Cristo, portadores de santidade, adornados em todos os aspectos com os mandamentos de Jesus Cristo, em quem também me exulto de ter sido considerado digno, por meio desta Epístola, de conversar e alegrar-me convosco, porque, quanto à vossa vida cristã, amais somente a Deus.",
+       "titulo": "Não destes ouvidos aos falsos mestres"
+      },
+      {
+       "n": "11",
+       "rot": "X",
+       "titulo_en": "Exhortations to prayer, humility, etc",
+       "en": "And pray ye without ceasing in behalf of other men. For there is in them hope of repentance that they may attain to God. See, then, that they be instructed by your works, if in no other way. Be ye meek in response to their wrath, humble in opposition to their boasting: to their blasphemies return your prayers; in contrast to their error, be ye stedfast[1] in the faith; and for their cruelty, manifest your gentleness. While we take care not to imitate their conduct, let us be found their brethren in all true kindness; and let us seek to be followers of the Lord (who ever more unjustly treated, more destitute, more condemned?), that so no plant of the devil may be found in you, but ye may remain in all holiness and sobriety in Jesus Christ, both with respect to the flesh and spirit.",
+       "provas": {
+        "1": [
+         [
+          "COL",
+          1,
+          23,
+          23
+         ]
+        ]
+       },
+       "pt": "E orai sem cessar por outros homens; pois há neles esperança de arrependimento, para que alcancem a Deus. Procurai, pois, que sejam instruídos por vossas obras, se de nenhum outro modo. Sede mansos em resposta à sua ira, humildes em oposição à sua arrogância; às suas blasfêmias respondei com as vossas orações; em contraste com o seu erro, sede firmes[1] na fé; e diante da sua crueldade, manifestai a vossa brandura. Enquanto cuidamos de não imitar a conduta deles, sejamos achados seus irmãos em toda verdadeira benignidade; e procuremos ser seguidores do Senhor. Quem jamais foi tratado com mais injustiça, mais desamparado, mais condenado? Assim, não se encontre em vós nenhuma planta do diabo, mas permaneçais em toda santidade e sobriedade em Jesus Cristo, tanto no que respeita à carne como ao espírito.",
+       "titulo": "Exortações à oração, à humildade etc"
+      },
+      {
+       "n": "12",
+       "rot": "XI",
+       "titulo_en": "An exhortation to fear God, etc",
+       "en": "The last times are come upon us. Let us therefore be of a reverent spirit, and fear the long-suffering of God, that it tend not to our condemnation. For let us either stand in awe of the wrath to come, or show regard for the grace which is at present displayed— one of two things. Only [in one way or another] let us be found in Christ Jesus unto the true life. Apart from Him, let nothing attract you, for whom I bear about these bonds, these spiritual jewels, by which may I arise through your prayers, of which I entreat I may always be a partaker, that I may be found in the lot of the Christians of Ephesus, who have always been of the same mind with the apostles through the power of Jesus Christ.",
+       "provas": {},
+       "pt": "Os últimos tempos chegaram sobre nós. Sejamos, portanto, de espírito reverente, e temamos a longanimidade de Deus, para que ela não tenda à nossa condenação. Pois devemos ou temer a ira que há de vir, ou prezar a graça que agora se manifesta — uma dessas duas coisas. Somente, de um modo ou de outro, sejamos achados em Cristo Jesus, para a verdadeira vida. Fora dele, que nada vos atraia; por quem trago estas cadeias, estas joias espirituais, pelas quais possa eu levantar-me por meio das vossas orações, das quais suplico que sempre eu seja participante, para que seja achado na sorte dos cristãos de Éfeso, que sempre foram do mesmo sentir com os apóstolos, pelo poder de Jesus Cristo.",
+       "titulo": "Uma exortação a temer a Deus etc"
+      },
+      {
+       "n": "13",
+       "rot": "XII",
+       "titulo_en": "Praise of the Ephesians",
+       "en": "I know both who I am, and to whom I write. I am a condemned man, ye have been the objects of mercy; I am subject to danger, ye are established in safety. Ye are the persons through whom those pass that are cut off for the sake of God. Ye are initiated into the mysteries of the Gospel with Paul, the holy, the martyred, the deservedly most happy, at whose feet may I be found, when I shall attain to God; who in all his Epistles makes mention of you in Christ Jesus.",
+       "provas": {},
+       "pt": "Eu sei tanto quem sou quanto a quem escrevo. Sou um homem condenado, e vós fostes objetos de misericórdia; eu estou sujeito ao perigo, vós estais firmados na segurança. Sois aqueles por meio de quem passam os que são cortados por causa de Deus. Fostes iniciados nos mistérios do Evangelho junto com Paulo, o santo, o mártir, o justamente mais bem-aventurado, aos pés do qual possa eu ser achado, quando alcançar a Deus; ele, que em todas as suas Epístolas faz menção de vós em Cristo Jesus.",
+       "titulo": "Louvor aos efésios"
+      },
+      {
+       "n": "14",
+       "rot": "XIII",
+       "titulo_en": "Exhortation to meet together frequently for the worship of God",
+       "en": "Take heed, then, often to come together to give thanks to God, and show forth His praise. For when ye assemble frequently in the same place, the powers of Satan are destroyed, and the destruction at which he aims is prevented by the unity of your faith. Nothing is more precious than peace, by which all war, both in heaven and earth, is brought to an end.",
+       "provas": {},
+       "pt": "Tende cuidado, pois, de vos reunir com frequência para dar graças a Deus e proclamar o seu louvor. Pois, quando vos congregais com frequência no mesmo lugar, as potestades de Satanás são destruídas, e a ruína a que ele visa é impedida pela unidade da vossa fé. Nada é mais precioso do que a paz, pela qual toda guerra, tanto no céu como na terra, chega ao fim.",
+       "titulo": "Exortação a reunir-se com frequência para o culto a Deus"
+      },
+      {
+       "n": "15",
+       "rot": "XIV",
+       "titulo_en": "Exhortations to faith and love",
+       "en": "None of these things is hid from you, if ye perfectly possess that faith and love towards Christ Jesus[1] which are the beginning and the end of life. For the beginning is faith, and the end is love.[2] Now these two, being inseparably connected together, are of God, while all other things which are requisite for a holy life follow after them. No man [truly] making a profession of faith sinneth;[3] nor does he that possesses love hate any one. The tree is made manifest by its fruit;[4] so those that profess themselves to be Christians shall be recognised by their conduct. For there is not now a demand for mere profession, but that a man be found continuing in the power of faith to the end.",
+       "provas": {
+        "1": [
+         [
+          "1TI",
+          1,
+          14,
+          14
+         ]
+        ],
+        "2": [
+         [
+          "1TI",
+          1,
+          5,
+          5
+         ]
+        ],
+        "3": [
+         [
+          "1JN",
+          3,
+          7,
+          7
+         ]
+        ],
+        "4": [
+         [
+          "MAT",
+          12,
+          33,
+          33
+         ]
+        ]
+       },
+       "pt": "Nada disto vos está oculto, se possuirdes perfeitamente aquela fé e aquele amor para com Cristo Jesus[1] que são o princípio e o fim da vida. Pois o princípio é a fé, e o fim é o amor.[2] Ora, estes dois, estando inseparavelmente unidos, são de Deus, ao passo que todas as demais coisas requeridas para uma vida santa seguem-nos. Nenhum homem que faz verdadeira profissão de fé peca;[3] nem aquele que possui o amor odeia a quem quer que seja. A árvore se manifesta por seu fruto;[4] assim também aqueles que se professam cristãos serão reconhecidos por sua conduta. Pois não se exige agora mera profissão, mas que o homem seja achado perseverando até o fim no poder da fé.",
+       "titulo": "Exortações à fé e ao amor"
+      },
+      {
+       "n": "16",
+       "rot": "XV",
+       "titulo_en": "Exhortation to confess Christ by silence as well as speech",
+       "en": "It is better for a man to be silent and be [a Christian], than to talk and not to be one. It is good to teach, if he who speaks also acts. There is then one Teacher, who spake and it was done; while even those things which He did in silence are worthy of the Father. He who possesses the word of Jesus, is truly able to hear even His very silence, that he may be perfect, and may both act as he speaks, and be recognised by his silence. There is nothing which is hid from God, but our very secrets are near to Him. Let us therefore do all things as those who have Him dwelling in us, that we may be His temples,[1] and He may be in us as our God, which indeed He is, and will manifest Himself before our faces. Wherefore we justly love Him.",
+       "provas": {
+        "1": [
+         [
+          "1CO",
+          6,
+          19,
+          19
+         ]
+        ]
+       },
+       "pt": "É melhor que um homem se cale e seja cristão do que falar e não o ser. É bom ensinar, se aquele que fala também pratica. Há, pois, um só Mestre, que falou e foi feito; e até mesmo as coisas que fez em silêncio são dignas do Pai. Quem possui a palavra de Jesus é verdadeiramente capaz de ouvir também o seu silêncio, para que seja perfeito, e para que aja conforme fala e seja reconhecido por seu silêncio. Não há nada que esteja oculto de Deus, mas até os nossos segredos estão perto dele. Façamos, pois, todas as coisas como aqueles que têm nele habitando em nós, para que sejamos os seus templos,[1] e para que ele esteja em nós como nosso Deus, o que de fato é, e se manifestará diante de nossa face. Por isso, com razão, o amamos.",
+       "titulo": "Exortação a confessar Cristo pelo silêncio tanto quanto pela palavra"
+      },
+      {
+       "n": "17",
+       "rot": "XVI",
+       "titulo_en": "The fate of false teachers",
+       "en": "Do not err, my brethren.[1] Those that corrupt families shall not inherit the kingdom of God.[2] If, then, those who do this as respects the flesh have suffered death, how much more shall this be the case with any one who corrupts by wicked doctrine the faith of God, for which Jesus Christ was crucified! Such an one becoming defiled [in this way], shall go away into everlasting fire, and so shall every one that hearkens unto him.",
+       "provas": {
+        "1": [
+         [
+          "JAS",
+          1,
+          16,
+          16
+         ]
+        ],
+        "2": [
+         [
+          "1CO",
+          6,
+          9,
+          10
+         ]
+        ]
+       },
+       "pt": "Não vos enganeis, irmãos.[1] Os que corrompem as famílias não herdarão o reino de Deus.[2] Se, pois, os que fazem isso segundo a carne sofreram a morte, quanto mais o sofrerá aquele que corrompe pela doutrina perversa a fé de Deus, pela qual Jesus Cristo foi crucificado! Tal homem, tornando-se contaminado desse modo, irá para o fogo eterno, e assim também todo aquele que o escutar.",
+       "titulo": "O destino dos falsos mestres"
+      },
+      {
+       "n": "18",
+       "rot": "XVII",
+       "titulo_en": "Beware of false doctrines",
+       "en": "For this end did the Lord suffer the ointment to be poured upon His head,[1] that He might breathe immortality into His Church. Be not ye anointed with the bad odour of the doctrine of the prince of this world; let him not lead you away captive from the life which is set before you. And why are we not all prudent, since we have received the knowledge of God, which is Jesus Christ? Why do we foolishly perish, not recognising the gift which the Lord has of a truth sent to us?",
+       "provas": {
+        "1": [
+         [
+          "JHN",
+          12,
+          7,
+          7
+         ]
+        ]
+       },
+       "pt": "Para este fim o Senhor permitiu que o unguento fosse derramado sobre a sua cabeça,[1] a fim de que soprasse a imortalidade em sua Igreja. Não vos deixeis ungir com o mau odor da doutrina do príncipe deste mundo; que ele não vos conduza cativos para longe da vida que vos é proposta. E por que não somos todos prudentes, visto que recebemos o conhecimento de Deus, que é Jesus Cristo? Por que perecemos insensatamente, não reconhecendo o dom que o Senhor, em verdade, nos enviou?",
+       "titulo": "Acautelai-vos das falsas doutrinas"
+      },
+      {
+       "n": "19",
+       "rot": "XVIII",
+       "titulo_en": "The glory of the cross",
+       "en": "Let my spirit be counted as nothing for the sake of the cross, which is a stumbling-block[1] to those that do not believe, but to us salvation and life eternal. “Where is the wise man? where the disputer?”[2] Where is the boasting of those who are styled prudent? For our God, Jesus Christ, was, according to the appointment of God, conceived in the womb by Mary, of the seed of David, but by the Holy Ghost. He was born and baptized, that by His passion He might purify the water.",
+       "provas": {
+        "1": [
+         [
+          "1CO",
+          1,
+          18,
+          18
+         ]
+        ],
+        "2": [
+         [
+          "1CO",
+          1,
+          20,
+          20
+         ]
+        ]
+       },
+       "pt": "Seja o meu espírito considerado como nada por causa da cruz, que é pedra de tropeço[1] para os que não creem, mas para nós salvação e vida eterna. “Onde está o sábio? Onde o disputador?”[2] Onde está a jactância dos que se têm por prudentes? Pois o nosso Deus, Jesus Cristo, foi, segundo a determinação de Deus, concebido no ventre de Maria, da semente de Davi, mas pelo Espírito Santo. Nasceu e foi batizado, para que, por sua paixão, purificasse a água.",
+       "titulo": "A glória da cruz"
+      },
+      {
+       "n": "20",
+       "rot": "XIX",
+       "titulo_en": "Three celebrated mysteries",
+       "en": "Now the virginity of Mary was hidden from the prince of this world, as was also her offspring, and the death of the Lord; three mysteries of renown, which were wrought in silence by God. How, then, was He manifested to the world? A star shone forth in heaven above all the other stars, the light of which was inexpressible, while its novelty struck men with astonishment. And all the rest of the stars, with the sun and moon, formed a chorus to this star, and its light was exceedingly great above them all. And there was agitation felt as to whence this new spectacle came, so unlike to everything else [in the heavens]. Hence every kind of magic was destroyed, and every bond of wickedness disappeared; ignorance was removed, and the old kingdom abolished, God Himself being manifested in human form for the renewal of eternal life. And now that took a beginning which had been prepared by God. Henceforth all things were in a state of tumult, because He meditated the abolition of death.",
+       "provas": {},
+       "pt": "Assim, a virgindade de Maria foi ocultada do príncipe deste mundo, como também o seu parto e a morte do Senhor: três mistérios retumbantes, que foram realizados no silêncio por Deus. Como, então, ele se manifestou ao mundo? Uma estrela brilhou no céu acima de todas as outras estrelas, cuja luz era inexprimível, e sua novidade causava espanto nos homens. E todas as demais estrelas, juntamente com o sol e a lua, formaram um coro em torno dessa estrela, e o seu brilho era extraordinariamente grande acima de todas elas. E surgiu agitação quanto à origem daquele novo espetáculo, tão diferente de tudo o mais [nos céus]. Por isso, toda espécie de magia foi destruída, e todo vínculo de maldade desapareceu; a ignorância foi removida, e o antigo reino foi abolido, Deus mesmo sendo manifestado em forma humana para a renovação da vida eterna. E agora começou aquilo que havia sido preparado por Deus. Daí em diante todas as coisas estiveram em tumulto, porque ele meditava a abolição da morte.",
+       "titulo": "Três mistérios celebrados"
+      },
+      {
+       "n": "21",
+       "rot": "XX",
+       "titulo_en": "Promise of another letter",
+       "en": "If Jesus Christ shall graciously permit me through your prayers, and if it be His will, I shall, in a second little work which I will write to you, make further manifest to you [the nature of] the dispensation of which I have begun [to treat], with respect to the new man, Jesus Christ, in His faith and in His love, in His suffering and in His resurrection. Especially [will I do this] if the Lord make known to me that ye come together man by man in common through grace, individually, in one faith, and in Jesus Christ, who was of the seed of David according to the flesh, being both the Son of man and the Son of God, so that ye obey the bishop and the presbytery with an undivided mind, breaking one and the same bread, which is the medicine of immortality, and the antidote to prevent us from dying, but [which causes] that we should live for ever in Jesus Christ.",
+       "provas": {},
+       "pt": "Se Jesus Cristo me permitir, graciosamente, por meio das vossas orações, e se for da sua vontade, escreverei a vós uma segunda pequena obra, na qual vos farei conhecer mais plenamente [a natureza d]a dispensação que comecei a tratar, no que diz respeito ao homem novo, Jesus Cristo, em sua fé e em seu amor, em seu sofrimento e em sua ressurreição. Sobretudo [farei isso] se o Senhor me der a conhecer que vos reunis, homem por homem, em comum, pela graça, individualmente, em uma só fé e em Jesus Cristo, que era da semente de Davi segundo a carne, sendo ao mesmo tempo o Filho do homem e o Filho de Deus, de modo que obedeçais ao bispo e ao presbitério com um ânimo não dividido, partindo um só e mesmo pão, que é o remédio da imortalidade e o antídoto que nos impede de morrer, mas que [nos faz] viver para sempre em Jesus Cristo.",
+       "titulo": "Promessa de outra carta"
+      },
+      {
+       "n": "22",
+       "rot": "XX",
+       "titulo_en": "Exhortations to stedfastness and unity",
+       "en": "Stand fast, brethren, in the faith of Jesus Christ, and in His love, in His passion, and in His resurrection. Do ye all come together in common, and individually, through grace, in one faith of God the Father, and of Jesus Christ His only-begotten Son, and “the first-born of every creature,”[1] but of the seed of David according to the flesh, being under the guidance of the Comforter, in obedience to the bishop and the presbytery with an undivided mind, breaking one and the same bread, which is the medicine of immortality, and the antidote which prevents us from dying, but a cleansing remedy driving away evil, [which causes] that we should live in God through Jesus Christ.",
+       "provas": {
+        "1": [
+         [
+          "COL",
+          1,
+          15,
+          15
+         ]
+        ]
+       },
+       "pt": "Permanecei firmes, irmãos, na fé de Jesus Cristo, e em seu amor, em sua paixão e em sua ressurreição. Reuni-vos todos em comum e individualmente, pela graça, numa só fé em Deus Pai e em Jesus Cristo, seu Filho unigênito, e “o primogênito de toda criatura”,[1] mas segundo a carne da semente de Davi, estando sob a direção do Consolador, em obediência ao bispo e ao presbitério, com um ânimo não dividido, partindo um só e mesmo pão, que é o remédio da imortalidade e o antídoto que nos impede de morrer, mas um remédio purificador que afasta o mal, [o qual faz] que vivamos em Deus por meio de Jesus Cristo.",
+       "titulo": "Exortações à firmeza e à unidade"
+      },
+      {
+       "n": "23",
+       "rot": "XXI",
+       "titulo_en": "Conclusion",
+       "en": "My soul be for yours and theirs whom, for the honour of God, ye have sent to Smyrna; whence also I write to you, giving thanks unto the Lord, and loving Polycarp even as I do you. Remember me, as Jesus Christ also remembered you. Pray ye for the Church which is in Syria, whence I am led bound to Rome, being the last of the faithful who are there, even as I have been thought worthy to be chosen to show forth the honour of God. Farewell in God the Father, and in Jesus Christ, our common hope.",
+       "provas": {},
+       "pt": "A minha alma seja pela vossa e pela daqueles que, para honra de Deus, enviastes a Esmirna; de onde também vos escrevo, dando graças ao Senhor e amando a Policarpo como amo a vós. Lembrai-vos de mim, assim como Jesus Cristo também se lembrou de vós. Orai pela Igreja que está na Síria, de onde sou levado preso a Roma, sendo o último dos fiéis que lá se encontram, assim como fui julgado digno de ser escolhido para manifestar a honra de Deus. Adeus em Deus Pai e em Jesus Cristo, nossa esperança comum.",
+       "titulo": "Conclusão"
+      }
+     ],
+     "titulo": "Aos Efésios"
+    },
+    {
+     "n": 2,
+     "titulo_en": "To the Magnesians",
+     "secoes": [
+      {
+       "n": "1",
+       "en": "Ignatius, who is also called Theophorus, to the [Church] blessed in the grace of God the Father, in Jesus Christ our Saviour, in whom I salute the Church which is at Magnesia, near the Mæander, and wish it abundance of happiness in God the Father, and in Jesus Christ.",
+       "provas": {},
+       "pt": "Inácio, também chamado Teóforo, à Igreja abençoada na graça de Deus Pai, em Jesus Cristo, nosso Salvador, na qual saúdo a Igreja que está em Magnésia, junto ao Meandro, e desejo-lhe abundância de felicidade em Deus Pai e em Jesus Cristo."
+      },
+      {
+       "n": "2",
+       "rot": "I",
+       "titulo_en": "Reason of writing the epistle",
+       "en": "Having been informed of your godly love, so well-ordered, I rejoiced greatly, and determined to commune with you in the faith of Jesus Christ. For as one who has been thought worthy of the most honourable of all names, in those bonds which I bear about, I commend the Churches, in which I pray for a union both of the flesh and spirit of Jesus Christ, the constant source of our life, and of faith and love, to which nothing is to be preferred, but especially of Jesus and the Father, in whom, if we endure all the assaults of the prince of this world, and escape them, we shall enjoy God.",
+       "provas": {},
+       "pt": "Tendo sido informado do vosso amor divino, tão bem ordenado, alegrei-me muitíssimo e resolvi comungar convosco na fé de Jesus Cristo. Pois, como alguém que foi julgado digno do mais honroso de todos os nomes, nestas cadeias que carrego, saúdo as Igrejas, nas quais oro por uma união, tanto da carne quanto do espírito de Jesus Cristo, a fonte constante de nossa vida, e de fé e amor, aos quais nada se deve preferir, mas sobretudo de Jesus e do Pai, em quem, se suportarmos todos os assaltos do príncipe deste mundo e deles escaparmos, desfrutaremos de Deus.",
+       "titulo": "Razão de escrever a epístola"
+      },
+      {
+       "n": "3",
+       "rot": "II",
+       "titulo_en": "I rejoice in your messengers",
+       "en": "Since, then, I have had the privilege of seeing you, through Damas your most worthy bishop, and through your worthy presbyters Bassus and Apollonius, and through my fellow-servant the deacon Sotio, whose friendship may I ever enjoy, inasmuch as he is subject to the bishop as to the grace of God, and to the presbytery as to the law of Jesus Christ, [I now write to you].",
+       "provas": {},
+       "pt": "Desde que tive o privilégio de ver-vos, por intermédio de Dâmaso, vosso digníssimo bispo, e de vossos dignos presbíteros Básso e Apolônio, e de meu consservo, o diácono Sócio, cuja amizade possa eu sempre desfrutar, visto que ele está sujeito ao bispo como à graça de Deus, e ao presbitério como à lei de Jesus Cristo, [agora vos escrevo].",
+       "titulo": "Alegro-me com os vossos mensageiros"
+      },
+      {
+       "n": "4",
+       "rot": "III",
+       "titulo_en": "Honour your youthful bishop",
+       "en": "Now it becomes you also not to treat your bishop too familiarly on account of his youth, but to yield him all reverence, having respect to the power of God the Father, as I have known even holy presbyters do, not judging rashly, from the manifest youthful appearance [of their bishop], but as being themselves prudent in God, submitting to him, or rather not to him, but to the Father of Jesus Christ, the bishop of us all. It is therefore fitting that you should, after no hypocritical fashion, obey [your bishop], in honour of Him who has willed us [so to do], since he that does not so deceives not [by such conduct] the bishop that is visible, but seeks to mock Him that is invisible. And all such conduct has reference not to man, but to God, who knows all secrets.",
+       "provas": {},
+       "pt": "Também a vós convém não tratar o vosso bispo com familiaridade por causa da sua juventude, mas render-lhe toda reverência, tendo em conta o poder de Deus Pai, como sei que até os presbíteros santos fazem, não julgando precipitadamente pela aparência juvenil manifesta [do seu bispo], mas sendo eles mesmos prudentes em Deus, submetendo-se a ele, ou melhor, não a ele, mas ao Pai de Jesus Cristo, o bispo de todos nós. Convém, pois, que vós, sem qualquer fingimento, obedeçais [ao vosso bispo], em honra daquele que quis que assim o fizéssemos, pois quem não age assim não engana [com tal conduta] o bispo visível, mas procura zombar daquele que é invisível. E toda essa conduta não se refere ao homem, mas a Deus, que conhece todos os segredos.",
+       "titulo": "Honrai o vosso bispo jovem"
+      },
+      {
+       "n": "5",
+       "rot": "IV",
+       "titulo_en": "Some wickedly act independently of the bishop",
+       "en": "It is fitting, then, not only to be called Christians, but to be so in reality: as some indeed give one the title of bishop, but do all things without him. Now such persons seem to me to be not possessed of a good conscience, seeing they are not stedfastly gathered together according to the commandment.",
+       "provas": {},
+       "pt": "É, portanto, conveniente não apenas ser chamado cristão, mas sê-lo de fato; pois há alguns que dão ao homem o título de bispo, mas fazem todas as coisas sem ele. Ora, tais pessoas me parecem não possuir uma boa consciência, visto que não se reúnem firmemente, conforme o mandamento.",
+       "titulo": "Alguns, perversamente, agem à parte do bispo"
+      },
+      {
+       "n": "6",
+       "rot": "V",
+       "titulo_en": "Death is the fate of all such",
+       "en": "Seeing, then, all things have an end, these two things are simultaneously set before us—death and life; and every one shall go unto his own place. For as there are two kinds of coins, the one of God, the other of the world, and each of these has its special character stamped upon it, [so is it also here.] The unbelieving are of this world; but the believing have, in love, the character of God the Father by Jesus Christ, by whom, if we are not in readiness to die into His passion, His life is not in us.",
+       "provas": {},
+       "pt": "Vendo, pois, que todas as coisas têm um fim, duas coisas nos são simultaneamente postas diante — a morte e a vida; e cada um irá para o seu próprio lugar. Pois assim como há duas espécies de moedas, uma de Deus e outra do mundo, e cada uma delas tem sua marca própria gravada, [assim também acontece aqui.] Os incrédulos são deste mundo; mas os crentes têm, no amor, o caráter de Deus Pai por Jesus Cristo, por quem, se não estivermos prontos a morrer para dentro da sua paixão, a sua vida não está em nós.",
+       "titulo": "A morte é o destino de todos esses"
+      },
+      {
+       "n": "7",
+       "rot": "VI",
+       "titulo_en": "Preserve harmony",
+       "en": "Since therefore I have, in the persons before mentioned, beheld the whole multitude of you in faith and love, I exhort you to study to do all things with a divine harmony, while your bishop presides in the place of God, and your presbyters in the place of the assembly of the apostles, along with your deacons, who are most dear to me, and are entrusted with the ministry of Jesus Christ, who was with the Father before the beginning of time, and in the end was revealed. Do ye all then, imitating the same divine conduct, pay respect to one another, and let no one look upon his neighbour after the flesh, but do ye continually love each other in Jesus Christ. Let nothing exist among you that may divide you; but be ye united with your bishop, and those that preside over you, as a type and evidence of your immortality.",
+       "provas": {},
+       "pt": "Uma vez que, nas pessoas antes mencionadas, contemplei a multidão inteira de vós na fé e no amor, exorto-vos a empenhar-vos em fazer todas as coisas com uma harmonia divina, enquanto o vosso bispo preside no lugar de Deus, e os vossos presbíteros no lugar da assembleia dos apóstolos, juntamente com os vossos diáconos, que me são mais caros, e estão encarregados do ministério de Jesus Cristo, que estava com o Pai antes do começo dos tempos, e no fim foi revelado. Fazei vós todos, então, imitando a mesma conduta divina, honra uns aos outros, e que ninguém olhe para o seu próximo segundo a carne, mas amai-vos continuamente uns aos outros em Jesus Cristo. Não exista entre vós coisa alguma que possa dividir-vos; antes, permanecei unidos com o vosso bispo e com aqueles que presidem sobre vós, como tipo e prova da vossa imortalidade.",
+       "titulo": "Preservai a harmonia"
+      },
+      {
+       "n": "8",
+       "rot": "VII",
+       "titulo_en": "Do nothing without the bishop and presbyters",
+       "en": "As therefore the Lord did nothing without the Father, being united to Him, neither by Himself nor by the apostles, so neither do ye anything without the bishop and presbyters. Neither endeavour that anything appear reasonable and proper to yourselves apart; but being come together into the same place, let there be one prayer, one supplication, one mind, one hope, in love and in joy undefiled. There is one Jesus Christ, than whom nothing is more excellent. Do ye therefore all run together as into one temple of God, as to one altar, as to one Jesus Christ, who came forth from one Father, and is with and has gone to one.",
+       "provas": {},
+       "pt": "Assim, pois, como o Senhor nada fez sem o Pai, estando unido a ele, nem por si mesmo nem por meio dos apóstolos, assim também vós nada façais sem o bispo e os presbíteros. Não vos empenheis em que algo pareça razoável e conveniente apenas para vós mesmos; mas, reunidos no mesmo lugar, haja uma só oração, uma só súplica, uma só mente, uma só esperança, em amor e em alegria sem mácula. Há um só Jesus Cristo, do qual nada é mais excelente. Correi, pois, todos juntos, como para um só templo de Deus, como para um só altar, como para um só Jesus Cristo, que procedeu de um só Pai, e está com um só e a um só retornou.",
+       "titulo": "Nada façais sem o bispo e os presbíteros"
+      },
+      {
+       "n": "9",
+       "rot": "VIII",
+       "titulo_en": "Caution against false doctrines",
+       "en": "Be not deceived with strange doctrines, nor with old fables, which are unprofitable. For if we still live according to the Jewish law, we acknowledge that we have not received grace. For the divinest prophets lived according to Christ Jesus. On this account also they were persecuted, being inspired by His grace to fully convince the unbelieving that there is one God, who has manifested Himself by Jesus Christ His Son, who is His eternal Word, not proceeding forth from silence, and who in all things pleased Him that sent Him.",
+       "provas": {},
+       "pt": "Não vos deixeis enganar por doutrinas estranhas, nem por fábulas antigas, que são inúteis. Pois, se ainda vivemos segundo a lei judaica, confessamos não ter recebido a graça. Pois os profetas mais divinos viveram segundo Cristo Jesus. Por isso também foram perseguidos, sendo inspirados pela sua graça para convencer plenamente os incrédulos de que há um só Deus, que se manifestou por meio de Jesus Cristo, seu Filho, que é o seu Verbo eterno, não procedente do silêncio, e que em tudo agradou àquele que o enviou.",
+       "titulo": "Cautela contra as falsas doutrinas"
+      },
+      {
+       "n": "10",
+       "rot": "IX",
+       "titulo_en": "Let us live with Christ",
+       "en": "If, therefore, those who were brought up in the ancient order of things have come to the possession of a new hope, no longer observing the Sabbath, but living in the observance of the Lord’s Day, on which also our life has sprung up again by Him and by His death—whom some deny, by which mystery we have obtained faith, and therefore endure, that we may be found the disciples of Jesus Christ, our only Master—how shall we be able to live apart from Him, whose disciples the prophets themselves in the Spirit did wait for Him as their Teacher? And therefore He whom they rightly waited for, being come, raised them from the dead.[1]",
+       "provas": {
+        "1": [
+         [
+          "MAT",
+          27,
+          52,
+          52
+         ]
+        ]
+       },
+       "pt": "Se, portanto, aqueles que foram criados na antiga ordem das coisas chegaram à posse de uma nova esperança, já não observando o sábado, mas vivendo na observância do Dia do Senhor, no qual também a nossa vida ressurgiu por meio dele e de sua morte — a qual alguns negam, mistério pelo qual obtivemos a fé e, por isso, perseveramos, para que sejamos achados discípulos de Jesus Cristo, nosso único Mestre —, como poderemos nós viver à parte dele, de quem os próprios profetas, no Espírito, foram discípulos, aguardando-O como seu Mestre? E por isso aquele que eles justamente aguardavam, tendo vindo, ressuscitou-os dentre os mortos.[1]",
+       "titulo": "Vivamos com Cristo"
+      },
+      {
+       "n": "11",
+       "rot": "X",
+       "titulo_en": "Beware of Judaizing",
+       "en": "Let us not, therefore, be insensible to His kindness. For were He to reward us according to our works, we should cease to be. Therefore, having become His disciples, let us learn to live according to the principles of Christianity. For whosoever is called by any other name besides this, is not of God. Lay aside, therefore, the evil, the old, the sour leaven, and be ye changed into the new leaven, which is Jesus Christ. Be ye salted in Him, lest any one among you should be corrupted, since by your savour ye shall be convicted. It is absurd to profess Christ Jesus, and to Judaize. For Christianity did not embrace Judaism, but Judaism Christianity, that so every tongue which believeth might be gathered together to God.",
+       "provas": {},
+       "pt": "Não sejamos, portanto, insensíveis à sua bondade. Pois, se ele nos recompensasse segundo as nossas obras, deixaríamos de existir. Por isso, tendo nos tornado seus discípulos, aprendamos a viver segundo os princípios do Cristianismo. Pois todo aquele que é chamado por qualquer outro nome além deste não é de Deus. Deponham, pois, o fermento mau, velho e azedo, e transformem-se no fermento novo, que é Jesus Cristo. Sejam salgados nele, para que ninguém entre vós se corrompa, pois pelo vosso sabor sereis convencidos. É absurdo professar Cristo Jesus e judaizar. Pois o Cristianismo não abraçou o Judaísmo, mas o Judaísmo abraçou o Cristianismo, para que toda língua que crê fosse reunida em Deus.",
+       "titulo": "Acautelai-vos do judaizar"
+      },
+      {
+       "n": "12",
+       "rot": "XI",
+       "titulo_en": "I write these things to warn you",
+       "en": "These things [I address to you], my beloved, not that I know any of you to be in such a state; but, as less than any of you, I desire to guard you beforehand, that ye fall not upon the hooks of vain doctrine, but that ye attain to full assurance in regard to the birth, and passion, and resurrection which took place in the time of the government of Pontius Pilate, being truly and certainly accomplished by Jesus Christ, who is our hope,[1] from which may no one of you ever be turned aside.",
+       "provas": {
+        "1": [
+         [
+          "1TI",
+          1,
+          1,
+          1
+         ]
+        ]
+       },
+       "pt": "Estas coisas dirijo a vós, amados, não porque eu saiba que algum de vós esteja em tal estado; mas, sendo eu menor que qualquer um de vós, desejo proteger-vos de antemão, para que não caiais nos anzóis da doutrina vã, mas para que alcanceis plena certeza quanto ao nascimento, à paixão e à ressurreição que ocorreram no tempo do governo de Pôncio Pilatos, sendo verdadeira e certamente consumados por Jesus Cristo, que é a nossa esperança,[1] da qual que nenhum de vós jamais seja desviado.",
+       "titulo": "Escrevo estas coisas para vos advertir"
+      },
+      {
+       "n": "13",
+       "rot": "XII",
+       "titulo_en": "Ye are superior to me",
+       "en": "May I enjoy you in all respects, if indeed I be worthy! For though I am bound, I am not worthy to be compared to any of you that are at liberty. I know that ye are not puffed up, for ye have Jesus Christ in yourselves. And all the more when I commend you, I know that ye cherish modesty of spirit; as it is written, “The righteous man is his own accuser.”[1]",
+       "provas": {
+        "1": [
+         [
+          "PRO",
+          18,
+          17,
+          17
+         ]
+        ]
+       },
+       "pt": "Possa eu desfrutar de vós em todos os aspectos, se de fato for digno! Pois, embora esteja acorrentado, não sou digno de ser comparado a nenhum de vós que estais em liberdade. Sei que não estais inflados de orgulho, pois tendes Jesus Cristo em vós mesmos. E, quanto mais vos louvo, mais sei que cultivais a modéstia de espírito; como está escrito: “O justo é o seu próprio acusador.”[1]",
+       "titulo": "Sois superiores a mim"
+      },
+      {
+       "n": "14",
+       "rot": "XIII",
+       "titulo_en": "Be established in faith and unity",
+       "en": "Study, therefore, to be established in the doctrines of the Lord and the apostles, that so all things, whatsoever ye do, may prosper both in the flesh and spirit; in faith and love; in the Son, and in the Father, and in the Spirit; in the beginning and in the end; with your most admirable bishop, and the well-compacted spiritual crown of your presbytery, and the deacons who are according to God. Be ye subject to the bishop, and to one another, as Jesus Christ to the Father, according to the flesh, and the apostles to Christ, and to the Father, and to the Spirit; that so there may be a union both fleshly and spiritual.",
+       "provas": {},
+       "pt": "Estudai, portanto, para serdes firmados nas doutrinas do Senhor e dos apóstolos, a fim de que tudo o que fizerdes prospere, tanto na carne quanto no espírito; na fé e no amor; no Filho, e no Pai, e no Espírito; no princípio e no fim; com o vosso mui admirável bispo, e a bem ajustada coroa espiritual do vosso presbitério, e os diáconos que são segundo Deus. Sede submissos ao bispo e uns aos outros, como Jesus Cristo ao Pai, segundo a carne, e os apóstolos a Cristo, e ao Pai, e ao Espírito; para que haja uma união tanto carnal quanto espiritual.",
+       "titulo": "Estai firmes na fé e na unidade"
+      },
+      {
+       "n": "15",
+       "rot": "XIV",
+       "titulo_en": "Your prayers requested",
+       "en": "Knowing as I do that ye are full of God, I have but briefly exhorted you. Be mindful of me in your prayers, that I may attain to God; and of the Church which is in Syria, whence I am not worthy to derive my name: for I stand in need of your united prayer in God, and your love, that the Church which is in Syria may be deemed worthy of being refreshed by your Church.",
+       "provas": {},
+       "pt": "Sabendo, como sei, que estais cheios de Deus, vos exortei apenas brevemente. Lembrai-vos de mim em vossas orações, para que eu alcance a Deus; e da Igreja que está na Síria, da qual não sou digno de derivar meu nome; pois preciso da vossa oração unida em Deus e do vosso amor, para que a Igreja que está na Síria seja considerada digna de ser refrigerada pela vossa Igreja.",
+       "titulo": "Pedem-se as vossas orações"
+      },
+      {
+       "n": "16",
+       "rot": "XV",
+       "titulo_en": "Salutations",
+       "en": "The Ephesians from Smyrna (whence I also write to you), who are here for the glory of God, as ye also are, who have in all things refreshed me, salute you, along with Polycarp, the bishop of the Smyrnæans. The rest of the Churches, in honour of Jesus Christ, also salute you. Fare ye well in the harmony of God, ye who have obtained the inseparable Spirit, who is Jesus Christ.",
+       "provas": {},
+       "pt": "Os efésios de Esmirna (de onde também vos escrevo), que estão aqui para a glória de Deus, como também vós estais, os quais em tudo me refrigeraram, vos saúdam, juntamente com Policarpo, o bispo dos esmirneanos. As demais igrejas, em honra de Jesus Cristo, também vos saúdam. Passai bem na harmonia de Deus, vós que obtivestes o Espírito inseparável, que é Jesus Cristo.",
+       "titulo": "Saudações"
+      }
+     ],
+     "titulo": "Aos Magnésios"
+    },
+    {
+     "n": 3,
+     "titulo_en": "To the Trallians",
+     "secoes": [
+      {
+       "n": "1",
+       "en": "Ignatius, who is also called Theophorus, to the holy Church which is at Tralles, in Asia, beloved of God, the Father of Jesus Christ, elect, and worthy of God, possessing peace through the flesh, and blood, and passion of Jesus Christ, who is our hope, through our rising again to Him, which also I salute in its fulness, and in the apostolical character, and wish abundance of happiness.",
+       "provas": {},
+       "pt": "Inácio, que também é chamado Teóforo, à santa Igreja que está em Trales, na Ásia, amada de Deus, o Pai de Jesus Cristo, eleita e digna de Deus, possuindo paz pela carne, pelo sangue e pela paixão de Jesus Cristo, que é a nossa esperança, pela nossa ressurreição para ele, a qual também saúdo em sua plenitude e no caráter apostólico, e desejo abundância de felicidade."
+      },
+      {
+       "n": "2",
+       "rot": "I",
+       "titulo_en": "Acknowledgment of their excellence",
+       "en": "I know that ye possess an unblameable and sincere mind in patience, and that not only in present practice, but according to inherent nature, as Polybius your bishop has shown me, who has come to Smyrna by the will of God and Jesus Christ, and so sympathized in the joy which I, who am bound in Christ Jesus, possess, that I beheld your whole multitude in him. Having therefore received through him the testimony of your good-will, according to God, I gloried to find you, as I knew you were, the followers of God.",
+       "provas": {},
+       "pt": "Sei que vós possuís uma mente irrepreensível e sincera na paciência, e isso não apenas na prática presente, mas segundo a natureza inerente, como Políbio, vosso bispo, me mostrou; ele veio a Esmirna pela vontade de Deus e de Jesus Cristo, e compartilhou tanto da alegria que eu, que estou preso em Cristo Jesus, possuo, que contemplei em Políbio toda a vossa multidão. Tendo, pois, recebido por intermédio dele o testemunho da vossa boa vontade, segundo Deus, glorifiquei-me em encontrar-vos como sabia que éreis: seguidores de Deus.",
+       "titulo": "Reconhecimento da sua excelência"
+      },
+      {
+       "n": "3",
+       "rot": "II",
+       "titulo_en": "Be subject to the bishop, etc",
+       "en": "For, since ye are subject to the bishop as to Jesus Christ, ye appear to me to live not after the manner of men, but according to Jesus Christ, who died for us, in order, by believing in His death, ye may escape from death. It is therefore necessary that, as ye indeed do, so without the bishop ye should do nothing, but should also be subject to the presbytery, as to the apostle of Jesus Christ, who is our hope, in whom, if we live, we shall [at last] be found. It is fitting also that the deacons, as being [the ministers] of the mysteries of Jesus Christ, should in every respect be pleasing to all. For they are not ministers of meat and drink, but servants of the Church of God. They are bound, therefore, to avoid all grounds of accusation [against them], as they would do fire.",
+       "provas": {},
+       "pt": "Pois, visto que vos sujeitais ao bispo como a Jesus Cristo, parece-me que vivéis não à maneira dos homens, mas segundo Jesus Cristo, que morreu por nós, para que, crendo em sua morte, possais escapar da morte. É necessário, portanto, que, como de fato fazeis, nada façais sem o bispo, mas que também vos sujeiteis ao presbitério, como ao apóstolo de Jesus Cristo, que é nossa esperança, na qual, se vivermos, seremos por fim achados. Convém também que os diáconos, como ministros dos mistérios de Jesus Cristo, sejam em tudo agradáveis a todos. Pois não são ministros de comida e bebida, mas servos da Igreja de Deus. Devem, pois, evitar todo motivo de acusação, como evitariam o fogo.",
+       "titulo": "Sede submissos ao bispo etc"
+      },
+      {
+       "n": "4",
+       "rot": "III",
+       "titulo_en": "Honour the deacons, etc",
+       "en": "In like manner, let all reverence the deacons as an appointment of Jesus Christ, and the bishop as Jesus Christ, who is the Son of the Father, and the presbyters as the sanhedrim of God, and assembly of the apostles. Apart from these, there is no Church. Concerning all this, I am persuaded that ye are of the same opinion. For I have received the manifestation of your love, and still have it with me, in your bishop, whose very appearance is highly instructive, and his meekness of itself a power; whom I imagine even the ungodly must reverence, seeing they are also pleased that I do not spare myself. But shall I, when permitted to write on this point, reach such a height of self-esteem, that though being a condemned man, I should issue commands to you as if I were an apostle?",
+       "provas": {},
+       "pt": "Do mesmo modo, que todos reverenciem os diáconos como instituição de Jesus Cristo, e o bispo como Jesus Cristo, que é o Filho do Pai, e os presbíteros como o sinédrio de Deus e assembleia dos apóstolos. Sem estes não há Igreja. Quanto a tudo isto, estou persuadido de que vós sois da mesma opinião. Pois recebi a manifestação do vosso amor, e ainda a tenho comigo, em vosso bispo, cuja própria aparência é altamente instrutiva, e cuja mansidão é, por si mesma, um poder; a quem imagino que até os ímpios devam reverenciar, visto que também se agradam de que eu não me poupe. Mas, quando me for permitido escrever sobre este ponto, chegarei eu a tal altura de autoestima, que, sendo um homem condenado, eu deva dar ordens a vós como se fosse um apóstolo?",
+       "titulo": "Honrai os diáconos etc"
+      },
+      {
+       "n": "5",
+       "rot": "IV",
+       "titulo_en": "I have need of humility",
+       "en": "I have great knowledge in God, but I restrain myself, lest, I should perish through boasting. For now it is needful for me to be the more fearful; and not give heed to those that puff me up. For they that speak to me [in the way of commendation] scourge me. For I do indeed desire to suffer, but I know not if I be worthy to do so. For this longing, though it is not manifest to many, all the more vehemently assails me. I therefore have need of meekness, by which the prince of this world is brought to nought.",
+       "provas": {},
+       "pt": "Eu tenho grande conhecimento de Deus, mas me contenho, para que não pereça por causa da vanglória. Pois agora me é necessário ser mais temeroso e não dar ouvidos àqueles que me inflam. Porque os que me falam [em tom de louvor] me açoitam. Pois de fato desejo sofrer, mas não sei se sou digno de o fazer. Pois este anseio, embora não seja manifesto a muitos, assalta-me com tanto mais veemência. Tenho, portanto, necessidade de mansidão, pela qual o príncipe deste mundo é reduzido a nada.",
+       "titulo": "Tenho necessidade de humildade"
+      },
+      {
+       "n": "6",
+       "rot": "V",
+       "titulo_en": "I will not teach you profound doctrines",
+       "en": "Am I not able to write to you of heavenly things? But I fear to do so, lest I should inflict injury on you who are but babes [in Christ]. Pardon me in this respect, lest, as not being able to receive [such doctrines], ye should be strangled by them. For even I, though I am bound [for Christ], yet am not on that account able to understand heavenly things, and the places of the angels, and their gatherings under their respective princes, things visible and invisible. Without reference to such abstruse subjects, I am still but a learner [in other respects]; for many things are wanting to us, that we come not short of God.",
+       "provas": {},
+       "pt": "Não posso eu escrever-vos sobre as coisas celestes? Mas temo fazê-lo, para que não cause dano a vós, que ainda sois crianças [em Cristo]. Perdoai-me neste ponto, para que, não podendo recebê-las, não sejais sufocados por elas. Pois também eu, ainda que esteja preso [por Cristo], nem por isso consigo compreender as coisas celestes, nem os lugares dos anjos e suas assembleias sob os seus respectivos príncipes, coisas visíveis e invisíveis. Deixando de lado tais assuntos profundos, sou ainda um aprendiz [em outros aspectos]; pois muitas coisas nos faltam, para que não fiquemos aquém de Deus.",
+       "titulo": "Não vos ensinarei doutrinas profundas"
+      },
+      {
+       "n": "7",
+       "rot": "VI",
+       "titulo_en": "Abstain from the poison of heretics",
+       "en": "I therefore, yet not I, but the love of Jesus Christ, entreat you that ye use Christian nourishment only, and abstain from herbage of a different kind; I mean heresy. For those [that are given to this] mix up Jesus Christ with their own poison, speaking things which are unworthy of credit, like those who administer a deadly drug in sweet wine, which he who is ignorant of does greedily take, with a fatal pleasure leading to his own death.",
+       "provas": {},
+       "pt": "Eu, portanto, embora não eu, mas o amor de Jesus Cristo, vos exorto a que useis apenas alimento cristão e vos abstenhais de erva de outra espécie; refiro-me à heresia. Pois aqueles que se dão a isso misturam Jesus Cristo com o seu próprio veneno, falando coisas indignas de crédito, como aqueles que administram um fármaco mortal em vinho doce, o qual quem o ignora toma avidamente, com um prazer fatal que o conduz à própria morte.",
+       "titulo": "Abstende-vos do veneno dos hereges"
+      },
+      {
+       "n": "8",
+       "rot": "VII",
+       "titulo_en": "The same continued",
+       "en": "Be on your guard, therefore, against such persons. And this will be the case with you if you are not puffed up, and continue in intimate union with Jesus Christ our God, and the bishop, and the enactments of the apostles. He that is within the altar is pure, but he that is without is not pure; that is, he who does anything apart from the bishop, and presbytery, and deacons, such a man is not pure in his conscience.",
+       "provas": {},
+       "pt": "Acautelai-vos, portanto, contra tais pessoas. E assim será convosco se não estiverdes inchados de orgulho e permanecerdes em união íntima com Jesus Cristo, nosso Deus, com o bispo e com as determinações dos apóstolos. Aquele que está dentro do altar é puro, mas aquele que está fora não é puro; isto é, quem faz qualquer coisa à parte do bispo, do presbitério e dos diáconos, tal homem não é puro em sua consciência.",
+       "titulo": "O mesmo, continuado"
+      },
+      {
+       "n": "9",
+       "rot": "VIII",
+       "titulo_en": "Be on your guard against the snares of the devil",
+       "en": "Not that I know there is anything of this kind among you; but I put you on your guard, inasmuch as I love you greatly, and foresee the snares of the devil. Wherefore, clothing yourselves with meekness, be ye renewed in faith, that is the flesh of the Lord, and in love, that is the blood of Jesus Christ. Let no one of you cherish any grudge against his neighbour. Give no occasion to the Gentiles, lest by means of a few foolish men the whole multitude [of those that believe] in God be evil spoken of. For, “Woe to him by whose vanity my name is blasphemed among any.”[1]",
+       "provas": {
+        "1": [
+         [
+          "ISA",
+          52,
+          5,
+          5
+         ]
+        ]
+       },
+       "pt": "Não que eu saiba haver entre vós qualquer coisa desse tipo; mas previno-vos, visto que vos amo muito e prevejo as ciladas do diabo. Por isso, revestindo-vos de mansidão, sede renovados na fé, que é a carne do Senhor, e no amor, que é o sangue de Jesus Cristo. Que nenhum de vós guarde rancor contra o seu próximo. Não deis ocasião aos gentios, para que, por causa de alguns homens insensatos, toda a multidão [dos que creem] em Deus não seja alvo de maledicência. Pois está escrito: “Ai daquele por cuja vaidade o meu nome é blasfemado entre alguém.”[1]",
+       "titulo": "Acautelai-vos das ciladas do diabo"
+      },
+      {
+       "n": "10",
+       "rot": "IX",
+       "titulo_en": "Reference to the history of Christ",
+       "en": "Stop your ears, therefore, when any one speaks to you at variance with Jesus Christ, who was descended from David, and was also of Mary; who was truly born, and did eat and drink. He was truly persecuted under Pontius Pilate; He was truly crucified, and [truly] died, in the sight of beings in heaven, and on earth, and under the earth. He was also truly raised from the dead, His Father quickening Him, even as after the same manner His Father will so raise up us who believe in Him by Christ Jesus, apart from whom we do not possess the true life.",
+       "provas": {},
+       "pt": "Tapai, pois, os ouvidos sempre que alguém vos falar em desacordo com Jesus Cristo, que descendia de Davi e também era de Maria; que verdadeiramente nasceu, comeu e bebeu. Verdadeiramente foi perseguido sob Pôncio Pilatos; verdadeiramente foi crucificado e [verdadeiramente] morreu, à vista dos seres celestes, dos terrestres e dos que estão sob a terra. Também verdadeiramente ressuscitou dos mortos, seu Pai o vivificando, do mesmo modo que, de maneira semelhante, seu Pai ressuscitará a nós que cremos nele, por Cristo Jesus, fora de quem não possuímos a verdadeira vida.",
+       "titulo": "Referência à história de Cristo"
+      },
+      {
+       "n": "11",
+       "rot": "X",
+       "titulo_en": "The reality of Christ’s passion",
+       "en": "But if, as some that are without God, that is, the unbelieving, say, that He only seemed to suffer (they themselves only seeming to exist), then why am I in bonds? Why do I long to be exposed to the wild beasts? Do I therefore die in vain? Am I not then guilty of falsehood against [the cross of] the Lord?",
+       "provas": {},
+       "pt": "Mas se, como alguns que estão sem Deus, isto é, os incrédulos, dizem que ele apenas pareceu sofrer (sendo eles mesmos apenas aparentes em sua existência), então por que estou em cadeias? Por que anelo ser exposto às feras? Morro, pois, em vão? Não sou eu então culpado de falsidade contra [a cruz d]o Senhor?",
+       "titulo": "A realidade da paixão de Cristo"
+      },
+      {
+       "n": "12",
+       "rot": "XI",
+       "titulo_en": "Avoid the deadly errors of the Docetæ",
+       "en": "Flee, therefore, those evil offshoots [of Satan], which produce death-bearing fruit, whereof if any one tastes, he instantly dies. For these men are not the planting of the Father. For if they were, they would appear as branches of the cross, and their fruit would be incorruptible. By it He calls you through His passion, as being His members. The head, therefore, cannot be born by itself, without its members; God, who is [the Saviour] Himself, having promised their union.",
+       "provas": {},
+       "pt": "Fugi, portanto, desses rebentos malignos [de Satanás], que produzem frutos portadores de morte, dos quais, se alguém provar, morre de imediato. Pois esses homens não são plantação do Pai. Pois, se o fossem, apareceriam como ramos da cruz, e o seu fruto seria incorruptível. Por ela ele vos chama através da sua paixão, como sendo os seus membros. Portanto, a cabeça não pode nascer por si mesma, sem os seus membros; Deus, que é o próprio [Salvador], tendo prometido a sua união.",
+       "titulo": "Evitai os erros mortais dos docetas"
+      },
+      {
+       "n": "13",
+       "rot": "XII",
+       "titulo_en": "Continue in unity and love",
+       "en": "I salute you from Smyrna, together with the Churches of God which are with me, who have refreshed me in all things, both in the flesh and in the spirit. My bonds, which I carry about with me for the sake of Jesus Christ (praying that I may attain to God), exhort you. Continue in harmony among yourselves, and in prayer with one another; for it becomes every one of you, and especially the presbyters, to refresh the bishop, to the honour of the Father, of Jesus Christ, and of the apostles. I entreat you in love to hear me, that I may not, by having written, be a testimony against you. And do ye also pray for me, who have need of your love, along with the mercy of God, that I may be worthy of the lot for which I am destined, and that I may not be found reprobate.",
+       "provas": {},
+       "pt": "Eu vos saúdo de Esmirna, juntamente com as Igrejas de Deus que estão comigo, as quais me refrigeraram em todas as coisas, tanto na carne como no espírito. As minhas cadeias, que trago comigo por causa de Jesus Cristo (orando para que eu alcance a Deus), exortam-vos. Continuai em harmonia entre vós e em oração uns com os outros; pois convém a cada um de vós, e especialmente aos presbíteros, refrigerar o bispo, para honra do Pai, de Jesus Cristo e dos apóstolos. Rogo-vos em amor que me ouçais, para que eu não venha, por haver escrito, a ser testemunho contra vós. Orai também vós por mim, que tenho necessidade do vosso amor, juntamente com a misericórdia de Deus, para que eu seja digno da sorte que me está destinada, e para que não seja achado reprovado.",
+       "titulo": "Permanecei na unidade e no amor"
+      },
+      {
+       "n": "14",
+       "rot": "XIII",
+       "titulo_en": "Conclusion",
+       "en": "The love of the Smyrnæans and Ephesians salutes you. Remember in your prayers the Church which is in Syria, from which also I am not worthy to receive my appellation, being the last of them. Fare ye well in Jesus Christ, while ye continue subject to the bishop, as to the command [of God], and in like manner to the presbytery. And do ye, every man, love one another with an undivided heart. Let my spirit be sanctified by yours, not only now, but also when I shall attain to God. For I am as yet exposed to danger. But the Father is faithful in Jesus Christ to fulfil both mine and your petitions: in whom may ye be found unblameable.",
+       "provas": {},
+       "pt": "O amor dos esmirneanos e dos efésios vos saúda. Lembrai-vos, em vossas orações, da Igreja que está na Síria, da qual também eu não sou digno de receber o nome, sendo eu o último dentre eles. Passai bem em Jesus Cristo, enquanto permanecerdes submissos ao bispo, como ao mandamento [de Deus], e do mesmo modo ao presbitério. E amai-vos uns aos outros, cada um de vós, com um coração não dividido. Seja o meu espírito santificado pelo vosso, não somente agora, mas também quando eu alcançar a Deus. Pois ainda estou exposto ao perigo. Mas o Pai é fiel em Jesus Cristo para cumprir tanto as minhas como as vossas súplicas, em quem possais ser achados irrepreensíveis.",
+       "titulo": "Conclusão"
+      }
+     ],
+     "titulo": "Aos Tralianos"
+    },
+    {
+     "n": 4,
+     "titulo_en": "To the Romans",
+     "secoes": [
+      {
+       "n": "1",
+       "en": "Ignatius, who is also called Theophorus, to the Church which has obtained mercy, through the majesty of the Most High Father, and Jesus Christ, His only-begotten Son; the Church which is beloved and enlightened by the will of Him that willeth all things which are according to the love of Jesus Christ our God, which also presides in the place of the region of the Romans, worthy of God, worthy of honour, worthy of the highest happiness, worthy of praise, worthy of obtaining her every desire, worthy of being deemed holy, and which presides over love, is named from Christ, and from the Father, which I also salute in the name of Jesus Christ, the Son of the Father: to those who are united, both according to the flesh and spirit, to every one of His commandments; who are filled inseparably with the grace of God, and are purified from every strange taint, [I wish] abundance of happiness unblameably, in Jesus Christ our God.",
+       "provas": {},
+       "pt": "Inácio, também chamado Teóforo, à Igreja que obteve misericórdia pela majestade do Altíssimo Pai e de Jesus Cristo, seu Filho unigênito; à Igreja que é amada e iluminada pela vontade daquele que quer todas as coisas, segundo o amor de Jesus Cristo, nosso Deus; que também preside no lugar da região dos romanos, digna de Deus, digna de honra, digna da mais alta bem-aventurança, digna de louvor, digna de alcançar todo o seu desejo, digna de ser considerada santa, e que preside ao amor, é chamada pelo nome de Cristo e do Pai; a qual eu também saúdo em nome de Jesus Cristo, o Filho do Pai: àqueles que estão unidos, tanto segundo a carne quanto segundo o espírito, a todos os seus mandamentos; que estão inseparavelmente cheios da graça de Deus, e são purificados de toda mancha estranha, [desejo] abundância de felicidade, sem culpa, em Jesus Cristo, nosso Deus."
+      },
+      {
+       "n": "2",
+       "rot": "I",
+       "titulo_en": "As a prisoner, I hope to see you",
+       "en": "Through prayer to God I have obtained the privilege of seeing your most worthy faces, and have even been granted more than I requested; for I hope as a prisoner in Christ Jesus to salute you, if indeed it be the will of God that I be thought worthy of attaining unto the end. For the beginning has been well ordered, if I may obtain grace to cling to my lot without hindrance unto the end. For I am afraid of your love, lest it should do me an injury. For it is easy for you to accomplish what you please; but it is difficult for me to attain to God, if ye spare me.",
+       "provas": {},
+       "pt": "Por meio da oração a Deus, obtive o privilégio de ver os vossos rostos digníssimos, e até me foi concedido mais do que eu pedia; pois espero, como prisioneiro em Cristo Jesus, saudar-vos, se for de fato a vontade de Deus que eu seja considerado digno de chegar até o fim. Pois o começo foi bem ordenado, se eu puder obter a graça de me apegar à minha sorte, sem impedimento, até o fim. Pois temo o vosso amor, para que não me cause dano. Pois é fácil para vós realizar o que quiserdes; mas é difícil para mim alcançar a Deus, se me poupardes.",
+       "titulo": "Como prisioneiro, espero ver-vos"
+      },
+      {
+       "n": "3",
+       "rot": "II",
+       "titulo_en": "Do not save me from martyrdom",
+       "en": "For it is not my desire to act towards you as a man-pleaser, but as pleasing God, even as also ye please Him. For neither shall I ever have such [another] opportunity of attaining to God; nor will ye, if ye shall now be silent, ever be entitled to the honour of a better work. For if ye are silent concerning me, I shall become God’s; but if you show your love to my flesh, I shall again have to run my race. Pray, then, do not seek to confer any greater favour upon me than that I be sacrificed to God while the altar is still prepared; that, being gathered together in love, ye may sing praise to the Father, through Christ Jesus, that God has deemed me, the bishop of Syria, worthy to be sent for from the east unto the west. It is good to set from the world unto God, that I may rise again to Him.",
+       "provas": {},
+       "pt": "Pois não é meu desejo agradar-vos como homem que busca agradar aos homens, mas agradar a Deus, assim como também vós lhe agradais. Pois nunca mais terei tal oportunidade de alcançar a Deus; nem vós, se agora ficardes em silêncio, sereis dignos de jamais obter a honra de uma obra melhor. Pois, se silenciardes a meu respeito, eu me tornarei de Deus; mas, se mostrardes vosso amor à minha carne, terei de correr de novo a minha carreira. Rogo-vos, pois, que não procureis conferir-me favor maior do que este: que eu seja sacrificado a Deus enquanto o altar ainda está preparado; para que, reunidos em amor, possais cantar louvores ao Pai, por meio de Cristo Jesus, porque Deus julgou digno a mim, bispo da Síria, de ser chamado do oriente para o ocidente. É bom ir do mundo para Deus, para que eu ressuscite para ele.",
+       "titulo": "Não me livreis do martírio"
+      },
+      {
+       "n": "4",
+       "rot": "III",
+       "titulo_en": "Pray rather that I may attain to martyrdom",
+       "en": "Ye have never envied any one; ye have taught others. Now I desire that those things may be confirmed [by your conduct], which in your instructions ye enjoin [on others]. Only request in my behalf both inward and outward strength, that I may not only speak, but [truly] will; and that I may not merely be called a Christian, but really be found to be one. For if I be truly found [a Christian], I may also be called one, and be then deemed faithful, when I shall no longer appear to the world. Nothing visible is eternal. “For the things which are seen are temporal, but the things which are not seen are eternal.” For our God, Jesus Christ, now that He is with the Father, is all the more revealed [in His glory]. Christianity is not a thing of silence only, but also of [manifest] greatness.",
+       "provas": {},
+       "pt": "Vós nunca invejastes a ninguém; vós ensinastes a outros. Agora desejo que sejam confirmadas [pelo vosso proceder] aquelas coisas que, em vossas instruções, prescreveis [aos outros]. Pedi apenas em meu favor força tanto interior quanto exterior, para que eu não somente fale, mas [verdadeiramente] queira; e para que eu não seja meramente chamado cristão, mas seja de fato achado como tal. Pois, se eu for verdadeiramente achado [cristão], poderei também ser chamado assim, e então ser considerado fiel, quando já não aparecer ao mundo. Nada visível é eterno. “Porque as coisas que se veem são temporais, mas as que não se veem são eternas.” Pois o nosso Deus, Jesus Cristo, agora que está com o Pai, é tanto mais manifestado [em sua glória]. O cristianismo não é coisa somente de silêncio, mas também de [manifesta] grandeza.",
+       "titulo": "Antes orai para que eu alcance o martírio"
+      },
+      {
+       "n": "5",
+       "rot": "IV",
+       "titulo_en": "Allow me to fall a prey to the wild beasts",
+       "en": "I write to the Churches, and impress on them all, that I shall willingly die for God, unless ye hinder me. I beseech of you not to show an unseasonable good-will towards me. Suffer me to become food for the wild beasts, through whose instrumentality it will be granted me to attain to God. I am the wheat of God, and let me be ground by the teeth of the wild beasts, that I may be found the pure bread of Christ. Rather entice the wild beasts, that they may become my tomb, and may leave nothing of my body; so that when I have fallen asleep [in death], I may be no trouble to any one. Then shall I truly be a disciple of Christ, when the world shall not see so much as my body. Entreat Christ for me, that by these instruments I may be found a sacrifice [to God]. I do not, as Peter and Paul, issue commandments unto you. They were apostles; I am but a condemned man: they were free, while I am, even until now, a servant. But when I suffer, I shall be the freed-man of Jesus, and shall rise again emancipated in Him. And now, being a prisoner, I learn not to desire anything worldly or vain.",
+       "provas": {},
+       "pt": "Escrevo às Igrejas e a todas elas faço saber que morrerei de bom grado por Deus, a menos que vós o impeçais. Rogo-vos que não me mostreis uma benevolência intempestiva. Deixai-me tornar-me alimento para as feras, por cujo intermédio me será concedido alcançar a Deus. Sou o trigo de Deus, e deixai-me ser moído pelos dentes das feras, para que eu seja achado o pão puro de Cristo. Antes incitai as feras, para que se tornem o meu sepulcro e nada deixem de meu corpo; de modo que, quando eu tiver adormecido [na morte], não seja um peso para ninguém. Então sim serei verdadeiramente discípulo de Cristo, quando o mundo não vir sequer o meu corpo. Suplicai a Cristo por mim, para que, por meio desses instrumentos, eu seja achado um sacrifício [a Deus]. Não vos dou ordens, como Pedro e Paulo. Eles eram apóstolos; eu sou apenas um homem condenado: eles eram livres, ao passo que eu sou, até agora, um servo. Mas quando eu sofrer, serei o liberto de Jesus, e ressurgirei emancipado nEle. E agora, sendo prisioneiro, aprendo a não desejar coisa alguma mundana ou vã.",
+       "titulo": "Permiti que eu seja presa das feras selvagens"
+      },
+      {
+       "n": "6",
+       "rot": "V",
+       "titulo_en": "I desire to die",
+       "en": "From Syria even unto Rome I fight with beasts, both by land and sea, both by night and day, being bound to ten leopards, I mean a band of soldiers, who, even when they receive benefits, show themselves all the worse. But I am the more instructed by their injuries [to act as a disciple of Christ]; “yet am I not thereby justified.”[1] May I enjoy the wild beasts that are prepared for me; and I pray they may be found eager to rush upon me, which also I will entice to devour me speedily, and not deal with me as with some, whom, out of fear, they have not touched. But if they be unwilling to assail me, I will compel them to do so. Pardon me [in this]: I know what is for my benefit. Now I begin to be a disciple. And let no one, of things visible or invisible, envy me that I should attain to Jesus Christ. Let fire and the cross; let the crowds of wild beasts; let tearings, breakings, and dislocations of bones; let cutting off of members; let shatterings of the whole body; and let all the dreadful torments of the devil come upon me: only let me attain to Jesus Christ.",
+       "provas": {
+        "1": [
+         [
+          "1CO",
+          4,
+          4,
+          4
+         ]
+        ]
+       },
+       "pt": "De Síria até Roma combato com feras, por terra e por mar, de noite e de dia, estando acorrentado a dez leopardos, quero dizer, a um bando de soldados, que, mesmo quando recebem benefícios, mostram-se ainda piores. Mas, pelas suas injúrias, sou tanto mais instruído [a agir como discípulo de Cristo]; “todavia nem por isso estou justificado”.[1] Possa eu desfrutar das feras selvagens que estão preparadas para mim; e oro para que se mostrem ávidas por se lançarem sobre mim, as quais também incitarei a devorar-me prontamente, e não tratarão comigo como com alguns, a quem, por medo, não tocaram. Mas, se se recusarem a atacar-me, eu as obrigarei a isso. Perdoai-me [nisto]: sei o que é para meu proveito. Agora começo a ser discípulo. E que ninguém, dentre as coisas visíveis ou invisíveis, me inveje por eu alcançar a Jesus Cristo. Venham o fogo e a cruz; venham as multidões de feras; venham os despedaçamentos, as quebraduras e os deslocamentos de ossos; venham os cortes de membros; venham os esmagamentos de todo o corpo; e venham todos os terríveis tormentos do diabo sobre mim: tão somente que eu alcance a Jesus Cristo.",
+       "titulo": "Desejo morrer"
+      },
+      {
+       "n": "7",
+       "rot": "VI",
+       "titulo_en": "By death I shall attain true life",
+       "en": "All the pleasures of the world, and all the kingdoms of this earth, shall profit me nothing. It is better for me to die in behalf of Jesus Christ, than to reign over all the ends of the earth. “For what shall a man be profited, if he gain the whole world, but lose his own soul?” Him I seek, who died for us: Him I desire, who rose again for our sake. This is the gain which is laid up for me. Pardon me, brethren: do not hinder me from living, do not wish to keep me in a state of death; and while I desire to belong to God, do not ye give me over to the world. Suffer me to obtain pure light: when I have gone thither, I shall indeed be a man of God. Permit me to be an imitator of the passion of my God. If any one has Him within himself, let him consider what I desire, and let him have sympathy with me, as knowing how I am straitened.",
+       "provas": {},
+       "pt": "Todos os prazeres do mundo e todos os reinos desta terra de nada me aproveitarão. É melhor para mim morrer em favor de Jesus Cristo do que reinar sobre todos os confins da terra. “Pois que aproveita ao homem ganhar o mundo inteiro e perder a sua alma?” Àquele que morreu por nós eu busco; Àquele que ressuscitou por causa de nós eu desejo. Este é o ganho que está reservado para mim. Perdoai-me, irmãos; não me impeçais de viver, não queirais manter-me em estado de morte; e, enquanto desejo pertencer a Deus, não me entregueis ao mundo. Permiti que eu alcance a luz pura; quando lá tiver chegado, serei de fato um homem de Deus. Permiti que eu seja um imitador da paixão do meu Deus. Se alguém O tem dentro de si, considere o que eu desejo, e tenha compaixão de mim, sabendo como estou angustiado.",
+       "titulo": "Pela morte alcançarei a verdadeira vida"
+      },
+      {
+       "n": "8",
+       "rot": "VII",
+       "titulo_en": "Reason of desiring to die",
+       "en": "The prince of this world would fain carry me away, and corrupt my disposition towards God. Let none of you, therefore, who are [in Rome] help him; rather be ye on my side, that is, on the side of God. Do not speak of Jesus Christ, and yet set your desires on the world. Let not envy find a dwelling-place among you; nor even should I, when present with you, exhort you to it, be ye persuaded to listen to me, but rather give credit to those things which I now write to you. For though I am alive while I write to you, yet I am eager to die. My love has been crucified, and there is no fire in me desiring to be fed; but there is within me a water that liveth and speaketh, saying to me inwardly, Come to the Father. I have no delight in corruptible food, nor in the pleasures of this life. I desire the bread of God, the heavenly bread, the bread of life, which is the flesh of Jesus Christ, the Son of God, who became afterwards of the seed of David and Abraham; and I desire the drink of God, namely His blood, which is incorruptible love and eternal life.",
+       "provas": {},
+       "pt": "O príncipe deste mundo desejaria levar-me embora e corromper a minha disposição para com Deus. Portanto, que nenhum de vós, dos que estais em Roma, o ajude; antes, estai ao meu lado, isto é, ao lado de Deus. Não faleis de Jesus Cristo e, ao mesmo tempo, coloqueis os vossos desejos no mundo. Que a inveja não encontre morada entre vós; nem mesmo se eu, estando presente convosco, vos exortar a isso, deixai-vos persuadir a ouvir-me, mas antes dai crédito àquelas coisas que agora vos escrevo. Pois, embora esteja vivo enquanto vos escrevo, ainda assim estou ansioso por morrer. O meu amor foi crucificado, e não há em mim fogo que deseje ser alimentado; mas há dentro de mim uma água viva e falante, que me diz interiormente: Vem ao Pai. Não tenho prazer em alimento corruptível, nem nos deleites desta vida. Desejo o pão de Deus, o pão celeste, o pão da vida, que é a carne de Jesus Cristo, o Filho de Deus, que depois se tornou da semente de Davi e de Abraão; e desejo a bebida de Deus, a saber, o seu sangue, que é amor incorruptível e vida eterna.",
+       "titulo": "Razão de desejar morrer"
+      },
+      {
+       "n": "9",
+       "rot": "VIII",
+       "titulo_en": "Be ye favourable to me",
+       "en": "I no longer wish to live after the manner of men, and my desire shall be fulfilled if ye consent. Be ye willing, then, that ye also may have your desires fulfilled. I entreat you in this brief letter; do ye give credit to me. Jesus Christ will reveal these things to you, [so that ye shall know] that I speak truly. He is the mouth altogether free from falsehood, by which the Father has truly spoken. Pray ye for me, that I may attain [the object of my desire]. I have not written to you according to the flesh, but according to the will of God. If I shall suffer, ye have wished [well] to me; but if I am rejected, ye have hated me.",
+       "provas": {},
+       "pt": "Já não desejo viver à maneira dos homens, e o meu desejo será cumprido se vós consentirdes. Sede, pois, dispostos, para que também vós tenhais os vossos desejos cumpridos. Eu vos suplico nesta breve carta; dai crédito a mim. Jesus Cristo vos revelará estas coisas, [para que saibais] que eu falo a verdade. Ele é a boca inteiramente isenta de falsidade, pela qual o Pai verdadeiramente falou. Orai por mim, para que eu alcance [o objeto do meu desejo]. Não vos escrevi segundo a carne, mas segundo a vontade de Deus. Se eu vier a sofrer, vós me quisestes [bem]; mas se for rejeitado, vós me odiastes.",
+       "titulo": "Sede favoráveis a mim"
+      },
+      {
+       "n": "10",
+       "rot": "IX",
+       "titulo_en": "Pray for the church in Syria",
+       "en": "Remember in your prayers the Church in Syria, which now has God for its shepherd, instead of me. Jesus Christ alone will oversee it, and your love [will also regard it]. But as for me, I am ashamed to be counted one of them; for indeed I am not worthy, as being the very last of them, and one born out of due time.[1] But I have obtained mercy to be somebody, if I shall attain to God. My spirit salutes you, and the love of the Churches that have received me in the name of Jesus Christ, and not as a mere passer-by. For even those Churches which were not near to me in the way, I mean according to the flesh, have gone before me, city by city, [to meet me.]",
+       "provas": {
+        "1": [
+         [
+          "1CO",
+          15,
+          8,
+          9
+         ]
+        ]
+       },
+       "pt": "Lembrai-vos em vossas orações da Igreja da Síria, que agora tem a Deus por pastor, em lugar de mim. Somente Jesus Cristo a dirigirá, e o vosso amor também a terá em cuidado. Quanto a mim, envergonho-me de ser contado entre eles; pois, na verdade, não sou digno, por ser o último deles, e um nascido fora de tempo.[1] Mas alcancei misericórdia para ser alguém, se chegar a Deus. Meu espírito vos saúda, e também o amor das Igrejas que me receberam em nome de Jesus Cristo, e não como um simples viajante de passagem. Pois até aquelas Igrejas que não estavam perto de mim no caminho, quero dizer, segundo a carne, foram adiante de mim, cidade por cidade, [para me receber.]",
+       "titulo": "Orai pela igreja da Síria"
+      },
+      {
+       "n": "11",
+       "rot": "X",
+       "titulo_en": "Conclusion",
+       "en": "Now I write these things to you from Smyrna by the Ephesians, who are deservedly most happy. There is also with me, along with many others, Crocus, one dearly beloved by me. As to those who have gone before me from Syria to Rome for the glory of God, I believe that you are acquainted with them; to whom, [then,] do ye make known that I am at hand. For they are all worthy, both of God and of you; and it is becoming that you should refresh them in all things. I have written these things unto you, on the day before the ninth of the Kalends of September (that is, on the twenty-third day of August). Fare ye well to the end, in the patience of Jesus Christ. Amen.",
+       "provas": {},
+       "pt": "Escrevo-vos estas coisas agora de Esmirna, pelos efésios, que são com razão felicíssimos. Também está comigo, junto com muitos outros, Crócio, muito amado por mim. Quanto àqueles que me precederam de Síria a Roma para a glória de Deus, creio que os conheceis; a eles, pois, fazei saber que estou próximo. Pois todos são dignos, tanto de Deus quanto de vós; e convém que os refresqueis em todas as coisas. Escrevi estas coisas a vós no dia anterior às nonas de setembro (isto é, no dia vinte e três de agosto). Passai bem até o fim, na paciência de Jesus Cristo. Amém.",
+       "titulo": "Conclusão"
+      }
+     ],
+     "titulo": "Aos Romanos"
+    },
+    {
+     "n": 5,
+     "titulo_en": "To the Philadelphians",
+     "secoes": [
+      {
+       "n": "1",
+       "en": "Ignatius, who is also called Theophorus, to the Church of God the Father, and our Lord Jesus Christ, which is at Philadelphia, in Asia, which has obtained mercy, and is established in the harmony of God, and rejoiceth unceasingly in the passion of our Lord, and is filled with all mercy through his resurrection; which I salute in the blood of Jesus Christ, who is our eternal and enduring joy, especially if [men] are in unity with the bishop, the presbyters, and the deacons, who have been appointed according to the mind of Jesus Christ, whom He has established in security, after His own will, and by His Holy Spirit.",
+       "provas": {},
+       "pt": "Inácio, também chamado Teóforo, à Igreja de Deus Pai e de nosso Senhor Jesus Cristo, que está em Filadélfia, na Ásia, a qual obteve misericórdia, está firmada na harmonia de Deus, regozija-se incessantemente na paixão de nosso Senhor e está cheia de toda misericórdia por meio da sua ressurreição; saúdo-a no sangue de Jesus Cristo, que é nossa alegria eterna e perene, sobretudo se [os homens] estiverem em unidade com o bispo, os presbíteros e os diáconos, que foram designados segundo o pensamento de Jesus Cristo, o qual ele estabeleceu com segurança, segundo a sua própria vontade e pelo seu Espírito Santo."
+      },
+      {
+       "n": "2",
+       "rot": "I",
+       "titulo_en": "Praise of the bishop",
+       "en": "Which bishop, I know, obtained the ministry which pertains to the common [weal], not of himself, neither by men,[1] nor through vainglory, but by the love of God the Father, and the Lord Jesus Christ; at whose meekness I am struck with admiration, and who by his silence is able to accomplish more than those who vainly talk. For he is in harmony with the commandments [of God], even as the harp is with its strings. Wherefore my soul declares his mind towards God a happy one, knowing it to be virtuous and perfect, and that his stability as well as freedom from all anger is after the example of the infinite meekness of the living God.",
+       "provas": {
+        "1": [
+         [
+          "GAL",
+          1,
+          1,
+          1
+         ]
+        ]
+       },
+       "pt": "Digo que conheço o bispo que obteve o ministério pertinente ao bem comum, não por si mesmo, nem por intermédio de homens,[1] nem por vanglória, mas pelo amor de Deus Pai e do Senhor Jesus Cristo; diante de cuja mansidão me sinto tomado de admiração, e que, pelo seu silêncio, é capaz de realizar mais do que aqueles que falam em vão. Pois ele está em harmonia com os mandamentos [de Deus], assim como a harpa está em harmonia com as suas cordas. Por isso, minha alma declara feliz o seu propósito para com Deus, sabendo que ele é virtuoso e perfeito, e que a sua firmeza, bem como a sua liberdade de toda ira, segue o exemplo da infinita mansidão do Deus vivo.",
+       "titulo": "Louvor ao bispo"
+      },
+      {
+       "n": "3",
+       "rot": "II",
+       "titulo_en": "Maintain union with the bishop",
+       "en": "Wherefore, as children of light and truth, flee from division and wicked doctrines; but where the shepherd is, there do ye as sheep follow. For there are many wolves that appear worthy of credit, who, by means of a pernicious pleasure, carry captive[1] those that are running towards God; but in your unity they shall have no place.",
+       "provas": {
+        "1": [
+         [
+          "2TI",
+          3,
+          6,
+          6
+         ]
+        ]
+       },
+       "pt": "Portanto, como filhos da luz e da verdade, fugi da divisão e das doutrinas perversas; mas onde está o pastor, ali segui-o como ovelhas. Pois há muitos lobos que parecem dignos de crédito, os quais, por meio de um prazer pernicioso, levam cativos[1] aqueles que correm em direção a Deus; mas na vossa unidade não terão lugar.",
+       "titulo": "Mantende a união com o bispo"
+      },
+      {
+       "n": "4",
+       "rot": "III",
+       "titulo_en": "Avoid schismatics",
+       "en": "Keep yourselves from those evil plants which Jesus Christ does not tend, because they are not the planting of the Father. Not that I have found any division among you, but exceeding purity. For as many as are of God and of Jesus Christ are also with the bishop. And as many as shall, in the exercise of repentance, return into the unity of the Church, these, too, shall belong to God, that they may live according to Jesus Christ. Do not err, my brethren. If any man follows him that makes a schism in the Church, he shall not inherit the kingdom of God. If any one walks according to a strange opinion, he agrees not with the passion [of Christ.].",
+       "provas": {},
+       "pt": "Guardai-vos daquelas plantas malignas que Jesus Cristo não cultiva, porque não são plantação do Pai. Não que eu tenha encontrado entre vós qualquer divisão, mas pureza superabundante. Pois todos quantos são de Deus e de Jesus Cristo também estão com o bispo. E todos quantos, no exercício do arrependimento, retornarem à unidade da Igreja, estes também pertencerão a Deus, para que vivam segundo Jesus Cristo. Não errei, meus irmãos. Se alguém segue aquele que promove um cisma na Igreja, não herdará o reino de Deus. Se alguém anda segundo uma opinião estranha, não concorda com a paixão [de Cristo].",
+       "titulo": "Evitai os cismáticos"
+      },
+      {
+       "n": "5",
+       "rot": "IV",
+       "titulo_en": "Have but one Eucharist, etc",
+       "en": "Take ye heed, then, to have but one Eucharist. For there is one flesh of our Lord Jesus Christ, and one cup to [show forth] the unity of His blood; one altar; as there is one bishop, along with the presbytery and deacons, my fellow-servants: that so, whatsoever ye do, ye may do it according to [the will of] God.",
+       "provas": {},
+       "pt": "Tomai, pois, cuidado para ter uma só Eucaristia. Pois há uma só carne de nosso Senhor Jesus Cristo, e um só cálice para [mostrar] a unidade de seu sangue; um só altar, assim como há um só bispo, juntamente com o presbitério e os diáconos, meus companheiros de serviço; para que, tudo quanto fizerdes, o façais segundo [a vontade de] Deus.",
+       "titulo": "Tende uma só Eucaristia etc"
+      },
+      {
+       "n": "6",
+       "rot": "V",
+       "titulo_en": "Pray for me",
+       "en": "My brethren, I am greatly enlarged in loving you; and rejoicing exceedingly [over you], I seek to secure your safety. Yet it is not I, but Jesus Christ, for whose sake being bound I fear the more, inasmuch as I am not yet perfect. But your prayer to God shall make me perfect, that I may attain to that portion which through mercy has been allotted me, while I flee to the Gospel as to the flesh of Jesus, and to the apostles as to the presbytery of the Church. And let us also love the prophets, because they too have proclaimed the Gospel, and placed their hope in Him, and waited for Him; in whom also believing, they were saved, through union to Jesus Christ, being holy men, worthy of love and admiration, having had witness borne to them by Jesus Christ, and being reckoned along with [us] in the Gospel of the common hope.",
+       "provas": {},
+       "pt": "Meus irmãos, sinto-me grandemente ampliado em amar-vos e, regozijando-me imensamente [por vós], procuro assegurar a vossa salvação. Contudo, não sou eu, mas Jesus Cristo, por cujo amor, estando algemado, temo ainda mais, visto que ainda não sou perfeito. Mas a vossa oração a Deus far-me-á perfeito, para que eu alcance aquela porção que, por misericórdia, me foi destinada, enquanto corro para o Evangelho como para a carne de Jesus, e para os apóstolos como para o presbitério da Igreja. E amemos também os profetas, porque também eles proclamaram o Evangelho, puseram neles a sua esperança e aguardaram por ele; crendo nEle também foram salvos, pela união com Jesus Cristo, sendo homens santos, dignos de amor e de admiração, tendo recebido testemunho de Jesus Cristo, e sendo contados conosco no Evangelho da esperança comum.",
+       "titulo": "Orai por mim"
+      },
+      {
+       "n": "7",
+       "rot": "VI",
+       "titulo_en": "Do not accept Judaism",
+       "en": "But if any one preach the Jewish law unto you, listen not to him. For it is better to hearken to Christian doctrine from a man who has been circumcised, than to Judaism from one uncircumcised. But if either of such persons do not speak concerning Jesus Christ, they are in my judgment but as monuments and sepulchres of the dead, upon which are written only the names of men. Flee therefore the wicked devices and snares of the prince of this world, lest at any time being conquered by his artifices, ye grow weak in your love. But be ye all joined together with an undivided heart. And I thank my God that I have a good conscience in respect to you, and that no one has it in his power to boast, either privately or publicly, that I have burdened any one either in much or in little. And I wish for all among whom I have spoken, that they may not possess that for a testimony against them.",
+       "provas": {},
+       "pt": "Mas se alguém vos pregar a lei judaica, não o escuteis. Pois é melhor ouvir a doutrina cristã de um homem circuncidado do que o judaísmo de um incircunciso. Mas, se qualquer dessas pessoas não falar acerca de Jesus Cristo, são elas, a meu juízo, apenas como monumentos e sepulcros de mortos, sobre os quais se escrevem somente os nomes dos homens. Fugi, portanto, das maquinações perversas e das armadilhas do príncipe deste mundo, para que não aconteça de, vencidos por seus artifícios, enfraquecerdes no vosso amor. Sede, antes, todos unidos, com um coração indiviso. E dou graças ao meu Deus porque tenho boa consciência a vosso respeito, e porque ninguém tem o poder de gabar-se, seja em particular, seja em público, de que eu tenha sido pesado a alguém, seja em muito, seja em pouco. E desejo que todos aqueles entre os quais tenho falado não possuam isso como testemunho contra eles.",
+       "titulo": "Não aceiteis o judaísmo"
+      },
+      {
+       "n": "8",
+       "rot": "VII",
+       "titulo_en": "I have exhorted you to unity",
+       "en": "For though some would have deceived me according to the flesh, yet the Spirit, as being from God, is not deceived. For it knows both whence it comes and whither it goes,[1] and detects the secrets [of the heart]. For, when I was among you, I cried, I spoke with a loud voice: Give heed to the bishop, and to the presbytery and deacons. Now, some suspected me of having spoken thus, as knowing beforehand the division caused by some among you. But He is my witness, for whose sake I am in bonds, that I got no intelligence from any man. But the Spirit proclaimed these words: Do nothing without the bishop; keep your bodies as the temples of God;[2] love unity; avoid divisions; be the followers of Jesus Christ, even as He is of His Father.",
+       "provas": {
+        "1": [
+         [
+          "JHN",
+          3,
+          8,
+          8
+         ]
+        ],
+        "2": [
+         [
+          "1CO",
+          3,
+          16,
+          16
+         ],
+         [
+          "1CO",
+          6,
+          19,
+          19
+         ]
+        ]
+       },
+       "pt": "Pois, ainda que alguns quisessem enganar-me segundo a carne, todavia o Espírito, por ser de Deus, não se deixa enganar. Pois ele sabe de onde vem e para onde vai,[1] e penetra os segredos [do coração]. Porque, quando eu estava entre vós, clamei, falei em alta voz: Atendei ao bispo, ao presbitério e aos diáconos. Ora, alguns suspeitaram que eu falara assim por saber de antemão a divisão causada por alguns dentre vós. Mas aquele por cuja causa estou algemado é minha testemunha de que não recebi informação de homem algum. Foi o Espírito que proclamou estas palavras: Nada façais sem o bispo; guardai os vossos corpos como templos de Deus;[2] amai a unidade; evitai as divisões; sede imitadores de Jesus Cristo, assim como ele o é de seu Pai.",
+       "titulo": "Exortei-vos à unidade"
+      },
+      {
+       "n": "9",
+       "rot": "VIII",
+       "titulo_en": "The same continued",
+       "en": "I therefore did what belonged to me, as a man devoted to unity. For where there is division and wrath, God doth not dwell. To all them that repent, the Lord grants forgiveness, if they turn in penitence to the unity of God, and to communion with the bishop. I trust [as to you] in the grace of Jesus Christ, who shall free you from every bond. And I exhort you to do nothing out of strife, but according to the doctrine of Christ. When I heard some saying, If I do not find it in the ancient Scriptures, I will not believe the Gospel; on my saying to them, It is written, they answered me, That remains to be proved. But to me Jesus Christ is in the place of all that is ancient: His cross, and death, and resurrection, and the faith which is by Him, are undefiled monuments of antiquity; by which I desire, through your prayers, to be justified.",
+       "provas": {},
+       "pt": "Por isso fiz o que me cabia, como homem devotado à unidade. Pois onde há divisão e ira, Deus não habita. A todos os que se arrependem, o Senhor concede o perdão, se se voltarem em penitência para a unidade de Deus e para a comunhão com o bispo. Confio, quanto a vós, na graça de Jesus Cristo, que vos libertará de todo laço. E vos exorto a nada fazer por contenda, mas segundo a doutrina de Cristo. Quando ouvi alguns dizerem: Se não o encontro nas antigas Escrituras, não creio no Evangelho; e, ao eu lhes dizer: Está escrito, responderam-me: Isso ainda precisa ser provado. Mas para mim, Jesus Cristo ocupa o lugar de tudo o que é antigo: a sua cruz, a sua morte e a sua ressurreição, e a fé que vem por ele, são monumentos imaculados da antiguidade; pelos quais desejo, através das vossas orações, ser justificado.",
+       "titulo": "O mesmo, continuado"
+      },
+      {
+       "n": "10",
+       "rot": "IX",
+       "titulo_en": "The Old Testament is good: the New Testament is better",
+       "en": "The priests indeed are good, but the High Priest is better; to whom the holy of holies has been committed, and who alone has been trusted with the secrets of God. He is the door of the Father, by which enter in Abraham, and Isaac, and Jacob, and the prophets, and the apostles, and the Church. All these have for their object the attaining to the unity of God. But the Gospel possesses something transcendent [above the former dispensation], viz., the appearance of our Lord Jesus Christ, His passion and resurrection. For the beloved prophets announced Him, but the Gospel is the perfection of immortality. All these things are good together, if ye believe in love.",
+       "provas": {},
+       "pt": "Os sacerdotes, de fato, são bons, mas o Sumo Sacerdote é melhor; a ele foi confiado o Santo dos Santos, e somente a ele foram confiados os segredos de Deus. Ele é a porta do Pai, pela qual entram Abraão, Isaque e Jacó, os profetas, os apóstolos e a Igreja. Todos estes têm por alvo chegar à unidade de Deus. Mas o Evangelho possui algo transcendente [acima da dispensação anterior], a saber, a aparição de nosso Senhor Jesus Cristo, sua paixão e sua ressurreição. Pois os amados profetas o anunciaram, mas o Evangelho é a perfeição da imortalidade. Todas estas coisas são boas em conjunto, se vós crerdes com amor.",
+       "titulo": "O Antigo Testamento é bom; o Novo Testamento é melhor"
+      },
+      {
+       "n": "11",
+       "rot": "X",
+       "titulo_en": "Congratulate the inhabitants of Antioch on the close of the persecution",
+       "en": "Since, according to your prayers, and the compassion which ye feel in Christ Jesus, it is reported to me that the Church which is at Antioch in Syria possesses peace, it will become you, as a Church of God, to elect a deacon to act as the ambassador of God [for you] to [the brethren there], that he may rejoice along with them when they are met together, and glorify the name [of God]. Blessed is he in Jesus Christ, who shall be deemed worthy of such a ministry; and ye too shall be glorified. And if ye are willing, it is not beyond your power to do this, for the sake of God; as also the nearest Churches have sent, in some cases bishops, and in others presbyters and deacons.",
+       "provas": {},
+       "pt": "Visto que, segundo as vossas orações e a compaixão que sentis em Cristo Jesus, me foi informado que a Igreja que está em Antioquia da Síria desfruta de paz, convém a vós, como Igreja de Deus, eleger um diácono para atuar como embaixador de Deus [por vós] junto aos [irmãos ali], a fim de que se alegre com eles quando estiverem reunidos e glorifique o nome [de Deus]. Bem-aventurado seja ele em Jesus Cristo, que for julgado digno de tal ministério; e também vós sereis glorificados. E, se o quiserdes, não está acima das vossas forças fazer isto por amor de Deus; assim como as Igrejas mais próximas enviaram, em alguns casos bispos, e em outros presbíteros e diáconos.",
+       "titulo": "Congratulo-me com os habitantes de Antioquia pelo fim da perseguição"
+      },
+      {
+       "n": "12",
+       "rot": "XI",
+       "titulo_en": "Thanks and salutation",
+       "en": "Now, as to Philo the deacon, of Cilicia, a man of reputation, who still ministers to me in the word of God, along with Rheus Agathopus, an elect man, who has followed me from Syria, not regarding his life,—these bear witness in your behalf; and I myself give thanks to God for you, that ye have received them, even as the Lord you. But may those that dishonoured them be forgiven through the grace of Jesus Christ! The love of the brethren at Troas salutes you; whence also I write to you by Burrhus, who was sent along with me by the Ephesians and Smyrnæans, to show their respect. May the Lord Jesus Christ honour them, in whom they hope, in flesh, and soul, and faith, and love, and concord! Fare ye well in Christ Jesus, our common hope.",
+       "provas": {},
+       "pt": "Quanto a Filo, o diácono da Cilícia, homem de boa fama, que ainda me serve na palavra de Deus, juntamente com Reu Agatopo, homem eleito, que me seguiu desde a Síria, não fazendo caso da própria vida, estes dão testemunho em vosso favor; e eu mesmo dou graças a Deus por vós, porque os recebestes, como também o Senhor vos recebeu. Mas que aqueles que os desonraram sejam perdoados pela graça de Jesus Cristo! A afeição dos irmãos de Trôade vos saúda; de onde também vos escrevo por intermédio de Búrro, que foi enviado comigo pelos efésios e esmirneanos, para demonstrar a sua estima. Que o Senhor Jesus Cristo os honre, em quem eles esperam, na carne, na alma, na fé, no amor e na concórdia! Passai bem em Cristo Jesus, nossa esperança comum.",
+       "titulo": "Agradecimento e saudação"
+      }
+     ],
+     "titulo": "Aos Filadelfienses"
+    },
+    {
+     "n": 6,
+     "titulo_en": "To the Smyrnaeans",
+     "secoes": [
+      {
+       "n": "1",
+       "en": "Ignatius, who is also called Theophorus, to the Church of God the Father, and of the beloved Jesus Christ, which has through mercy obtained every kind of gift, which is filled with faith and love, and is deficient in no gift, most worthy of God, and adorned with holiness: the Church which is at Smyrna, in Asia, wishes abundance of happiness, through the immaculate Spirit and word of God.",
+       "provas": {},
+       "pt": "Inácio, que também é chamado Teóforo, à Igreja de Deus Pai e do amado Jesus Cristo, a qual obteve, pela misericórdia, todo tipo de dom, que está cheia de fé e de amor, e não carece de dom algum, digníssima de Deus e adornada de santidade: a Igreja que está em Esmirna, na Ásia, deseja abundância de felicidade, pelo Espírito imaculado e pela palavra de Deus."
+      },
+      {
+       "n": "2",
+       "rot": "I",
+       "titulo_en": "Thanks to God for your faith",
+       "en": "I Glorify God, even Jesus Christ, who has given you such wisdom. For I have observed that ye are perfected in an immoveable faith, as if ye were nailed to the cross of our Lord Jesus Christ, both in the flesh and in the spirit, and are established in love through the blood of Christ, being fully persuaded with respect to our Lord, that He was truly of the seed of David according to the flesh,[1] and the Son of God according to the will and power of God; that He was truly born of a virgin, was baptized by John, in order that all righteousness might be fulfilled[2] by Him; and was truly, under Pontius Pilate and Herod the tetrarch, nailed [to the cross] for us in His flesh. Of this fruit we are by His divinely-blessed passion, that He might set up a standard[3] for all ages, through His resurrection, to all His holy and faithful [followers], whether among Jews or Gentiles, in the one body of His Church.",
+       "provas": {
+        "1": [
+         [
+          "ROM",
+          1,
+          3,
+          3
+         ]
+        ],
+        "2": [
+         [
+          "MAT",
+          3,
+          15,
+          15
+         ]
+        ],
+        "3": [
+         [
+          "ISA",
+          5,
+          26,
+          26
+         ],
+         [
+          "ISA",
+          49,
+          22,
+          22
+         ]
+        ]
+       },
+       "pt": "Glorifico a Deus, isto é, a Jesus Cristo, que vos deu tanta sabedoria. Pois observei que vós estais aperfeiçoados numa fé inabalável, como se estivésseis pregados à cruz de nosso Senhor Jesus Cristo, tanto na carne como no espírito, e estais firmados no amor pelo sangue de Cristo, plenamente persuadidos quanto a nosso Senhor, de que ele era verdadeiramente da semente de Davi segundo a carne,[1] e o Filho de Deus segundo a vontade e o poder de Deus; de que ele verdadeiramente nasceu de uma virgem, foi batizado por João, para que toda justiça fosse cumprida[2] por ele; e foi verdadeiramente, sob Pôncio Pilatos e Herodes, o tetrarca, pregado [à cruz] por nós em sua carne. Deste fruto somos nós, por sua paixão divinamente bendita, a fim de que ele levantasse um estandarte[3] para todas as eras, por meio de sua ressurreição, para todos os seus santos e fiéis [seguidores], quer entre judeus, quer entre gentios, no único corpo de sua Igreja.",
+       "titulo": "Graças a Deus pela vossa fé"
+      },
+      {
+       "n": "3",
+       "rot": "II",
+       "titulo_en": "Christ’s true passion",
+       "en": "Now, He suffered all these things for our sakes, that we might be saved. And He suffered truly, even as also He truly raised up Himself, not, as certain unbelievers maintain, that He only seemed to suffer, as they themselves only seem to be [Christians]. And as they believe, so shall it happen unto them, when they shall be divested of their bodies, and be mere evil spirits.",
+       "provas": {},
+       "pt": "Ora, ele sofreu todas essas coisas por causa de nós, para que fôssemos salvos. E sofreu de verdade, assim como também de verdade se ergueu a si mesmo; não, como alguns descrentes sustentam, que apenas pareceu sofrer, sendo eles próprios apenas aparentemente [cristãos]. E, conforme creem, assim lhes acontecerá, quando forem despojados de seus corpos e forem meros espíritos maus.",
+       "titulo": "A verdadeira paixão de Cristo"
+      },
+      {
+       "n": "4",
+       "rot": "III",
+       "titulo_en": "Christ was possessed of a body after His resurrection",
+       "en": "For I know that after His resurrection also He was still possessed of flesh, and I believe that He is so now. When, for instance, He came to those who were with Peter, He said to them, “Lay hold, handle Me, and see that I am not an incorporeal spirit.” And immediately they touched Him, and believed, being convinced both by His flesh and spirit. For this cause also they despised death, and were found its conquerors. And after his resurrection He did eat and drink with them, as being possessed of flesh, although spiritually He was united to the Father.",
+       "provas": {},
+       "pt": "Pois eu sei que, também depois da sua ressurreição, ele ainda possuía carne, e creio que assim continua agora. Quando, por exemplo, veio àqueles que estavam com Pedro, disse-lhes: “Segurai-Me, tocai-Me e vede que Eu não sou um espírito incorpóreo.” E imediatamente eles O tocaram e creram, convencidos tanto pela sua carne quanto pelo seu espírito. Por essa causa também desprezaram a morte e se revelaram seus vencedores. E depois da sua ressurreição ele comeu e bebeu com eles, como quem possuía carne, embora espiritualmente estivesse unido ao Pai.",
+       "titulo": "Cristo possuiu um corpo após a sua ressurreição"
+      },
+      {
+       "n": "5",
+       "rot": "IV",
+       "titulo_en": "Beware of these heretics",
+       "en": "I give you these instructions, beloved, assured that ye also hold the same opinions [as I do]. But I guard you beforehand from those beasts in the shape of men, whom you must not only not receive, but, if it be possible, not even meet with; only you must pray to God for them, if by any means they may be brought to repentance, which, however, will be very difficult. Yet Jesus Christ, who is our true life, has the power of [effecting] this. But if these things were done by our Lord only in appearance, then am I also only in appearance bound. And why have I also surrendered myself to death, to fire, to the sword, to the wild beasts? But, [in fact,] he who is near to the sword is near to God; he that is among the wild beasts is in company with God; provided only he be so in the name of Jesus Christ. I undergo all these things that I may suffer together with Him,[1] He who became a perfect man inwardly strengthening me.[2]",
+       "provas": {
+        "1": [
+         [
+          "ROM",
+          8,
+          17,
+          17
+         ]
+        ],
+        "2": [
+         [
+          "PHP",
+          4,
+          13,
+          13
+         ]
+        ]
+       },
+       "pt": "Eu vos dou estas instruções, amados, certo de que também vós sustentais as mesmas opiniões [que eu]. Mas vos previno antecipadamente contra aquelas feras em forma de homens, às quais não deveis apenas não receber, mas, se for possível, nem sequer encontrar; apenas deveis orar a Deus por eles, para que, de algum modo, possam ser levados ao arrependimento, o que, todavia, será muito difícil. Ainda assim, Jesus Cristo, que é a nossa verdadeira vida, tem o poder de realizar isto. Mas se essas coisas foram feitas por nosso Senhor apenas na aparência, então também eu estou preso apenas na aparência. E por que também me entreguei à morte, ao fogo, à espada, às feras? Mas, [na verdade,] aquele que está perto da espada está perto de Deus; aquele que está entre as feras está em companhia de Deus; contanto que esteja assim no nome de Jesus Cristo. Suporto todas essas coisas para que sofra junto com ele,[1] aquele que se tornou homem perfeito, fortalecendo-me interiormente.[2]",
+       "titulo": "Acautelai-vos destes hereges"
+      },
+      {
+       "n": "6",
+       "rot": "V",
+       "titulo_en": "Their dangerous errors",
+       "en": "Some ignorantly deny Him, or rather have been denied by Him, being the advocates of death rather than of the truth. These persons neither have the prophets persuaded, nor the law of Moses, nor the Gospel even to this day, nor the sufferings we have individually endured. For they think also the same thing regarding us. For what does any one profit me, if he commends me, but blasphemes my Lord, not confessing that He was [truly] possessed of a body? But he who does not acknowledge this, has in fact altogether denied Him, being enveloped in death. I have not, however, thought good to write the names of such persons, inasmuch as they are unbelievers. Yea, far be it from me to make any mention of them, until they repent and return to [a true belief in] Christ’s passion, which is our resurrection.",
+       "provas": {},
+       "pt": "Alguns, na sua ignorância, o negam, ou antes, foram por ele negados, sendo defensores da morte e não da verdade. Essas pessoas não se deixaram persuadir nem pelos profetas, nem pela lei de Moisés, nem pelo Evangelho, até o dia de hoje, nem pelos sofrimentos que cada um de nós suportou. Pois também pensam o mesmo a nosso respeito. Pois de que me aproveita alguém, se me louva, mas blasfema contra o meu Senhor, não confessando que ele possuía verdadeiramente um corpo? Quem não reconhece isso, na verdade o negou por completo, estando envolto na morte. Não julguei, contudo, oportuno escrever os nomes de tais pessoas, visto que são incrédulas. Sim, longe de mim fazer qualquer menção a elas, até que se arrependam e retornem [a uma verdadeira fé] na paixão de Cristo, que é a nossa ressurreição.",
+       "titulo": "Seus perigosos erros"
+      },
+      {
+       "n": "7",
+       "rot": "VII",
+       "titulo_en": "Let us stand aloof from such heretics",
+       "en": "They abstain from the Eucharist and from prayer, because they confess not the Eucharist to be the flesh of our Saviour Jesus Christ, which suffered for our sins, and which the Father, of His goodness, raised up again. Those, therefore, who speak against this gift of God, incur death in the midst of their disputes. But it were better for them to treat it with respect, that they also might rise again. It is fitting, therefore, that ye should keep aloof from such persons, and not to speak of them either in private or in public, but to give heed to the prophets, and above all, to the Gospel, in which the passion [of Christ] has been revealed to us, and the resurrection has been fully proved. But avoid all divisions, as the beginning of evils.",
+       "provas": {},
+       "pt": "Eles se abstêm da Eucaristia e da oração, porque não confessam que a Eucaristia seja a carne de nosso Salvador Jesus Cristo, que sofreu por nossos pecados e que o Pai, em sua bondade, ressuscitou. Aqueles, portanto, que falam contra este dom de Deus incorrem em morte no meio de suas disputas. Mas seria melhor para eles tratá-lo com respeito, para que também eles pudessem ressuscitar. É conveniente, pois, que vos mantenhais afastados de tais pessoas, e que não falem delas nem em particular nem em público, mas que deis atenção aos profetas e, acima de tudo, ao Evangelho, no qual a paixão [de Cristo] nos foi revelada e a ressurreição foi plenamente comprovada. Mas evitai todas as divisões, como o começo dos males.",
+       "titulo": "Mantenhamo-nos afastados de tais hereges"
+      },
+      {
+       "n": "8",
+       "rot": "VIII",
+       "titulo_en": "Let nothing be done without the bishop",
+       "en": "See that ye all follow the bishop, even as Jesus Christ does the Father, and the presbytery as ye would the apostles; and reverence the deacons, as being the institution of God. Let no man do anything connected with the Church without the bishop. Let that be deemed a proper Eucharist, which is [administered] either by the bishop, or by one to whom he has entrusted it. Wherever the bishop shall appear, there let the multitude [of the people] also be; even as, wherever Jesus Christ is, there is the Catholic Church. It is not lawful without the bishop either to baptize or to celebrate a love-feast; but whatsoever he shall approve of, that is also pleasing to God, so that everything that is done may be secure and valid.",
+       "provas": {},
+       "pt": "Cuidai que todos sigais o bispo, assim como Jesus Cristo segue o Pai, e o presbitério como seguiríeis os apóstolos; e reverenciai os diáconos, como instituição de Deus. Que ninguém faça coisa alguma relacionada à Igreja sem o bispo. Considere-se válida a Eucaristia que for celebrada pelo bispo, ou por aquele a quem ele a tiver confiado. Onde quer que o bispo apareça, aí esteja também a multidão [do povo]; assim como, onde está Jesus Cristo, aí está a Igreja Católica. Não é lícito, sem o bispo, nem batizar nem celebrar um ágape; mas tudo o que ele aprovar, isso é também agradável a Deus, de modo que tudo o que for feito seja seguro e válido.",
+       "titulo": "Nada se faça sem o bispo"
+      },
+      {
+       "n": "9",
+       "rot": "IX",
+       "titulo_en": "Honour the bishop",
+       "en": "Moreover, it is in accordance with reason that we should return to soberness [of conduct], and, while yet we have opportunity, exercise repentance towards God. It is well to reverence both God and the bishop. He who honours the bishop has been honoured by God; he who does anything without the knowledge of the bishop, does [in reality] serve the devil. Let all things, then, abound to you through grace, for ye are worthy. Ye have refreshed me in all things, and Jesus Christ [shall refresh] you. Ye have loved me when absent as well as when present. May God recompense you, for whose sake, while ye endure all things, ye shall attain unto Him.",
+       "provas": {},
+       "pt": "Além disso, é conforme à razão que voltemos à sobriedade [de conduta] e, enquanto ainda temos oportunidade, exercitemos o arrependimento para com Deus. É bom reverenciar tanto a Deus quanto o bispo. Quem honra o bispo foi honrado por Deus; quem faz qualquer coisa sem o conhecimento do bispo serve, [na realidade], ao diabo. Que todas as coisas, então, abundem para vós pela graça, pois sois dignos. Vós me refrescastes em todas as coisas, e Jesus Cristo [vos refrescará]. Amastes-me tanto ausente quanto presente. Que Deus vos recompense, por cuja causa, enquanto suportais todas as coisas, chegareis até ele.",
+       "titulo": "Honrai o bispo"
+      },
+      {
+       "n": "10",
+       "rot": "X",
+       "titulo_en": "Acknowledgment of their kindness",
+       "en": "Ye have done well in receiving Philo and Rheus Agathopus as servants of Christ our God, who have followed me for the sake of God, and who give thanks to the Lord in your behalf, because ye have in every way refreshed them. None of these things shall be lost to you. May my spirit be for you, and my bonds, which ye have not despised or been ashamed of; nor shall Jesus Christ, our perfect hope, be ashamed of you.",
+       "provas": {},
+       "pt": "Vós fizestes bem em receber Filo e Rheus Agathopus como servos de Cristo, nosso Deus, os quais me seguiram por causa de Deus, e dão graças ao Senhor em vosso favor, porque em todos os sentidos vos empenhastes em refrigerá-los. Nenhuma dessas coisas vos será perdida. Que o meu espírito esteja convosco, e as minhas cadeias, as quais não desprezastes nem de que vos envergonhastes; nem Jesus Cristo, a nossa esperança perfeita, se envergonhará de vós.",
+       "titulo": "Reconhecimento da sua bondade"
+      },
+      {
+       "n": "11",
+       "rot": "XI",
+       "titulo_en": "Request to them to send a messenger to Antioch",
+       "en": "Your prayer has reached to the Church which is at Antioch in Syria. Coming from that place bound with chains, most acceptable to God, I salute all; I who am not worthy to be styled from thence, inasmuch as I am the least of them. Nevertheless, according to the will of God, I have been thought worthy [of this honour], not that I have any sense [of having deserved it], but by the grace of God, which I wish may be perfectly given to me, that through your prayers I may attain to God. In order, therefore, that your work may be complete both on earth and in heaven, it is fitting that, for the honour of God, your Church should elect some worthy delegate; so that he, journeying into Syria, may congratulate them that they are [now] at peace, and are restored to their proper greatness, and that their proper constitution has been re-established among them. It seems then to me a becoming thing, that you should send some one of your number with an epistle, so that, in company with them, he may rejoice over the tranquillity which, according to the will of God, they have obtained, and because that, through your prayers, they have now reached the harbour. As persons who are perfect, ye should also aim at those things which are perfect. For when ye are desirous to do well, God is also ready to assist you.",
+       "provas": {},
+       "pt": "Sua oração chegou à Igreja que está em Antioquia da Síria. Vindo daquele lugar, atado com correntes, digno de toda a aceitação diante de Deus, saúdo a todos; eu, que não sou digno de ser chamado daquele lugar, uma vez que sou o menor deles. Não obstante, segundo a vontade de Deus, fui considerado digno [desta honra], não porque tenha qualquer consciência [de a ter merecido], mas pela graça de Deus, que desejo me seja plenamente concedida, para que, por meio de suas orações, eu possa alcançar a Deus. Portanto, para que sua obra seja completa tanto na terra quanto no céu, convém que, para a honra de Deus, sua Igreja eleja algum delegado digno; de modo que ele, viajando à Síria, possa congratular-se com eles por estarem [agora] em paz e por terem sido restaurados à sua grandeza própria, e por ter sido restabelecida entre eles a sua constituição própria. Parece-me, então, coisa apropriada que vós envieis alguém dentre os vossos com uma epístola, para que, em companhia deles, ele se regozije pela tranquilidade que, segundo a vontade de Deus, eles obtiveram, e porque, por meio de vossas orações, eles agora alcançaram o porto. Como pessoas perfeitas, deveis também aspirar àquelas coisas que são perfeitas. Pois, quando desejais fazer o bem, Deus também está pronto a auxiliar-vos.",
+       "titulo": "Pedido para que enviem um mensageiro a Antioquia"
+      },
+      {
+       "n": "12",
+       "rot": "XII",
+       "titulo_en": "Salutations",
+       "en": "The love of the brethren at Troas salutes you; whence also I write to you by Burrhus, whom ye sent with me, together with the Ephesians, your brethren, and who has in all things refreshed me. And I would that all may imitate him, as being a pattern of a minister of God. Grace will reward him in all things. I salute your most worthy bishop, and your very venerable presbytery, and your deacons, my fellow-servants, and all of you individually, as well as generally, in the name of Jesus Christ, and in His flesh and blood, in His passion and resurrection, both corporeal and spiritual, in union with God and you. Grace, mercy, peace, and patience, be with you for evermore!",
+       "provas": {},
+       "pt": "O amor dos irmãos de Trôade vos saúda; daí também vos escrevo por intermédio de Burro, que me acompanhou, enviado por vós juntamente com os efésios, vossos irmãos, e que em tudo me deu alívio. E desejo que todos o imitem, pois é um modelo de ministro de Deus. A graça o recompensará em tudo. Saúdo o vosso bispo, digníssimo, e o vosso presbitério, venerabilíssimo, e os vossos diáconos, meus companheiros de serviço, e todos vós, tanto individualmente quanto em conjunto, em nome de Jesus Cristo, e em sua carne e sangue, em sua paixão e ressurreição, tanto corporal quanto espiritual, em união com Deus e convosco. Graça, misericórdia, paz e paciência estejam convosco para sempre!",
+       "titulo": "Saudações"
+      },
+      {
+       "n": "13",
+       "rot": "XIII",
+       "titulo_en": "Conclusion",
+       "en": "I salute the families of my brethren, with their wives and children, and the virgins who are called widows. Be ye strong, I pray, in the power of the Holy Ghost. Philo, who is with me, greets you. I salute the house of Tavias, and pray that it may be confirmed in faith and love, both corporeal and spiritual. I salute Alce, my well-beloved, and the incomparable Daphnus, and Eutecnus, and all by name. Fare ye well in the grace of God.",
+       "provas": {},
+       "pt": "Saúdo as famílias de meus irmãos, com suas esposas e filhos, e as virgens que são chamadas viúvas. Sede fortes, rogo-vos, no poder do Espírito Santo. Filo, que está comigo, vos saúda. Saúdo a casa de Távias, e oro para que ela seja confirmada na fé e no amor, tanto corporal como espiritual. Saúdo Alce, meu bem-amado, e o incomparável Dafno, e Eutecno, e a todos pelo nome. Passai bem na graça de Deus.",
+       "titulo": "Conclusão"
+      }
+     ],
+     "titulo": "Aos Esmirniotas"
+    },
+    {
+     "n": 7,
+     "titulo_en": "To Polycarp",
+     "secoes": [
+      {
+       "n": "1",
+       "en": "Ignatius, who is also called Theophorus, to Polycarp, Bishop of the Church of the Smyrnæans, or rather, who has, as his own bishop, God the Father, and the Lord Jesus Christ: [wishes] abundance of happiness.",
+       "provas": {},
+       "pt": "Inácio, também chamado Teóforo, a Policarpo, bispo da Igreja dos esmirnenses, ou antes, que tem como seu próprio bispo a Deus Pai e ao Senhor Jesus Cristo: desejo abundância de felicidade."
+      },
+      {
+       "n": "2",
+       "rot": "I",
+       "titulo_en": "Commendation and exhortation",
+       "en": "Having obtained good proof that thy mind is fixed in God as upon an immoveable rock, I loudly glorify [His name] that I have been thought worthy [to behold] thy blameless face, which may I ever enjoy in God! I entreat thee, by the grace with which thou art clothed, to press forward in thy course, and to exhort all that they may be saved. Maintain thy position with all care, both in the flesh and spirit. Have a regard to preserve unity, than which nothing is better. Bear with all, even as the Lord does with thee. Support all in love, as also thou doest. Give thyself to prayer without ceasing.[1] Implore additional understanding to what thou already hast. Be watchful, possessing a sleepless spirit. Speak to every man separately, as God enables thee. Bear the infirmities of all, as being a perfect athlete [in the Christian life]: where the labour is great, the gain is all the more.",
+       "provas": {
+        "1": [
+         [
+          "1TH",
+          5,
+          17,
+          17
+         ]
+        ]
+       },
+       "pt": "Tendo obtido boa prova de que a tua mente está firmada em Deus como sobre uma rocha inabalável, glorifico em alta voz [o seu nome] por ter sido julgado digno de contemplar o teu rosto irrepreensível, que possa eu sempre desfrutar em Deus! Suplico-te, pela graça com que estás revestido, que avances em teu curso e exortes a todos para que sejam salvos. Mantém a tua posição com todo o cuidado, tanto na carne como no espírito. Empenha-te em preservar a unidade, do que nada é melhor. Suporta a todos, assim como o Senhor te suporta. Sustenta a todos no amor, como também tu fazes. Dedica-te à oração sem cessar.[1] Implora entendimento adicional ao que já possuis. Sê vigilante, possuindo um espírito que não dorme. Fala a cada homem em particular, conforme Deus te capacitar. Suporta as enfermidades de todos, como um atleta perfeito [na vida cristã]: onde o labor é grande, o ganho é tanto maior.",
+       "titulo": "Recomendação e exortação"
+      },
+      {
+       "n": "3",
+       "rot": "II",
+       "titulo_en": "Exhortations",
+       "en": "If thou lovest the good disciples, no thanks are due to thee on that account; but rather seek by meekness to subdue the more troublesome. Every kind of wound is not healed with the same plaster. Mitigate violent attacks [of disease] by gentle applications. Be in all things “wise as a serpent, and harmless as a dove.”[1] For this purpose thou art composed of both flesh and spirit, that thou mayest deal tenderly with those [evils] that present themselves visibly before thee. And as respects those that are not seen, pray that [God] would reveal them unto thee, in order that thou mayest be wanting in nothing, but mayest abound in every gift. The times call for thee, as pilots do for the winds, and as one tossed with tempest seeks for the haven, so that both thou [and those under thy care] may attain to God. Be sober as an athlete of God: the prize set before thee is immortality and eternal life, of which thou art also persuaded. In all things may my soul be for thine, and my bonds also, which thou hast loved.",
+       "provas": {
+        "1": [
+         [
+          "MAT",
+          10,
+          16,
+          16
+         ]
+        ]
+       },
+       "pt": "Se amas os bons discípulos, não há por que te agradecer por isso; antes, procura, com mansidão, subjugar os mais problemáticos. Nem toda ferida se cura com o mesmo emplastro. Abranda os ataques violentos [da doença] com aplicações suaves. Sê em tudo “prudente como a serpente e simples como a pomba”.[1] Para isso és composto de carne e de espírito, para que trates com ternura aqueles males que se apresentam visivelmente diante de ti. E quanto aos que não se veem, roga que [Deus] os revele a ti, para que nada te falte e abundes em todo dom. Os tempos te chamam, como os pilotos chamam os ventos, e como quem é agitado pela tempestade busca o porto, para que tanto tu [quanto os que estão sob teus cuidados] alcancem a Deus. Sê sóbrio como atleta de Deus: o prêmio que te está proposto é a imortalidade e a vida eterna, da qual também estás persuadido. Em tudo seja a minha alma pela tua, e também as minhas cadeias, que tu amaste.",
+       "titulo": "Exortações"
+      },
+      {
+       "n": "4",
+       "rot": "III",
+       "titulo_en": "Exhortations",
+       "en": "Let not those who seem worthy of credit, but teach strange doctrines,[1] fill thee with apprehension. Stand firm, as does an anvil which is beaten. It is the part of a noble athlete to be wounded, and yet to conquer. And especially, we ought to bear all things for the sake of God, that He also may bear with us. Be ever becoming more zealous than what thou art. Weigh carefully the times. Look for Him who is above all time, eternal and invisible, yet who became visible for our sakes; impalpable and impassible, yet who became passible on our account; and who in every kind of way suffered for our sakes.",
+       "provas": {
+        "1": [
+         [
+          "1TI",
+          1,
+          3,
+          3
+         ],
+         [
+          "1TI",
+          6,
+          3,
+          3
+         ]
+        ]
+       },
+       "pt": "Que não te assustem aqueles que parecem dignos de confiança, mas ensinam doutrinas estranhas.[1] Mantém-te firme, como a bigorna que é golpeada. É próprio de um nobre atleta ser ferido e, ainda assim, vencer. E sobretudo devemos suportar todas as coisas por amor de Deus, para que também ele suporte a nós. Sê sempre mais zeloso do que és. Pondera cuidadosamente os tempos. Espera por aquele que está acima de todo tempo, eterno e invisível, mas que se tornou visível por nossa causa; impalpável e impassível, mas que se tornou passível por nossa causa; e que de todos os modos padeceu por nós.",
+       "titulo": "Exortações"
+      },
+      {
+       "n": "5",
+       "rot": "IV",
+       "titulo_en": "Exhortations",
+       "en": "Let not widows be neglected. Be thou, after the Lord, their protector and friend. Let nothing be done without thy consent; neither do thou anything without the approval of God, which indeed thou dost not, inasmuch as thou art stedfast. Let your assembling together be of frequent occurrence: seek after all by name. Do not despise either male or female slaves, yet neither let them be puffed up with conceit, but rather let them submit themselves the more, for the glory of God, that they may obtain from God a better liberty. Let them not long to be set free [from slavery] at the public expense, that they be not found slaves to their own desires.",
+       "provas": {},
+       "pt": "Não se negligenciem as viúvas. Sê tu, depois do Senhor, seu protetor e amigo. Nada se faça sem o teu consentimento, e tu nada faças sem a aprovação de Deus, o que de fato não fazes, visto que és firme. Sejam frequentes as vossas reuniões; procurai a todos pelo nome. Não desprezes nem os escravos nem as escravas, mas também não se deixem eles inchar de presunção; antes, submetam-se ainda mais, para a glória de Deus, a fim de que obtenham de Deus uma liberdade melhor. Não desejem ser libertados [da escravidão] às custas do público, para que não se achem escravos de seus próprios desejos.",
+       "titulo": "Exortações"
+      },
+      {
+       "n": "6",
+       "rot": "V",
+       "titulo_en": "The duties of husbands and wives",
+       "en": "Flee evil arts; but all the more discourse in public regarding them. Speak to my sisters, that they love the Lord, and be satisfied with their husbands both in the flesh and spirit. In like manner also, exhort my brethren, in the name of Jesus Christ, that they love their wives, even as the Lord the Church.[1] If any one can continue in a state of purity, to the honour of Him who is Lord of the flesh, let him so remain without boasting. If he begins to boast, he is undone; and if he reckon himself greater than the bishop, he is ruined. But it becomes both men and women who marry, to form their union with the approval of the bishop, that their marriage may be according to God, and not after their own lust. Let all things be done to the honour of God.[2]",
+       "provas": {
+        "1": [
+         [
+          "EPH",
+          5,
+          25,
+          25
+         ]
+        ],
+        "2": [
+         [
+          "1CO",
+          10,
+          31,
+          31
+         ]
+        ]
+       },
+       "pt": "Foge das artes malignas; mas fala tanto mais delas em público. Dize às minhas irmãs que amem o Senhor e que se contentem com os seus maridos, tanto na carne como no espírito. Da mesma forma, exorta também os meus irmãos, em nome de Jesus Cristo, a que amem as suas esposas, assim como o Senhor amou a Igreja.[1] Se alguém pode permanecer em estado de pureza, para honra daquele que é Senhor da carne, que assim permaneça, sem jactância. Se começa a jactar-se, está perdido; e se se julga maior que o bispo, está arruinado. Mas convém tanto aos homens como às mulheres que se casam que façam a sua união com a aprovação do bispo, para que o seu matrimônio seja segundo Deus, e não segundo a sua própria concupiscência. Que todas as coisas se façam para honra de Deus.[2]",
+       "titulo": "Os deveres de maridos e mulheres"
+      },
+      {
+       "n": "7",
+       "rot": "VI",
+       "titulo_en": "The duties of the Christian flock",
+       "en": "Give ye heed to the bishop, that God also may give heed to you. My soul be for theirs that are submissive to the bishop, to the presbyters, and to the deacons, and may my portion be along with them in God! Labour together with one another; strive in company together; run together; suffer together; sleep together; and awake together, as the stewards, and associates, and servants of God. Please ye Him under whom ye fight, and from whom ye receive your wages. Let none of you be found a deserter. Let your baptism endure as your arms; your faith as your helmet; your love as your spear; your patience as a complete panoply. Let your works be the charge assigned to you, that ye may receive a worthy recompense. Be long-suffering, therefore, with one another, in meekness, as God is towards you. May I have joy of you for ever!",
+       "provas": {},
+       "pt": "Dai atenção ao bispo, para que também Deus dê atenção a vós. Minha alma seja em favor dos que são submissos ao bispo, aos presbíteros e aos diáconos, e possa eu ter a minha parte com eles em Deus! Trabalhai juntos uns com os outros; lutai em companhia uns dos outros; correi juntos; sofrei juntos; dormi juntos; e despertai juntos, como administradores, associados e servos de Deus. Agradai Àquele sob cujo comando combateis, e de quem recebeis o vosso salário. Que nenhum de vós seja achado desertor. Seja o vosso batismo a vossa armadura; a vossa fé, o vosso elmo; o vosso amor, a vossa lança; a vossa paciência, uma panóplia completa. Sejam as vossas obras o encargo que vos foi confiado, para que recebais uma recompensa digna. Sede, pois, longânimes uns com os outros, com mansidão, como Deus é para convosco. Possa eu ter alegria de vós para sempre!",
+       "titulo": "Os deveres do rebanho cristão"
+      },
+      {
+       "n": "8",
+       "rot": "VII",
+       "titulo_en": "Request that Polycarp would send a messenger to Antioch",
+       "en": "Seeing that the Church which is at Antioch in Syria is, as report has informed me, at peace, through your prayers, I also am the more encouraged, resting without anxiety in God, if indeed by means of suffering I may attain to God, so that, through your prayers, I may be found a disciple [of Christ]. It is fitting, O Polycarp, most blessed in God, to assemble a very solemn council, and to elect one whom you greatly love, and know to be a man of activity, who may be designated the messenger of God; and to bestow on him this honour that he may go into Syria, and glorify your ever active love to the praise of Christ. A Christian has not power over himself, but must always be ready for the service of God. Now, this work is both God’s and yours, when ye shall have completed it to His glory. For I trust that, through grace, ye are prepared for every good work pertaining to God. Knowing, therefore, your energetic love of the truth, I have exhorted you by this brief Epistle.",
+       "provas": {},
+       "pt": "Tendo sido informado de que a Igreja que está em Antioquia da Síria goza de paz, por meio das vossas orações, também eu me sinto mais animado, repousando sem ansiedade em Deus, se é que, por meio do sofrimento, posso alcançar a Deus, de modo que, por meio das vossas orações, eu possa ser achado discípulo [de Cristo]. É conveniente, ó Policarpo, bem-aventurado em Deus, reunir um concílio muito solene e eleger alguém a quem muito amais e que sabeis ser homem de diligência, para que seja designado mensageiro de Deus; e conceder-lhe esta honra, de que vá à Síria e glorifique o vosso amor sempre ativo, para louvor de Cristo. O cristão não tem poder sobre si mesmo, mas deve estar sempre pronto para o serviço de Deus. Ora, esta obra é tanto de Deus quanto vossa, quando a tiverdes completado para a glória dEle. Pois confio que, pela graça, estais preparados para toda boa obra pertinente a Deus. Conhecendo, portanto, o vosso zeloso amor pela verdade, exortei-vos por esta breve epístola.",
+       "titulo": "Pedido para que Policarpo envie um mensageiro a Antioquia"
+      },
+      {
+       "n": "9",
+       "rot": "VIII",
+       "titulo_en": "Let other churches also send to Antioch",
+       "en": "Inasmuch as I have not been able to write to all the Churches, because I must suddenly sail from Troas to Neapolis, as the will [of the emperor] enjoins, [I beg that] thou, as being acquainted with the purpose of God, wilt write to the adjacent Churches, that they also may act in like manner, such as are able to do so sending messengers, and the others transmitting letters through those persons who are sent by thee, that thou mayest be glorified by a work which shall be remembered for ever, as indeed thou art worthy to be. I salute all by name, and in particular the wife of Epitropus, with all her house and children. I salute Attalus, my beloved. I salute him who shall be deemed worthy to go [from you] into Syria. Grace shall be with him for ever, and with Polycarp that sends him. I pray for your happiness for ever in our God, Jesus Christ, by whom continue ye in the unity and under the protection of God, I salute Alce, my dearly beloved. Fare ye well in the Lord.",
+       "provas": {},
+       "pt": "Visto que não pude escrever a todas as Igrejas, porque devo partir de repente de Trôade para Neápolis, conforme a vontade [do imperador] determina, peço que tu, por conheceres o propósito de Deus, escrevas às Igrejas vizinhas, para que também elas procedam da mesma maneira: as que forem capazes, enviando mensageiros, e as demais transmitindo cartas por meio daquelas pessoas que forem enviadas por ti, a fim de que sejas glorificado por uma obra que será lembrada para sempre, como de fato tu és digno de ser. Saúdo a todos pelo nome, e em particular a mulher de Epítropo, com toda a sua casa e seus filhos. Saúdo Ático, meu amado. Saúdo aquele que for julgado digno de ir [de vós] à Síria. A graça estará com ele para sempre, e com Policarpo, que o envia. Oro pela vossa felicidade para sempre em nosso Deus, Jesus Cristo, por meio de quem permaneceis na unidade e sob a proteção de Deus. Saúdo Alce, meu amadíssimo. Passai bem no Senhor.",
+       "titulo": "Que também outras igrejas enviem a Antioquia"
+      }
+     ],
+     "titulo": "A Policarpo"
+    }
+   ]
+  }
+ ]
+}

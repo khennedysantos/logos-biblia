@@ -29,6 +29,20 @@ SOBRE = {"gregorio-nazianzeno-natal": "O sermão de Natal pregado em Constantino
          "agostinho-confissoes": "O livro em que Agostinho conta a Deus, em forma de oração, a história da sua vida — a "
                                  "infância, os erros da juventude, os maniqueus, a conversão no jardim de Milão e a morte "
                                  "de Mônica — e depois medita sobre a memória, o tempo e a criação.",
+         "clemente-corintios": "A carta da igreja de Roma à igreja de Corinto, dividida por uma revolta contra os "
+                               "presbíteros: humildade, ordem e amor, escrita quando ainda vivia quem tinha ouvido os apóstolos.",
+         "inacio-cartas": "Escritas a caminho do martírio em Roma: a unidade da igreja, a verdadeira humanidade de Cristo e o "
+                          "desejo de ser “trigo de Deus, moído pelos dentes das feras”.",
+         "policarpo": "A carta do discípulo de João aos filipenses e o relato do seu martírio: “oitenta e seis anos eu o sirvo, "
+                      "e ele nunca me fez mal; como posso blasfemar do meu Rei, que me salvou?”",
+         "justino-apologia": "A defesa dos cristãos diante do imperador, com o retrato mais antigo de um culto de domingo: a "
+                             "leitura dos apóstolos e profetas, a pregação, a oração e a ceia.",
+         "vicente-commonitorio": "Como distinguir a fé verdadeira das novidades das heresias: “o que foi crido em toda parte, "
+                                 "sempre e por todos”, sempre sob a autoridade da Escritura.",
+         "leao-tomo": "A carta sobre as duas naturezas de Cristo, verdadeiro Deus e verdadeiro homem numa só pessoa, que o "
+                      "Concílio de Calcedônia (451) recebeu: “Pedro falou por Leão”.",
+         "basilio-espirito-santo": "A defesa da divindade do Espírito Santo, que deve ser adorado e glorificado com o Pai e o "
+                                   "Filho; base do que o Credo Niceno diz do Espírito em 381.",
          "diogneto": "Um cristão do século II explica a um pagão quem são os cristãos: “o que a alma é no corpo, os "
                      "cristãos são no mundo”.",
          "didaque": "O manual mais antigo das igrejas cristãs: os dois caminhos, o batismo, o jejum, a oração e a ceia.",
@@ -65,8 +79,9 @@ COLECOES = {
                          "textos em domínio público."},
 }
 # a ordem das obras nas páginas das coleções: pela data
-ORDEM = ["didaque", "diogneto", "atanasio-encarnacao", "gregorio-nazianzeno-natal", "agostinho-confissoes",
-         "agostinho-espirito-letra", "agostinho-enquiridio"]
+ORDEM = ["clemente-corintios", "didaque", "inacio-cartas", "policarpo", "diogneto", "justino-apologia",
+         "atanasio-encarnacao", "basilio-espirito-santo", "gregorio-nazianzeno-natal", "agostinho-confissoes",
+         "agostinho-espirito-letra", "agostinho-enquiridio", "vicente-commonitorio", "leao-tomo"]
 NATAL = ["natal", "encarnacao-e-nascimento-de-cristo"]      # obra_id das leituras de Natal, mostradas em /natal/
 DESC_NATAL = ("Para o Advento e o Natal: o plano de leitura com Calvino, o sermão de Natal de Gregório de Nazianzo (380) e "
               "o sermão de Spurgeon sobre Miqueias 5:2 (1855), em tradução do Sola a partir de textos em domínio público.")
@@ -183,7 +198,7 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
                     blocos.append('<blockquote class="pa-hino">' + e(s["pt"]).replace("\n", "<br>") + "</blockquote>")
                     continue
                 if s.get("titulo"):                   # obra curta: cada capítulo é uma seção com título
-                    num = ROMANOS[int(s["n"])] if int(s["n"]) < len(ROMANOS) else s["n"]
+                    num = s.get("rot") or (ROMANOS[int(s["n"])] if int(s["n"]) < len(ROMANOS) else s["n"])
                     cab = f'<h2 class="cf-n pa-cap" id="s{s["n"]}">{num}. {e(s["titulo"])}</h2>'
                 else:
                     cab = "" if sem_numero else (

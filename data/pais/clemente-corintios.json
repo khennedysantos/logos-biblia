@@ -1,0 +1,1882 @@
+{
+ "id": "clemente-corintios",
+ "autor": "Clemente de Roma",
+ "autor_id": "clemente-de-roma",
+ "obra_id": "carta-aos-corintios",
+ "titulo": "Carta aos Coríntios",
+ "titulo_en": "The First Epistle of Clement to the Corinthians",
+ "ano": "c. 96",
+ "fonte": "Clemente de Roma, Primeira Carta aos Coríntios (c. 96), na tradução inglesa de Alexander Roberts e James Donaldson (Ante-Nicene Fathers, vol. 1, 1885), domínio público. Texto da CCEL: https://www.ccel.org/ccel/schaff/anf01.ii.ii.html",
+ "livros": [
+  {
+   "n": 1,
+   "resumo_en": "",
+   "caps": [
+    {
+     "n": 1,
+     "titulo_en": "The salutation. Praise of the Corinthians before the breaking forth of schism among them",
+     "secoes": [
+      {
+       "n": "1",
+       "en": "The Church of God which sojourns at Rome, to the Church of God sojourning at Corinth, to them that are called and sanctified by the will of God, through our Lord Jesus Christ: Grace unto you, and peace, from Almighty God through Jesus Christ, be multiplied.",
+       "provas": {},
+       "pt": "A Igreja de Deus que peregrina em Roma, à Igreja de Deus que peregrina em Corinto, aos chamados e santificados pela vontade de Deus, por nosso Senhor Jesus Cristo: graça a vós e paz, da parte de Deus Todo-Poderoso, por meio de Jesus Cristo, sejam multiplicadas."
+      },
+      {
+       "n": "2",
+       "en": "Owing, dear brethren, to the sudden and successive calamitous events which have happened to ourselves, we feel that we have been somewhat tardy in turning our attention to the points respecting which you consulted us; and especially to that shameful and detestable sedition, utterly abhorrent to the elect of God, which a few rash and self-confident persons have kindled to such a pitch of frenzy, that your venerable and illustrious name, worthy to be universally loved, has suffered grievous injury. For who ever dwelt even for a short time among you, and did not find your faith to be as fruitful of virtue as it was firmly established? Who did not admire the sobriety and moderation of your godliness in Christ? Who did not proclaim the magnificence of your habitual hospitality? And who did not rejoice over your perfect and well-grounded knowledge? For ye did all things without respect of persons, and walked in the commandments of God, being obedient to those who had the rule over you, and giving all fitting honour to the presbyters among you. Ye enjoined young men to be of a sober and serious mind; ye instructed your wives to do all things with a blameless, becoming, and pure conscience, loving their husbands as in duty bound; and ye taught them that, living in the rule of obedience, they should manage their household affairs becomingly, and be in every respect marked by discretion.",
+       "provas": {},
+       "pt": "Caríssimos irmãos, por causa dos acontecimentos calamitosos, súbitos e sucessivos, que nos sobrevieram, sentimos que fomos um tanto tardios em voltar nossa atenção aos pontos sobre os quais nos consultastes; e sobretudo àquela vergonhosa e detestável sedição, totalmente abominável aos eleitos de Deus, que alguns poucos temerários e presunçosos acenderam a tal ponto de frenesi que o vosso nome venerável e ilustre, digno de ser amado por todos, sofreu grave injúria. Pois quem morou entre vós, ainda que por pouco tempo, e não encontrou a vossa fé tão fecunda em virtude quanto firmemente estabelecida? Quem não admirou a sobriedade e a moderação da vossa piedade em Cristo? Quem não proclamou a magnificência da vossa hospitalidade habitual? E quem não se alegrou com o vosso conhecimento perfeito e bem fundado? Pois fizestes todas as coisas sem acepção de pessoas e andastes nos mandamentos de Deus, sendo obedientes aos que tinham o governo entre vós e dando a todos os presbíteros que havia entre vós a honra que lhes convinha. Ordenastes aos jovens que tivessem um espírito sóbrio e sério; instruístes vossas mulheres a fazerem todas as coisas com uma consciência irrepreensível, decorosa e pura, amando seus maridos como lhes era devido; e ensinastes-lhes que, vivendo na regra da obediência, administrassem decorosamente os negócios de sua casa e se distinguissem em tudo pelo discernimento."
+      }
+     ],
+     "titulo": "A saudação. Louvor aos coríntios antes de irromper entre eles o cisma"
+    },
+    {
+     "n": 2,
+     "titulo_en": "Praise of the Corinthians continued",
+     "secoes": [
+      {
+       "n": "1",
+       "en": "Moreover, ye were all distinguished by humility, and were in no respect puffed up with pride, but yielded obedience rather than extorted it,[1] and were more willing to give than to receive.[2] Content with the provision which God had made for you, and carefully attending to His words, ye were inwardly filled with His doctrine, and His sufferings were before your eyes. Thus a profound and abundant peace was given to you all, and ye had an insatiable desire for doing good, while a full outpouring of the Holy Spirit was upon you all. Full of holy designs, ye did, with true earnestness of mind and a godly confidence, stretch forth your hands to God Almighty, beseeching Him to be merciful unto you, if ye had been guilty of any involuntary transgression. Day and night ye were anxious for the whole brotherhood,[3] that the number of God’s elect might be saved with mercy and a good conscience. Ye were sincere and uncorrupted, and forgetful of injuries between one another. Every kind of faction and schism was abominable in your sight. Ye mourned over the transgressions of your neighbours: their deficiencies you deemed your own. Ye never grudged any act of kindness, being “ready to every good work.”[4] Adorned by a thoroughly virtuous and religious life, ye did all things in the fear of God. The commandments and ordinances of the Lord were written upon the tablets of your hearts.[5]",
+       "provas": {
+        "1": [
+         [
+          "EPH",
+          5,
+          21,
+          21
+         ],
+         [
+          "1PE",
+          5,
+          5,
+          5
+         ]
+        ],
+        "2": [
+         [
+          "ACT",
+          20,
+          35,
+          35
+         ]
+        ],
+        "3": [
+         [
+          "1PE",
+          2,
+          17,
+          17
+         ]
+        ],
+        "4": [
+         [
+          "TIT",
+          3,
+          1,
+          1
+         ]
+        ],
+        "5": [
+         [
+          "PRO",
+          7,
+          3,
+          3
+         ]
+        ]
+       },
+       "pt": "Ademais, todos vós éreis distinguidos pela humildade, e de modo algum estáveis inchados de orgulho; cedíeis obediência antes que vos fosse arrancada,[1] e estáveis mais dispostos a dar do que a receber.[2] Contentes com a provisão que Deus fizera para vós, e atentando cuidadosamente para as suas palavras, estáveis interiormente repletos da sua doutrina, e os seus sofrimentos estavam diante dos vossos olhos. Assim, uma paz profunda e abundante foi dada a todos vós, e tínheis um desejo insaciável de fazer o bem, enquanto uma efusão plena do Espírito Santo estava sobre todos vós. Cheios de santos propósitos, com verdadeira seriedade de espírito e uma confiança piedosa, estendestes as mãos a Deus Todo-Poderoso, suplicando-Lhe que Se compadecesse de vós, caso tivésseis sido culpados de alguma transgressão involuntária. Dia e noite éreis solícitos por toda a irmandade,[3] para que o número dos eleitos de Deus fosse salvo com misericórdia e boa consciência. Éreis sinceros e incorruptos, e esquecidos das injúrias uns dos outros. Toda espécie de facção e de cisma era abominável aos vossos olhos. Lamentáveis as transgressões dos vossos vizinhos: as suas deficiências vós as consideráveis como vossas. Nunca tivestes má vontade para com qualquer ato de bondade, estando “prontos para toda boa obra”.[4] Adornados por uma vida inteiramente virtuosa e religiosa, fazíeis todas as coisas no temor de Deus. Os mandamentos e as ordenanças do Senhor estavam escritos nas tábuas dos vossos corações.[5]"
+      }
+     ],
+     "titulo": "Louvor aos coríntios continuado"
+    },
+    {
+     "n": 3,
+     "titulo_en": "The sad state of the Corinthian church after sedition arose in it from envy and emulation",
+     "secoes": [
+      {
+       "n": "1",
+       "en": "Every kind of honour and happiness was bestowed upon you, and then was fulfilled that which is written, “My beloved did eat and drink, and was enlarged and became fat, and kicked.”[1] Hence flowed emulation and envy, strife and sedition, persecution and disorder, war and captivity. So the worthless rose up against the honoured, those of no reputation against such as were renowned, the foolish against the wise, the young against those advanced in years. For this reason righteousness and peace are now far departed from you, inasmuch as every one abandons the fear of God, and is become blind in His faith, neither walks in the ordinances of His appointment, nor acts a part becoming a Christian, but walks after his own wicked lusts, resuming the practice of an unrighteous and ungodly envy, by which death itself entered into the world.",
+       "provas": {
+        "1": [
+         [
+          "DEU",
+          32,
+          15,
+          15
+         ]
+        ]
+       },
+       "pt": "Toda sorte de honra e de felicidade vos foi concedida, e então se cumpriu o que está escrito: “Comeu e bebeu o meu amado, e engordou, alargou-se e recalcitrou.”[1] Daí brotaram a emulação e a inveja, a contenda e a sedição, a perseguição e a desordem, a guerra e o cativeiro. Assim, os desprezíveis se levantaram contra os honrados, os sem reputação contra os renomados, os insensatos contra os sábios, os jovens contra os que já avançavam em idade. Por essa causa, a justiça e a paz se afastaram de vós até agora, visto que cada um abandona o temor de Deus e se torna cego em sua fé; nem anda nos preceitos de sua ordenação, nem age de modo condizente com o cristão, mas segue as suas próprias concupiscências perversas, retomando a prática de uma inveja injusta e ímpia, pela qual a própria morte entrou no mundo."
+      }
+     ],
+     "titulo": "O triste estado da igreja de Corinto depois que a sedição surgiu nela por inveja e rivalidade"
+    },
+    {
+     "n": 4,
+     "titulo_en": "Many evils have already flowed from this source in ancient times",
+     "secoes": [
+      {
+       "n": "1",
+       "en": "For thus it is written: “And it came to pass after certain days, that Cain brought of the fruits of the earth a sacrifice unto God; and Abel also brought of the firstlings of his sheep, and of the fat thereof. And God had respect to Abel and to his offerings, but Cain and his sacrifices He did not regard. And Cain was deeply grieved, and his countenance fell. And God said to Cain, Why art thou grieved, and why is thy countenance fallen? If thou offerest rightly, but dost not divide rightly, hast thou not sinned? Be at peace: thine offering returns to thyself, and thou shalt again possess it. And Cain said to Abel his brother, Let us go into the field. And it came to pass, while they were in the field, that Cain rose up against Abel his brother, and slew him.” Ye see, brethren, how envy and jealousy led to the murder of a brother. Through envy, also, our father Jacob fled from the face of Esau his brother. Envy made Joseph be persecuted unto death, and to come into bondage.[1] Envy compelled Moses to flee from the face of Pharaoh king of Egypt, when he heard these words from his fellow-countryman, “Who made thee a judge or a ruler over us? wilt thou kill me, as thou didst kill the Egyptian yesterday?”[2] On account of envy, Aaron and Miriam had to make their abode without the camp. Envy brought down Dathan and Abiram alive to Hades, through the sedition which they excited against God’s servant Moses.[3] Through envy, David underwent the hatred not only of foreigners, but was also persecuted by Saul king of Israel.",
+       "provas": {
+        "1": [
+         [
+          "GEN",
+          37,
+          0,
+          0
+         ]
+        ],
+        "2": [
+         [
+          "EXO",
+          2,
+          14,
+          14
+         ]
+        ],
+        "3": [
+         [
+          "NUM",
+          16,
+          33,
+          33
+         ]
+        ]
+       },
+       "pt": "Pois assim está escrito: “E aconteceu, passados alguns dias, que Caim trouxe dos frutos da terra um sacrifício a Deus; e Abel também trouxe dos primogênitos de suas ovelhas, e da gordura delas. E Deus teve respeito por Abel e por suas oferendas, mas por Caim e seus sacrifícios não teve consideração. E Caim se entristeceu profundamente, e seu semblante abateu-se. E Deus disse a Caim: Por que estás triste, e por que teu semblante está abatido? Se ofereceres retamente, mas não dividires retamente, não pecaste? Acalma-te: a tua oferta volta para ti, e tu a possuirás novamente. E Caim disse a Abel, seu irmão: Vamos ao campo. E aconteceu que, estando eles no campo, Caim levantou-se contra Abel, seu irmão, e o matou.” Vedes, irmãos, como a inveja e o ciúme levaram ao assassinato de um irmão. Por causa da inveja, também nosso pai Jacó fugiu da face de Esaú, seu irmão. A inveja fez com que José fosse perseguido até a morte e reduzido à escravidão.[1] A inveja obrigou Moisés a fugir da face de Faraó, rei do Egito, quando ouviu estas palavras de seu compatriota: “Quem te constituiu juiz ou governante sobre nós? Queres matar-me, como ontem mataste o egípcio?”[2] Por causa da inveja, Arão e Miriã tiveram de fazer sua morada fora do acampamento. A inveja fez descer vivos ao Hades Datã e Abirão, por causa da sedição que suscitaram contra Moisés, servo de Deus.[3] Pela inveja, Davi suportou o ódio não apenas de estrangeiros, mas também foi perseguido por Saul, rei de Israel."
+      }
+     ],
+     "titulo": "Muitos males já decorreram desta fonte em tempos antigos"
+    },
+    {
+     "n": 5,
+     "titulo_en": "No less evils have arisen from the same source in the most recent times. The martyrdom of Peter and Paul",
+     "secoes": [
+      {
+       "n": "1",
+       "en": "But not to dwell upon ancient examples, let us come to the most recent spiritual heroes. Let us take the noble examples furnished in our own generation. Through envy and jealousy, the greatest and most righteous pillars [of the Church] have been persecuted and put to death. Let us set before our eyes the illustrious apostles. Peter, through unrighteous envy, endured not one or two, but numerous labours and when he had at length suffered martyrdom, departed to the place of glory due to him. Owing to envy, Paul also obtained the reward of patient endurance, after being seven times thrown into captivity, compelled to flee, and stoned. After preaching both in the east and west, he gained the illustrious reputation due to his faith, having taught righteousness to the whole world, and come to the extreme limit of the west, and suffered martyrdom under the prefects. Thus was he removed from the world, and went into the holy place, having proved himself a striking example of patience.",
+       "provas": {},
+       "pt": "Mas, para não nos demorarmos em exemplos antigos, cheguemos aos heróis espirituais mais recentes. Tomemos os nobres exemplos oferecidos em nossa própria geração. Por inveja e ciúme, os maiores e mais justos pilares [da Igreja] foram perseguidos e postos à morte. Coloquemos diante de nossos olhos os ilustres apóstolos. Pedro, por inveja injusta, suportou não uma ou duas, mas numerosas fadigas, e, depois de finalmente ter sofrido o martírio, partiu para o lugar de glória que lhe era devido. Por causa da inveja, Paulo também obteve o galardão da paciente resistência: após ser lançado sete vezes em cativeiro, forçado a fugir e apedrejado, depois de pregar tanto no oriente quanto no ocidente, alcançou a ilustre reputação devida à sua fé, tendo ensinado a justiça a todo o mundo, e chegado ao extremo limite do ocidente, sofreu o martírio diante dos prefeitos. Assim foi ele retirado do mundo e entrou no lugar santo, tendo-se provado um impressionante exemplo de paciência."
+      }
+     ],
+     "titulo": "Não menores males surgiram da mesma fonte nos tempos mais recentes. O martírio de Pedro e de Paulo"
+    },
+    {
+     "n": 6,
+     "titulo_en": "Continuation. Several other martyrs",
+     "secoes": [
+      {
+       "n": "1",
+       "en": "To these men who spent their lives in the practice of holiness, there is to be added a great multitude of the elect, who, having through envy endured many indignities and tortures, furnished us with a most excellent example. Through envy, those women, the Danaids and Dircæ, being persecuted, after they had suffered terrible and unspeakable torments, finished the course of their faith with stedfastness, and though weak in body, received a noble reward. Envy has alienated wives from their husbands, and changed that saying of our father Adam, “This is now bone of my bones, and flesh of my flesh.”[1] Envy and strife have overthrown great cities and rooted up mighty nations.",
+       "provas": {
+        "1": [
+         [
+          "GEN",
+          2,
+          23,
+          23
+         ]
+        ]
+       },
+       "pt": "A esses homens, que passaram a vida na prática da santidade, deve-se acrescentar uma grande multidão dos eleitos, os quais, tendo suportado por causa da inveja muitos ultrajes e tormentos, nos deram um exemplo excelentíssimo. Por causa da inveja, aquelas mulheres, as Danaides e as Dirces, sendo perseguidas, depois de terem sofrido tormentos terríveis e indizíveis, concluíram com firmeza o curso de sua fé e, embora fracas no corpo, receberam uma nobre recompensa. A inveja afastou as esposas de seus maridos e mudou aquela palavra de nosso pai Adão: “Esta é agora osso dos meus ossos e carne da minha carne”.[1] A inveja e a contenda derrubaram grandes cidades e arrancaram pela raiz nações poderosas."
+      }
+     ],
+     "titulo": "Continuação. Vários outros mártires"
+    },
+    {
+     "n": 7,
+     "titulo_en": "An exhortation to repentance",
+     "secoes": [
+      {
+       "n": "1",
+       "en": "These things, beloved, we write unto you, not merely to admonish you of your duty, but also to remind ourselves. For we are struggling on the same arena, and the same conflict is assigned to both of us. Wherefore let us give up vain and fruitless cares, and approach to the glorious and venerable rule of our holy calling. Let us attend to what is good, pleasing, and acceptable in the sight of Him who formed us. Let us look stedfastly to the blood of Christ, and see how precious that blood is to God, which, having been shed for our salvation, has set the grace of repentance before the whole world. Let us turn to every age that has passed, and learn that, from generation to generation, the Lord has granted a place of repentance to all such as would be converted unto Him. Noah preached repentance, and as many as listened to him were saved.[1] Jonah proclaimed destruction to the Ninevites;[2] but they, repenting of their sins, propitiated God by prayer, and obtained salvation, although they were aliens [to the covenant] of God.",
+       "provas": {
+        "1": [
+         [
+          "GEN",
+          7,
+          0,
+          0
+         ],
+         [
+          "1PE",
+          3,
+          20,
+          20
+         ],
+         [
+          "2PE",
+          2,
+          5,
+          5
+         ]
+        ],
+        "2": [
+         [
+          "JON",
+          3,
+          0,
+          0
+         ]
+        ]
+       },
+       "pt": "Estas coisas, amados, vos escrevemos não somente para vos advertir do vosso dever, mas também para nos lembrarmos a nós mesmos. Pois estamos lutando na mesma arena, e a mesma peleja nos é designada a ambos. Por isso, deixemos de lado os cuidados vãos e infrutíferos, e aproximemo-nos da regra gloriosa e venerável da nossa santa vocação. Atentemos para o que é bom, agradável e aceitável aos olhos daquele que nos formou. Fixemos os olhos no sangue de Cristo, e vejamos quão precioso é esse sangue para Deus, que, tendo sido derramado para a nossa salvação, trouxe a graça do arrependimento a todo o mundo. Volvamos os olhos para cada época que passou, e aprendamos que, de geração em geração, o Senhor concedeu lugar de arrependimento a todos quantos quisessem converter-se a ele. Noé pregou o arrependimento, e quantos o ouviram foram salvos.[1] Jonas proclamou a destruição aos ninivitas;[2] mas eles, arrependendo-se dos seus pecados, aplacaram a Deus pela oração e obtiveram a salvação, embora fossem estranhos [à aliança] de Deus."
+      }
+     ],
+     "titulo": "Uma exortação ao arrependimento"
+    },
+    {
+     "n": 8,
+     "titulo_en": "Continuation respecting repentance",
+     "secoes": [
+      {
+       "n": "1",
+       "en": "The ministers of the grace of God have, by the Holy Spirit, spoken of repentance; and the Lord of all things has himself declared with an oath regarding it, “As I live, saith the Lord, I desire not the death of the sinner, but rather his repentance;”[1] adding, moreover, this gracious declaration, “Repent, O house of Israel, of your iniquity.[2] Say to the children of My people, Though your sins reach from earth to heaven, and though they be redder[3] than scarlet, and blacker than sackcloth, yet if ye turn to Me with your whole heart, and say, Father! I will listen to you, as to a holy people.” And in another place He speaks thus: “Wash you, and become clean; put away the wickedness of your souls from before mine eyes; cease from your evil ways, and learn to do well; seek out judgment, deliver the oppressed, judge the fatherless, and see that justice is done to the widow; and come, and let us reason together. He declares, Though your sins be like crimson, I will make them white as snow; though they be like scarlet, I will whiten them like wool. And if ye be willing and obey Me, ye shall eat the good of the land; but if ye refuse, and will not hearken unto Me, the sword shall devour you, for the mouth of the Lord hath spoken these things.”[4] Desiring, therefore, that all His beloved should be partakers of repentance, He has, by His almighty will, established [these declarations].",
+       "provas": {
+        "1": [
+         [
+          "EZK",
+          33,
+          11,
+          11
+         ]
+        ],
+        "2": [
+         [
+          "EZK",
+          18,
+          30,
+          30
+         ]
+        ],
+        "3": [
+         [
+          "ISA",
+          1,
+          18,
+          18
+         ]
+        ],
+        "4": [
+         [
+          "ISA",
+          1,
+          16,
+          20
+         ]
+        ]
+       },
+       "pt": "Os ministros da graça de Deus têm, pelo Espírito Santo, falado do arrependimento; e o Senhor de todas as coisas mesmo declarou, com juramento a respeito dele: “Assim como eu vivo, diz o Senhor, não desejo a morte do pecador, mas antes que ele se arrependa”;[1] acrescentando, além disso, esta declaração cheia de graça: “Arrepende-te, ó casa de Israel, da tua iniquidade.”[2] “Dize aos filhos do meu povo: Ainda que os vossos pecados alcancem da terra até o céu, e ainda que sejam mais vermelhos[3] que o escarlate e mais negros que o saco, todavia, se vos voltardes para mim de todo o vosso coração e disserdes: Pai! eu vos ouvirei, como a um povo santo.” E em outro lugar ele fala assim: “Lavai-vos e tornai-vos limpos; tirai de diante dos meus olhos a maldade das vossas almas; cessai de vossos caminhos maus e aprendei a fazer o bem; buscai o juízo, livrai o oprimido, julgai o órfão e fazei justiça à viúva; e vinde, e discutamos juntos. Ele declara: Ainda que os vossos pecados sejam como a escarlata, eu os tornarei brancos como a neve; ainda que sejam como o carmesim, eu os tornarei brancos como a lã. E se estiverdes dispostos e me obedecerdes, comereis o bem da terra; mas se recusardes e não quiserdes ouvir-me, a espada vos devorará, pois a boca do Senhor falou estas coisas.”[4] Desejando, portanto, que todos os seus amados fossem participantes do arrependimento, ele, por sua vontade onipotente, estabeleceu [estas declarações]."
+      }
+     ],
+     "titulo": "Continuação sobre o arrependimento"
+    },
+    {
+     "n": 9,
+     "titulo_en": "Examples of the saints",
+     "secoes": [
+      {
+       "n": "1",
+       "en": "Wherefore, let us yield obedience to His excellent and glorious will; and imploring His mercy and loving-kindness, while we forsake all fruitless labours, and strife, and envy, which leads to death, let us turn and have recourse to His compassions. Let us stedfastly contemplate those who have perfectly ministered to His excellent glory. Let us take (for instance) Enoch, who, being found righteous in obedience, was translated, and death was never known to happen to him. Noah, being found faithful, preached regeneration to the world through his ministry; and the Lord saved by him the animals which, with one accord, entered into the ark.",
+       "provas": {},
+       "pt": "Portanto, cedamos à obediência de sua excelente e gloriosa vontade; e, implorando a sua misericórdia e bondade amorosa, enquanto abandonamos todos os trabalhos infrutíferos, as contendas e a inveja, que conduz à morte, voltemo-nos e recorramos às suas compaixões. Contemplemos firmemente aqueles que ministraram perfeitamente à sua excelente glória. Tomemos (por exemplo) Enoque, que, sendo achado justo na obediência, foi trasladado, e a morte nunca lhe sobreveio. Noé, sendo achado fiel, pregou a regeneração ao mundo por meio de seu ministério; e o Senhor salvou por intermédio dele os animais que, em uníssono, entraram na arca."
+      }
+     ],
+     "titulo": "Exemplos dos santos"
+    },
+    {
+     "n": 10,
+     "titulo_en": "Continuation of the above",
+     "secoes": [
+      {
+       "n": "1",
+       "en": "Abraham, styled “the friend,”[1] was found faithful, inasmuch as he rendered obedience to the words of God. He, in the exercise of obedience, went out from his own country, and from his kindred, and from his father’s house, in order that, by forsaking a small territory, and a weak family, and an insignificant house, he might inherit the promises of God. For God said to him, “Get thee out from thy country, and from thy kindred, and from thy father’s house, into the land which I shall show thee. And I will make thee a great nation, and will bless thee, and make thy name great, and thou shall be blessed. And I will bless them that bless thee, and curse them that curse thee; and in thee shall all the families of the earth be blessed.”[2] And again, on his departing from Lot, God said to him. “Lift up thine eyes, and look from the place where thou now art, northward, and southward, and eastward, and westward; for all the land which thou seest, to thee will I give it, and to thy seed for ever. And I will make thy seed as the dust of the earth, [so that] if a man can number the dust of the earth, then shall thy seed also be numbered.”[3] And again [the Scripture] saith, “God brought forth Abram, and spake unto him, Look up now to heaven, and count the stars if thou be able to number them; so shall thy seed be. And Abram believed God, and it was counted to him for righteousness.”[4] On account of his faith and hospitality, a son was given him in his old age; and in the exercise of obedience, he offered him as a sacrifice to God on one of the mountains which He showed him.[5]",
+       "provas": {
+        "1": [
+         [
+          "ISA",
+          41,
+          8,
+          8
+         ],
+         [
+          "2CH",
+          20,
+          7,
+          7
+         ],
+         [
+          "JAS",
+          2,
+          23,
+          23
+         ]
+        ],
+        "2": [
+         [
+          "GEN",
+          12,
+          1,
+          3
+         ]
+        ],
+        "3": [
+         [
+          "GEN",
+          13,
+          14,
+          16
+         ]
+        ],
+        "4": [
+         [
+          "GEN",
+          15,
+          5,
+          6
+         ],
+         [
+          "ROM",
+          4,
+          3,
+          3
+         ]
+        ],
+        "5": [
+         [
+          "GEN",
+          21,
+          22,
+          22
+         ],
+         [
+          "HEB",
+          11,
+          17,
+          17
+         ]
+        ]
+       },
+       "pt": "Abraão, chamado “o amigo”,[1] foi achado fiel, visto que prestou obediência às palavras de Deus. Ele, no exercício da obediência, saiu de sua própria terra, de seus parentes e da casa de seu pai, a fim de que, deixando um pequeno território, uma família frágil e uma casa insignificante, herdasse as promessas de Deus. Pois Deus lhe disse: “Sai da tua terra, da tua parentela e da casa de teu pai, para a terra que eu te mostrarei. E farei de ti uma grande nação, e te abençoarei, e engrandecerei o teu nome, e serás bendito. E abençoarei os que te abençoarem, e amaldiçoarei os que te amaldiçoarem; e em ti serão benditas todas as famílias da terra.”[2] E outra vez, quando se separou de Ló, Deus lhe disse: “Levanta os teus olhos e olha, desde o lugar onde agora estás, para o norte, para o sul, para o oriente e para o ocidente; pois toda a terra que vês, a ti a darei, e à tua descendência para sempre. E farei a tua descendência como o pó da terra, de modo que, se alguém puder contar o pó da terra, então também a tua descendência será contada.”[3] E outra vez [a Escritura] diz: “Deus fez sair Abrão e lhe disse: Olha agora para o céu e conta as estrelas, se és capaz de contá-las; assim será a tua descendência. E Abrão creu em Deus, e isso lhe foi reputado para justiça.”[4] Por causa de sua fé e de sua hospitalidade, foi-lhe dado um filho em sua velhice; e, no exercício da obediência, ofereceu-o em sacrifício a Deus sobre um dos montes que ele lhe mostrou.[5]"
+      }
+     ],
+     "titulo": "Continuação do que foi dito acima"
+    },
+    {
+     "n": 11,
+     "titulo_en": "Continuation. Lot",
+     "secoes": [
+      {
+       "n": "1",
+       "en": "On account of his hospitality and godliness, Lot was saved out of Sodom when all the country round was punished by means of fire and brimstone, the Lord thus making it manifest that He does not forsake those that hope in Him, but gives up such as depart from Him to punishment and torture.[1] For Lot’s wife, who went forth with him, being of a different mind from himself and not continuing in agreement with him [as to the command which had been given them], was made an example of, so as to be a pillar of salt unto this day. This was done that all might know that those who are of a double mind, and who distrust the power of God, bring down judgment on themselves and become a sign to all succeeding generations.",
+       "provas": {
+        "1": [
+         [
+          "GEN",
+          19,
+          0,
+          0
+         ],
+         [
+          "2PE",
+          2,
+          6,
+          9
+         ]
+        ]
+       },
+       "pt": "Por causa de sua hospitalidade e piedade, Ló foi salvo de Sodoma quando toda a região em redor foi castigada por meio de fogo e enxofre, mostrando assim o Senhor que não abandona os que nele esperam, mas entrega aqueles que se afastam dele ao castigo e ao tormento.[1] Pois a mulher de Ló, que saiu com ele, sendo de outro pensar que o seu e não permanecendo em concordância com ele quanto ao mandamento que lhes fora dado, foi feita exemplo, de modo a tornar-se uma coluna de sal até o dia de hoje. Isso se fez para que todos soubessem que aqueles que são de ânimo dobre, e que desconfiam do poder de Deus, trazem sobre si mesmos o juízo e tornam-se sinal para todas as gerações seguintes."
+      }
+     ],
+     "titulo": "Continuação. Ló"
+    },
+    {
+     "n": 12,
+     "titulo_en": "The rewards of faith and hospitality. Rahab",
+     "secoes": [
+      {
+       "n": "1",
+       "en": "On account of her faith and hospitality, Rahab the harlot was saved. For when spies were sent by Joshua, the son of Nun, to Jericho, the king of the country ascertained that they were come to spy out their land, and sent men to seize them, in order that, when taken, they might be put to death. But the hospitable Rahab receiving them, concealed them on the roof of her house under some stalks of flax. And when the men sent by the king arrived and said “There came men unto thee who are to spy out our land; bring them forth, for so the king commands,” she answered them, “The two men whom ye seek came unto me, but quickly departed again and are gone,” thus not discovering the spies to them. Then she said to the men, “I know assuredly that the Lord your God hath given you this city, for the fear and dread of you have fallen on its inhabitants. When therefore ye shall have taken it, keep ye me and the house of my father in safety.” And they said to her, “It shall be as thou hast spoken to us. As soon, therefore, as thou knowest that we are at hand, thou shalt gather all thy family under thy roof, and they shall be preserved, but all that are found outside of thy dwelling shall perish.”[1] Moreover, they gave her a sign to this effect, that she should hang forth from her house a scarlet thread. And thus they made it manifest that redemption should flow through the blood of the Lord to all them that believe and hope in God. Ye see, beloved, that there was not only faith, but prophecy, in this woman.",
+       "provas": {
+        "1": [
+         [
+          "JOS",
+          2,
+          0,
+          0
+         ],
+         [
+          "HEB",
+          11,
+          31,
+          31
+         ]
+        ]
+       },
+       "pt": "Por causa de sua fé e hospitalidade, Raabe, a meretriz, foi salva. Pois, quando Josué, filho de Num, enviou espias a Jericó, o rei daquela terra soube que eles tinham vindo para espionar a sua terra, e mandou homens para prendê-los, a fim de que, uma vez capturados, fossem condenados à morte. Mas Raabe, a hospitaleira, recebendo-os, escondeu-os no telhado de sua casa, sob alguns feixes de linho. E quando os homens enviados pelo rei chegaram e disseram: “Vieram a ti homens que vão espionar a nossa terra; traze-os para fora, pois assim ordena o rei”, ela lhes respondeu: “Os dois homens que procurais vieram a mim, mas logo partiram de novo e já se foram”, e assim não lhes revelou os espias. Então disse aos homens: “Sei com certeza que o Senhor, vosso Deus, vos deu esta cidade, pois o temor e o pavor de vós caíram sobre os seus habitantes. Portanto, quando a tomardes, guardai a mim e a casa de meu pai em segurança.” E eles lhe disseram: “Será como tu falaste. Assim, logo que souberes que estamos próximos, reunirás toda a tua família sob o teu teto, e eles serão preservados, mas todos os que forem achados fora da tua casa perecerão.”[1] Além disso, deram-lhe um sinal para este efeito: que pendurasse para fora de sua casa um fio escarlate. E assim deixaram manifesto que a redenção haveria de fluir, pelo sangue do Senhor, para todos os que creem e esperam em Deus. Vedes, amados, que nesta mulher houve não somente fé, mas profecia."
+      }
+     ],
+     "titulo": "As recompensas da fé e da hospitalidade. Raabe"
+    },
+    {
+     "n": 13,
+     "titulo_en": "An exhortation to humility",
+     "secoes": [
+      {
+       "n": "1",
+       "en": "Let us therefore, brethren, be of humble mind, laying aside all haughtiness, and pride, and foolishness, and angry feelings; and let us act according to that which is written (for the Holy Spirit saith, “Let not the wise man glory in his wisdom, neither let the mighty man glory in his might, neither let the rich man glory in his riches; but let him that glorieth glory in the Lord, in diligently seeking Him, and doing judgment and righteousness”[1]), being especially mindful of the words of the Lord Jesus which He spake, teaching us meekness and long-suffering. For thus He spoke: “Be ye merciful, that ye may obtain mercy; forgive, that it may be forgiven to you; as ye do, so shall it be done unto you; as ye judge, so shall ye be judged; as ye are kind, so shall kindness be shown to you; with what measure ye mete, with the same it shall be measured to you.”[2] By this precept and by these rules let us establish ourselves, that we walk with all humility in obedience to His holy words. For the holy word saith, “On whom shall I look, but on him that is meek and peaceable, and that trembleth at My words?”[3]",
+       "provas": {
+        "1": [
+         [
+          "JER",
+          9,
+          23,
+          24
+         ],
+         [
+          "1CO",
+          1,
+          31,
+          31
+         ],
+         [
+          "2CO",
+          10,
+          17,
+          17
+         ]
+        ],
+        "2": [
+         [
+          "MAT",
+          6,
+          12,
+          15
+         ],
+         [
+          "MAT",
+          7,
+          2,
+          2
+         ],
+         [
+          "LUK",
+          6,
+          36,
+          38
+         ]
+        ],
+        "3": [
+         [
+          "ISA",
+          66,
+          2,
+          2
+         ]
+        ]
+       },
+       "pt": "Portanto, irmãos, sejamos de espírito humilde, deixando de lado toda arrogância, orgulho, insensatez e ressentimentos; e ajamos de acordo com o que está escrito (pois diz o Espírito Santo: “Não se glorie o sábio na sua sabedoria, nem se glorie o forte na sua força, nem se glorie o rico na sua riqueza; mas quem se gloriar, glorie-se no Senhor, buscando-o diligentemente e praticando o juízo e a justiça”[1]), lembrando-nos especialmente das palavras do Senhor Jesus, que falou para nos ensinar a mansidão e a longanimidade. Pois assim ele falou: “Sede misericordiosos, para que alcanceis misericórdia; perdoai, para que vos seja perdoado; como fizerdes, assim se vos fará; como julgardes, assim sereis julgados; como fordes benignos, assim benignidade se vos mostrará; com a medida com que medirdes, com a mesma vos será medido.”[2] Por este preceito e por estas regras estabeleçamo-nos, para que andemos com toda humildade, em obediência às suas santas palavras. Pois diz a santa palavra: “Sobre quem olharei, senão sobre aquele que é manso e pacífico, e que treme às minhas palavras?”[3]"
+      }
+     ],
+     "titulo": "Uma exortação à humildade"
+    },
+    {
+     "n": 14,
+     "titulo_en": "We should obey God rather than the authors of sedition",
+     "secoes": [
+      {
+       "n": "1",
+       "en": "It is right and holy therefore, men and brethren, rather to obey God than to follow those who, through pride and sedition, have become the leaders of a detestable emulation. For we shall incur no slight injury, but rather great danger, if we rashly yield ourselves to the inclinations of men who aim at exciting strife and tumults, so as to draw us away from what is good. Let us be kind one to another after the pattern of the tender mercy and benignity of our Creator. For it is written, “The kind-hearted shall inhabit the land, and the guiltless shall be left upon it, but transgressors shall be destroyed from off the face of it.”[1] And again [the Scripture] saith, “I saw the ungodly highly exalted, and lifted up like the cedars of Lebanon: I passed by, and, behold, he was not; and I diligently sought his place, and could not find it. Preserve innocence, and look on equity: for there shall be a remnant to the peaceful man.”",
+       "provas": {
+        "1": [
+         [
+          "PRO",
+          2,
+          21,
+          22
+         ]
+        ]
+       },
+       "pt": "Portanto, é justo e santo, irmãos, que obedeçamos antes a Deus do que àqueles que, por orgulho e sedição, se tornaram os líderes de uma detestável emulação. Pois não incorreremos em dano leve, mas antes em grande perigo, se nos entregarmos temerariamente às inclinações de homens que visam suscitar contendas e tumultos, de modo a nos afastar do que é bom. Sejamos benignos uns para com os outros, à semelhança da terna misericórdia e da bondade de nosso Criador. Pois está escrito: “Os de coração benigno habitarão a terra, e os inocentes nela permanecerão; mas os transgressores serão exterminados da face dela.”[1] E ainda [a Escritura] diz: “Vi os ímpios altamente exaltados, e elevados como os cedros do Líbano; passei, e eis que ele já não estava; procurei diligentemente o seu lugar, e não o pude achar. Guarda a inocência e olha para a equidade; pois para o homem pacífico haverá um remanescente.”"
+      }
+     ],
+     "titulo": "Devemos obedecer a Deus antes que aos autores da sedição"
+    },
+    {
+     "n": 15,
+     "titulo_en": "We must adhere to those who cultivate peace, not to those who merely pretend to do so",
+     "secoes": [
+      {
+       "n": "1",
+       "en": "Let us cleave, therefore, to those who cultivate peace with godliness, and not to those who hypocritically profess to desire it. For [the Scripture] saith in a certain place, “This people honoureth Me with their lips, but their heart is far from Me.”[1] And again: “They bless with their mouth, but curse with their heart.”[2] And again it saith, “They loved Him with their mouth, and lied to Him with their tongue; but their heart was not right with Him, neither were they faithful in His covenant.”[3] “Let the deceitful lips become silent,”[4] [and “let the Lord destroy all the lying lips,] and the boastful tongue of those who have said, Let us magnify our tongue; our lips are our own; who is lord over us? For the oppression of the poor, and for the sighing of the needy, will I now arise, saith the Lord: I will place him in safety; I will deal confidently with him.”[5]",
+       "provas": {
+        "1": [
+         [
+          "ISA",
+          29,
+          13,
+          13
+         ],
+         [
+          "MAT",
+          15,
+          8,
+          8
+         ],
+         [
+          "MRK",
+          7,
+          6,
+          6
+         ]
+        ],
+        "2": [
+         [
+          "PSA",
+          62,
+          4,
+          4
+         ]
+        ],
+        "3": [
+         [
+          "PSA",
+          78,
+          36,
+          37
+         ]
+        ],
+        "4": [
+         [
+          "PSA",
+          31,
+          18,
+          18
+         ]
+        ],
+        "5": [
+         [
+          "PSA",
+          12,
+          3,
+          5
+         ]
+        ]
+       },
+       "pt": "Apeguemo-nos, portanto, àqueles que cultivam a paz com piedade, e não àqueles que hipocritamente professam desejá-la. Pois [a Escritura] diz em certo lugar: “Este povo honra-Me com os lábios, mas o seu coração está longe de Mim.”[1] E outra vez: “Bendizem com a boca, mas amaldiçoam com o coração.”[2] E ainda diz: “Amaram-no com a boca e mentiram-lhe com a língua; mas o coração deles não era reto para com ele, nem foram fiéis à sua aliança.”[3] “Calem-se os lábios enganadores”[4] [e “destrua o Senhor todos os lábios mentirosos”,] e a língua arrogante daqueles que disseram: Engrandeçamos a nossa língua; os nossos lábios são nossos; quem é senhor sobre nós? “Pela opressão dos pobres e pelos gemidos dos necessitados, agora me levantarei, diz o Senhor; colocá-lo-ei em segurança; tratarei com ele com confiança.”[5]"
+      }
+     ],
+     "titulo": "Devemos aderir aos que cultivam a paz, não aos que apenas fingem fazê-lo"
+    },
+    {
+     "n": 16,
+     "titulo_en": "Christ as an example of humility",
+     "secoes": [
+      {
+       "n": "1",
+       "en": "For Christ is of those who are humble-minded, and not of those who exalt themselves over His flock. Our Lord Jesus Christ, the Sceptre of the majesty of God, did not come in the pomp of pride or arrogance, although He might have done so, but in a lowly condition, as the Holy Spirit had declared regarding Him. For He says, “Lord, who hath believed our report, and to whom is the arm of the Lord revealed? We have declared [our message] in His presence: He is, as it were, a child, and like a root in thirsty ground; He has no form nor glory, yea, we saw Him, and He had no form nor comeliness; but His form was without eminence, yea, deficient in comparison with the [ordinary] form of men. He is a man exposed to stripes and suffering, and acquainted with the endurance of grief: for His countenance was turned away; He was despised, and not esteemed. He bears our iniquities, and is in sorrow for our sakes; yet we supposed that [on His own account] He was exposed to labour, and stripes, and affliction. But He was wounded for our transgressions, and bruised for our iniquities. The chastisement of our peace was upon Him, and by His stripes we were healed. All we, like sheep, have gone astray; [every] man has wandered in his own way; and the Lord has delivered Him up for our sins, while He in the midst of His sufferings openeth not His mouth. He was brought as a sheep to the slaughter, and as a lamb before her shearer is dumb, so He openeth not His mouth. In His humiliation His judgment was taken away; who shall declare His generation? for His life is taken from the earth. For the transgressions of my people was He brought down to death. And I will give the wicked for His sepulchre, and the rich for His death, because He did no iniquity, neither was guile found in His mouth. And the Lord is pleased to purify Him by stripes. If ye make an offering for sin, your soul shall see a long-lived seed. And the Lord is pleased to relieve Him of the affliction of His soul, to show Him light, and to form Him with understanding, to justify the Just One who ministereth well to many; and He Himself shall carry their sins. On this account He shall inherit many, and shall divide the spoil of the strong; because His soul was delivered to death, and He was reckoned among the transgressors, and He bare the sins of many, and for their sins was He delivered.” And again He saith, “I am a worm, and no man; a reproach of men, and despised of the people. All that see Me have derided Me; they have spoken with their lips; they have wagged their head, [saying] He hoped in God, let Him deliver Him, let Him save Him, since He delighteth in Him.”[1] Ye see, beloved, what is the example which has been given us; for if the Lord thus humbled Himself, what shall we do who have through Him come under the yoke of His grace?",
+       "provas": {
+        "1": [
+         [
+          "PSA",
+          22,
+          6,
+          8
+         ]
+        ]
+       },
+       "pt": "Pois Cristo pertence àqueles que são humildes de coração, e não àqueles que se exaltam sobre o seu rebanho. Nosso Senhor Jesus Cristo, o Cetro da majestade de Deus, não veio com a pompa do orgulho ou da arrogância, embora pudesse tê-lo feito, mas em condição humilde, como o Espírito Santo havia declarado a respeito dele. Pois diz ele: “Senhor, quem creu em nossa mensagem, e a quem foi revelado o braço do Senhor? Anunciamos [nossa mensagem] em sua presença: ele é, por assim dizer, uma criança, e como raiz em terra sedenta; não tem forma nem glória; sim, nós o vimos, e não tinha forma nem formosura; mas sua forma era sem eminência, sim, deficiente em comparação com a forma [comum] dos homens. É um homem exposto a açoites e sofrimento, e conhecedor da resistência à dor; pois seu semblante estava voltado para longe; foi desprezado e não foi estimado. Ele carrega nossas iniquidades, e se entristece por nossa causa; contudo, nós supúnhamos que [por conta própria] ele estava exposto ao trabalho, aos açoites e à aflição. Mas ele foi ferido por nossas transgressões, e esmagado por nossas iniquidades. O castigo de nossa paz estava sobre ele, e por suas feridas fomos curados. Todos nós, como ovelhas, nos desviamos; [cada] homem se afastou em seu próprio caminho; e o Senhor o entregou por nossos pecados, enquanto ele, no meio de seus sofrimentos, não abre sua boca. Foi levado como ovelha ao matadouro, e como cordeiro diante de quem o tosquia fica mudo, assim ele não abre sua boca. Em sua humilhação, seu juízo lhe foi tirado; quem declarará sua geração? pois sua vida é tirada da terra. Pelas transgressões do meu povo foi levado à morte. E darei os ímpios por seu sepulcro, e os ricos por sua morte, porque não cometeu iniquidade, nem se achou engano em sua boca. E o Senhor se agrada de purificá-lo por meio de açoites. Se fizerdes uma oferta pelo pecado, a vossa alma verá uma descendência de longa vida. E o Senhor se agrada de aliviá-lo da aflição de sua alma, de mostrar-lhe a luz e de formá-lo com entendimento, para justificar o Justo que serve bem a muitos; e ele mesmo levará os pecados deles. Por isso herdará a muitos, e repartirá os despojos dos fortes; porque sua alma foi entregue à morte, e foi contado entre os transgressores, e levou os pecados de muitos, e por seus pecados foi entregue.” E outra vez diz ele: “Sou um verme, e não homem; opróbrio dos homens e desprezado pelo povo. Todos os que me veem zombam de mim; falam com os lábios; meneiam a cabeça, [dizendo] Confiou em Deus, que o livre, que o salve, já que se compraz nele.”[1] Vedes, amados, qual é o exemplo que nos foi dado; pois, se o Senhor assim se humilhou, que faremos nós que, por meio dele, viemos sob o jugo de sua graça?"
+      }
+     ],
+     "titulo": "Cristo como exemplo de humildade"
+    },
+    {
+     "n": 17,
+     "titulo_en": "The saints as examples of humility",
+     "secoes": [
+      {
+       "n": "1",
+       "en": "Let us be imitators also of those who in goat-skins and sheep-skins[1] went about proclaiming the coming of Christ; I mean Elijah, Elisha, and Ezekiel among the prophets, with those others to whom a like testimony is borne [in Scripture]. Abraham was specially honoured, and was called the friend of God; yet he, earnestly regarding the glory of God, humbly declared, “I am but dust and ashes.”[2] Moreover, it is thus written of Job, “Job was a righteous man, and blameless, truthful, God-fearing, and one that kept himself from all evil.”[3] But bringing an accusation against himself, he said, “No man is free from defilement, even if his life be but of one day.” Moses was called faithful in all God’s house;[4] and through his instrumentality, God punished Egypt with plagues and tortures. Yet he, though thus greatly honoured, did not adopt lofty language, but said, when the divine oracle came to him out of the bush, “Who am I, that Thou sendest me? I am a man of a feeble voice and a slow tongue.”[5] And again he said, “I am but as the smoke of a pot.”",
+       "provas": {
+        "1": [
+         [
+          "HEB",
+          11,
+          37,
+          37
+         ]
+        ],
+        "2": [
+         [
+          "GEN",
+          18,
+          27,
+          27
+         ]
+        ],
+        "3": [
+         [
+          "JOB",
+          1,
+          1,
+          1
+         ]
+        ],
+        "4": [
+         [
+          "NUM",
+          12,
+          7,
+          7
+         ],
+         [
+          "HEB",
+          3,
+          2,
+          2
+         ]
+        ],
+        "5": [
+         [
+          "EXO",
+          3,
+          11,
+          11
+         ],
+         [
+          "EXO",
+          4,
+          10,
+          10
+         ]
+        ]
+       },
+       "pt": "Imitemos também aqueles que, vestidos de peles de cabra e de ovelha,[1] andaram proclamando a vinda de Cristo; refiro-me a Elias, Eliseu e Ezequiel entre os profetas, juntamente com aqueles outros aos quais se presta semelhante testemunho. Abraão foi especialmente honrado e foi chamado amigo de Deus; contudo, ele, zelando seriamente pela glória de Deus, declarou humildemente: “Eu não passo de pó e cinza”.[2] Além disso, assim está escrito a respeito de Jó: “Jó era homem justo e íntegro, verdadeiro, temente a Deus, e que se afastava de todo mal”.[3] Mas, acusando a si mesmo, disse: “Nenhum homem está livre de impureza, ainda que a sua vida seja de um só dia”. Moisés foi chamado fiel em toda a casa de Deus;[4] e por seu intermédio Deus castigou o Egito com pragas e tormentos. Ele, porém, embora assim tão grandemente honrado, não adotou linguagem altiva, mas disse, quando o oráculo divino lhe veio da sarça: “Quem sou eu, para que Tu me envies? Sou um homem de voz fraca e de língua tardia”.[5] E disse ainda: “Sou como a fumaça de uma panela”."
+      }
+     ],
+     "titulo": "Os santos como exemplos de humildade"
+    },
+    {
+     "n": 18,
+     "titulo_en": "David as an example of humility",
+     "secoes": [
+      {
+       "n": "1",
+       "en": "But what shall we say concerning David, to whom such testimony was borne, and of whom God said, “I have found a man after Mine own heart, David the son of Jesse; and in everlasting mercy have I anointed him?”[1] Yet this very man saith to God, “Have mercy on me, O Lord, according to Thy great mercy; and according to the multitude of Thy compassions, blot out my transgression. Wash me still more from mine iniquity, and cleanse me from my sin. For I acknowledge my iniquity, and my sin is ever before me. Against Thee only have I sinned, and done that which was evil in Thy sight; that Thou mayest be justified in Thy sayings, and mayest overcome when Thou art judged. For, behold, I was conceived in transgressions, and in my sins did my mother conceive me. For, behold, Thou hast loved truth; the secret and hidden things of wisdom hast Thou shown me. Thou shalt sprinkle me with hyssop, and I shall be cleansed; Thou shalt wash me, and I shall be whiter than snow. Thou shalt make me to hear joy and gladness; my bones, which have been humbled, shall exult. Turn away Thy face from my sins, and blot out all mine iniquities. Create in me a clean heart, O God, and renew a right spirit within me. Cast me not away from Thy presence, and take not Thy Holy Spirit from me. Restore to me the joy of Thy salvation, and establish me by Thy governing Spirit. I will teach transgressors Thy ways, and the ungodly shall be converted unto Thee. Deliver me from blood-guiltiness, O God, the God of my salvation: my tongue shall exult in Thy righteousness. O Lord, Thou shalt open my mouth, and my lips shall show forth Thy praise. For if Thou hadst desired sacrifice, I would have given it; Thou wilt not delight in burnt-offerings. The sacrifice [acceptable] to God is a bruised spirit; a broken and a contrite heart God will not despise.”[2]",
+       "provas": {
+        "1": [
+         [
+          "PSA",
+          89,
+          21,
+          21
+         ]
+        ],
+        "2": [
+         [
+          "PSA",
+          51,
+          1,
+          17
+         ]
+        ]
+       },
+       "pt": "Mas que diremos a respeito de Davi, a quem tal testemunho foi dado, e de quem Deus disse: “Achei um homem segundo o meu coração, Davi, filho de Jessé; com misericórdia eterna o ungi”?[1] Entretanto, este mesmo homem diz a Deus: “Tem misericórdia de mim, ó Senhor, segundo a tua grande misericórdia; e segundo a multidão das tuas compaixões, apaga a minha transgressão. Lava-me ainda mais da minha iniquidade, e purifica-me do meu pecado. Pois reconheço a minha iniquidade, e o meu pecado está sempre diante de mim. Contra ti somente pequei, e fiz o que é mau aos teus olhos; para que sejas justificado em tuas palavras e vençáis quando fores julgado. Pois eis que fui concebido em transgressões, e em pecados me concebeu minha mãe. Pois eis que tu amaste a verdade; as coisas secretas e ocultas da sabedoria me mostraste. Aspergir-me-ás com hissopo, e serei purificado; lavar-me-ás, e serei mais branco que a neve. Far-me-ás ouvir alegria e júbilo; os meus ossos, que foram humilhados, exultarão. Desvia a tua face dos meus pecados, e apaga todas as minhas iniquidades. Cria em mim um coração puro, ó Deus, e renova dentro de mim um espírito reto. Não me lances fora da tua presença, e não tomes de mim o teu Santo Espírito. Restitui-me a alegria da tua salvação, e confirma-me pelo teu Espírito governante. Ensinarei aos transgressores os teus caminhos, e os ímpios se converterão a ti. Livra-me do sangue derramado, ó Deus, Deus da minha salvação: a minha língua exultará na tua justiça. Ó Senhor, abrirás a minha boca, e os meus lábios anunciarão o teu louvor. Pois se desejasses sacrifício, eu o teria oferecido; não te agradas de holocaustos. O sacrifício [aceitável] a Deus é um espírito quebrantado; um coração quebrado e contrito Deus não desprezará.”[2]"
+      }
+     ],
+     "titulo": "Davi como exemplo de humildade"
+    },
+    {
+     "n": 19,
+     "titulo_en": "Imitating these examples, let us seek after peace",
+     "secoes": [
+      {
+       "n": "1",
+       "en": "Thus the humility and godly submission of so great and illustrious men have rendered not only us, but also all the generations before us, better; even as many as have received His oracles in fear and truth. Wherefore, having so many great and glorious examples set before us, let us turn again to the practice of that peace which from the beginning was the mark set before us; and let us look stedfastly to the Father and Creator of the universe, and cleave to His mighty and surpassingly great gifts and benefactions of peace. Let us contemplate Him with our understanding, and look with the eyes of our soul to His long-suffering will. Let us reflect how free from wrath He is towards all His creation.",
+       "provas": {},
+       "pt": "Assim, a humildade e a piedosa submissão de homens tão grandes e ilustres tornaram melhores não somente a nós, mas também todas as gerações que vieram antes de nós, todos quantos receberam os seus oráculos com temor e verdade. Portanto, tendo diante de nós tantos grandes e gloriosos exemplos, voltemos outra vez à prática daquela paz que desde o princípio nos foi proposta como alvo; e olhemos firmemente para o Pai e Criador do universo, e apeguemo-nos às suas poderosas e sobremaneira grandes dádivas e benefícios de paz. Contemplemo-Lo com o nosso entendimento, e olhemos com os olhos da nossa alma para a sua vontade paciente. Consideremos como ele está livre de ira para com toda a sua criação."
+      }
+     ],
+     "titulo": "Imitando esses exemplos, busquemos a paz"
+    },
+    {
+     "n": 20,
+     "titulo_en": "The peace and harmony of the universe",
+     "secoes": [
+      {
+       "n": "1",
+       "en": "The heavens, revolving under His government, are subject to Him in peace. Day and night run the course appointed by Him, in no wise hindering each other. The sun and moon, with the companies of the stars, roll on in harmony according to His command, within their prescribed limits, and without any deviation. The fruitful earth, according to His will, brings forth food in abundance, at the proper seasons, for man and beast and all the living beings upon it, never hesitating, nor changing any of the ordinances which He has fixed. The unsearchable places of abysses, and the indescribable arrangements of the lower world, are restrained by the same laws. The vast unmeasurable sea, gathered together by His working into various basins, never passes beyond the bounds placed around it, but does as He has commanded. For He said, “Thus far shalt thou come, and thy waves shall be broken within thee.”[1] The ocean, impassable to man, and the worlds beyond it, are regulated by the same enactments of the Lord. The seasons of spring, summer, autumn, and winter, peacefully give place to one another. The winds in their several quarters fulfill, at the proper time, their service without hindrance. The ever-flowing fountains, formed both for enjoyment and health, furnish without fail their breasts for the life of men. The very smallest of living beings meet together in peace and concord. All these the great Creator and Lord of all has appointed to exist in peace and harmony; while He does good to all, but most abundantly to us who have fled for refuge to His compassions through Jesus Christ our Lord, to whom be glory and majesty for ever and ever. Amen.",
+       "provas": {
+        "1": [
+         [
+          "JOB",
+          38,
+          11,
+          11
+         ]
+        ]
+       },
+       "pt": "Os céus, girando sob o seu governo, lhe estão sujeitos em paz. Dia e noite cumprem o curso por ele determinado, sem de modo algum se atrapalharem mutuamente. O sol e a lua, com os coros das estrelas, rolam em harmonia segundo o seu mandato, dentro de seus limites prescritos, e sem qualquer desvio. A terra fértil, segundo a sua vontade, produz alimento em abundância, nas estações próprias, para o homem, para o animal e para todos os seres vivos que nela habitam, sem jamais hesitar nem alterar qualquer dos decretos que ele fixou. Os lugares insondáveis dos abismos e as disposições indescritíveis do mundo inferior são contidos pelas mesmas leis. O vasto mar imensurável, reunido pela sua obra em diversas bacias, jamais ultrapassa os limites postos ao seu redor, mas faz o que ele lhe ordenou. Pois ele disse: “Até aqui chegarás, e aqui se quebrarão dentro de ti as tuas ondas.”[1] O oceano, intransponível ao homem, e os mundos além dele, são regulados pelos mesmos decretos do Senhor. As estações da primavera, do verão, do outono e do inverno cedem pacificamente lugar umas às outras. Os ventos, em suas diversas regiões, cumprem no tempo devido o seu serviço sem impedimento. As fontes sempre correntes, formadas tanto para deleite quanto para saúde, fornecem sem falta os seus mananciais para a vida dos homens. Os menores dos seres vivos se reúnem em paz e concórdia. Todas estas coisas o grande Criador e Senhor de tudo determinou que existissem em paz e harmonia; enquanto ele faz o bem a todos, mas de modo mais abundante a nós, que nos refugiamos em suas compaixões por meio de Jesus Cristo, nosso Senhor, a quem sejam a glória e a majestade para todo o sempre. Amém."
+      }
+     ],
+     "titulo": "A paz e a harmonia do universo"
+    },
+    {
+     "n": 21,
+     "titulo_en": "Let us obey God, and not the authors of sedition",
+     "secoes": [
+      {
+       "n": "1",
+       "en": "Take heed, beloved, lest His many kindnesses lead to the condemnation of us all. [For thus it must be] unless we walk worthy of Him, and with one mind do those things which are good and well-pleasing in His sight. For [the Scripture] saith in a certain place, “The Spirit of the Lord is a candle searching the secret parts of the belly.”[1] Let us reflect how near He is, and that none of the thoughts or reasonings in which we engage are hid from Him. It is right, therefore, that we should not leave the post which His will has assigned us. Let us rather offend those men who are foolish, and inconsiderate, and lifted up, and who glory in the pride of their speech, than [offend] God. Let us reverence the Lord Jesus Christ, whose blood was given for us; let us esteem those who have the rule over us;[2] let us honour the aged among us; let us train up the young men in the fear of God; let us direct our wives to that which is good. Let them exhibit the lovely habit of purity [in all their conduct]; let them show forth the sincere disposition of meekness; let them make manifest the command which they have of their tongue, by their manner of speaking; let them display their love, not by preferring[3] one to another, but by showing equal affection to all that piously fear God. Let your children be partakers of true Christian training; let them learn of how great avail humility is with God—how much the spirit of pure affection can prevail with Him—how excellent and great His fear is, and how it saves all those who walk in it with a pure mind. For He is a Searcher of the thoughts and desires [of the heart]: His breath is in us; and when He pleases, He will take it away.",
+       "provas": {
+        "1": [
+         [
+          "PRO",
+          20,
+          27,
+          27
+         ]
+        ],
+        "2": [
+         [
+          "HEB",
+          13,
+          17,
+          17
+         ],
+         [
+          "1TH",
+          5,
+          12,
+          13
+         ]
+        ],
+        "3": [
+         [
+          "1TI",
+          5,
+          21,
+          21
+         ]
+        ]
+       },
+       "pt": "Tomai cuidado, amados, para que as muitas bondades dele não levem todos nós à condenação. [Pois assim deve ser,] a menos que andemos de modo digno dele e, com uma só mente, façamos as coisas que são boas e agradáveis aos seus olhos. Pois [a Escritura] diz em certo lugar: “O Espírito do Senhor é uma candeia que esquadrinha as partes secretas do ventre.”[1] Consideremos quão perto ele está e que nenhum dos pensamentos ou raciocínios em que nos ocupamos lhe é oculto. Convém, portanto, que não abandonemos o posto que a sua vontade nos designou. Antes, ofendamos aqueles homens que são insensatos, irrefletidos e presunçosos, que se gloriam na soberba de suas palavras, do que a Deus. Reverenciemos o Senhor Jesus Cristo, cujo sangue foi dado por nós; estimemos os que têm autoridade sobre nós;[2] honremos os anciãos entre nós; eduquemos os jovens no temor de Deus; orientemos as nossas esposas para o que é bom. Que elas exibam o amável hábito da pureza [em toda a sua conduta]; que manifestem a disposição sincera da mansidão; que tornem evidente, pelo seu modo de falar, o domínio que têm sobre a língua; que demonstrem o seu amor, não preferindo[3] uma pessoa a outra, mas mostrando igual afeição a todos os que piedosamente temem a Deus. Que os seus filhos participem da verdadeira educação cristã; que aprendam o quanto a humildade vale diante de Deus, o quanto o espírito de afeição pura pode prevalecer junto dele, quão excelente e grande é o seu temor, e como ele salva todos os que nele andam com mente pura. Pois ele é o Perscrutador dos pensamentos e dos desejos [do coração]: o seu sopro está em nós; e, quando lhe aprouver, o retirará."
+      }
+     ],
+     "titulo": "Obedeçamos a Deus, e não aos autores da sedição"
+    },
+    {
+     "n": 22,
+     "titulo_en": "These exhortations are confirmed by the Christian faith, which proclaims the misery of sinful conduct",
+     "secoes": [
+      {
+       "n": "1",
+       "en": "Now the faith which is in Christ confirms all these [admonitions]. For He Himself by the Holy Ghost thus addresses us: “Come, ye children, hearken unto Me; I will teach you the fear of the Lord. What man is he that desireth life, and loveth to see good days? Keep thy tongue from evil, and thy lips from speaking guile. Depart from evil, and do good; seek peace, and pursue it. The eyes of the Lord are upon the righteous, and His ears are [open] unto their prayers. The face of the Lord is against them that do evil, to cut off the remembrance of them from the earth. The righteous cried, and the Lord heard him, and delivered him out of all his troubles.”[1] “Many are the stripes [appointed for] the wicked; but mercy shall compass those about who hope in the Lord.”[2]",
+       "provas": {
+        "1": [
+         [
+          "PSA",
+          34,
+          11,
+          17
+         ]
+        ],
+        "2": [
+         [
+          "PSA",
+          32,
+          10,
+          10
+         ]
+        ]
+       },
+       "pt": "Agora a fé que está em Cristo confirma todas essas exortações. Pois o próprio ele, pelo Espírito Santo, assim nos fala: “Vinde, filhos, ouvi-me; eu vos ensinarei o temor do Senhor. Quem é o homem que deseja a vida e ama ver dias bons? Guarda a tua língua do mal, e os teus lábios de proferir engano. Afasta-te do mal e faze o bem; busca a paz e persegue-a. Os olhos do Senhor estão sobre os justos, e os seus ouvidos [estão abertos] às suas orações. O rosto do Senhor está contra os que praticam o mal, para extirpar da terra a memória deles. Clamou o justo, e o Senhor o ouviu, e o livrou de todas as suas tribulações.”[1] “Muitos são os açoites [reservados] para o ímpio; mas a misericórdia cercará aqueles que esperam no Senhor.”[2]"
+      }
+     ],
+     "titulo": "Estas exortações são confirmadas pela fé cristã, que proclama a miséria da conduta pecaminosa"
+    },
+    {
+     "n": 23,
+     "titulo_en": "Be humble, and believe that Christ will come again",
+     "secoes": [
+      {
+       "n": "1",
+       "en": "The all-merciful and beneficent Father has bowels [of compassion] towards those that fear Him, and kindly and lovingly bestows His favours upon those who come to Him with a simple mind. Wherefore let us not be double-minded; neither let our soul be lifted up on account of His exceedingly great and glorious gifts. Far from us be that which is written, “Wretched are they who are of a double mind, and of a doubting heart; who say, These things we have heard even in the times of our fathers; but, behold, we have grown old, and none of them has happened unto us.” Ye foolish ones! compare yourselves to a tree: take [for instance] the vine. First of all, it sheds its leaves, then it buds, next it puts forth leaves, and then it flowers; after that comes the sour grape, and then follows the ripened fruit. Ye perceive how in a little time the fruit of a tree comes to maturity. Of a truth, soon and suddenly shall His will be accomplished, as the Scripture also bears witness, saying, “Speedily will He come, and will not tarry;”[1] and, “The Lord shall suddenly come to His temple, even the Holy One, for whom ye look.”[2]",
+       "provas": {
+        "1": [
+         [
+          "HAB",
+          2,
+          3,
+          3
+         ],
+         [
+          "HEB",
+          10,
+          37,
+          37
+         ]
+        ],
+        "2": [
+         [
+          "MAL",
+          3,
+          1,
+          1
+         ]
+        ]
+       },
+       "pt": "1. O Pai todo-misericordioso e benfeitor tem entranhas [de compaixão] para com os que O temem, e benignamente e com amor concede os seus favores àqueles que se chegam a ele com um espírito simples. Por isso, não sejamos de ânimo dobre; nem se eleve a nossa alma por causa dos seus dons excessivamente grandes e gloriosos. Longe de nós aquilo que está escrito: “Desventurados são os que são de ânimo dobre e de coração duvidoso; que dizem: Estas coisas ouvimos já nos tempos de nossos pais; mas eis que envelhecemos, e nenhuma delas nos aconteceu.” Insensatos! Comparai-vos a uma árvore: tomai, por exemplo, a videira. Primeiro, ela perde as suas folhas, depois brota, em seguida lança folhas, e então floresce; depois vem a uva verde, e então segue-se o fruto maduro. Vede como, em pouco tempo, o fruto de uma árvore chega à maturidade. Em verdade, em breve e de repente se cumprirá a sua vontade, como também a Escritura testemunha, dizendo: “Depressa virá, e não tardará;”[1] e: “O Senhor virá de repente ao seu templo, o próprio Santo, a quem vós aguardais.”[2]"
+      }
+     ],
+     "titulo": "Sejamos humildes e creiamos que Cristo virá novamente"
+    },
+    {
+     "n": 24,
+     "titulo_en": "God continually shows us in nature that there will be a resurrection",
+     "secoes": [
+      {
+       "n": "1",
+       "en": "Let us consider, beloved, how the Lord continually proves to us that there shall be a future resurrection, of which He has rendered the Lord Jesus Christ the first-fruits[1] by raising Him from the dead. Let us contemplate, beloved, the resurrection which is at all times taking place. Day and night declare to us a resurrection. The night sinks to sleep, and the day arises; the day [again] departs, and the night comes on. Let us behold the fruits [of the earth], how the sowing of grain takes place. The sower[2] goes forth, and casts it into the ground; and the seed being thus scattered, though dry and naked when it fell upon the earth, is gradually dissolved. Then out of its dissolution the mighty power of the providence of the Lord raises it up again, and from one seed many arise and bring forth fruit.",
+       "provas": {
+        "1": [
+         [
+          "1CO",
+          15,
+          20,
+          20
+         ],
+         [
+          "COL",
+          1,
+          18,
+          18
+         ]
+        ],
+        "2": [
+         [
+          "LUK",
+          8,
+          5,
+          5
+         ]
+        ]
+       },
+       "pt": "Consideremos, amados, como o Senhor continuamente nos prova que haverá uma ressurreição futura, da qual ele tornou primícias o Senhor Jesus Cristo, ao ressuscitá-lo dentre os mortos.[1] Contemplemos, amados, a ressurreição que a todo instante se realiza. O dia e a noite nos declaram uma ressurreição. A noite se entrega ao sono, e o dia se levanta; o dia de novo se retira, e vem a noite. Observemos os frutos da terra, como se dá a semeadura do grão. O semeador[2] sai e lança a semente ao solo; e a semente, assim espalhada, embora seca e nua ao cair sobre a terra, pouco a pouco se dissolve. Então, de sua dissolução, o poder admirável da providência do Senhor a faz erguer-se de novo, e de uma só semente surgem muitas, que produzem fruto."
+      }
+     ],
+     "titulo": "Deus nos mostra continuamente na natureza que haverá uma ressurreição"
+    },
+    {
+     "n": 25,
+     "titulo_en": "The phœnix an emblem of our resurrection",
+     "secoes": [
+      {
+       "n": "1",
+       "en": "Let us consider that wonderful sign [of the resurrection] which takes place in Eastern lands, that is, in Arabia and the countries round about. There is a certain bird which is called a phœnix. This is the only one of its kind, and lives five hundred years. And when the time of its dissolution draws near that it must die, it builds itself a nest of frankincense, and myrrh, and other spices, into which, when the time is fulfilled, it enters and dies. But as the flesh decays a certain kind of worm is produced, which, being nourished by the juices of the dead bird, brings forth feathers. Then, when it has acquired strength, it takes up that nest in which are the bones of its parent, and bearing these it passes from the land of Arabia into Egypt, to the city called Heliopolis. And, in open day, flying in the sight of all men, it places them on the altar of the sun, and having done this, hastens back to its former abode. The priests then inspect the registers of the dates, and find that it has returned exactly as the five hundredth year was completed.",
+       "provas": {},
+       "pt": "Consideremos aquele maravilhoso sinal [da ressurreição] que se dá nas terras do Oriente, isto é, na Arábia e nas regiões circunvizinhas. Existe certa ave que se chama fênix. Ela é única em sua espécie e vive quinhentos anos. E quando se aproxima o tempo de sua dissolução, em que deve morrer, constrói para si um ninho de incenso, mirra e outras especiarias, no qual, cumprido o tempo, entra e morre. Mas, à medida que a carne se decompõe, produz-se certa espécie de verme que, alimentado pelos humores da ave morta, faz nascer penas. Então, quando adquire força, toma aquele ninho em que estão os ossos de seu progenitor e, levando-os consigo, passa da terra da Arábia para o Egito, à cidade chamada Heliópolis. E, à luz do dia, voando à vista de todos os homens, deposita-os sobre o altar do sol e, feito isso, apressa-se a regressar à sua antiga morada. Os sacerdotes então examinam os registros das datas e descobrem que ela retornou exatamente quando se completou o quingentésimo ano."
+      }
+     ],
+     "titulo": "A fênix, emblema de nossa ressurreição"
+    },
+    {
+     "n": 26,
+     "titulo_en": "We shall rise again, then, as the Scripture also testifies",
+     "secoes": [
+      {
+       "n": "1",
+       "en": "Do we then deem it any great and wonderful thing for the Maker of all things to raise up again those that have piously served Him in the assurance of a good faith, when even by a bird He shows us the mightiness of His power to fulfil His promise? For [the Scripture] saith in a certain place, “Thou shalt raise me up, and I shall confess unto Thee;” and again, “I laid me down, and slept; I awaked, because Thou art with me;”[1] and again, Job says, “Thou shalt raise up this flesh of mine, which has suffered all these things.”[2]",
+       "provas": {
+        "1": [
+         [
+          "PSA",
+          3,
+          6,
+          6
+         ]
+        ],
+        "2": [
+         [
+          "JOB",
+          19,
+          25,
+          26
+         ]
+        ]
+       },
+       "pt": "Pois bem, haveremos nós de julgar coisa grande e maravilhosa que o Criador de todas as coisas ressuscite aqueles que o serviram piedosamente na segurança de uma fé boa, quando, mesmo por meio de uma ave, ele nos mostra o poder de sua força para cumprir sua promessa? Pois [a Escritura] diz em certo lugar: “Tu me levantarás, e eu te confessarei”;[1] e outra vez: “Deitei-me e dormi; acordei, porque tu estás comigo”;[2] e ainda Jó diz: “Tu levantarás esta minha carne, que suportou todas estas coisas”."
+      }
+     ],
+     "titulo": "Ressuscitaremos, pois, como também testemunha a Escritura"
+    },
+    {
+     "n": 27,
+     "titulo_en": "In the hope of the resurrection, let us cleave to the omnipotent and omniscient God",
+     "secoes": [
+      {
+       "n": "1",
+       "en": "Having then this hope, let our souls be bound to Him who is faithful in His promises, and just in His judgments. He who has commanded us not to lie, shall much more Himself not lie; for nothing is impossible with God, except to lie.[1] Let His faith therefore be stirred up again within us, and let us consider that all things are nigh unto Him. By the word of His might He established all things, and by His word He can overthrow them. “Who shall say unto Him, What hast thou done? or, Who shall resist the power of His strength?” When and as He pleases He will do all things, and none of the things determined by Him shall pass away.[2] All things are open before Him, and nothing can be hidden from His counsel. “The heavens declare the glory of God, and the firmament showeth His handy-work. Day unto day uttereth speech, and night unto night showeth knowledge. And there are no words or speeches of which the voices are not heard.”[3]",
+       "provas": {
+        "1": [
+         [
+          "TIT",
+          1,
+          2,
+          2
+         ],
+         [
+          "HEB",
+          6,
+          18,
+          18
+         ]
+        ],
+        "2": [
+         [
+          "MAT",
+          24,
+          35,
+          35
+         ]
+        ],
+        "3": [
+         [
+          "PSA",
+          19,
+          1,
+          3
+         ]
+        ]
+       },
+       "pt": "Tendo, pois, essa esperança, prendam-se as nossas almas Àquele que é fiel em suas promessas e justo em seus juízos. Aquele que nos ordenou não mentir, muito mais ele mesmo não mentirá; pois nada é impossível para Deus, exceto mentir.[1] Que a sua fé, portanto, se reavive em nós, e consideremos que todas as coisas estão próximas dEle. Pela palavra de seu poder estabeleceu ele todas as coisas, e pela sua palavra pode derrubá-las. “Quem lhe dirá: Que fizeste? ou: Quem resistirá ao poder da sua força?” Quando e como lhe aprouver, fará ele todas as coisas, e nenhuma das coisas por ele determinadas passará.[2] Todas as coisas estão abertas diante dEle, e nada pode ser oculto ao seu conselho. “Os céus proclamam a glória de Deus, e o firmamento anuncia a obra de suas mãos. Dia após dia emite fala, e noite após noite revela conhecimento. E não há palavras nem discursos cujas vozes não se ouçam.”[3]"
+      }
+     ],
+     "titulo": "Na esperança da ressurreição, apeguemo-nos ao Deus onipotente e onisciente"
+    },
+    {
+     "n": 28,
+     "titulo_en": "God sees all things: therefore let us avoid transgression",
+     "secoes": [
+      {
+       "n": "1",
+       "en": "Since then all things are seen and heard [by God], let us fear Him, and forsake those wicked works which proceed from evil desires; so that, through His mercy, we may be protected from the judgments to come. For whither can any of us flee from His mighty hand? Or what world will receive any of those who run away from Him? For the Scripture saith in a certain place, “Whither shall I go, and where shall I be hid from Thy presence? If I ascend into heaven, Thou art there; if I go away even to the uttermost parts of the earth, there is Thy right hand; if I make my bed in the abyss, there is Thy Spirit.” Whither, then, shall any one go, or where shall he escape from Him who comprehends all things?",
+       "provas": {},
+       "pt": "Desde então, visto que todas as coisas são vistas e ouvidas [por Deus], temamos a ele, e abandonemos aquelas obras perversas que procedem de desejos maus; para que, por sua misericórdia, sejamos protegidos dos juízos vindouros. Pois para onde poderá qualquer de nós fugir da sua mão poderosa? Ou que mundo acolherá aqueles que fogem dele? Pois a Escritura diz em certo lugar: “Para onde irei, e onde me esconderei da Tua presença? Se subir ao céu, Tu estás ali; se for para as extremidades da terra, ali está a Tua mão direita; se fizer meu leito no abismo, ali está o Teu Espírito.” Para onde, então, poderá alguém ir, ou onde escapará daquele que abarca todas as coisas?"
+      }
+     ],
+     "titulo": "Deus vê todas as coisas; evitemos, portanto, a transgressão"
+    },
+    {
+     "n": 29,
+     "titulo_en": "Let us also draw near to God in purity of heart",
+     "secoes": [
+      {
+       "n": "1",
+       "en": "Let us then draw near to Him with holiness of spirit, lifting up pure and undefiled hands unto Him, loving our gracious and merciful Father, who has made us partakers in the blessings of His elect. For thus it is written, “When the Most High divided the nations, when He scattered the sons of Adam, He fixed the bounds of the nations according to the number of the angels of God. His people Jacob became the portion of the Lord, and Israel the lot of His inheritance.”[1] And in another place [the Scripture] saith, “Behold, the Lord taketh unto Himself a nation out of the midst of the nations, as a man takes the first-fruits of his threshing-floor; and from that nation shall come forth the Most Holy.”",
+       "provas": {
+        "1": [
+         [
+          "DEU",
+          32,
+          8,
+          9
+         ]
+        ]
+       },
+       "pt": "Aproximemo-nos, pois, dele com santidade de espírito, erguendo para ele mãos puras e sem mácula, amando nosso Pai bondoso e misericordioso, que nos fez participantes das bênçãos de seus eleitos. Pois assim está escrito: “Quando o Altíssimo dividiu as nações, quando dispersou os filhos de Adão, fixou os limites das nações segundo o número dos anjos de Deus. Seu povo Jacó tornou-se a porção do Senhor, e Israel, a sorte de sua herança.”[1] E em outro lugar [a Escritura] diz: “Eis que o Senhor toma para si uma nação do meio das nações, como um homem toma as primícias de sua eira; e dessa nação sairá o Santíssimo.”"
+      }
+     ],
+     "titulo": "Aproximemo-nos também de Deus com pureza de coração"
+    },
+    {
+     "n": 30,
+     "titulo_en": "Let us do those things that please God, and flee from those He hates, that we may be blessed",
+     "secoes": [
+      {
+       "n": "1",
+       "en": "Seeing, therefore, that we are the portion of the Holy One, let us do all those things which pertain to holiness, avoiding all evil-speaking, all abominable and impure embraces, together with all drunkenness, seeking after change, all abominable lusts, detestable adultery, and execrable pride. “For God,” saith [the Scripture], “resisteth the proud, but giveth grace to the humble.”[1] Let us cleave, then, to those to whom grace has been given by God. Let us clothe ourselves with concord and humility, ever exercising self-control, standing far off from all whispering and evil-speaking, being justified by our works, and not our words. For [the Scripture] saith, “He that speaketh much, shall also hear much in answer. And does he that is ready in speech deem himself righteous? Blessed is he that is born of woman, who liveth but a short time: be not given to much speaking.” Let our praise be in God, and not of ourselves; for God hateth those that commend themselves. Let testimony to our good deeds be borne by others, as it was in the case of our righteous forefathers. Boldness, and arrogance, and audacity belong to those that are accursed of God; but moderation, humility, and meekness to such as are blessed by Him.",
+       "provas": {
+        "1": [
+         [
+          "PRO",
+          3,
+          34,
+          34
+         ],
+         [
+          "JAS",
+          4,
+          6,
+          6
+         ],
+         [
+          "1PE",
+          5,
+          5,
+          5
+         ]
+        ]
+       },
+       "pt": "Visto, portanto, que somos a porção do Santo, façamos todas aquelas coisas que pertencem à santidade, evitando toda fala maledicente, todos os abomináveis e impuros abraços, juntamente com toda embriaguez, a busca de mudanças, todas as abomináveis concupiscências, o detestável adultério e o execrável orgulho. “Pois Deus,” diz [a Escritura], “resiste aos soberbos, mas dá graça aos humildes.”[1] Apeguemo-nos, então, àqueles a quem a graça foi dada por Deus. Revistamo-nos de concórdia e humildade, exercitando sempre o domínio próprio, mantendo-nos bem afastados de todo cochicho e de toda fala maledicente, sendo justificados por nossas obras, e não por nossas palavras. Pois [a Escritura] diz: “Quem muito fala também ouvirá muito em resposta. E aquele que é pronto em palavras julga-se justo? Bem-aventurado aquele que nasce de mulher, que vive pouco tempo: não te entregues a muito falar.” Seja o nosso louvor em Deus, e não em nós mesmos; pois Deus odeia os que se recomendam a si próprios. Que o testemunho de nossas boas obras seja dado por outros, como aconteceu com os nossos justos antepassados. A ousadia, a arrogância e a audácia pertencem àqueles que são malditos de Deus; mas a moderação, a humildade e a mansidão, àqueles que são por ele abençoados."
+      }
+     ],
+     "titulo": "Façamos as coisas que agradam a Deus e fujamos das que ele odeia, para que sejamos abençoados"
+    },
+    {
+     "n": 31,
+     "titulo_en": "Let us see by what means we may obtain the divine blessing",
+     "secoes": [
+      {
+       "n": "1",
+       "en": "Let us cleave then to His blessing, and consider what are the means of possessing it. Let us think over the things which have taken place from the beginning. For what reason was our father Abraham blessed? was it not because he wrought righteousness and truth through faith?[1] Isaac, with perfect confidence, as if knowing what was to happen, cheerfully yielded himself as a sacrifice.[2] Jacob, through reason of his brother, went forth with humility from his own land, and came to Laban and served him; and there was given to him the sceptre of the twelve tribes of Israel.",
+       "provas": {
+        "1": [
+         [
+          "JAS",
+          2,
+          21,
+          21
+         ]
+        ],
+        "2": [
+         [
+          "GEN",
+          22,
+          0,
+          0
+         ]
+        ]
+       },
+       "pt": "Apeguemo-nos, pois, à sua bênção, e consideremos quais são os meios de possuí-la. Meditemos sobre as coisas que aconteceram desde o princípio. Por que motivo foi abençoado o nosso pai Abraão? Não foi porque praticou a justiça e a verdade pela fé?[1] Isaque, com perfeita confiança, como se soubesse o que haveria de acontecer, entregou-se alegremente como vítima de sacrifício.[2] Jacó, por causa de seu irmão, saiu com humildade de sua própria terra, foi até Labão e o serviu; e a ele foi dado o cetro das doze tribos de Israel."
+      }
+     ],
+     "titulo": "Vejamos por quais meios podemos obter a bênção divina"
+    },
+    {
+     "n": 32,
+     "titulo_en": "We are justified not by our own works, but by faith",
+     "secoes": [
+      {
+       "n": "1",
+       "en": "Whosoever will candidly consider each particular, will recognise the greatness of the gifts which were given by him. For from him have sprung the priests and all the Levites who minister at the altar of God. From him also [was descended] our Lord Jesus Christ according to the flesh.[1] From him [arose] kings, princes, and rulers of the race of Judah. Nor are his other tribes in small glory, inasmuch as God had promised, “Thy seed shall be as the stars of heaven.”[2] All these, therefore, were highly honoured, and made great, not for their own sake, or for their own works, or for the righteousness which they wrought, but through the operation of His will. And we, too, being called by His will in Christ Jesus, are not justified by ourselves, nor by our own wisdom, or understanding, or godliness, or works which we have wrought in holiness of heart; but by that faith through which, from the beginning, Almighty God has justified all men; to whom be glory for ever and ever. Amen.",
+       "provas": {
+        "1": [
+         [
+          "ROM",
+          9,
+          5,
+          5
+         ]
+        ],
+        "2": [
+         [
+          "GEN",
+          22,
+          17,
+          17
+         ],
+         [
+          "GEN",
+          28,
+          4,
+          4
+         ]
+        ]
+       },
+       "pt": "Quem quer que considere cada particularidade com franqueza reconhecerá a grandeza dos dons que lhe foram concedidos por ele. Pois dele descenderam os sacerdotes e todos os levitas que ministram no altar de Deus. Dele também [descendeu] nosso Senhor Jesus Cristo segundo a carne.[1] dele [surgiram] reis, príncipes e governantes da linhagem de Judá. Nem as suas outras tribos estão em pequena glória, visto que Deus havia prometido: “A tua descendência será como as estrelas do céu.”[2] Todos estes, portanto, foram altamente honrados e engrandecidos, não por causa de si mesmos, nem por suas próprias obras, nem pela justiça que praticaram, mas pela operação da sua vontade. E nós também, sendo chamados pela sua vontade em Cristo Jesus, não somos justificados por nós mesmos, nem por nossa própria sabedoria, entendimento ou piedade, nem pelas obras que realizamos na santidade do coração; mas pela fé mediante a qual, desde o princípio, o Deus Todo-Poderoso justificou todos os homens; a quem seja a glória para todo o sempre. Amém."
+      }
+     ],
+     "titulo": "Somos justificados não por nossas próprias obras, mas pela fé"
+    },
+    {
+     "n": 33,
+     "titulo_en": "But let us not give up the practice of good works and love. God Himself is an example to us of good works",
+     "secoes": [
+      {
+       "n": "1",
+       "en": "What shall we do, then, brethren? Shall we become slothful in well-doing, and cease from the practice of love? God forbid that any such course should be followed by us! But rather let us hasten with all energy and readiness of mind to perform every good work. For the Creator and Lord of all Himself rejoices in His works. For by His infinitely great power He established the heavens, and by His incomprehensible wisdom He adorned them. He also divided the earth from the water which surrounds it, and fixed it upon the immoveable foundation of His own will. The animals also which are upon it He commanded by His own word into existence. So likewise, when He had formed the sea, and the living creatures which are in it, He enclosed them [within their proper bounds] by His own power. Above all, with His holy and undefiled hands He formed man, the most excellent [of His creatures], and truly great through the understanding given him— the express likeness of His own image. For thus says God: “Let us make man in Our image, and after Our likeness. So God made man; male and female He created them.”[1] Having thus finished all these things, He approved them, and blessed them, and said, “Increase and multiply.”[2] We see, then, how all righteous men have been adorned with good works, and how the Lord Himself, adorning Himself with His works, rejoiced. Having therefore such an example, let us without delay accede to His will, and let us work the work of righteousness with our whole strength.",
+       "provas": {
+        "1": [
+         [
+          "GEN",
+          1,
+          26,
+          27
+         ]
+        ],
+        "2": [
+         [
+          "GEN",
+          1,
+          28,
+          28
+         ]
+        ]
+       },
+       "pt": "O que devemos fazer, então, irmãos? Devemos tornar-nos negligentes no bem fazer e cessar a prática do amor? Deus não permita que tal caminho seja seguido por nós! Antes, apressemo-nos com toda a energia e prontidão de espírito a realizar toda boa obra. Pois o Criador e Senhor de todas as coisas ele mesmo se alegra em suas obras. Por seu poder infinitamente grande estabeleceu os céus, e por sua sabedoria incompreensível os adornou. Também separou a terra da água que a cerca, e a fixou sobre o fundamento imóvel de sua própria vontade. Os animais que nela habitam também os trouxe à existência por sua própria palavra. Assim também, tendo formado o mar e as criaturas vivas que nele estão, as encerrou [dentro de seus devidos limites] por seu próprio poder. Acima de tudo, com suas mãos santas e imaculadas formou o homem, a mais excelente [de suas criaturas], e verdadeiramente grande pelo entendimento que lhe foi concedido — a expressa semelhança de sua própria imagem. Pois assim diz Deus: “Façamos o homem à nossa imagem e segundo a nossa semelhança. Então Deus criou o homem; homem e mulher os criou.”[1] Tendo assim completado todas estas coisas, ele as aprovou, abençoou-as e disse: “Crescei e multiplicai-vos.”[2] Vemos, pois, como todos os homens justos foram adornados com boas obras, e como o próprio Senhor, adornando-se com as suas obras, se alegrou. Tendo, portanto, tal exemplo, acedamos sem demora à sua vontade e realizemos a obra da justiça com toda a nossa força."
+      }
+     ],
+     "titulo": "Mas não abandonemos a prática das boas obras e do amor. O próprio Deus é para nós exemplo de boas obras"
+    },
+    {
+     "n": 34,
+     "titulo_en": "Great is the reward of good works with God. Joined together in harmony, let us implore that reward from Him",
+     "secoes": [
+      {
+       "n": "1",
+       "en": "The good servant receives the bread of his labour with confidence; the lazy and slothful cannot look his employer in the face. It is requisite, therefore, that we be prompt in the practice of well-doing; for of Him are all things. And thus He forewarns us: “Behold, the Lord [cometh], and His reward is before His face, to render to every man according to his work.”[1] He exhorts us, therefore, with our whole heart to attend to this, that we be not lazy or slothful in any good work. Let our boasting and our confidence be in Him. Let us submit ourselves to His will. Let us consider the whole multitude of His angels, how they stand ever ready to minister to His will. For the Scripture saith, “Ten thousand times ten thousand stood around Him, and thousands of thousands ministered unto Him,[2] and cried, Holy, holy, holy, [is] the Lord of Sabaoth; the whole creation is full of His glory.”[3] And let us therefore, conscientiously gathering together in harmony, cry to Him earnestly, as with one mouth, that we may be made partakers of His great and glorious promises. For [the Scripture] saith, “Eye hath not seen, nor ear heard, neither have entered into the heart of man, the things which He hath prepared for them that wait for Him.”[4]",
+       "provas": {
+        "1": [
+         [
+          "ISA",
+          40,
+          10,
+          10
+         ],
+         [
+          "ISA",
+          62,
+          11,
+          11
+         ],
+         [
+          "REV",
+          22,
+          12,
+          12
+         ]
+        ],
+        "2": [
+         [
+          "DAN",
+          7,
+          10,
+          10
+         ]
+        ],
+        "3": [
+         [
+          "ISA",
+          6,
+          3,
+          3
+         ]
+        ],
+        "4": [
+         [
+          "1CO",
+          2,
+          9,
+          9
+         ]
+        ]
+       },
+       "pt": "O bom servo recebe o pão do seu trabalho com confiança; o preguiçoso e o negligente não conseguem olhar o seu patrão no rosto. É necessário, portanto, que sejamos prontos na prática do bem; pois dele são todas as coisas. E assim ele nos previne: “Eis que o Senhor [vem], e a sua recompensa está diante do seu rosto, para retribuir a cada homem segundo a sua obra.”[1] Exorta-nos, pois, com todo o coração a atentar para isto, para que não sejamos preguiçosos nem negligentes em nenhuma boa obra. Estejam em ele o nosso orgulho e a nossa confiança. Submetamo-nos à sua vontade. Consideremos a multidão inteira dos seus anjos, como estão sempre prontos a servir à sua vontade. Pois a Escritura diz: “Dez mil vezes dez mil estavam em torno dele, e milhares de milhares o serviam,[2] e clamavam: Santo, santo, santo é o Senhor dos Exércitos; toda a criação está cheia da sua glória.”[3] Reunamo-nos, pois, nós também, conscienciosamente e em harmonia, e clamemos a ele com fervor, como com uma só boca, para que sejamos feitos participantes das suas grandes e gloriosas promessas. Pois [a Escritura] diz: “Olho não viu, nem ouvido ouviu, nem subiu ao coração do homem o que ele preparou para os que o esperam.”[4]"
+      }
+     ],
+     "titulo": "Grande é a recompensa das boas obras diante de Deus. Unidos em harmonia, roguemos-lhe essa recompensa"
+    },
+    {
+     "n": 35,
+     "titulo_en": "Immense is this reward. How shall we obtain it?",
+     "secoes": [
+      {
+       "n": "1",
+       "en": "How blessed and wonderful, beloved, are the gifts of God! Life in immortality, splendour in righteousness, truth in perfect confidence, faith in assurance, self-control in holiness! And all these fall under the cognizance of our understandings [now]; what then shall those things be which are prepared for such as wait for Him? The Creator and Father of all worlds, the Most Holy, alone knows their amount and their beauty. Let us therefore earnestly strive to be found in the number of those that wait for Him, in order that we may share in His promised gifts. But how, beloved, shall this be done? If our understanding be fixed by faith towards God; if we earnestly seek the things which are pleasing and acceptable to Him; if we do the things which are in harmony with His blameless will; and if we follow the way of truth, casting away from us all unrighteousness and iniquity, along with all covetousness, strife, evil practices, deceit, whispering, and evil-speaking, all hatred of God, pride and haughtiness, vainglory and ambition. For they that do such things are hateful to God; and not only they that do them, but also those that take pleasure in them that do them.[1] For the Scripture saith, “But to the sinner God said, Wherefore dost thou declare my statutes, and take my covenant into thy mouth, seeing thou hatest instruction, and castest my words behind thee? When thou sawest a thief, thou consentedst with him, and didst make thy portion with adulterers. Thy mouth has abounded with wickedness, and thy tongue contrived deceit. Thou sittest, and speakest against thy brother; thou slanderest thine own mother’s son. These things thou hast done, and I kept silence; thou thoughtest, wicked one, that I should be like to thyself. But I will reprove thee, and set thyself before thee. Consider now these things, ye that forget God, lest He tear you in pieces, like a lion, and there be none to deliver. The sacrifice of praise will glorify Me, and a way is there by which I will show him the salvation of God.”",
+       "provas": {
+        "1": [
+         [
+          "ROM",
+          1,
+          32,
+          32
+         ]
+        ]
+       },
+       "pt": "Quão abençoados e maravilhosos, amados, são os dons de Deus! Vida na imortalidade, esplendor na justiça, verdade em perfeita confiança, fé em segurança, domínio próprio na santidade! E todas essas coisas caem sob o alcance de nosso entendimento [agora]; o que serão então aquelas coisas que estão preparadas para os que O aguardam? O Criador e Pai de todos os mundos, o Santíssimo, somente ele conhece a sua quantidade e a sua beleza. Esforcemo-nos, portanto, por ser achados no número dos que O aguardam, a fim de que participemos de seus dons prometidos. Mas como, amados, isso se fará? Se o nosso entendimento estiver firmado pela fé em Deus; se buscarmos ardentemente as coisas que lhe são agradáveis e aceitáveis; se fizermos as coisas que estão em harmonia com a sua vontade irrepreensível; e se seguirmos o caminho da verdade, lançando para longe de nós toda injustiça e iniquidade, juntamente com toda cobiça, contenda, más práticas, engano, murmuração e maledicência, todo ódio a Deus, orgulho e arrogância, vanglória e ambição. Pois os que praticam tais coisas são detestáveis a Deus; e não somente os que as praticam, mas também os que se comprazem nos que as praticam.[1] Pois a Escritura diz: “Mas ao pecador disse Deus: Por que anuncias tu os meus estatutos e tomas a minha aliança em tua boca, visto que odeias a instrução e lanças as minhas palavras para trás de ti? Quando viste um ladrão, consentiste com ele, e fizeste a tua parte com os adúlteros. Tua boca abundou em maldade, e tua língua urdiu engano. Sentas-te e falas contra teu irmão; difamas o filho de tua própria mãe. Estas coisas tens feito, e eu me calei; pensaste, ímpio, que eu seria semelhante a ti. Mas eu te repreenderei e porei diante de ti a tua própria conduta. Considerai agora estas coisas, vós que esqueceis a Deus, para que não vos despedaçe como um leão, e não haja quem vos livre. O sacrifício de louvor me glorificará, e há um caminho pelo qual lhe mostrarei a salvação de Deus.”"
+      }
+     ],
+     "titulo": "Imensa é essa recompensa. Como a obteremos?"
+    },
+    {
+     "n": 36,
+     "titulo_en": "All blessings are given to us through Christ",
+     "secoes": [
+      {
+       "n": "1",
+       "en": "This is the way, beloved, in which we find our Saviour, even Jesus Christ, the High Priest of all our offerings, the defender and helper of our infirmity. By Him we look up to the heights of heaven. By Him we behold, as in a glass, His immaculate and most excellent visage. By Him are the eyes of our hearts opened. By Him our foolish and darkened understanding blossoms up anew towards His marvellous light. By Him the Lord has willed that we should taste of immortal knowledge, “who, being the brightness of His majesty, is by so much greater than the angels, as He hath by inheritance obtained a more excellent name than they.”[1] For it is thus written, “Who maketh His angels spirits, and His ministers a flame of fire.”[2] But concerning His Son the Lord spoke thus: “Thou art my Son, to-day have I begotten Thee. Ask of Me, and I will give Thee the heathen for Thine inheritance, and the uttermost parts of the earth for Thy possession.”[3] And again He saith to Him, “Sit Thou at My right hand, until I make Thine enemies Thy footstool.”[4] But who are His enemies? All the wicked, and those who set themselves to oppose the will of God.",
+       "provas": {
+        "1": [
+         [
+          "HEB",
+          1,
+          3,
+          4
+         ]
+        ],
+        "2": [
+         [
+          "PSA",
+          104,
+          4,
+          4
+         ],
+         [
+          "HEB",
+          1,
+          7,
+          7
+         ]
+        ],
+        "3": [
+         [
+          "PSA",
+          2,
+          7,
+          8
+         ],
+         [
+          "HEB",
+          1,
+          5,
+          5
+         ]
+        ],
+        "4": [
+         [
+          "PSA",
+          110,
+          1,
+          1
+         ],
+         [
+          "HEB",
+          1,
+          13,
+          13
+         ]
+        ]
+       },
+       "pt": "Esta é a via, amados, pela qual encontramos o nosso Salvador, Jesus Cristo, o Sumo Sacerdote de todas as nossas oblações, o protetor e auxiliador da nossa fraqueza. Por ele erguemos os olhos às alturas do céu. Por ele contemplamos, como num espelho, o seu rosto imaculado e excelentíssimo. Por ele se abrem os olhos do nosso coração. Por ele o nosso entendimento insensato e obscurecido volta a florescer rumo à sua luz maravilhosa. Por ele quis o Senhor que provássemos do conhecimento imortal, “o qual, sendo o resplendor da sua majestade, é tanto superior aos anjos quanto herdou um nome mais excelente do que o deles”.[1] Pois assim está escrito: “Aquele que faz dos seus anjos espíritos, e dos seus ministros uma chama de fogo”.[2] Mas acerca do seu Filho, o Senhor falou assim: “Tu és meu Filho; hoje te gerei. Pede-me, e eu te darei as nações por herança, e os confins da terra por possessão”.[3] E novamente lhe diz: “Senta-te à minha direita, até que eu ponha os teus inimigos por escabelo dos teus pés”.[4] Mas quem são os seus inimigos? Todos os ímpios e aqueles que se dispõem a se opor à vontade de Deus."
+      }
+     ],
+     "titulo": "Todas as bênçãos nos são dadas por meio de Cristo"
+    },
+    {
+     "n": 37,
+     "titulo_en": "Christ is our leader, and we His soldiers",
+     "secoes": [
+      {
+       "n": "1",
+       "en": "Let us then, men and brethren, with all energy act the part of soldiers, in accordance with His holy commandments. Let us consider those who serve under our generals, with what order, obedience, and submissiveness they perform the things which are commanded them. All are not prefects, nor commanders of a thousand, nor of a hundred, nor of fifty, nor the like, but each one in his own rank performs the things commanded by the king and the generals. The great cannot subsist without the small, nor the small without the great. There is a kind of mixture in all things, and thence arises mutual advantage. Let us take our body for an example. The head is nothing without the feet, and the feet are nothing without the head; yea, the very smallest members of our body are necessary and useful to the whole body. But all work harmoniously together, and are under one common rule for the preservation of the whole body.",
+       "provas": {},
+       "pt": "Portanto, irmãos, ajamos com toda a energia como soldados, em conformidade com os seus santos mandamentos. Consideremos aqueles que servem sob os nossos generais, com que ordem, obediência e submissão executam as coisas que lhes são ordenadas. Nem todos são prefeitos, nem comandantes de mil, nem de cem, nem de cinquenta, nem coisa semelhante, mas cada um, em sua própria fileira, executa as coisas ordenadas pelo rei e pelos generais. Os grandes não podem subsistir sem os pequenos, nem os pequenos sem os grandes. Há uma espécie de mistura em todas as coisas, e daí surge a vantagem mútua. Tomemos o nosso corpo como exemplo. A cabeça não é nada sem os pés, e os pés não são nada sem a cabeça; sim, os menores membros do nosso corpo são necessários e úteis a todo o corpo. Mas todos trabalham em harmonia, e estão sob uma regra comum para a preservação de todo o corpo."
+      }
+     ],
+     "titulo": "Cristo é nosso chefe, e nós somos seus soldados"
+    },
+    {
+     "n": 38,
+     "titulo_en": "Let the members of the Church submit themselves, and no one exalt himself above another",
+     "secoes": [
+      {
+       "n": "1",
+       "en": "Let our whole body, then, be preserved in Christ Jesus; and let every one be subject to his neighbour, according to the special gift bestowed upon him. Let the strong not despise the weak, and let the weak show respect unto the strong. Let the rich man provide for the wants of the poor; and let the poor man bless God, because He hath given him one by whom his need may be supplied. Let the wise man display his wisdom, not by [mere] words, but through good deeds. Let the humble not bear testimony to himself, but leave witness to be borne to him by another.[1] Let him that is pure in the flesh not grow proud of it, and boast, knowing that it was another who bestowed on him the gift of continence. Let us consider, then, brethren, of what matter we were made,—who and what manner of beings we came into the world, as it were out of a sepulchre, and from utter darkness.[2] He who made us and fashioned us, having prepared His bountiful gifts for us before we were born, introduced us into His world. Since, therefore, we receive all these things from Him, we ought for everything to give Him thanks; to whom be glory for ever and ever. Amen.",
+       "provas": {
+        "1": [
+         [
+          "PRO",
+          27,
+          2,
+          2
+         ]
+        ],
+        "2": [
+         [
+          "PSA",
+          139,
+          15,
+          15
+         ]
+        ]
+       },
+       "pt": "Seja, pois, todo o nosso corpo preservado em Cristo Jesus, e cada um esteja sujeito ao seu próximo, segundo o dom particular que lhe foi concedido. Não despreze o forte ao fraco, e o fraco mostre respeito ao forte. Provenha o rico às necessidades do pobre; e o pobre bendiga a Deus, porque lhe deu alguém por quem sua necessidade possa ser suprida. Mostre o sábio a sua sabedoria, não por meio de [meras] palavras, mas por meio de boas obras. Não dê testemunho de si mesmo o humilde, mas deixe que o testemunho lhe seja prestado por outro.[1] Não se ensoberbeça daquele que é puro na carne, nem se glorie, sabendo que foi outro quem lhe concedeu o dom da continência. Consideremos, pois, irmãos, de que matéria fomos feitos — quem e que espécie de seres entramos no mundo, por assim dizer, saídos de um sepulcro e das trevas mais profundas.[2] aquele que nos fez e nos formou, tendo preparado para nós os seus generosos dons antes de nascermos, nos introduziu no seu mundo. Visto, portanto, que recebemos todas essas coisas dele, devemos dar-lhe graças por tudo; a quem seja a glória para todo o sempre. Amém."
+      }
+     ],
+     "titulo": "Submetam-se os membros da Igreja, e ninguém se exalte acima de outro"
+    },
+    {
+     "n": 39,
+     "titulo_en": "There is no reason for self-conceit",
+     "secoes": [
+      {
+       "n": "1",
+       "en": "Foolish and inconsiderate men, who have neither wisdom nor instruction, mock and deride us, being eager to exalt themselves in their own conceits. For what can a mortal man do? or what strength is there in one made out of the dust? For it is written, “There was no shape before mine eyes, only I heard a sound, and a voice [saying], What then? Shall a man be pure before the Lord? or shall such an one be [counted] blameless in his deeds, seeing He does not confide in His servants, and has charged even His angels with perversity? The heaven is not clean in His sight: how much less they that dwell in houses of clay, of which also we ourselves were made! He smote them as a moth; and from morning even until evening they endure not. Because they could furnish no assistance to themselves, they perished. He breathed upon them, and they died, because they had no wisdom. But call now, if any one will answer thee, or if thou wilt look to any of the holy angels; for wrath destroys the foolish man, and envy killeth him that is in error. I have seen the foolish taking root, but their habitation was presently consumed. Let their sons be far from safety; let them be despised before the gates of those less than themselves, and there shall be none to deliver. For what was prepared for them, the righteous shall eat; and they shall not be delivered from evil.”[1]",
+       "provas": {
+        "1": [
+         [
+          "JOB",
+          4,
+          16,
+          18
+         ],
+         [
+          "JOB",
+          15,
+          15,
+          15
+         ],
+         [
+          "JOB",
+          4,
+          19,
+          21
+         ],
+         [
+          "JOB",
+          5,
+          1,
+          5
+         ]
+        ]
+       },
+       "pt": "Homens insensatos e irrefletidos, que não têm sabedoria nem instrução, zombam de nós e nos desprezam, ansiosos por exaltar a si mesmos em suas próprias presunções. Pois o que pode fazer um homem mortal? Ou que força há num ser feito do pó? Pois está escrito: “Não havia forma diante dos meus olhos, apenas ouvi um som e uma voz [dizendo]: Pois então? Será o homem puro diante do Senhor? Ou será tal pessoa [considerada] irrepreensível em suas obras, visto que ele não confia em seus servos e até acusou de perversidade os seus anjos? O céu não é limpo aos seus olhos: quanto menos os que habitam em casas de barro, das quais também nós mesmos fomos feitos! Ele os feriu como a traça; e da manhã até a tarde não resistem. Como não podiam prestar auxílio a si mesmos, pereceram. Ele soprou sobre eles, e morreram, porque não tinham sabedoria. Mas clama agora, se há alguém que te responda, ou se queres voltar-te para algum dos santos anjos; pois a ira destrói o homem insensato, e a inveja mata aquele que está no erro. Eu vi os insensatos lançando raízes, mas logo a sua habitação foi consumida. Que os seus filhos estejam longe da segurança; que sejam desprezados diante das portas dos que são inferiores a eles, e não haverá quem os livre. Pois o que foi preparado para eles, os justos comerão; e eles não serão libertados do mal.”[1]"
+      }
+     ],
+     "titulo": "Não há razão para a presunção"
+    },
+    {
+     "n": 40,
+     "titulo_en": "Let us preserve in the Church the order appointed by God",
+     "secoes": [
+      {
+       "n": "1",
+       "en": "These things therefore being manifest to us, and since we look into the depths of the divine knowledge, it behoves us to do all things in [their proper] order, which the Lord has commanded us to perform at stated times. He has enjoined offerings [to be presented] and service to be performed [to Him], and that not thoughtlessly or irregularly, but at the appointed times and hours. Where and by whom He desires these things to be done, He Himself has fixed by His own supreme will, in order that all things being piously done according to His good pleasure, may be acceptable unto Him. Those, therefore, who present their offerings at the appointed times, are accepted and blessed; for inasmuch as they follow the laws of the Lord, they sin not. For his own peculiar services are assigned to the high priest, and their own proper place is prescribed to the priests, and their own special ministrations devolve on the Levites. The layman is bound by the laws that pertain to laymen.",
+       "provas": {},
+       "pt": "Ora, sendo estas coisas manifestas para nós, e como penetramos nas profundezas do conhecimento divino, convém que façamos todas as coisas na devida ordem, as quais o Senhor nos ordenou executar em tempos determinados. Ele prescreveu que se apresentassem oferendas e se realizasse o serviço, e isso não de maneira descuidada ou irregular, mas nos tempos e horas designados. Onde e por intermédio de quem ele deseja que essas coisas sejam feitas, o próprio ele fixou por sua suprema vontade, a fim de que todas as coisas, sendo piedosamente feitas segundo o seu bom prazer, sejam agradáveis a ele. Aqueles, portanto, que apresentam suas oferendas nos tempos designados são aceitos e abençoados; pois, na medida em que seguem as leis do Senhor, não pecam. Pois os seus serviços próprios são atribuídos ao sumo sacerdote, o seu lugar próprio é prescrito aos sacerdotes, e os seus ministérios especiais competem aos levitas. O leigo está obrigado às leis que dizem respeito aos leigos."
+      }
+     ],
+     "titulo": "Preservemos na Igreja a ordem estabelecida por Deus"
+    },
+    {
+     "n": 41,
+     "titulo_en": "Continuation of the same subject",
+     "secoes": [
+      {
+       "n": "1",
+       "en": "Let every one of you, brethren, give thanks to God in his own order, living in all good conscience, with becoming gravity, and not going beyond the rule of the ministry prescribed to him. Not in every place, brethren, are the daily sacrifices offered, or the peace-offerings, or the sin-offerings and the trespass-offerings, but in Jerusalem only. And even there they are not offered in any place, but only at the altar before the temple, that which is offered being first carefully examined by the high priest and the ministers already mentioned. Those, therefore, who do anything beyond that which is agreeable to His will, are punished with death. Ye see, brethren, that the greater the knowledge that has been vouchsafed to us, the greater also is the danger to which we are exposed.",
+       "provas": {},
+       "pt": "Que cada um de vós, irmãos, dê graças a Deus na sua própria ordem, vivendo em toda boa consciência, com a gravidade que convém, e não ultrapassando a regra do ministério que lhe foi prescrito. Não em todo lugar, irmãos, se oferecem os sacrifícios diários, nem as ofertas pacíficas, nem as ofertas pelo pecado e pela culpa, mas somente em Jerusalém. E mesmo ali não se oferecem em qualquer lugar, mas somente no altar diante do templo, sendo o que se oferece primeiro cuidadosamente examinado pelo sumo sacerdote e pelos ministros já mencionados. Aqueles, pois, que fazem qualquer coisa além do que é agradável à sua vontade, são punidos com a morte. Vedes, irmãos, que quanto maior é o conhecimento que nos foi concedido, tanto maior é também o perigo a que estamos expostos."
+      }
+     ],
+     "titulo": "Continuação do mesmo assunto"
+    },
+    {
+     "n": 42,
+     "titulo_en": "The order of ministers in the Church",
+     "secoes": [
+      {
+       "n": "1",
+       "en": "The apostles have preached the Gospel to us from the Lord Jesus Christ; Jesus Christ [has done so] from God. Christ therefore was sent forth by God, and the apostles by Christ. Both these appointments, then, were made in an orderly way, according to the will of God. Having therefore received their orders, and being fully assured by the resurrection of our Lord Jesus Christ, and established in the word of God, with full assurance of the Holy Ghost, they went forth proclaiming that the kingdom of God was at hand. And thus preaching through countries and cities, they appointed the first-fruits [of their labours], having first proved them by the Spirit, to be bishops and deacons of those who should afterwards believe. Nor was this any new thing, since indeed many ages before it was written concerning bishops and deacons. For thus saith the Scripture in a certain place, “I will appoint their bishops in righteousness, and their deacons in faith.”",
+       "provas": {},
+       "pt": "Os apóstolos nos anunciaram o Evangelho da parte do Senhor Jesus Cristo; Jesus Cristo, da parte de Deus. Cristo foi, portanto, enviado por Deus, e os apóstolos, por Cristo. Ambas as disposições, pois, procederam ordenadamente, segundo a vontade de Deus. Tendo, portanto, recebido suas ordens e estando plenamente convictos pela ressurreição de nosso Senhor Jesus Cristo, e firmados na palavra de Deus, com a plena certeza do Espírito Santo, saíram proclamando que o Reino de Deus estava próximo. E assim, pregando pelos campos e pelas cidades, designaram como primícias [de seus trabalhos] aqueles que, depois de terem sido provados pelo Espírito, deveriam ser bispos e diáconos dos que haveriam de crer. Nem isso era coisa nova, pois, de fato, muitos séculos antes se escrevera acerca de bispos e diáconos. Pois assim diz a Escritura em certo lugar: “Estabelecerei os seus bispos em justiça, e os seus diáconos em fé.”"
+      }
+     ],
+     "titulo": "A ordem dos ministros na Igreja"
+    },
+    {
+     "n": 43,
+     "titulo_en": "Moses of old stilled the contention which arose concerning the priestly dignity",
+     "secoes": [
+      {
+       "n": "1",
+       "en": "And what wonder is it if those in Christ who were entrusted with such a duty by God, appointed those [ministers] before mentioned, when the blessed Moses also, “a faithful servant in all his house,”[1] noted down in the sacred books all the injunctions which were given him, and when the other prophets also followed him, bearing witness with one consent to the ordinances which he had appointed? For, when rivalry arose concerning the priesthood, and the tribes were contending among themselves as to which of them should be adorned with that glorious title, he commanded the twelve princes of the tribes to bring him their rods, each one being inscribed with the name of the tribe. And he took them and bound them [together], and sealed them with the rings of the princes of the tribes, and laid them up in the tabernacle of witness on the table of God. And having shut the doors of the tabernacle, he sealed the keys, as he had done the rods, and said to them, Men and brethren, the tribe whose rod shall blossom has God chosen to fulfil the office of the priesthood, and to minister unto Him. And when the morning was come, he assembled all Israel, six hundred thousand men, and showed the seals to the princes of the tribes, and opened the tabernacle of witness, and brought forth the rods. And the rod of Aaron was found not only to have blossomed, but to bear fruit upon it.[2] What think ye, beloved? Did not Moses know beforehand that this would happen? Undoubtedly he knew; but he acted thus, that there might be no sedition in Israel, and that the name of the true and only God might be glorified; to whom be glory for ever and ever. Amen.",
+       "provas": {
+        "1": [
+         [
+          "NUM",
+          12,
+          7,
+          7
+         ],
+         [
+          "HEB",
+          3,
+          5,
+          5
+         ]
+        ],
+        "2": [
+         [
+          "NUM",
+          17,
+          0,
+          0
+         ]
+        ]
+       },
+       "pt": "E que maravilha é que aqueles em Cristo, aos quais Deus confiou tal encargo, tenham designado os ministros antes mencionados, quando também o bem-aventurado Moisés, “servo fiel em toda a sua casa”,[1] anotou nos livros sagrados todos os preceitos que lhe foram dados, e quando os outros profetas também o seguiram, dando testemunho unânime das ordenanças que ele havia estabelecido? Pois, quando surgiu rivalidade a respeito do sacerdócio, e as tribos disputavam entre si qual delas seria adornada com aquele glorioso título, ele ordenou aos doze príncipes das tribos que lhe trouxessem suas varas, cada uma tendo inscrito o nome da tribo. E ele as tomou e as atou [juntas], e as selou com os anéis dos príncipes das tribos, e as depositou no tabernáculo do testemunho, sobre a mesa de Deus. E, tendo fechado as portas do tabernáculo, selou as chaves, como havia feito com as varas, e lhes disse: Homens e irmãos, aquela tribo cuja vara florescer, Deus a escolheu para cumprir o ofício do sacerdócio e para ministrar a ele. E, quando veio a manhã, reuniu todo o Israel, seiscentos mil homens, e mostrou os selos aos príncipes das tribos, e abriu o tabernáculo do testemunho, e trouxe para fora as varas. E a vara de Arão foi encontrada não apenas florescida, mas também com frutos sobre ela.[2] Que pensais, amados? Não sabia Moisés de antemão que isto aconteceria? Sem dúvida o sabia; mas agiu assim para que não houvesse sedição em Israel, e para que o nome do Deus verdadeiro e único fosse glorificado; a quem seja a glória para todo o sempre. Amém."
+      }
+     ],
+     "titulo": "Moisés, outrora, apaziguou a contenda que surgiu a respeito da dignidade sacerdotal"
+    },
+    {
+     "n": 44,
+     "titulo_en": "The ordinances of the apostles, that there might be no contention respecting the priestly office",
+     "secoes": [
+      {
+       "n": "1",
+       "en": "Our apostles also knew, through our Lord Jesus Christ, and there would be strife on account of the office of the episcopate. For this reason, therefore, inasmuch as they had obtained a perfect fore-knowledge of this, they appointed those [ministers] already mentioned, and afterwards gave instructions, that when these should fall asleep, other approved men should succeed them in their ministry. We are of opinion, therefore, that those appointed by them, or afterwards by other eminent men, with the consent of the whole Church, and who have blamelessly served the flock of Christ in a humble, peaceable, and disinterested spirit, and have for a long time possessed the good opinion of all, cannot be justly dismissed from the ministry. For our sin will not be small, if we eject from the episcopate those who have blamelessly and holily fulfilled its duties. Blessed are those presbyters who, having finished their course before now, have obtained a fruitful and perfect departure [from this world]; for they have no fear lest any one deprive them of the place now appointed them. But we see that ye have removed some men of excellent behaviour from the ministry, which they fulfilled blamelessly and with honour.",
+       "provas": {},
+       "pt": "Também os nossos apóstolos souberam, por meio de nosso Senhor Jesus Cristo, que haveria contenda por causa do ofício do episcopado. Por essa razão, portanto, como haviam obtido um conhecimento antecipado perfeito disto, nomearam aqueles [ministros] já mencionados e, depois, deram instruções para que, quando estes adormecessem, outros homens aprovados lhes sucedessem no ministério. Somos, pois, de opinião que aqueles nomeados por eles, ou depois por outros homens eminentes, com o consentimento de toda a Igreja, e que serviram irrepreensivelmente o rebanho de Cristo com espírito humilde, pacífico e desinteressado, e que por longo tempo gozaram da boa opinião de todos, não podem ser justamente afastados do ministério. Pois o nosso pecado não será pequeno, se expulsarmos do episcopado aqueles que cumpriram irrepreensível e santamente os seus deveres. Bem-aventurados são aqueles presbíteros que, tendo terminado já antes o seu curso, obtiveram uma partida fecunda e perfeita [deste mundo]; pois não temem que alguém os prive do lugar agora a eles designado. Mas vemos que vós removestes do ministério alguns homens de excelente conduta, que o exerciam irrepreensivelmente e com honra."
+      }
+     ],
+     "titulo": "As ordenanças dos apóstolos, para que não houvesse contenda acerca do ofício sacerdotal"
+    },
+    {
+     "n": 45,
+     "titulo_en": "It is the part of the wicked to vex the righteous",
+     "secoes": [
+      {
+       "n": "1",
+       "en": "Ye are fond of contention, brethren, and full of zeal about things which do not pertain to salvation. Look carefully into the Scriptures, which are the true utterances of the Holy Spirit. Observe that nothing of an unjust or counterfeit character is written in them. There you will not find that the righteous were cast off by men who themselves were holy. The righteous were indeed persecuted, but only by the wicked. They were cast into prison, but only by the unholy; they were stoned, but only by transgressors; they were slain, but only by the accursed, and such as had conceived an unrighteous envy against them. Exposed to such sufferings, they endured them gloriously. For what shall we say, brethren? Was Daniel[1] cast into the den of lions by such as feared God? Were Ananias, and Azarias, and Mishael shut up in a furnace[2] of fire by those who observed the great and glorious worship of the Most High? Far from us be such a thought! Who, then, were they that did such things? The hateful, and those full of all wickedness, were roused to such a pitch of fury, that they inflicted torture on those who served God with a holy and blameless purpose [of heart], not knowing that the Most High is the Defender and Protector of all such as with a pure conscience venerate His all-excellent name; to whom be glory for ever and ever. Amen. But they who with confidence endured [these things] are now heirs of glory and honour, and have been exalted and made illustrious by God in their memorial for ever and ever. Amen.",
+       "provas": {
+        "1": [
+         [
+          "DAN",
+          6,
+          16,
+          16
+         ]
+        ],
+        "2": [
+         [
+          "DAN",
+          3,
+          20,
+          20
+         ]
+        ]
+       },
+       "pt": "Sois amigos de contendas, irmãos, e cheios de zelo por coisas que não pertencem à salvação. Examinai cuidadosamente as Escrituras, que são as verdadeiras palavras do Espírito Santo. Observai que nelas nada se escreveu de injusto ou de falso. Ali não encontrareis que os justos tenham sido rejeitados por homens que eles mesmos fossem santos. Os justos foram, de fato, perseguidos, mas somente pelos ímpios. Foram lançados na prisão, mas somente pelos ímpios; foram apedrejados, mas somente por transgressores; foram mortos, mas somente pelos malditos e por aqueles que haviam concebido contra eles uma inveja injusta. Expostos a tais sofrimentos, suportaram-nos gloriosamente. Pois que diremos, irmãos? Foi Daniel[1] lançado na cova dos leões por aqueles que temiam a Deus? Foram Ananias, Azarias e Misael encerrados na fornalha[2] de fogo por aqueles que observavam o grande e glorioso culto do Altíssimo? Longe de nós tal pensamento! Quem, pois, foram os que fizeram tais coisas? Os odiosos e os cheios de toda maldade foram levados a tal ponto de fúria que infligiram tormentos àqueles que serviam a Deus com propósito santo e irrepreensível [de coração], não sabendo que o Altíssimo é o Defensor e Protetor de todos os que, com consciência pura, veneram o seu excelentíssimo nome; a quem seja a glória para todo o sempre. Amém. Mas aqueles que com confiança suportaram [estas coisas] são agora herdeiros da glória e da honra, e foram exaltados e tornados ilustres por Deus em sua memória para todo o sempre. Amém."
+      }
+     ],
+     "titulo": "É próprio dos ímpios afligir os justos"
+    },
+    {
+     "n": 46,
+     "titulo_en": "Let us cleave to the righteous: your strife is pernicious",
+     "secoes": [
+      {
+       "n": "1",
+       "en": "Such examples, therefore, brethren, it is right that we should follow; since it is written, “Cleave to the holy, for those that cleave to them shall [themselves] be made holy.” And again, in another place, [the Scripture] saith, “With a harmless man thou shalt prove thyself harmless, and with an elect man thou shalt be elect, and with a perverse man thou shalt show thyself perverse.”[1] Let us cleave, therefore, to the innocent and righteous, since these are the elect of God. Why are there strifes, and tumults, and divisions, and schisms, and wars among you? Have we not [all] one God and one Christ? Is there not one Spirit of grace poured out upon us? And have we not one calling in Christ?[2] Why do we divide and tear to pieces the members of Christ, and raise up strife against our own body, and have reached such a height of madness as to forget that “we are members one of another?”[3] Remember the words of our Lord Jesus Christ, how He said, “Woe to that man [by whom offences come]! It were better for him that he had never been born, than that he should cast a stumbling-block before one of my elect. Yea, it were better for him that a millstone should be hung about [his neck], and he should be sunk in the depths of the sea, than that he should cast a stumbling-block before one of my little ones.”[4] Your schism has subverted [the faith of] many, has discouraged many, has given rise to doubt in many, and has caused grief to us all. And still your sedition continueth.",
+       "provas": {
+        "1": [
+         [
+          "PSA",
+          18,
+          25,
+          26
+         ]
+        ],
+        "2": [
+         [
+          "EPH",
+          4,
+          4,
+          6
+         ]
+        ],
+        "3": [
+         [
+          "ROM",
+          12,
+          5,
+          5
+         ]
+        ],
+        "4": [
+         [
+          "MAT",
+          18,
+          6,
+          6
+         ],
+         [
+          "MAT",
+          26,
+          24,
+          24
+         ],
+         [
+          "MRK",
+          9,
+          42,
+          42
+         ],
+         [
+          "LUK",
+          17,
+          2,
+          2
+         ]
+        ]
+       },
+       "pt": "Tais exemplos, portanto, irmãos, convém que sigamos; pois está escrito: “Apega-te aos santos, pois os que a eles se apegam serão santificados.” E outra vez, em outro lugar, diz [a Escritura]: “Com o homem inofensivo tu te mostrarás inofensivo, e com o homem eleito tu serás eleito, e com o homem perverso tu te mostrarás perverso.”[1] Apeguemo-nos, pois, aos inocentes e justos, uma vez que estes são os eleitos de Deus. Por que há contendas, tumultos, divisões, cismas e guerras entre vós? Não temos nós [todos] um só Deus e um só Cristo? Não há um só Espírito de graça derramado sobre nós? E não temos nós um só chamado em Cristo?[2] Por que dividimos e despedaçamos os membros de Cristo, e suscitamos contenda contra o nosso próprio corpo, e chegamos a tal ponto de loucura que nos esquecemos de que “somos membros uns dos outros”?[3] Lembrai-vos das palavras de nosso Senhor Jesus Cristo, como ele disse: “Ai daquele homem [por quem vêm os escândalos]! Melhor seria para ele não ter nascido do que fazer tropeçar um só dos meus eleitos. Sim, melhor seria para ele que lhe pendurassem ao pescoço uma mó de moinho e o afundassem nas profundezas do mar, do que fazer tropeçar um só dos meus pequeninos.”[4] Vosso cisma subverteu [a fé de] muitos, desanimou a muitos, lançou dúvida em muitos e causou dor a todos nós. E, contudo, a vossa sedição continua."
+      }
+     ],
+     "titulo": "Apeguemo-nos aos justos: vossa contenda é perniciosa"
+    },
+    {
+     "n": 47,
+     "titulo_en": "Your recent discord is worse than the former which took place in the times of Paul",
+     "secoes": [
+      {
+       "n": "1",
+       "en": "Take up the epistle of the blessed Apostle Paul. What did he write to you at the time when the Gospel first began to be preached? Truly, under the inspiration of the Spirit, he wrote to you concerning himself, and Cephas, and Apollos, because even then parties had been formed among you. But that inclination for one above another entailed less guilt upon you, inasmuch as your partialities were then shown towards apostles, already of high reputation, and towards a man whom they had approved. But now reflect who those are that have perverted you, and lessened the renown of your far-famed brotherly love. It is disgraceful, beloved, yea, highly disgraceful, and unworthy of your Christian profession, that such a thing should be heard of as that the most stedfast and ancient Church of the Corinthians should, on account of one or two persons, engage in sedition against its presbyters. And this rumour has reached not only us, but those also who are unconnected with us; so that, through your infatuation, the name of the Lord is blasphemed, while danger is also brought upon yourselves.",
+       "provas": {},
+       "pt": "Tomai a epístola do bem-aventurado Apóstolo Paulo. O que ele vos escreveu no início da pregação do Evangelho? Na verdade, sob a inspiração do Espírito, escreveu-vos a respeito de si mesmo, de Cefas e de Apolo, porque já naquele tempo se haviam formado partidos entre vós. Mas aquela inclinação por um ou outro implicava menor culpa para vós, visto que as vossas preferências então se dirigiam a apóstolos já de grande reputação e a um homem que eles haviam aprovado. Mas agora considerai quem são aqueles que vos perverteram e diminuíram a fama do vosso amor fraterno, tão celebrado. É vergonhoso, amados, sim, muito vergonhoso, e indigno da vossa profissão cristã, que se tenha ouvido dizer que a Igreja dos Coríntios, tão firme e tão antiga, se tenha levantado em sedição contra os seus presbíteros por causa de uma ou duas pessoas. E este rumor chegou não somente até nós, mas também até aqueles que não têm relação conosco; de modo que, por causa da vossa insensatez, o nome do Senhor é blasfemado, enquanto também se traz perigo sobre vós mesmos."
+      }
+     ],
+     "titulo": "Vossa recente discórdia é pior que a anterior, que ocorreu nos tempos de Paulo"
+    },
+    {
+     "n": 48,
+     "titulo_en": "Let us return to the practice of brotherly love",
+     "secoes": [
+      {
+       "n": "1",
+       "en": "Let us therefore, with all haste, put an end to this [state of things]; and let us fall down before the Lord, and beseech Him with tears, that He would mercifully be reconciled to us, and restore us to our former seemly and holy practice of brotherly love. For [such conduct] is the gate of righteousness, which is set open for the attainment of life, as it is written, “Open to me the gates of righteousness; I will go in by them, and will praise the Lord: this is the gate of the Lord: the righteous shall enter in by it.”[1] Although, therefore, many gates have been set open, yet this gate of righteousness is that gate in Christ by which blessed are all they that have entered in and have directed their way in holiness and righteousness, doing all things without disorder. Let a man be faithful: let him be powerful in the utterance of knowledge; let him be wise in judging of words; let him be pure in all his deeds; yet the more he seems to be superior to others [in these respects], the more humble-minded ought he to be, and to seek the common good of all, and not merely his own advantage.",
+       "provas": {
+        "1": [
+         [
+          "PSA",
+          118,
+          19,
+          20
+         ]
+        ]
+       },
+       "pt": "Portanto, apressemo-nos a pôr fim a este estado de coisas; prostremo-nos diante do Senhor e supliquemo-Lhe com lágrimas que ele se reconcilie conosco com misericórdia e nos restaure à nossa antiga e santa prática do amor fraternal, própria da decência. Pois essa conduta é a porta da justiça, que se abre para a obtenção da vida, como está escrito: “Abri-me as portas da justiça; entrarei por elas e louvarei o Senhor. Esta é a porta do Senhor; por ela entrarão os justos.”[1] Embora, pois, muitas portas tenham sido abertas, esta porta da justiça é aquela porta em Cristo pela qual são bem-aventurados todos os que entraram e dirigiram o seu caminho na santidade e na justiça, fazendo todas as coisas sem desordem. Seja um homem fiel; seja poderoso na expressão do conhecimento; seja sábio no discernimento das palavras; seja puro em todas as suas obras; contudo, quanto mais parecer superior aos outros [nesses aspectos], tanto mais humilde de espírito deve ser, e buscar o bem comum de todos, e não somente a sua própria vantagem."
+      }
+     ],
+     "titulo": "Voltemos à prática do amor fraternal"
+    },
+    {
+     "n": 49,
+     "titulo_en": "The praise of love",
+     "secoes": [
+      {
+       "n": "1",
+       "en": "Let him who has love in Christ keep the commandments of Christ. Who can describe the [blessed] bond of the love of God? What man is able to tell the excellence of its beauty, as it ought to be told? The height to which love exalts is unspeakable. Love unites us to God. Love covers a multitude of sins.[1] Love beareth all things, is long-suffering in all things. There is nothing base, nothing arrogant in love. Love admits of no schisms: love gives rise to no seditions: love does all things in harmony. By love have all the elect of God been made perfect; without love nothing is well-pleasing to God. In love has the Lord taken us to Himself. On account of the Love he bore us, Jesus Christ our Lord gave His blood for us by the will of God; His flesh for our flesh, and His soul for our souls.",
+       "provas": {
+        "1": [
+         [
+          "JAS",
+          5,
+          20,
+          20
+         ],
+         [
+          "1PE",
+          4,
+          8,
+          8
+         ]
+        ]
+       },
+       "pt": "Quem tem o amor em Cristo guarde os mandamentos de Cristo. Quem é capaz de descrever o vínculo [bendito] do amor de Deus? Que homem é capaz de dizer a excelência de sua beleza, como deveria ser dita? A altura a que o amor eleva é inefável. O amor nos une a Deus. O amor cobre uma multidão de pecados.[1] O amor tudo suporta, em tudo é paciente. Nada há de vil, nada de arrogante no amor. O amor não admite cismas; o amor não dá origem a sedições; o amor faz todas as coisas em harmonia. No amor foram aperfeiçoados todos os eleitos de Deus; sem o amor nada é agradável a Deus. No amor o Senhor nos tomou para si. Por causa do amor que nos dedicou, Jesus Cristo, nosso Senhor, deu, pela vontade de Deus, o seu sangue por nós; a sua carne pela nossa carne, e a sua alma pelas nossas almas."
+      }
+     ],
+     "titulo": "O louvor do amor"
+    },
+    {
+     "n": 50,
+     "titulo_en": "Let us pray to be thought worthy of love",
+     "secoes": [
+      {
+       "n": "1",
+       "en": "Ye see, beloved, how great and wonderful a thing is love, and that there is no declaring its perfection. Who is fit to be found in it, except such as God has vouchsafed to render so? Let us pray, therefore, and implore of His mercy, that we may live blameless in love, free from all human partialities for one above another. All the generations from Adam even unto this day have passed away; but those who, through the grace of God, have been made perfect in love, now possess a place among the godly, and shall be made manifest at the revelation of the kingdom of Christ. For it is written, “Enter into thy secret chambers for a little time, until my wrath and fury pass away; and I will remember a propitious day, and will raise you up out of your graves.”[1] Blessed are we, beloved, if we keep the commandments of God in the harmony of love; that so through love our sins may be forgiven us. For it is written, “Blessed are they whose transgressions are forgiven, and whose sins are covered. Blessed is the man whose sin the Lord will not impute to him, and in whose mouth there is no guile.”[2] This blessedness cometh upon those who have been chosen by God through Jesus Christ our Lord; to whom be glory for ever and ever. Amen.",
+       "provas": {
+        "1": [
+         [
+          "ISA",
+          26,
+          20,
+          20
+         ]
+        ],
+        "2": [
+         [
+          "PSA",
+          32,
+          1,
+          2
+         ]
+        ]
+       },
+       "pt": "Vedes, amados, quão grande e admirável coisa é o amor, e que não há como declarar a sua perfeição. Quem é digno de ser achado nele, senão aqueles a quem Deus se dignou tornar assim? Oremos, pois, e supliquemos a sua misericórdia, para que vivamos irrepreensíveis no amor, livres de toda parcialidade humana em favor de um contra outro. Todas as gerações desde Adão até o dia de hoje passaram; mas aqueles que, pela graça de Deus, foram aperfeiçoados no amor, possuem agora um lugar entre os piedosos, e serão manifestados na revelação do reino de Cristo. Pois está escrito: “Entra nos teus aposentos secretos por um breve tempo, até que passem a minha ira e o meu furor; e eu me lembrarei de um dia propício, e vos farei levantar dos vossos sepulcros.”[1] Bem-aventurados somos nós, amados, se guardarmos os mandamentos de Deus na harmonia do amor; para que, pelo amor, os nossos pecados nos sejam perdoados. Pois está escrito: “Bem-aventurados aqueles cujas transgressões foram perdoadas, e cujos pecados foram cobertos. Bem-aventurado é o homem a quem o Senhor não imputará o pecado, e em cuja boca não há engano.”[2] Esta bem-aventurança vem sobre aqueles que foram escolhidos por Deus por meio de Jesus Cristo, nosso Senhor, a quem seja a glória para todo o sempre. Amém."
+      }
+     ],
+     "titulo": "Roguemos sermos julgados dignos de amor"
+    },
+    {
+     "n": 51,
+     "titulo_en": "Let the partakers in strife acknowledge their sins",
+     "secoes": [
+      {
+       "n": "1",
+       "en": "Let us therefore implore forgiveness for all those transgressions which through any [suggestion] of the adversary we have committed. And those who have been the leaders of sedition and disagreement ought to have respect to the common hope. For such as live in fear and love would rather that they themselves than their neighbours should be involved in suffering. And they prefer to bear blame themselves, rather than that the concord which has been well and piously handed down to us should suffer. For it is better that a man should acknowledge his transgressions than that he should harden his heart, as the hearts of those were hardened who stirred up sedition against Moses the servant of God, and whose condemnation was made manifest [unto all]. For they went down alive into Hades, and death swallowed them up.[1] Pharaoh with his army and all the princes of Egypt, and the chariots with their riders, were sunk in the depths of the Red Sea, and perished,[2] for no other reason than that their foolish hearts were hardened, after so many signs and wonders had been wrought in the land of Egypt by Moses the servant of God.",
+       "provas": {
+        "1": [
+         [
+          "NUM",
+          16,
+          0,
+          0
+         ]
+        ],
+        "2": [
+         [
+          "EXO",
+          14,
+          0,
+          0
+         ]
+        ]
+       },
+       "pt": "Portanto, imploremos o perdão por todas aquelas transgressões que, por alguma [sugestão] do adversário, cometemos. E aqueles que foram os líderes da sedição e da discórdia deveriam ter respeito pela esperança comum. Pois os que vivem no temor e no amor preferiam sofrer eles mesmos, e não os seus vizinhos. E preferem levar a culpa eles mesmos, antes que sofra a concórdia que nos foi bem e piedosamente transmitida. Pois é melhor que um homem reconheça as suas transgressões do que endureça o coração, como endureceram os corações daqueles que levantaram a sedição contra Moisés, servo de Deus, e cuja condenação foi manifestada [a todos]. Pois desceram vivos ao Hades, e a morte os engoliu.[1] Faraó com o seu exército e todos os príncipes do Egito, e os carros com os seus cavaleiros, foram submersos nas profundezas do Mar Vermelho, e perecearam,[2] por nenhuma outra razão senão porque os seus tolos corações se endureceram, depois de tantos sinais e maravilhas terem sido operados na terra do Egito por Moisés, servo de Deus."
+      }
+     ],
+     "titulo": "Reconheçam os participantes da contenda os seus pecados"
+    },
+    {
+     "n": 52,
+     "titulo_en": "Such a confession is pleasing to God",
+     "secoes": [
+      {
+       "n": "1",
+       "en": "The Lord, brethren, stands in need of nothing; and He desires nothing of any one, except that confession be made to Him. For, says the elect David, “I will confess unto the Lord; and that will please Him more than a young bullock that hath horns and hoofs. Let the poor see it, and be glad.”[1] And again he saith, “Offer unto God the sacrifice of praise, and pay thy vows unto the Most High. And call upon Me in the day of thy trouble: I will deliver thee, and thou shalt glorify Me.”[2] For “the sacrifice of God is a broken spirit.”[3]",
+       "provas": {
+        "1": [
+         [
+          "PSA",
+          69,
+          31,
+          32
+         ]
+        ],
+        "2": [
+         [
+          "PSA",
+          50,
+          14,
+          15
+         ]
+        ],
+        "3": [
+         [
+          "PSA",
+          51,
+          17,
+          17
+         ]
+        ]
+       },
+       "pt": "O Senhor, irmãos, não tem necessidade de coisa alguma; e nada deseja de ninguém, exceto que se lhe faça confissão. Pois, diz o eleito Davi: “Confessarei ao Senhor, e isso lhe agradará mais do que um novilho que tenha chifres e cascos. Vejam-no os pobres e alegrem-se.”[1] E outra vez diz ele: “Oferece a Deus o sacrifício de louvor, e cumpre os teus votos ao Altíssimo. E invoca-Me no dia da tua tribulação: Eu te livrarei, e tu Me glorificarás.”[2] Pois “o sacrifício de Deus é um espírito quebrantado.”[3]"
+      }
+     ],
+     "titulo": "Tal confissão é agradável a Deus"
+    },
+    {
+     "n": 53,
+     "titulo_en": "The love of Moses towards his people",
+     "secoes": [
+      {
+       "n": "1",
+       "en": "Ye understand, beloved, ye understand well the Sacred Scriptures, and ye have looked very earnestly into the oracles of God. Call then these things to your remembrance. When Moses went up into the mount, and abode there, with fasting and humiliation, forty days and forty nights, the Lord said unto him, “Moses, Moses, get thee down quickly from hence; for thy people whom thou didst bring out of the land of Egypt have committed iniquity. They have speedily departed from the way in which I commanded them to walk, and have made to themselves molten images.” And the Lord said unto him, “I have spoken to thee once and again, saying, I have seen this people, and, behold, it is a stiff-necked people: let Me destroy them, and blot out their name from under heaven; and I will make thee a great and wonderful nation, and one much more numerous than this.” But Moses said, “Far be it from Thee, Lord: pardon the sin of this people; else blot me also out of the book of the living.”[1] O marvellous love! O insuperable perfection! The servant speaks freely to his Lord, and asks forgiveness for the people, or begs that he himself might perish along with them.",
+       "provas": {
+        "1": [
+         [
+          "EXO",
+          32,
+          32,
+          32
+         ]
+        ]
+       },
+       "pt": "Vós compreendeis, amados, compreendeis bem as Sagradas Escrituras, e tendes examinado com muita diligência os oráculos de Deus. Recordai, pois, estas coisas. Quando Moisés subiu ao monte e lá permaneceu, em jejum e humilhação, quarenta dias e quarenta noites, o Senhor lhe disse: “Moisés, Moisés, desce depressa daqui, pois o teu povo, que tu tiraste da terra do Egito, cometeu iniquidade. Depressa se afastaram do caminho em que eu lhes ordenei andar, e fizeram para si imagens de fundição.” E o Senhor lhe disse: “Já te falei uma vez e outra, dizendo: tenho visto este povo, e eis que é um povo de dura cerviz; deixa-me destruí-lo e apagar o seu nome de debaixo do céu, e far-te-ei uma nação grande e maravilhosa, e muito mais numerosa do que esta.” Mas Moisés disse: “Longe de Ti, Senhor; perdoa o pecado deste povo; senão, apaga-me também do livro dos vivos.”[1] Ó amor maravilhoso! Ó perfeição insuperável! O servo fala com liberdade ao seu Senhor, e pede perdão para o povo, ou suplica que ele próprio pereça junto com eles."
+      }
+     ],
+     "titulo": "O amor de Moisés para com o seu povo"
+    },
+    {
+     "n": 54,
+     "titulo_en": "He who is full of love will incur every loss, that peace may be restored to the Church",
+     "secoes": [
+      {
+       "n": "1",
+       "en": "Who then among you is noble-minded? who compassionate? who full of love? Let him declare, “If on my account sedition and disagreement and schisms have arisen, I will depart, I will go away whithersoever ye desire, and I will do whatever the majority commands; only let the flock of Christ live on terms of peace with the presbyters set over it.” He that acts thus shall procure to himself great glory in the Lord; and every place will welcome him. For “the earth is the Lord’s, and the fulness thereof.”[1] These things they who live a godly life, that is never to be repented of, both have done and always will do.",
+       "provas": {
+        "1": [
+         [
+          "PSA",
+          24,
+          1,
+          1
+         ],
+         [
+          "1CO",
+          10,
+          26,
+          26
+         ],
+         [
+          "1CO",
+          10,
+          28,
+          28
+         ]
+        ]
+       },
+       "pt": "Quem, pois, entre vós é nobre de espírito? Quem é compassivo? Quem é cheio de amor? Que declare: “Se por minha causa surgiram sedição, discórdia e cismas, eu me retirarei; irei para onde quiserdes e farei o que a maioria ordenar; apenas que o rebanho de Cristo viva em paz com os presbíteros a ele constituídos.” aquele que assim proceder granjeará para si grande glória no Senhor, e todo lugar o acolherá. Pois “a terra é do Senhor, e tudo o que nela existe”.[1] Essas coisas, os que vivem uma vida piedosa, da qual jamais se deve arrepender, tanto as fizeram como sempre as farão."
+      }
+     ],
+     "titulo": "Quem está cheio de amor suportará toda perda, para que a paz seja restaurada na Igreja"
+    },
+    {
+     "n": 55,
+     "titulo_en": "Examples of such love",
+     "secoes": [
+      {
+       "n": "1",
+       "en": "To bring forward some examples from among the heathen: Many kings and princes, in times of pestilence, when they had been instructed by an oracle, have given themselves up to death, in order that by their own blood they might deliver their fellow-citizens [from destruction]. Many have gone forth from their own cities, that so sedition might be brought to an end within them. We know many among ourselves who have given themselves up to bonds, in order that they might ransom others. Many, too, have surrendered themselves to slavery, that with the price which they received for themselves, they might provide food for others. Many women also, being strengthened by the grace of God, have performed numerous manly exploits. The blessed Judith, when her city was besieged, asked of the elders permission to go forth into the camp of the strangers; and, exposing herself to danger, she went out for the love which she bare to her country and people then besieged; and the Lord delivered Holofernes into the hands of a woman. Esther also, being perfect in faith, exposed herself to no less danger, in order to deliver the twelve tribes of Israel from impending destruction. For with fasting and humiliation she entreated the everlasting God, who seeth all things; and He, perceiving the humility of her spirit, delivered the people for whose sake she had encountered peril.[1].",
+       "provas": {
+        "1": [
+         [
+          "EST",
+          7,
+          0,
+          0
+         ],
+         [
+          "EST",
+          8,
+          0,
+          0
+         ]
+        ]
+       },
+       "pt": "Para trazer alguns exemplos entre os pagãos: muitos reis e príncipes, em tempos de peste, depois de instruídos por um oráculo, entregaram-se à morte, a fim de que, com o próprio sangue, livrassem os seus concidadãos [da destruição]. Muitos saíram de suas próprias cidades, para que assim a sedição fosse posta fim dentro delas. Conhecemos entre nós muitos que se entregaram às cadeias, para que pudessem resgatar outros. Muitos, também, se entregaram à escravidão, para que, com o preço que receberam por si mesmos, pudessem prover alimento a outros. Muitas mulheres também, fortalecidas pela graça de Deus, realizaram numerosos feitos varonis. A bendita Judite, quando a sua cidade estava sitiada, pediu aos anciãos permissão para ir ao acampamento dos estrangeiros; e, expondo-se ao perigo, saiu por amor à sua pátria e ao seu povo então sitiados; e o Senhor entregou Holofernes nas mãos de uma mulher. Ester também, sendo perfeita na fé, expôs-se a não menor perigo, a fim de livrar as doze tribos de Israel da destruição iminente. Pois, com jejum e humilhação, suplicou ao Deus eterno, que tudo vê; e ele, percebendo a humildade do seu espírito, livrou o povo por causa do qual ela enfrentara o perigo.[1]"
+      }
+     ],
+     "titulo": "Exemplos de tal amor"
+    },
+    {
+     "n": 56,
+     "titulo_en": "Let us admonish and correct one another",
+     "secoes": [
+      {
+       "n": "1",
+       "en": "Let us then also pray for those who have fallen into any sin, that meekness and humility may be given to them, so that they may submit, not unto us, but to the will of God. For in this way they shall secure a fruitful and perfect remembrance from us, with sympathy for them, both in our prayers to God, and our mention of them to the saints. Let us receive correction, beloved, on account of which no one should feel displeased. Those exhortations by which we admonish one another are both good [in themselves] and highly profitable, for they tend to unite us to the will of God. For thus saith the holy Word: “The Lord hath severely chastened me, yet hath not given me over to death.”[1] “For whom the Lord loveth He chasteneth, and scourgeth every son whom He receiveth.”[2] “The righteous,” saith it, “shall chasten me in mercy, and reprove me; but let not the oil of sinners make fat my head.”[3] And again he saith, “Blessed is the man whom the Lord reproveth, and reject not thou the warning of the Almighty. For He causes sorrow, and again restores [to gladness]; He woundeth, and His hands make whole. He shall deliver thee in six troubles, yea, in the seventh no evil shall touch thee. In famine He shall rescue thee from death, and in war He shall free thee from the power of the sword. From the scourge of the tongue will He hide thee, and thou shalt not fear when evil cometh. Thou shalt laugh at the unrighteous and the wicked, and shalt not be afraid of the beasts of the field. For the wild beasts shall be at peace with thee: then shalt thou know that thy house shall be in peace, and the habitation of thy tabernacle shall not fail. Thou shall know also that thy seed shall be great, and thy children like the grass of the field. And thou shall come to the grave like ripened corn which is reaped in its season, or like a heap of the threshing-floor which is gathered together at the proper time.”[4] Ye see, beloved, that protection is afforded to those that are chastened of the Lord; for since God is good, He corrects us, that we may be admonished by His holy chastisement.",
+       "provas": {
+        "1": [
+         [
+          "PSA",
+          118,
+          18,
+          18
+         ]
+        ],
+        "2": [
+         [
+          "PRO",
+          3,
+          12,
+          12
+         ],
+         [
+          "HEB",
+          12,
+          6,
+          6
+         ]
+        ],
+        "3": [
+         [
+          "PSA",
+          141,
+          5,
+          5
+         ]
+        ],
+        "4": [
+         [
+          "JOB",
+          5,
+          17,
+          26
+         ]
+        ]
+       },
+       "pt": "Assim, oremos também por aqueles que caíram em qualquer pecado, para que lhes seja dada mansidão e humildade, a fim de que se submetam, não a nós, mas à vontade de Deus. Pois desta maneira alcançarão de nós uma lembrança frutuosa e perfeita, com compaixão por eles, tanto em nossas orações a Deus quanto em nossas menções a eles diante dos santos. Recebamos a correção, amados, e que ninguém se sinta ofendido por causa dela. Aquelas exortações pelas quais admoestamos uns aos outros são boas em si mesmas e altamente proveitosas, pois tendem a unir-nos à vontade de Deus. Pois assim diz a santa Palavra: “O Senhor me castigou severamente, mas não me entregou à morte.”[1] “Pois o Senhor corrige a quem ama, e açoita todo filho que recebe.”[2] “O justo”, diz ela, “me castigará com misericórdia e me repreenderá; mas que o óleo dos pecadores não engorde a minha cabeça.”[3] E ainda diz: “Bem-aventurado é o homem a quem o Senhor repreende; não rejeites, pois, a advertência do Todo-Poderoso. Pois ele causa a tristeza, e de novo restaura [à alegria]; ele fere, e suas mãos curam. Ele te livrará em seis tribulações, e na sétima nenhum mal te tocará. Na fome ele te resgatará da morte, e na guerra te libertará do poder da espada. Do açoite da língua ele te ocultará, e não temerás quando vier o mal. Rirás do injusto e do ímpio, e não temerás as feras do campo. Pois as feras selvagens estarão em paz contigo; então saberás que a tua casa estará em paz, e a habitação da tua tenda não faltará. Saberás também que a tua descendência será grande, e os teus filhos como a erva do campo. E virás ao sepulcro como o trigo maduro que se colhe a seu tempo, ou como um monte da eira que se ajunta no tempo devido.”[4] Vede, amados, que proteção é concedida àqueles que são corrigidos pelo Senhor; pois, sendo Deus bom, ele nos corrige, para que sejamos admoestados por seu santo castigo."
+      }
+     ],
+     "titulo": "Admoestemo-nos e corrijamo-nos uns aos outros"
+    },
+    {
+     "n": 57,
+     "titulo_en": "Let the authors of sedition submit themselves",
+     "secoes": [
+      {
+       "n": "1",
+       "en": "Ye therefore, who laid the foundation of this sedition, submit yourselves to the presbyters, and receive correction so as to repent, bending the knees of your hearts. Learn to be subject, laying aside the proud and arrogant self-confidence of your tongue. For it is better for you that ye should occupy a humble but honourable place in the flock of Christ, than that, being highly exalted, ye should be cast out from the hope of His people. For thus speaketh all-virtuous Wisdom: “Behold, I will bring forth to you the words of My Spirit, and I will teach you My speech. Since I called, and ye did not hear; I held forth My words, and ye regarded not, but set at naught My counsels, and yielded not at My reproofs; therefore I too will laugh at your destruction; yea, I will rejoice when ruin cometh upon you, and when sudden confusion overtakes you, when overturning presents itself like a tempest, or when tribulation and oppression fall upon you. For it shall come to pass, that when ye call upon Me, I will not hear you; the wicked shall seek Me, and they shall not find Me. For they hated wisdom, and did not choose the fear of the Lord; nor would they listen to My counsels, but despised My reproofs. Wherefore they shall eat the fruits of their own way, and they shall be filled with their own ungodliness.” …",
+       "provas": {},
+       "pt": "Vós, pois, que lançastes o fundamento desta sedição, submetei-vos aos presbíteros e recebei a correção, a fim de arrependerdes-vos, dobrando os joelhos do coração. Aprendei a ser submissos, deixando de lado a autoconfiança orgulhosa e arrogante de vossa língua. Pois é melhor para vós ocupar um lugar humilde, mas honroso, no rebanho de Cristo, do que, sendo altamente exaltados, serdes lançados para fora da esperança de seu povo. Pois assim fala a Sabedoria, toda virtuosa: “Eis que vos trarei as palavras do Meu Espírito, e vos ensinarei a Minha fala. Pois Eu chamei, e vós não ouvistes; Eu estendi as Minhas palavras, e não as considerastes, mas desprezastes os Meus conselhos, e não cedestes às Minhas repreensões; por isso também Eu rirei da vossa destruição; sim, Me alegrarei quando a ruína vos sobrevier, e quando a confusão repentina vos alcançar, quando a subversão se apresentar como uma tempestade, ou quando a tribulação e a opressão cair sobre vós. Pois acontecerá que, quando Me invocardes, Eu não vos ouvirei; os ímpios Me buscarão, e não Me encontrarão. Pois odiaram a sabedoria, e não escolheram o temor do Senhor; nem quiseram ouvir os Meus conselhos, mas desprezaram as Minhas repreensões. Por isso comerão os frutos do seu próprio caminho, e se fartarão da sua própria impiedade.” …"
+      }
+     ],
+     "titulo": "Submetam-se os autores da sedição"
+    },
+    {
+     "n": 58,
+     "titulo_en": "Blessings sought for all that call upon God",
+     "secoes": [
+      {
+       "n": "1",
+       "en": "May God, who seeth all things, and who is the Ruler of all spirits and the Lord of all flesh—who chose our Lord Jesus Christ and us through Him to be a peculiar[1] people—grant to every soul that calleth upon His glorious and holy Name, faith, fear, peace, patience, long-suffering, self-control, purity, and sobriety, to the well-pleasing of His Name, through our High Priest and Protector, Jesus Christ, by whom be to Him glory, and majesty, and power, and honour, both now and for evermore. Amen.",
+       "provas": {
+        "1": [
+         [
+          "TIT",
+          2,
+          14,
+          14
+         ]
+        ]
+       },
+       "pt": "Que Deus, que tudo vê, e que é o Senhor de todos os espíritos e o Dominador de toda carne — que escolheu nosso Senhor Jesus Cristo e a nós por meio dele para ser um povo peculiar[1] — conceda a toda alma que invoca o seu glorioso e santo Nome: fé, temor, paz, paciência, longanimidade, domínio próprio, pureza e sobriedade, para agrado do seu Nome, por meio de nosso Sumo Sacerdote e Protetor, Jesus Cristo, por quem seja a ele glória, majestade, poder e honra, agora e por todos os séculos. Amém."
+      }
+     ],
+     "titulo": "Bênçãos pedidas para todos os que invocam a Deus"
+    },
+    {
+     "n": 59,
+     "titulo_en": "The Corinthians are exhorted speedily to send back word that peace has been restored. The benediction",
+     "secoes": [
+      {
+       "n": "1",
+       "en": "Send back speedily to us in peace and with joy these our messengers to you: Claudius Ephebus and Valerius Bito, with Fortunatus: that they may the sooner announce to us the peace and harmony we so earnestly desire and long for [among you], and that we may the more quickly rejoice over the good order re-established among you. The grace of our Lord Jesus Christ be with you, and with all everywhere that are the called of God through Him, by whom be to Him glory, honour, power, majesty, and eternal dominion, from everlasting to everlasting. Amen.",
+       "provas": {},
+       "pt": "Enviai depressa de volta a nós, em paz e com alegria, estes nossos mensageiros a vós: Cláudio Efebo e Valério Bito, com Fortunato; para que nos anunciem mais cedo a paz e a concórdia que tão ardentemente desejamos e ansiamos [entre vós], e para que nos alegremos mais prontamente com a boa ordem restabelecida entre vós. A graça de nosso Senhor Jesus Cristo esteja convosco, e com todos, em toda parte, que são os chamados de Deus por meio dele, por quem seja a ele glória, honra, poder, majestade e domínio eterno, de eternidade em eternidade. Amém."
+      }
+     ],
+     "titulo": "Exorta-se os coríntios a enviar prontamente notícia de que a paz foi restaurada. A bênção"
+    }
+   ]
+  }
+ ]
+}
