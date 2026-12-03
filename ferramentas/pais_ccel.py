@@ -51,6 +51,48 @@ OBRAS = {
                  "tradução inglesa de C. G. Browne e J. E. Swallow (Nicene and Post-Nicene Fathers, série 2, vol. 7, 1894), "
                  "domínio público. Texto da CCEL: https://www.ccel.org/ccel/schaff/npnf207.iii.xxi.html",
     },
+    # primeira leva de dez/2026: obras curtas numa página só (os capítulos viram seções com título)
+    "diogneto": {
+        "arquivo": "anf01.xml", "url": "https://www.ccel.org/ccel/schaff/anf01.xml", "id": "iii.ii", "leitor": "curta",
+        "autor": "Carta a Diogneto", "autor_id": "diogneto", "obra_id": "carta", "titulo": "Carta a Diogneto",
+        "titulo_en": "The Epistle of Mathetes to Diognetus", "ano": "séc. II",
+        "fonte": "Carta a Diogneto (autor anônimo, século II), na tradução inglesa de Alexander Roberts e James Donaldson "
+                 "(Ante-Nicene Fathers, vol. 1, 1885), domínio público. Texto da CCEL: https://www.ccel.org/ccel/schaff/anf01.iii.ii.html",
+    },
+    "didaque": {
+        "arquivo": "anf07.xml", "url": "https://www.ccel.org/ccel/schaff/anf07.xml", "id": "viii.iii", "leitor": "curta",
+        "autor": "Didaquê", "autor_id": "didaque", "obra_id": "ensino-dos-doze-apostolos",
+        "titulo": "Didaquê: o ensino dos doze apóstolos", "titulo_en": "The Teaching of the Twelve Apostles", "ano": "c. 100",
+        "fonte": "Didaquê, ou Ensino dos Doze Apóstolos (fim do século I ou começo do II), na tradução inglesa de M. B. Riddle "
+                 "(Ante-Nicene Fathers, vol. 7, 1886), domínio público. Texto da CCEL: https://www.ccel.org/ccel/schaff/anf07.viii.iii.html",
+    },
+    # obras maiores: um livro só, um capítulo por página (/pais/<autor>/<obra>/<cap>/)
+    "atanasio-encarnacao": {
+        "arquivo": "npnf204.xml", "url": "https://www.ccel.org/ccel/schaff/npnf204.xml", "id": "vii.ii", "leitor": "capitulos",
+        "cab": r"§\s*(\d+)\.\s*(.+)", "autor": "Atanásio de Alexandria", "autor_id": "atanasio", "obra_id": "encarnacao",
+        "titulo": "Sobre a Encarnação do Verbo", "titulo_en": "On the Incarnation of the Word", "ano": "c. 318–335",
+        "fonte": "Atanásio de Alexandria, Sobre a Encarnação do Verbo (c. 318–335), na tradução inglesa de Archibald Robertson "
+                 "(Nicene and Post-Nicene Fathers, série 2, vol. 4, 1892), domínio público. Texto da CCEL: "
+                 "https://www.ccel.org/ccel/schaff/npnf204.vii.ii.html",
+    },
+    "agostinho-enquiridio": {
+        "arquivo": "npnf103.xml", "url": "https://www.ccel.org/ccel/schaff/npnf103.xml", "id": "iv.ii", "leitor": "capitulos",
+        "cab": r"Chapter\s+(\d+)\.\s*[—–-]+\s*(.+)", "autor": "Agostinho de Hipona", "autor_id": "agostinho",
+        "obra_id": "enquiridio", "titulo": "Enquirídio: sobre a fé, a esperança e o amor",
+        "titulo_en": "The Enchiridion, on Faith, Hope, and Love", "ano": "c. 420",
+        "fonte": "Agostinho de Hipona, Enquirídio a Laurêncio, sobre a fé, a esperança e o amor (c. 420), na tradução inglesa "
+                 "de J. F. Shaw (Nicene and Post-Nicene Fathers, série 1, vol. 3, 1887), domínio público. Texto da CCEL: "
+                 "https://www.ccel.org/ccel/schaff/npnf103.iv.ii.html",
+    },
+    "agostinho-espirito-letra": {
+        "arquivo": "npnf105.xml", "url": "https://www.ccel.org/ccel/schaff/npnf105.xml", "id": "xi", "leitor": "capitulos",
+        "cab": r"Chapter\s+(\d+)\s*(?:\[[^\]]*\])?\.?\s*[—–-]+\s*(.+)", "autor": "Agostinho de Hipona", "autor_id": "agostinho",
+        "obra_id": "espirito-e-letra", "titulo": "O Espírito e a Letra", "titulo_en": "On the Spirit and the Letter",
+        "ano": "412",
+        "fonte": "Agostinho de Hipona, O Espírito e a Letra (412), na tradução inglesa de Peter Holmes e Robert E. Wallis, "
+                 "revista por B. B. Warfield (Nicene and Post-Nicene Fathers, série 1, vol. 5, 1887), domínio público. Texto da "
+                 "CCEL: https://www.ccel.org/ccel/schaff/npnf105.xi.html",
+    },
     # leituras clássicas fora dos Pais (data/leituras/, páginas em /leituras/)
     "spurgeon-encarnacao": {
         "arquivo": "spurgeon-sermons02.xml", "url": "https://www.ccel.org/ccel/spurgeon/sermons02.xml", "div": ("div1", "iv"),
@@ -132,6 +174,10 @@ def baixar(obra):
         req = urllib.request.Request(obra["url"], headers={"User-Agent": "Mozilla/5.0 (Sola)"})
         arq.write_bytes(urllib.request.urlopen(req, timeout=120).read())
     s = arq.read_text(encoding="utf-8")
+    if obra.get("id"):                                  # o arquivo inteiro, e o elemento pelo id (os volumes da ANF não
+        s = re.sub(r"<!DOCTYPE[^>]*>", "", s).replace("&nbsp;", " ")   # cortam bem pelo texto)
+        s = re.sub(r"&(?!amp;|lt;|gt;|quot;|apos;|#)\w+;", " ", s)
+        return next(x for x in ET.fromstring(s.encode()).iter() if x.get("id") == obra["id"])
     tag, ident = obra.get("div", ("div1", obra.get("div1")))
     i = s.index(f'id="{ident}"')
     i = s.rindex(f"<{tag} ", 0, i)
@@ -216,6 +262,65 @@ def spurgeon(obra, biblia, problemas):
     return [{"n": 1, "resumo_en": "", "caps": [cap]}]
 
 
+def _paragrafos(div, biblia, problemas):
+    """os parágrafos de texto de uma div, com os marcadores das citações (texto, provas), sem os vazios e os fios"""
+    for p in div.findall("p"):
+        txt, provas = secao_com_marcas(p, biblia, problemas)
+        if txt and not re.fullmatch(r"[—–\-_\s.]+", txt):
+            yield txt, provas
+
+
+def _juntar(pars):
+    """vários parágrafos num texto só, renumerando os marcadores [n]"""
+    en, provas = [], {}
+    for txt, pr in pars:
+        base = len(provas)
+        en.append(re.sub(r"\[(\d+)\]", lambda x: f"[{int(x.group(1)) + base}]", txt))
+        provas.update({str(int(k) + base): v for k, v in pr.items()})
+    return "\n\n".join(en), provas
+
+
+def curta(obra, biblia, problemas):
+    """obra curta numa página só: cada capítulo ("Chapter I.—…") vira uma seção com título"""
+    cap = {"n": 1, "titulo_en": obra["titulo_en"], "secoes": []}
+    for d in baixar(obra):
+        m = re.match(r"Chapter ([IVXL]+)\.\s*[—–-]+\s*(.+)", limpo(d.get("title", "")))
+        if not m:
+            continue
+        en, provas = _juntar(_paragrafos(d, biblia, problemas))
+        en = re.sub(r"^Chapter [IVXL]+\.\s*[—–-]+[^\n]*\n\n", "", en)     # o título repetido no texto
+        cap["secoes"].append({"n": str(romano(m.group(1))), "titulo_en": m.group(2).rstrip("."), "en": en, "provas": provas})
+    assert [int(x["n"]) for x in cap["secoes"]] == list(range(1, len(cap["secoes"]) + 1)), "capítulos fora de ordem"
+    return [{"n": 1, "resumo_en": "", "caps": [cap]}]
+
+
+def capitulos(obra, biblia, problemas):
+    """um livro só, um capítulo por div: o 1º parágrafo que casa com obra["cab"] dá o número e o título; o que vem
+    antes (título da obra, fios) fica de fora, e cada parágrafo depois vira uma seção"""
+    caps = []
+    for d in baixar(obra).iter():
+        if not d.tag.startswith("div") or not d.findall("p"):
+            continue
+        pars, cab = list(_paragrafos(d, biblia, problemas)), None
+        for i, (txt, _) in enumerate(pars):
+            m = re.match(obra["cab"], RE_SEM_MARCA.sub("", txt), re.S)
+            if m:
+                cab = (int(m.group(1)), m.group(2).strip().rstrip("."), pars[i + 1:])
+                break
+        if not cab:
+            continue                                    # nota introdutória, argumento, retratações
+        n, titulo, corpo = cab
+        caps.append({"n": n, "titulo_en": titulo,
+                     "secoes": [{"n": str(k), "en": t, "provas": pr} for k, (t, pr) in enumerate(corpo, 1)]})
+        if not corpo:
+            problemas.append(f"{obra['obra_id']}: capítulo {n} sem texto")
+    assert [c["n"] for c in caps] == list(range(1, len(caps) + 1)), f"{obra['obra_id']}: capítulos fora de ordem"
+    return [{"n": 1, "resumo_en": "", "caps": caps}]
+
+
+RE_SEM_MARCA = re.compile(r"\[\d+\]")
+
+
 def preservar(novo, antigo):
     """traz a tradução já feita (títulos e seções cujo inglês não mudou)"""
     if not antigo:
@@ -241,12 +346,14 @@ def preservar(novo, antigo):
                 vs = vsec.get(s["n"])
                 if vs and vs.get("pt") and vs["en"] == s["en"]:
                     s["pt"] = vs["pt"]
+                if vs and vs.get("titulo") and vs.get("titulo_en") == s.get("titulo_en"):
+                    s["titulo"] = vs["titulo"]
 
 
 def main():
     biblia, problemas = bl(), []
     for oid, obra in OBRAS.items():
-        leitor = {"sermao": sermao, "spurgeon": spurgeon}.get(obra.get("leitor"), confissoes)
+        leitor = {"sermao": sermao, "spurgeon": spurgeon, "curta": curta, "capitulos": capitulos}.get(obra.get("leitor"), confissoes)
         livros = leitor(obra, biblia, problemas)
         destino = RAIZ / "data" / obra.get("destino", "pais")
         destino.mkdir(parents=True, exist_ok=True)

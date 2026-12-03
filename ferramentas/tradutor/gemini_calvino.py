@@ -198,7 +198,7 @@ def traduzir_verso(en, chave):
 
 # capítulos que não tinham português nenhum (vieram vazios da base antiga e foram importados da CCEL por
 # ferramentas/calvino_ccel.py): vêm antes dos livros provisórios
-LACUNAS = ["ISA:49-66"]
+LACUNAS = []           # Isaías 49–66 ficou pronto em dez/2026 (Gemini até o 62, Haiku do 63 ao 66)
 
 
 def unidades(livros):

@@ -116,6 +116,36 @@ CONTEXTO = {
         ("Quem", "Gregório de Nazianzo (c. 329–390), um dos três “Pais Capadócios”, chamado “o Teólogo”. Foi bispo de Constantinopla."),
         ("Por quê", "A cidade estava dominada pelos arianos, que negavam que o Filho fosse Deus. Gregório pregava numa igreja pequena que defendia a fé de Niceia, e este sermão celebra a encarnação quando a festa do Natal ainda era nova no Oriente."),
         ("Hoje", "Começa com “Cristo nasce: glorificai-o!”, frase que as igrejas ortodoxas cantam até hoje no Natal.")]),
+    "obra:diogneto": ("A Carta a Diogneto", "Autor anônimo · século II", [
+        ("Onde", "Não se sabe. O texto chegou até nós num único manuscrito, achado em Constantinopla por volta de 1436 e destruído num incêndio em Estrasburgo em 1870; restaram as cópias feitas antes."),
+        ("Quando", "Provavelmente no século II, uns cem anos depois dos apóstolos."),
+        ("Quem", "O autor se chama apenas de “discípulo” (em grego, mathetes). Diogneto era um pagão culto que queria entender os cristãos; alguns pensam que foi um tutor do imperador Marco Aurélio."),
+        ("Por quê", "Para explicar a um pagão quem são os cristãos: por que não adoram ídolos nem seguem os costumes judeus, como vivem no mundo e por que o Filho de Deus veio tão tarde."),
+        ("Hoje", "O capítulo 5 (“os cristãos moram na própria pátria, mas como estrangeiros”) e o 9 (“ó doce troca!”, sobre a justificação) estão entre as páginas mais citadas da Igreja antiga.")]),
+    "obra:didaque": ("A Didaquê", "Anônimo · fim do século I ou começo do II", [
+        ("Onde", "Provavelmente na Síria ou na Palestina."),
+        ("Quando", "Entre o fim do século I e o começo do II, talvez antes de alguns livros do Novo Testamento terem circulado por toda parte."),
+        ("Quem", "Não tem autor conhecido. O título, “Ensino do Senhor aos gentios pelos doze apóstolos”, diz que resume o que os apóstolos ensinavam, não que eles o escreveram."),
+        ("Por quê", "É um manual para as igrejas: os “dois caminhos” (da vida e da morte), o batismo, o jejum, a oração do Pai-Nosso três vezes ao dia, a ceia e como receber profetas e mestres."),
+        ("Hoje", "Ficou perdida por séculos e foi redescoberta em 1873, em Constantinopla, por Filoteu Briênio. É o retrato mais antigo de como uma igreja cristã se organizava fora do Novo Testamento.")]),
+    "obra:atanasio-encarnacao": ("Sobre a Encarnação do Verbo", "Atanásio · Alexandria, Egito, c. 318–335", [
+        ("Onde", "Em Alexandria, no Egito, a grande cidade de estudos do Império Romano."),
+        ("Quando", "Entre 318 e 335, perto da época do Concílio de Niceia (325)."),
+        ("Quem", "Atanásio (c. 296–373), bispo de Alexandria. Defendeu em Niceia e pelo resto da vida que o Filho é Deus como o Pai; foi exilado cinco vezes por isso. Daí o ditado “Atanásio contra o mundo”."),
+        ("Por quê", "Para responder por que Deus se fez homem: o homem, criado pelo Verbo, caiu na morte e na corrupção, e só o próprio Verbo, tomando um corpo e morrendo por todos, podia recriá-lo e restaurar nele a imagem de Deus."),
+        ("Hoje", "É um dos livros mais lidos da Igreja antiga no Natal. C. S. Lewis o chamou de obra-prima.")]),
+    "obra:agostinho-enquiridio": ("O Enquirídio de Agostinho", "Agostinho · Hipona, norte da África, c. 420", [
+        ("Onde", "Em Hipona, no norte da África, onde Agostinho era bispo."),
+        ("Quando", "Por volta de 420, já no fim da vida."),
+        ("Quem", "Agostinho escreveu a pedido de um leigo, Laurêncio, que queria um “enquirídio” (em grego, um livro de mão) com o essencial da fé."),
+        ("Por quê", "Agostinho organizou a resposta pelas três virtudes: a fé, explicando o Credo; a esperança, explicando o Pai-Nosso; e o amor. No caminho trata da criação, do mal, da queda, da graça, de Cristo mediador e do juízo."),
+        ("Hoje", "É o resumo da teologia de Agostinho feito por ele mesmo, e um dos catecismos mais antigos da Igreja.")]),
+    "obra:agostinho-espirito-letra": ("O Espírito e a Letra", "Agostinho · Hipona, norte da África, 412", [
+        ("Onde", "Em Hipona, no norte da África."),
+        ("Quando", "Em 412, no começo da controvérsia com Pelágio."),
+        ("Quem", "Agostinho escreveu ao amigo Marcelino, um oficial do império, que lhe perguntava se alguém pode viver sem pecado."),
+        ("Por quê", "Pelágio ensinava que o homem pode cumprir a lei pelas próprias forças. Agostinho responde com 2 Coríntios 3:6 (“a letra mata, mas o Espírito vivifica”): a lei sozinha só mostra o pecado; é a graça do Espírito que derrama o amor de Deus no coração e nos faz cumprir o que ela manda."),
+        ("Hoje", "Calvino e Lutero citam esta obra mais do que quase qualquer outra de Agostinho ao falar da justificação, da lei e da graça.")]),
     "obra:spurgeon-encarnacao": ("O sermão de Natal de Spurgeon", "Charles H. Spurgeon · Londres, 23 de dezembro de 1855", [
         ("Onde", "Em Londres, onde Spurgeon pastoreava a igreja batista de New Park Street."),
         ("Quando", "No domingo antes do Natal, 23 de dezembro de 1855. Spurgeon tinha 21 anos."),
