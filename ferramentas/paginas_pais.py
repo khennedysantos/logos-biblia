@@ -29,6 +29,9 @@ SOBRE = {"gregorio-nazianzeno-natal": "O sermão de Natal pregado em Constantino
                               "porta da misericórdia ainda está aberta.",
          "spurgeon-graca-soberana": "Sermão de 1º de agosto de 1858, sobre Romanos 10:20-21: a graça soberana que salva e a "
                                     "responsabilidade do homem que rejeita, “duas linhas” que se encontram junto ao trono de Deus.",
+         "calvino-institutas": "A obra-prima da Reforma: o conhecimento de Deus Criador, de Deus Redentor em Cristo, o modo "
+                               "de receber a graça de Cristo pelo Espírito e os meios externos da graça — a Igreja, os "
+                               "sacramentos e o governo civil — na edição final de 1559.",
          "spurgeon-encarnacao": "Sermão pregado na New Park Street Chapel, em Londres, em 23 de dezembro de 1855, sobre "
                                 "Miqueias 5:2: quem enviou Cristo, aonde veio, para que veio e as suas saídas desde a eternidade.",
          "agostinho-confissoes": "O livro em que Agostinho conta a Deus, em forma de oração, a história da sua vida — a "
@@ -92,7 +95,7 @@ COLECOES = {
 ORDEM = ["clemente-corintios", "didaque", "inacio-cartas", "policarpo", "diogneto", "justino-apologia",
          "atanasio-encarnacao", "basilio-espirito-santo", "gregorio-nazianzeno-natal", "agostinho-confissoes",
          "agostinho-espirito-letra", "agostinho-enquiridio", "vicente-commonitorio", "leao-tomo",
-         "edwards-pecadores", "spurgeon-encarnacao", "spurgeon-graca-soberana"]
+         "calvino-institutas", "edwards-pecadores", "spurgeon-encarnacao", "spurgeon-graca-soberana"]
 NATAL = ["natal", "encarnacao-e-nascimento-de-cristo"]      # obra_id das leituras de Natal, mostradas em /natal/
 DESC_NATAL = ("Para o Advento e o Natal: o plano de leitura com Calvino, o sermão de Natal de Gregório de Nazianzo (380) e "
               "o sermão de Spurgeon sobre Miqueias 5:2 (1855), em tradução do Sola a partir de textos em domínio público.")
@@ -184,7 +187,7 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
         autor_curto = obra["autor"].split(" de ")[0]
         unica = sum(len(l["caps"]) for l in obra["livros"]) == 1
         so_caps = len(obra["livros"]) == 1 and not unica          # um livro só: /pais/<autor>/<obra>/<cap>/
-        sem_numero = col.get("sem_numero") or so_caps
+        sem_numero = (col.get("sem_numero") and not obra.get("secoes_numeradas")) or so_caps   # as Institutas: § 1, § 2…
 
         def url_cap(l, c):
             return f"{base}{c['n']}/" if so_caps else f"{base}{l['n']}/{c['n']}/"
@@ -199,6 +202,8 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
                 + ("" if unica else f' · <a href="{base}">{e(obra["titulo"])}</a>') + "</p>"
                 + ("" if unica else linha("obra:" + obra["id"], base)))
         prontos = [(l, c) for l in obra["livros"] for c in l["caps"] if traduzido(c)]
+        if not prontos:                                # obra ainda sem nenhum capítulo traduzido: não aparece
+            return ""
         nomes_busca[obra["id"]] = f"{autor_curto}, {obra['titulo']}" if obra["autor"] not in obra["titulo"] else obra["titulo"]
         for i, (l, c) in enumerate(prontos):
             caminho = base if unica else url_cap(l, c)

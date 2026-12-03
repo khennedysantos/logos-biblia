@@ -1,5 +1,6 @@
-"""Traduz pelo Gemini (cota gratuita) as obras dos Pais da Igreja em data/pais/<obra>.json (importadas por
-ferramentas/pais_ccel.py): primeiro os títulos dos capítulos e os resumos dos livros, num pedido só, depois as seções,
+"""Traduz pelo Gemini (cota gratuita) as obras dos Pais da Igreja em data/pais/<obra>.json e as leituras clássicas em
+data/leituras/<obra>.json, como as Institutas de Calvino (importadas por ferramentas/pais_ccel.py; cada obra pode ter
+o seu prompt em PROMPTS): primeiro os títulos dos capítulos e os resumos dos livros, num pedido só, depois as seções,
 em lotes de até ~24 mil caracteres por pedido (o mesmo esquema do gemini_calvino.py, de onde vêm pedir/chamar, a troca
 de modelo quando a cota do dia acaba e os limites de pedidos).
 
@@ -8,7 +9,7 @@ original e nada de inglês sobrando ou de Markdown; senão vai sozinha mais duas
 de recusados (ferramentas/tradutor/entradas/gemini_pais_feitos.json) sem tradução. O que falta é o que não tem "pt":
 a próxima execução continua de onde parou.
 
-uso:  GEMINI_API_KEY=... python3 ferramentas/tradutor/gemini_pais.py [--obras agostinho-confissoes] [--minutos 60]
+uso:  GEMINI_API_KEY=... python3 ferramentas/tradutor/gemini_pais.py [--obras calvino-institutas] [--minutos 60]
       python3 ferramentas/tradutor/gemini_pais.py --situacao
 Roda no GitHub Actions antes do Calvino (.github/workflows/traduzir-gemini.yml)."""
 import argparse, json, os, re, sys, time
@@ -19,6 +20,7 @@ import gemini_calvino as gc                               # noqa: E402
 
 RAIZ = Path(__file__).resolve().parents[2]
 PAIS = RAIZ / "data" / "pais"
+PASTAS = [PAIS, RAIZ / "data" / "leituras"]
 FEITOS = Path(__file__).resolve().parent / "entradas" / "gemini_pais_feitos.json"
 MARCA = re.compile(r"\[(\d+)\]")
 
@@ -37,6 +39,35 @@ Regras inegociáveis:
 5. LATIM, GREGO E NOMES: preserve intactas as palavras e frases em latim ou grego que aparecem no texto. Use a forma portuguesa usual dos nomes próprios: Agostinho, Mônica, Ambrósio, Alípio, Adeodato, Patrício, Simpliciano, Ponticiano, Nebrídio, Fausto, Cartago, Milão, Roma, Tagaste, Óstia, Hipona, maniqueus, platônicos, Virgílio, Cícero, Hortênsio.
 
 6. FORMATO: texto puro, sem Markdown (nada de ** ou #), parágrafos separados por linha em branco, aspas curvas (“ ”) e travessão (—). Responda SOMENTE com a tradução, sem notas nem comentários."""
+
+PROMPT_INSTITUTAS = """Você é um tradutor erudito de teologia reformada, traduzindo para o português brasileiro culto, natural e fiel as Institutas da Religião Cristã de João Calvino (edição final de 1559), a partir da tradução inglesa de Henry Beveridge (1845), em domínio público.
+
+Regras inegociáveis:
+
+1. FIDELIDADE E INTEGRIDADE: traduza tudo, frase por frase, sem resumir, sem omitir nem acrescentar. Mantenha o estilo de Calvino: a argumentação cerrada, as objeções e respostas, as perguntas retóricas, a ironia contra os adversários e a mesma divisão em parágrafos. Use um português claro de hoje, sem os arcaísmos do inglês do século XIX ("viz." = "a saber"; "ere" = "antes que").
+
+2. DEUS: os pronomes de Deus na 3ª pessoa ficam em minúscula ("ele", "seu", "o"), como no inglês da edição. Quando Calvino se dirige a Deus em oração, use "tu".
+
+3. CITAÇÕES BÍBLICAS: traduza as citações a partir das palavras do inglês que está no texto (que segue o latim de Calvino). NUNCA substitua por versões prontas com direitos (Almeida Revista e Atualizada, NAA, NVI, NVT, NTLH).
+
+4. MARCADORES DE CITAÇÃO: o texto tem marcadores como [1], [2] no lugar das referências bíblicas. Mantenha TODOS os marcadores, com os mesmos números, colados logo depois das palavras correspondentes na tradução. Não crie marcadores novos nem tire nenhum.
+
+5. REFERÊNCIAS QUE FICARAM NO TEXTO: as referências bíblicas escritas por extenso ("Rom. 3:23", "Ps. 32:1") vão com as abreviações brasileiras (Rm 3:23, Sl 32:1), com os mesmos números. As referências a outras obras e às próprias Institutas ficam em português ("Book 3, chap. 7, sec. 4" = "Livro 3, cap. 7, seção 4"; "August. de Civ. Dei" = "Agostinho, A Cidade de Deus").
+
+6. NOMES E TERMOS: use a forma portuguesa usual: Agostinho, Crisóstomo, Jerônimo, Ambrósio, Orígenes, Cipriano, Tertuliano, Bernardo, Gregório, Pedro Lombardo (o Mestre das Sentenças), Tomás de Aquino, Pelágio, pelagianos, maniqueus, Osiander, Serveto, Lutero, Melanchthon, Bucer, anabatistas, papistas, romanistas, escolásticos ("Schoolmen"), sofistas ("Sophists"), o papa, a missa, a Ceia do Senhor, o Decálogo, livre-arbítrio, justificação, eleição, reprovação, os Pais (da Igreja). Preserve intactas as palavras e frases em latim, grego ou hebraico.
+
+7. TÍTULOS EM MAIÚSCULAS: as frases todas em maiúsculas (os mandamentos, no Livro II) ficam em maiúsculas na tradução.
+
+8. FORMATO: texto puro, sem Markdown (nada de ** ou #), parágrafos separados por linha em branco, aspas curvas (“ ”) e travessão (—). Responda SOMENTE com a tradução, sem notas nem comentários."""
+
+INSTRUCAO_TITULOS_INSTITUTAS = ("Traduza para o português os títulos do objeto JSON abaixo (são os títulos dos livros e dos "
+                                "capítulos das Institutas de Calvino, na tradução inglesa de 1845). Use maiúscula só no "
+                                "começo e nos nomes próprios e nos termos que a teologia escreve com maiúscula (Deus, Cristo, "
+                                "Espírito Santo, Escritura, Lei, Evangelho, Igreja); troque o travessão do inglês por ponto e "
+                                "vírgula ou dois-pontos quando ficar melhor; sem ponto final. Responda SOMENTE com um objeto "
+                                "JSON com exatamente as mesmas chaves.\n\n")
+# o prompt de cada obra (as outras usam o das Confissões de Agostinho, PROMPT_PAIS)
+PROMPTS = {"calvino-institutas": (PROMPT_INSTITUTAS, INSTRUCAO_TITULOS_INSTITUTAS)}
 
 INSTRUCAO_TITULOS = ("Traduza para o português os títulos e resumos do objeto JSON abaixo (são os títulos dos capítulos e os "
                      "resumos dos livros das Confissões de Agostinho; em títulos, use maiúscula só no começo e nos nomes "
@@ -60,6 +91,14 @@ def validar_secao(en, pt):
     return prob
 
 
+def arquivo(o):
+    return next((p / f"{o}.json" for p in PASTAS if (p / f"{o}.json").exists()), PAIS / f"{o}.json")
+
+
+def usar_prompt(o):
+    gc.SISTEMA = PROMPTS.get(o, (PROMPT_PAIS,))[0]
+
+
 def traduzir_titulos(doc, chave):
     pedidos = {}
     for l in doc["livros"]:
@@ -70,7 +109,9 @@ def traduzir_titulos(doc, chave):
                 pedidos[f"{l['n']}.{c['n']}"] = c["titulo_en"]
     if not pedidos:
         return 0
-    resposta = gc.chamar(INSTRUCAO_TITULOS + json.dumps(pedidos, ensure_ascii=False, indent=0), chave, em_json=True)
+    usar_prompt(doc["id"])
+    instr = PROMPTS.get(doc["id"], (None, INSTRUCAO_TITULOS))[1]
+    resposta = gc.chamar(instr + json.dumps(pedidos, ensure_ascii=False, indent=0), chave, em_json=True)
     try:
         dados = json.loads(resposta or "{}")
     except json.JSONDecodeError:
@@ -119,14 +160,14 @@ def main():
     ap.add_argument("--minutos", type=float, default=60)
     ap.add_argument("--situacao", action="store_true")
     a = ap.parse_args()
-    gc.SISTEMA = PROMPT_PAIS
-    obras = [x for x in a.obras.split(",") if x] or sorted(p.stem for p in PAIS.glob("*.json"))
+    obras = [x for x in a.obras.split(",") if x] or sorted(p.stem for pasta in PASTAS for p in pasta.glob("*.json"))
     feitos = ler(FEITOS, {"recusados": {}})
-    docs = {o: ler(PAIS / f"{o}.json", None) for o in obras}
+    docs = {o: ler(arquivo(o), None) for o in obras}
+    # a chave da seção leva o capítulo (nas Institutas, as seções recomeçam em cada capítulo)
     faltam = [(o, l["n"], c["n"], s) for o, d in docs.items() for l in d["livros"] for c in l["caps"] for s in c["secoes"]
-              if not s.get("pt") and f"{o}|{l['n']}|{s['n']}" not in feitos["recusados"]]
+              if not s.get("pt") and f"{o}|{l['n']}|{c['n']}|{s['n']}" not in feitos["recusados"]]
     total = sum(len(c["secoes"]) for d in docs.values() for l in d["livros"] for c in l["caps"])
-    print(f"Pais da Igreja: {total - len(faltam)} de {total} seções feitas ou recusadas; faltam {len(faltam)} "
+    print(f"Pais e leituras: {total - len(faltam)} de {total} seções feitas ou recusadas; faltam {len(faltam)} "
           f"({sum(len(s['en']) for *_, s in faltam) / 1e3:.0f} mil caracteres)")
     if a.situacao or not faltam and all(c.get("titulo") for d in docs.values() for l in d["livros"] for c in l["caps"]):
         return
@@ -138,7 +179,7 @@ def main():
 
     def gravar():
         for o, d in docs.items():
-            (PAIS / f"{o}.json").write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+            arquivo(o).write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
         FEITOS.write_text(json.dumps(feitos, ensure_ascii=False, indent=0), encoding="utf-8")
 
     try:
@@ -149,9 +190,10 @@ def main():
         i = 0
         while i < len(faltam) and time.time() < fim:
             lote, tam = [], 0
-            while i < len(faltam) and (not lote or tam + len(faltam[i][3]["en"]) <= gc.LOTE):
+            while i < len(faltam) and (not lote or (tam + len(faltam[i][3]["en"]) <= gc.LOTE and faltam[i][0] == lote[0][0])):
                 lote.append(faltam[i]); tam += len(faltam[i][3]["en"]); i += 1
-            uids = {f"{o}|{l}|{s['n']}": (o, l, c, s) for o, l, c, s in lote}
+            usar_prompt(lote[0][0])                       # um lote é sempre de uma obra só (cada uma com o seu prompt)
+            uids = {f"{o}|{l}|{c}|{s['n']}": (o, l, c, s) for o, l, c, s in lote}
             certos = traduzir_lote([(u, x[3]["en"]) for u, x in uids.items()], chave) if len(lote) > 1 else {}
             for u, (o, l, c, s) in uids.items():
                 pt, motivos = (certos[u], []) if u in certos else traduzir_sozinha(s["en"], chave)

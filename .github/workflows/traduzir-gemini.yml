@@ -1,7 +1,8 @@
 # Traduz pelo Gemini (cota gratuita da API do Google), uma vez por dia, depois que a cota renova:
 #  0. o devocional de Spurgeon das leituras em família (data/familia/spurgeon.json, ferramentas/tradutor/gemini_familia.py),
 #     a partir do dia de hoje, acumulando no branch "traducao-gemini-familia";
-#  1. os Pais da Igreja (data/pais/, ferramentas/tradutor/gemini_pais.py), acumulando no branch "traducao-gemini-pais";
+#  1. os Pais da Igreja e as leituras clássicas, como as Institutas de Calvino (data/pais/ e data/leituras/,
+#     ferramentas/tradutor/gemini_pais.py), acumulando no branch "traducao-gemini-obras" (até dez/2026, "traducao-gemini-pais");
 #  2. com a cota que sobrar, os livros de Calvino que estão com a tradução provisória do NLLB
 #     (ferramentas/tradutor/gemini_calvino.py), acumulando no branch "traducao-gemini-calvino".
 # Cada um continua de onde parou até acabar; o branch vira pull request quando terminar. Também dá para rodar na mão:
@@ -10,8 +11,10 @@
 name: Traduzir (Gemini)
 
 on:
-  # dez/2026: o Calvino, o Spurgeon e os Pais ficaram completos, e o horário diário (06:17 de Brasília) foi tirado.
-  # Para traduzir de graça uma obra nova dos Pais ou outro livro, rode na mão (aba Actions -> Run workflow).
+  # dez/2026: o Calvino, o Spurgeon e os Pais ficaram completos e o horário diário foi tirado; voltou para as Institutas
+  # de Calvino (~3,3 milhões de caracteres, alguns dias de cota). Quando não há o que traduzir, cada etapa sai na hora.
+  schedule:
+    - cron: "17 9 * * *"     # 06:17 de Brasília, depois que a cota do dia renova
   workflow_dispatch:
     inputs:
       livros:
@@ -71,7 +74,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 175
     env:
-      RAMO: traducao-gemini-pais
+      RAMO: traducao-gemini-obras
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
     steps:
       - uses: actions/checkout@v4
@@ -85,7 +88,7 @@ jobs:
           if git fetch --depth 1 origin "$RAMO"; then git checkout -B "$RAMO" FETCH_HEAD; else git checkout -B "$RAMO"; fi
           git checkout "$MAIN" -- ferramentas/tradutor/gemini_pais.py ferramentas/tradutor/gemini_calvino.py ferramentas/tradutor/calvino_llm.py
           # obra nova na main (importada pelo pais_ccel.py) que o branch ainda não tem
-          for f in $(git ls-tree --name-only "$MAIN" data/pais/); do [ -e "$f" ] || git checkout "$MAIN" -- "$f"; done
+          for f in $(git ls-tree --name-only "$MAIN" data/pais/ data/leituras/); do [ -e "$f" ] || git checkout "$MAIN" -- "$f"; done
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -96,10 +99,10 @@ jobs:
       - name: Gravar o progresso no branch
         if: always()
         run: |
-          git add data/pais ferramentas/tradutor || true
+          git add data/pais data/leituras ferramentas/tradutor || true
           if git diff --cached --quiet; then echo "nada novo"; exit 0; fi
           python3 ferramentas/tradutor/gemini_pais.py --situacao | tee /tmp/situacao.txt
-          git commit -q -m "Pais da Igreja pelo Gemini: $(head -1 /tmp/situacao.txt)"
+          git commit -q -m "Pais e leituras pelo Gemini: $(head -1 /tmp/situacao.txt)"
           git push -q origin "$RAMO"
 
   calvino:

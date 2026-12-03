@@ -176,7 +176,30 @@ OBRAS = {
                  "23 de dezembro de 1855, na New Park Street Chapel, Southwark (The New Park Street Pulpit, vol. 2), "
                  "domínio público. Texto da CCEL: https://www.ccel.org/ccel/spurgeon/sermons02.iv.html",
     },
+    # as Institutas de Calvino (edição final, 1559), na tradução inglesa de Henry Beveridge (1845): 4 livros, 80
+    # capítulos e as seções numeradas de cada capítulo (Inst. 1.1.1); as referências bíblicas entre parênteses no texto
+    # viram marcadores [n] (como na Segunda Helvética) e as notas do tradutor ficam de fora
+    "calvino-institutas": {
+        "arquivo": "calvin-institutes.xml", "url": "https://www.ccel.org/ccel/calvin/institutes.xml",
+        "leitor": "institutas", "destino": "leituras", "secoes_numeradas": True,
+        "autor": "João Calvino", "autor_id": "calvino", "obra_id": "institutas",
+        "titulo": "Institutas da Religião Cristã", "titulo_en": "Institutes of the Christian Religion", "ano": "1559",
+        "fonte": "João Calvino, Institutas da Religião Cristã (edição final latina, Genebra, 1559), na tradução inglesa de "
+                 "Henry Beveridge (Edimburgo, Calvin Translation Society, 1845), domínio público. Texto da CCEL: "
+                 "https://www.ccel.org/ccel/calvin/institutes.html",
+    },
 }
+# nomes que ficam com maiúscula quando o título do capítulo das Institutas (todo em maiúsculas na edição) é passado
+# para minúsculas
+NOMES_INSTITUTAS = {"god": "God", "christ": "Christ", "christ's": "Christ's", "adam": "Adam", "spirit": "Spirit",
+                    "holy": "Holy", "scripture": "Scripture", "scriptures": "Scriptures", "lord": "Lord", "jews": "Jews",
+                    "gospel": "Gospel", "church": "Church", "pope": "Pope", "papists": "Papists", "papacy": "Papacy",
+                    "rome": "Rome", "roman": "Roman", "romish": "Romish", "trinity": "Trinity", "father": "Father",
+                    "son": "Son", "mediator": "Mediator", "redeemer": "Redeemer", "creator": "Creator", "osiander": "Osiander",
+                    "servetus": "Servetus", "anabaptists": "Anabaptists", "pelagians": "Pelagians", "manichees": "Manichees",
+                    "lord's": "Lord's", "supper": "Supper", "testament": "Testament", "testaments": "Testaments",
+                    "old": "Old", "new": "New", "law": "Law", "decalogue": "Decalogue", "apostles": "Apostles",
+                    "schoolmen": "Schoolmen", "sophists": "Sophists", "israel": "Israel"}
 
 
 def romano(s):
@@ -456,6 +479,124 @@ def tomo(obra, biblia, problemas):
     return [{"n": 1, "resumo_en": "", "caps": [cap]}]
 
 
+def _titulo_institutas(t):
+    """'CHAPTER 2. - WHAT IT IS TO KNOW GOD,—TENDENCY…' -> 'What it is to know God,—tendency…'"""
+    t = limpo(re.sub(r"^CHAPTER \d+\.\s*-\s*", "", t)).rstrip(".")
+    pal = re.split(r"(\W+)", t.lower())
+    pal = [NOMES_INSTITUTAS.get(p, p) for p in pal]
+    t = "".join(pal)
+    return t[:1].upper() + t[1:]
+
+
+def institutas(obra, biblia, problemas):
+    """as Institutas: os 4 livros (div1), os capítulos (div2 "CHAPTER N.") e as seções ("1. …" no começo do parágrafo);
+    o resumo das seções da edição (p.intro) e o "Argument" de cada livro ficam de fora"""
+    arq = FONTES / obra["arquivo"]
+    if not arq.exists():
+        FONTES.mkdir(parents=True, exist_ok=True)
+        req = urllib.request.Request(obra["url"], headers={"User-Agent": "Mozilla/5.0 (Sola)"})
+        arq.write_bytes(urllib.request.urlopen(req, timeout=120).read())
+    s = arq.read_text(encoding="utf-8")
+    s = re.sub(r"<!DOCTYPE[^>]*>", "", s).replace("&nbsp;", " ")
+    s = re.sub(r"&(?!amp;|lt;|gt;|quot;|apos;|#)\w+;", " ", s)
+    raiz = ET.fromstring(s.encode())
+    corpo = raiz.find("ThML.body")
+    livros = []
+    for d1 in corpo.findall("div1"):
+        m = re.match(r"BOOK (FIRST|SECOND|THIRD|FOURTH)\.\s*(.*)", d1.get("title", ""))
+        if not m:
+            continue
+        n = ["FIRST", "SECOND", "THIRD", "FOURTH"].index(m.group(1)) + 1
+        livro = {"n": n, "resumo_en": _titulo_institutas(m.group(2)), "caps": []}
+        for d2 in d1.findall("div2"):
+            mc = re.match(r"CHAPTER (\d+)\.", d2.get("title", ""))
+            if not mc:
+                continue                                    # o "Argument" do livro
+            cap = {"n": int(mc.group(1)), "titulo_en": _titulo_institutas(d2.get("title", "")), "secoes": []}
+            ps = [p for p in d2.findall("p") if not p.get("class")]       # sem o título, o resumo e as notas
+            # o texto começa na seção 1 com a primeira palavra em versalete; antes vem o resumo das seções, que em
+            # alguns capítulos não tem a classe "intro"
+            ini = next((i for i, p in enumerate(ps) if re.match(r"\s*1\.", p.text or "")
+                        and any(f.get("class") == "sc" for f in p)), 0)
+            antes = ""                                      # título em maiúsculas (os mandamentos): vai com a seção seguinte
+            for p in ps[ini:]:
+                txt, provas = secao_institutas(p, biblia, problemas)
+                if not txt:
+                    continue
+                letras = [ch for ch in re.sub(r"\[\d+\]", "", txt) if ch.isalpha()]
+                if len(txt) < 400 and len(letras) > 8 and sum(ch.isupper() for ch in letras) > .85 * len(letras):
+                    antes += txt + "\n\n"
+                    continue
+                m2 = re.match(r"(\d+)\.\s+(.*)", txt, re.S)
+                if m2 and (not cap["secoes"] or int(m2.group(1)) in (int(cap["secoes"][-1]["n"]) + 1, int(cap["secoes"][-1]["n"]) + 2)):
+                    if cap["secoes"] and int(m2.group(1)) != int(cap["secoes"][-1]["n"]) + 1:
+                        problemas.append(f"Institutas {n}.{cap['n']}: a edição pula a seção {int(m2.group(1)) - 1}")
+                    cap["secoes"].append({"n": m2.group(1), "en": antes + m2.group(2), "provas": provas})
+                    antes = ""
+                    continue
+                if antes:
+                    txt, antes = antes + txt, ""
+                if txt and cap["secoes"]:                 # outro parágrafo da mesma seção
+                    sec = cap["secoes"][-1]
+                    base = len(sec["provas"])
+                    sec["en"] += "\n\n" + re.sub(r"\[(\d+)\]", lambda x: f"[{int(x.group(1)) + base}]", txt)
+                    sec["provas"].update({str(int(k) + base): v for k, v in provas.items()})
+                elif txt:
+                    problemas.append(f"Institutas {n}.{cap['n']}: texto antes da 1ª seção: {txt[:60]}")
+            if not cap["secoes"]:
+                problemas.append(f"Institutas {n}.{cap['n']} sem texto")
+            livro["caps"].append(cap)
+        livros.append(livro)
+    assert [l["n"] for l in livros] == [1, 2, 3, 4], "esperava os livros 1 a 4"
+    return livros
+
+
+# um grupo entre parênteses feito só de referências (as do texto viram [n]): "(Ps. 104:4)", "(Rom. 3:23; Gal. 3:10)",
+# "(see Mt. 5:3)"; o que tem outras palavras ("see Calvin on John 4:10", "August. in Ps. 98") fica como está
+RE_GRUPO_REFS = re.compile(r"\s*\((?:\s*(?:see|and|also|cf\.|comp\.|compare|chap\.)?\s*\x00\d+\x00\s*[;,.]?\s*)+\)")
+
+
+def secao_institutas(p, biblia, problemas):
+    """o texto de um <p> das Institutas: referências entre parênteses -> [n] (com as provas), notas tiradas"""
+    partes, refs = [], []
+
+    def andar(el):
+        for f in el:
+            if f.tag == "note":
+                pass
+            elif f.tag == "scripRef":
+                impresso = re.sub(r"\s+", " ", "".join(f.itertext())).strip()
+                lista = []
+                for osis in (CORRECOES.get(impresso) or f.get("osisRef") or "").replace("Bible:", "").split():
+                    if ":" not in osis:
+                        lista += [r for r in converter(osis, biblia, problemas) if r not in lista]
+                refs.append((impresso, lista))
+                partes.append(f"\x00{len(refs) - 1}\x00")
+            else:
+                partes.append(f.text or "")
+                andar(f)
+            partes.append(f.tail or "")
+
+    partes.append(p.text or "")
+    andar(p)
+    texto = re.sub(r"\s+", " ", "".join(partes)).strip()
+    provas = {}
+
+    def grupo(m):
+        lista = []
+        for k in re.findall(r"\x00(\d+)\x00", m.group(0)):
+            lista += [r for r in refs[int(k)][1] if r not in lista]
+        if not lista:
+            return re.sub(r"\x00(\d+)\x00", lambda x: refs[int(x.group(1))][0], m.group(0))
+        n = str(len(provas) + 1)
+        provas[n] = lista
+        return f"[{n}]"
+
+    texto = RE_GRUPO_REFS.sub(grupo, texto)
+    texto = re.sub(r"\x00(\d+)\x00", lambda x: refs[int(x.group(1))][0], texto)   # as soltas no meio da frase
+    return limpo(texto), provas
+
+
 def preservar(novo, antigo):
     """traz a tradução já feita (títulos e seções cujo inglês não mudou)"""
     if not antigo:
@@ -488,12 +629,13 @@ def preservar(novo, antigo):
 def main():
     biblia, problemas = bl(), []
     for oid, obra in OBRAS.items():
-        leitor = {"sermao": sermao, "spurgeon": spurgeon, "curta": curta, "capitulos": capitulos, "cartas": cartas, "tomo": tomo}.get(obra.get("leitor"), confissoes)
+        leitor = {"sermao": sermao, "spurgeon": spurgeon, "curta": curta, "capitulos": capitulos, "cartas": cartas, "tomo": tomo,
+                  "institutas": institutas}.get(obra.get("leitor"), confissoes)
         livros = leitor(obra, biblia, problemas)
         destino = RAIZ / "data" / obra.get("destino", "pais")
         destino.mkdir(parents=True, exist_ok=True)
         doc = {"id": oid, **{k: obra[k] for k in ("autor", "autor_id", "obra_id", "titulo", "titulo_en", "ano", "fonte")},
-               "livros": livros}
+               **({"secoes_numeradas": True} if obra.get("secoes_numeradas") else {}), "livros": livros}
         arq = destino / f"{oid}.json"
         preservar(doc, json.loads(arq.read_text(encoding="utf-8")) if arq.exists() else None)
         arq.write_text(json.dumps(doc, ensure_ascii=False, indent=1), encoding="utf-8")
