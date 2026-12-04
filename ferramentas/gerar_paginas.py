@@ -361,6 +361,9 @@ def main():
     # leituras em família (ferramentas/paginas_familia.py): /familia/ e uma página por dia do ano
     from paginas_familia import gerar as gerar_familia
     confissoes += gerar_familia(RAIZ, SITE, livros, slug, cortar, cabeca_seo, css_leve)
+    # linha do tempo da Bíblia e da história da Igreja (ferramentas/paginas_tempo.py): /linha-do-tempo/
+    from paginas_tempo import gerar as gerar_tempo
+    confissoes += gerar_tempo(RAIZ, SITE, livros, slug, cortar, cabeca_seo, css_leve)
     versiculos = gerar_versiculos(RAIZ, SITE, livros, slug, cortar, css_leve, citacoes, citacoes_pais)
     urls += versiculos
 

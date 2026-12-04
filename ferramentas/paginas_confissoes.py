@@ -102,7 +102,7 @@ ESTUDAR = [  # (endereço, ícone, rótulo): o menu "Estudar" (no celular, o ⋯
     ("/pais/", "pomba", "Pais da Igreja"),
     ("/leituras/", "estante", "Leituras"), ("/?abrir=temas", "temas", "Temas"),
     ("/?abrir=dicionario", "dicionario", "Dicionário"), ("/?abrir=atlas", "atlas", "Atlas"),
-    ("/?abrir=tempo", "tempo", "Linha do tempo"), ("/?abrir=notas", "anotacoes", "Anotações"), ("/?abrir=ajuda", "ajuda", "Como usar")]
+    ("/linha-do-tempo/", "tempo", "Linha do tempo"), ("/?abrir=notas", "anotacoes", "Anotações"), ("/?abrir=ajuda", "ajuda", "Como usar")]
 BARRA = [("/confissoes/", "ancora", "Confissões"), ("/planos/", "planos", "Planos")]
 ABAS = [("/", "casa", "Início"), ("/?abrir=livros", "livro", "Bíblia"), ("/?abrir=buscar", "busca", "Buscar"),
         ("/?abrir=meu", "progresso", "Estudo"), ("/confissoes/", "ancora", "Confissões")]

@@ -141,7 +141,7 @@ const UI = {
       ler:"Ler {r}", palavra:"A palavra {l} ({t})", soPT:"As trilhas e as lições estão em português." },
     familiaDia:"Para ler em família", lerFamilia:"Leitura de hoje", luzDiaria:"Luz diária", promessaDia:"Promessa do dia · Spurgeon",
     perguntaDia:"Pergunta do dia", breveCat:"Breve Catecismo (1647)", lerCatecismo:"Ver no catecismo", pergAbrev:"P.", domingo:"Domingo", domingos:"Domingos", memorizar:"Memorizar", verResposta:"Mostrar resposta",
-    planosTit:"Planos de leitura", tempoTit:"Linha do tempo", atlasTit:"Atlas bíblico", atlasDica:"ex.: Jericó, Betel, Corinto",
+    planosTit:"Planos de leitura", tempoTit:"Linha do tempo", tempoPagina:"Página para compartilhar ↗", atlasTit:"Atlas bíblico", atlasDica:"ex.: Jericó, Betel, Corinto",
     atlasFonte:"Lugares: openbible.info Bible Geocoding (CC-BY) · Mapa: desenhado pelo Sola com dados do Natural Earth (domínio público) e relevo do Terrain Tiles (AWS Open Data)",
     lugarIncerto:"Localização incerta: os estudiosos não concordam onde ficava (openbible.info).", ocorrencias:"ocorrência(s) na Bíblia",
     primeira:"Primeira", ultima:"Última", distancias:"Distâncias aproximadas", verFoto:"Ver foto (Wikimedia Commons)", paginaLugar:"Página do lugar: mapa, lugares próximos e todos os versículos", semLeitura:"Marque os capítulos como lidos ao terminar e acompanhe aqui o seu progresso.",
@@ -299,7 +299,7 @@ const UI = {
       ler:"Read {r}", palavra:"The word {l} ({t})", soPT:"The paths and lessons are in Portuguese." },
     familiaDia:"Family reading", lerFamilia:"Today's reading (Portuguese)", luzDiaria:"Daily Light", promessaDia:"Promise of the day · Spurgeon",
     perguntaDia:"Question of the day", breveCat:"Shorter Catechism (1647)", lerCatecismo:"Open in the catechism", pergAbrev:"Q.", domingo:"Lord's Day", domingos:"Lord's Days", memorizar:"Memorize", verResposta:"Show answer",
-    planosTit:"Reading plans", tempoTit:"Timeline", atlasTit:"Bible atlas", atlasDica:"e.g. Jericho, Bethel, Corinth",
+    planosTit:"Reading plans", tempoTit:"Timeline", tempoPagina:"Shareable page ↗", atlasTit:"Bible atlas", atlasDica:"e.g. Jericho, Bethel, Corinth",
     atlasFonte:"Places: openbible.info Bible Geocoding (CC-BY) · Map: drawn by Sola from Natural Earth data (public domain) with relief from Terrain Tiles (AWS Open Data)",
     lugarIncerto:"Uncertain location: scholars disagree on where it was (openbible.info).", ocorrencias:"occurrence(s) in the Bible",
     primeira:"First", ultima:"Last", distancias:"Approximate distances", verFoto:"See photo (Wikimedia Commons)", paginaLugar:"Place page (in Portuguese): map, nearby places and every verse", semLeitura:"Mark chapters as read when you finish them and follow your progress here.",
@@ -457,7 +457,7 @@ const UI = {
       ler:"Leer {r}", palavra:"La palabra {l} ({t})", soPT:"Los caminos y las lecciones están en portugués." },
     familiaDia:"Para leer en familia", lerFamilia:"Lectura de hoy (en portugués)", luzDiaria:"Luz diaria", promessaDia:"Promesa del día · Spurgeon",
     perguntaDia:"Pregunta del día", breveCat:"Catecismo Menor (1647)", lerCatecismo:"Ver en el catecismo", pergAbrev:"P.", domingo:"Domingo", domingos:"domingos", memorizar:"Memorizar", verResposta:"Mostrar respuesta",
-    planosTit:"Planes de lectura", tempoTit:"Cronología", atlasTit:"Atlas bíblico", atlasDica:"ej.: Jericó, Betel, Corinto",
+    planosTit:"Planes de lectura", tempoTit:"Cronología", tempoPagina:"Página para compartir ↗", atlasTit:"Atlas bíblico", atlasDica:"ej.: Jericó, Betel, Corinto",
     atlasFonte:"Lugares: openbible.info Bible Geocoding (CC-BY) · Mapa: dibujado por Sola con datos de Natural Earth (dominio público) y relieve de Terrain Tiles (AWS Open Data)",
     lugarIncerto:"Ubicación incierta: los estudiosos no concuerdan dónde estaba (openbible.info).", ocorrencias:"aparición(es) en la Biblia",
     primeira:"Primera", ultima:"Última", distancias:"Distancias aproximadas", verFoto:"Ver foto (Wikimedia Commons)", paginaLugar:"Página del lugar (en portugués): mapa, lugares cercanos y todos los versículos", semLeitura:"Marca los capítulos como leídos al terminar y sigue aquí tu progreso.",
@@ -2626,7 +2626,8 @@ async function montarTempo(){
   // um evento com "u" leva à página do Sola (confissão, Pais, leituras), fora do app
   const secoes = est.tempo.eras.filter(e=>e.secao);
   $("conteudoTempo").innerHTML = `<div class="tempo-saltos">` + secoes.map((e, i)=>
-      `<button type="button" class="botao-sec" data-salto="${i}">${esc(local(e, "secao"))}</button>`).join("") + `</div>` +
+      `<button type="button" class="botao-sec" data-salto="${i}">${esc(local(e, "secao"))}</button>`).join("") +
+      `<a class="botao-sec" href="/linha-do-tempo/">${t().tempoPagina}</a></div>` +
     est.tempo.eras.map(era=>
     (era.secao ? `<h3 class="tempo-secao" id="tempoSec${secoes.indexOf(era)}">${esc(local(era, "secao"))}</h3>` : "") +
     `<div class="era"><h4>${esc(local(era, "nome"))}</h4>` + era.eventos.map(ev=>{
