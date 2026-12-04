@@ -110,6 +110,10 @@ def traduzido(cap):
     return bool(cap.get("titulo")) and all(s.get("pt") and (s.get("titulo") or not s.get("titulo_en")) for s in cap["secoes"])
 
 
+# como chamar as divisões de cada obra (o padrão é livro e capítulo)
+UNIDADES = {"watson-corpo-de-divindade": ("parte", "partes", "sermão", "sermões")}
+
+
 def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
     info = {b["id"]: b for b in livros}
     biblia = {}
@@ -189,6 +193,7 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
         base = f"{col['url']}{obra['autor_id']}/{obra['obra_id']}/"
         autor_curto = obra["autor"].split(" de ")[0]
         unica = sum(len(l["caps"]) for l in obra["livros"]) == 1
+        ul, uls, uc, ucs = UNIDADES.get(obra["id"], ("livro", "livros", "capítulo", "capítulos"))
         so_caps = len(obra["livros"]) == 1 and not unica          # um livro só: /pais/<autor>/<obra>/<cap>/
         sem_numero = (col.get("sem_numero") and not obra.get("secoes_numeradas")) or so_caps   # as Institutas: § 1, § 2…
 
@@ -242,7 +247,7 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
                                 for s in c["secoes"] for p_i, p in enumerate(s["en"].split("\n\n"))) + "</details>")
             sub = (f"{e(obra['autor'])}, {e(obra['ano'])}" if unica else
                    f"{e(obra['autor'])}, {e(obra['titulo'])}, capítulo {c['n']}" if so_caps else
-                   f"{e(obra['autor'])}, {e(obra['titulo'])}, livro {ROMANOS[l['n']]}, capítulo {c['n']}")
+                   f"{e(obra['autor'])}, {e(obra['titulo'])}, {ul} {ROMANOS[l['n']]}, {uc} {c['n']}")
             nav = "" if unica else f'<nav class="lex-viz">{ant}{pro}</nav>'
             # título longo (os resumos de Atanásio): "Capítulo N" no h1 e o resumo logo abaixo
             h1 = (f'<h1>Capítulo {c["n"]}</h1><p class="pa-resumo-cap">{e(c["titulo"])}</p>' if so_caps and len(c["titulo"]) > 90
@@ -260,9 +265,9 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
                        corpo, [("Sola", "/"), (col["nome"], col["url"]), (obra["titulo"], base), (f"Capítulo {c['n']}", caminho)])
             else:
                 gravar(caminho, f"{c['titulo']} — {nome}, {ROMANOS[l['n']]}.{c['n']} | Sola",
-                       cortar(f"{nome}, livro {ROMANOS[l['n']]}, cap. {c['n']}: {primeiro}", 158),
+                       cortar(f"{nome}, {ul} {ROMANOS[l['n']]}, {uc} {c['n']}: {primeiro}", 158),
                        corpo, [("Sola", "/"), (col["nome"], col["url"]), (obra["titulo"], base),
-                               (f"Livro {ROMANOS[l['n']]}, capítulo {c['n']}", caminho)])
+                               (f"{ul.capitalize()} {ROMANOS[l['n']]}, {uc} {c['n']}", caminho)])
         sobre = SOBRE.get(obra["id"], "")
         n_caps = sum(len(l["caps"]) for l in obra["livros"])
         if unica:
@@ -274,7 +279,7 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
         lista = []
         for l in obra["livros"]:
             if not so_caps:
-                lista.append(f'<li class="cf-domingo">Livro {ROMANOS[l["n"]]}</li>')
+                lista.append(f'<li class="cf-domingo">{ul.capitalize()} {ROMANOS[l["n"]]}</li>')
             if l.get("resumo"):
                 lista.append(f'<li class="pa-resumo">{e(l["resumo"])}</li>')
             for c in l["caps"]:
@@ -283,7 +288,7 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
                 else:
                     lista.append(f'<li><span class="pa-falta"><b>{c["n"]}</b><span>{e(c.get("titulo") or c["titulo_en"])}'
                                  f' <small>(em tradução)</small></span></span></li>')
-        meta = [obra["ano"]] + ([] if so_caps else [f"{len(obra['livros'])} livros"]) + [f"{n_caps} capítulos"]
+        meta = [obra["ano"]] + ([] if so_caps else [f"{len(obra['livros'])} {uls}"]) + [f"{n_caps} {ucs}"]
         if len(prontos) < n_caps:
             meta.append(f"{len(prontos)} traduzidos")
         gravar(base, f"{nome}, em português | Sola", cortar(f"{nome} em português. {sobre}", 158),
@@ -294,7 +299,7 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
                [("Sola", "/"), (col["nome"], col["url"]), (obra["titulo"], base)])
         return (f'<a class="cf-cartao" href="{base}"><div class="cf-cab"><h3>{e(obra["titulo"])}</h3>'
                 f'<span class="cf-ano">{e(obra["ano"])}</span></div><p>{"" if obra["autor"] in obra["titulo"] else e(obra["autor"]) + ". "}{e(sobre)}</p>'
-                f'<span class="cf-ler">{len(prontos)} de {n_caps} capítulos · Ler ›</span></a>')
+                f'<span class="cf-ler">{len(prontos)} de {n_caps} {ucs} · Ler ›</span></a>')
 
     cartoes_col = {}
     for pasta_dados, col in COLECOES.items():
