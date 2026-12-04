@@ -500,7 +500,7 @@ const AJUDA = {
       ["Ler a Bíblia", [
         ["livros","livro","Escolher livro e capítulo","Toque no nome do livro no alto da tela. Também dá para digitar uma referência na busca (tecla /) ou na página inicial, como “Jo 3:16” ou “Sl 23”. Para mudar de capítulo, use as setas no rodapé (no computador, as setas ← → do teclado)."],
         ["traducoes","dicionario","Traduções e comparação","Leia na Bíblia Livre, na King James ou na Reina-Valera, e compare com outra tradução ou com o grego e o hebraico lado a lado. No computador, os seletores ficam acima do texto; no celular, no botão ⋯ do alto (ou no Perfil)."],
-        ["ouvir","som","Ouvir o capítulo","O botão “Ouvir”, no começo do capítulo, lê o texto em voz alta com a voz do seu aparelho, versículo por versículo, destacando o que está sendo lido. Dá para pausar, voltar, avançar, mudar a velocidade e, no computador, escolher a voz. No fim, continue no capítulo seguinte. As confissões, os catecismos, os Pais da Igreja e as leituras em família também têm o botão “Ouvir”."],
+        ["ouvir","som","Ouvir o capítulo","O botão “Ouvir”, no começo do capítulo, lê o texto em voz alta, versículo por versículo (na Bíblia Livre, com a voz gravada do Sola, que toca mesmo no silencioso e com a tela bloqueada; nos outros textos, com a voz do aparelho), destacando o que está sendo lido. Dá para pausar, voltar, avançar, mudar a velocidade e, no computador, escolher a voz. No fim, continue no capítulo seguinte. As confissões, os catecismos, os Pais da Igreja e as leituras em família também têm o botão “Ouvir”."],
         ["corrida","corrida","Leitura contínua","O botão de linhas no alto (no celular, “Só o texto”, no começo do capítulo) junta os versículos num texto corrido, como num livro, sem números nem sublinhados. No celular, as barras somem enquanto você lê e voltam ao rolar para cima; e, em qualquer modo, arrastar o dedo para o lado troca de capítulo."],
         ["tema","lua","Tema claro e escuro","O botão da lua (ou do sol) alterna entre Papel Linho (claro) e Vigília (escuro). A escolha fica guardada no aparelho."],
         ["modoEstudo","estudo","Estante exegética","No computador, a estante ao lado do texto reúne quatro abas sincronizadas ao versículo clicado: Léxico & Original, Comentário, Confissão de Westminster & Referências, e sua Nota pessoal. O botão de mira no topo faz a estante acompanhar a leitura enquanto você rola o texto."],
@@ -536,7 +536,7 @@ const AJUDA = {
       ["Reading", [
         ["livros","livro","Choose a book and chapter","Tap the book name at the top. You can also type a reference in search (press /) or on the home page, like “John 3:16”. To change chapters, use the arrows at the bottom (on a computer, the ← → keys)."],
         ["traducoes","dicionario","Translations and comparison","Read the Bíblia Livre, the King James or the Reina-Valera, and compare with another translation or with the Greek and Hebrew side by side. On a computer the selectors are above the text; on a phone, under the ⋯ button at the top (or in Profile)."],
-        ["ouvir","som","Listen to the chapter","The “Listen” button at the start of the chapter reads the text aloud with your device’s voice, verse by verse, highlighting what is being read. You can pause, go back, skip, change the speed and, on a computer, pick the voice. At the end, go on to the next chapter. The confessions, catechisms, Church Fathers and family readings have a “Listen” button too."],
+        ["ouvir","som","Listen to the chapter","The “Listen” button at the start of the chapter reads the text aloud, verse by verse (in the Bíblia Livre with Sola’s recorded voice, which plays even on silent and with the screen locked; elsewhere with your device’s voice), highlighting what is being read. You can pause, go back, skip, change the speed and, on a computer, pick the voice. At the end, go on to the next chapter. The confessions, catechisms, Church Fathers and family readings have a “Listen” button too."],
         ["corrida","corrida","Continuous reading","The lines button at the top (on phones, “Text only” at the start of the chapter) joins the verses into running text, like a book. On phones the bars hide while you read and come back when you scroll up; in any mode, swipe sideways to change chapter."],
         ["tema","lua","Light and dark theme","The moon (or sun) button switches colors. Your choice is saved on this device."],
         ["modoEstudo","estudo","Study pane","On desktop, the side study pane gathers four tabs synced to the verse you click: Lexicon & Original, Commentary, Westminster Confession & Cross-refs, and your personal Note. The target button at the top makes the pane follow your reading as you scroll."],
@@ -572,7 +572,7 @@ const AJUDA = {
       ["Leer la Biblia", [
         ["livros","livro","Elegir libro y capítulo","Toca el nombre del libro arriba. También puedes escribir una referencia en la búsqueda (tecla /) o en el inicio, como “Juan 3:16”. Para cambiar de capítulo, usa las flechas de abajo (en la computadora, las teclas ← →)."],
         ["traducoes","dicionario","Traducciones y comparación","Lee la Bíblia Livre, la King James o la Reina-Valera, y compara con otra traducción o con el griego y el hebreo lado a lado. En la computadora los selectores están sobre el texto; en el celular, en el botón ⋯ de arriba (o en Perfil)."],
-        ["ouvir","som","Escuchar el capítulo","El botón “Escuchar”, al comienzo del capítulo, lee el texto en voz alta con la voz de tu aparato, versículo por versículo, resaltando lo que se lee. Puedes pausar, volver, avanzar, cambiar la velocidad y, en la computadora, elegir la voz. Al final, sigue al capítulo siguiente. Las confesiones, los catecismos, los Padres de la Iglesia y las lecturas en familia también tienen el botón “Escuchar”."],
+        ["ouvir","som","Escuchar el capítulo","El botón “Escuchar”, al comienzo del capítulo, lee el texto en voz alta, versículo por versículo (en la Bíblia Livre con la voz grabada de Sola, que suena incluso en silencio y con la pantalla bloqueada; en lo demás, con la voz de tu aparato), resaltando lo que se lee. Puedes pausar, volver, avanzar, cambiar la velocidad y, en la computadora, elegir la voz. Al final, sigue al capítulo siguiente. Las confesiones, los catecismos, los Padres de la Iglesia y las lecturas en familia también tienen el botón “Escuchar”."],
         ["corrida","corrida","Lectura continua","El botón de líneas arriba (en el celular, “Solo el texto”, al comienzo del capítulo) une los versículos en texto corrido, como un libro. En el celular las barras se esconden mientras lees y vuelven al subir; en cualquier modo, desliza de lado para cambiar de capítulo."],
         ["tema","lua","Tema claro y oscuro","El botón de la luna (o del sol) cambia los colores. La elección queda guardada en el dispositivo."],
         ["modoEstudo","estudo","Estante de estudio","En computadora, el estante lateral reúne cuatro pestañas sincronizadas al versículo seleccionado: Léxico y Original, Comentario, Confesión de Westminster y Referencias, y tu Nota. El botón de mira arriba hace que el estante siga tu lectura mientras te desplazas."],
@@ -1375,7 +1375,7 @@ async function renderizarCapitulo(op){
   $("btnCtxCap").addEventListener("click", abrirContexto);
   $("btnSoTexto").addEventListener("click", ()=>$("btnCorrida").click());
   if($("btnOuvir")) $("btnOuvir").addEventListener("click", ()=>window.SolaOuvir.ativo() ? window.SolaOuvir.parar() : ouvirCapitulo());
-  if(est.ouvirSeguir){ est.ouvirSeguir = false; ouvirCapitulo(); }
+  if(est.ouvirSeguir){ est.ouvirSeguir = false; prepararAudio().then(ouvirCapitulo); } else prepararAudio();
   dicaGestoCapitulo();
   leitor.querySelectorAll(".mref-mais").forEach(b=>b.addEventListener("click", (e)=>{
     e.stopPropagation();
@@ -1847,21 +1847,53 @@ function vigiarBuscaHeroi(ligar){
   }, { rootMargin: "-56px 0px 0px 0px" });
   est.obsBusca.observe(f);
 }
-/* Ouvir o capítulo (dez/2026): os versículos vão para o /ouvir.js, que lê com a voz do navegador e destaca o versículo
-   lido; no fim, "Continuar: <próximo capítulo>" abre o seguinte e continua lendo (est.ouvirSeguir) */
+/* Áudio gravado da Bíblia Livre (dez/2026): o repositório sola-audio gera no GitHub Actions o áudio de cada capítulo
+   (voz "faber" do Piper, Opus 24 kbps) e o publica no GitHub Pages, com audio/indice.json (livros e capítulos que têm
+   áudio) e audio/<LIVRO>/tempos.json (onde começa cada versículo e o hash do texto). prepararAudio() roda ao abrir o
+   capítulo, para o "Ouvir" já ter tudo na hora do toque (o Safari só deixa tocar dentro do toque); se o texto mudou
+   (hash diferente) ou o capítulo não tem áudio, o /ouvir.js usa a voz do navegador, como antes. */
+const AUDIO_SOLA = "https://khennedysantos.github.io/sola-audio/audio/";
+async function sha1Curto(texto){
+  if(!(window.crypto && crypto.subtle)) return null;
+  const h = await crypto.subtle.digest("SHA-1", new TextEncoder().encode(texto));
+  return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2, "0")).join("").slice(0, 10);
+}
+async function prepararAudio(){
+  const chave = `${est.livro}.${est.cap}`, versos = est.versos || [];
+  est.audioCap = null;
+  if(est.traducao !== "blivre" || est.vista !== "cap" || !versos.length) return;
+  try{
+    if(!est.audioIdx) est.audioIdx = fetch(AUDIO_SOLA + "indice.json").then(r=>r.ok ? r.json() : {}).catch(()=>({}));
+    const idx = await est.audioIdx;
+    if(!idx.livros || !(est.cap <= (idx.livros[est.livro] || 0))) return;
+    est.audioTempos = est.audioTempos || {};
+    if(!est.audioTempos[est.livro]) est.audioTempos[est.livro] = fetch(`${AUDIO_SOLA}${est.livro}/tempos.json?v=${idx.gerado}`)
+      .then(r=>r.ok ? r.json() : null).catch(()=>null);
+    const tempos = await est.audioTempos[est.livro], tc = tempos && tempos[est.cap];
+    if(!tc || tc.t.length !== versos.length) return;
+    const h = await sha1Curto(versos.join("\n"));
+    if(h && tc.h && h !== tc.h) return;                    // o texto mudou depois de gerar o áudio
+    if(chave === `${est.livro}.${est.cap}`) est.audioCap = { chave, src: `${AUDIO_SOLA}${est.livro}/${est.cap}.ogg?v=${idx.gerado}`, t: tc.t };
+  }catch(e){ /* sem áudio: fica a voz do navegador */ }
+}
+/* Ouvir o capítulo (dez/2026): os versículos vão para o /ouvir.js, que toca o áudio gravado (quando há) ou lê com a voz
+   do navegador e destaca o versículo lido; no fim, segue para o próximo capítulo (est.ouvirSeguir) */
 function ouvirCapitulo(){
   const lang = { blivre:"pt-BR", kjv:"en-US", rva:"es-ES" }[est.traducao];
   if(!window.SolaOuvir || !lang || est.vista !== "cap") return;
   const x = t(), nome = nomeLivro(est.livro);
   const itens = [{ texto: `${nome}, ${x.capituloFalado} ${est.cap}.`, el: document.querySelector(".titulo-cap"), rot: `${nome} ${est.cap}` }];
   let inicio = 0;
+  const gravado = est.audioCap && est.audioCap.chave === `${est.livro}.${est.cap}` ? est.audioCap : null, inicios = [null];
   (est.versos || []).forEach((texto, i)=>{
     if(!texto) return;
     if(est.alvoV && i + 1 === est.alvoV) inicio = itens.length;
     itens.push({ texto, el: document.getElementById("v" + (i + 1)), rot: refStr(est.livro, est.cap, i + 1) });
+    inicios.push(gravado ? gravado.t[i] : null);
   });
   const { pro } = vizinhos();
   window.SolaOuvir.tocar(itens, { lang, titulo: `${nome} ${est.cap}`, inicio, botao: $("btnOuvir"),
+    audio: gravado ? { src: gravado.src, inicios } : null,
     seguir: pro ? { rotulo: `${nomeLivro(pro.l)} ${pro.c}`, acao: ()=>{ est.ouvirSeguir = true; leuAoAvancar(); irPara(pro.l, pro.c); } } : null });
   contar("ferr:ouvir");
 }
