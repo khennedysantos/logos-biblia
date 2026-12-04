@@ -1,0 +1,15 @@
+{
+ "tipo": "anuncio",
+ "selo": "Nova voz",
+ "chapeu": "Ouvimos vocês",
+ "titulo": "Uma voz nova\npara a *Bíblia*",
+ "texto": "A voz do “Ouvir” estava robótica. Gravamos os **66 livros** da Bíblia Livre com uma voz nova, mais natural.",
+ "itens": [
+  {"icone": "som", "texto": "Toca no silencioso e com a tela bloqueada"},
+  {"icone": "marcar", "texto": "Destaca cada versículo enquanto lê"},
+  {"icone": "seta", "texto": "Segue sozinha para o próximo capítulo"}
+ ],
+ "caixa": {"titulo": "E não paramos aqui.", "texto": "Seguimos melhorando o Sola todos os dias, inclusive esta voz. Ouviu algo estranho? Conte pra gente."},
+ "tela": "/biblia/filipenses/4/",
+ "tema": "claro"
+}

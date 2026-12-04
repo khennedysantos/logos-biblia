@@ -1,0 +1,60 @@
+name: Desenhar artes
+
+# Desenha as artes de divulgação dos pedidos em ferramentas/artes/pedidos/*.json (veja ferramentas/artes/LEIA-ME.md)
+# e deixa as imagens para baixar em "Artifacts" no resumo da execução. Não grava nada no repositório.
+
+on:
+  push:
+    paths: ["ferramentas/artes/pedidos/**"]
+  workflow_dispatch:
+    inputs:
+      pedidos:
+        description: "Nomes dos pedidos separados por espaço (vazio = todos)"
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  desenhar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            ferramentas/artes
+            fontes
+            biblia
+            confissoes
+            leituras
+            pais
+            familia
+            planos
+            data
+            vendor
+            atlas
+            linha-do-tempo
+            lexico
+          sparse-checkout-cone-mode: true
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Playwright
+        run: |
+          npm install --no-save --no-package-lock playwright@1.63.0
+          npx playwright install --with-deps chromium
+      - name: Desenhar
+        run: |
+          # só os pedidos que mudaram neste envio (ou os escolhidos / todos, na mão)
+          if [ "${{ github.event_name }}" = "push" ]; then
+            NOMES=$(git diff --name-only ${{ github.event.before }} ${{ github.sha }} -- ferramentas/artes/pedidos 2>/dev/null | grep '\.json$' | xargs -r -n1 basename | sed 's/\.json$//' | tr '\n' ' ')
+          else
+            NOMES="${{ inputs.pedidos }}"
+          fi
+          echo "pedidos: ${NOMES:-todos}"
+          node ferramentas/artes/desenhar.cjs $NOMES
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: artes
+          path: ferramentas/artes/saida/*.png
+          retention-days: 30
