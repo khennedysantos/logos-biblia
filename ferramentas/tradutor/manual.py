@@ -10,7 +10,9 @@ ela deixa de valer.
 uso:
   python3 ferramentas/tradutor/manual.py lote <obra> [--tam 20000] [--saida arquivo.txt]
       o próximo lote (seções sem tradução, nem no data/ nem no arquivo manual), pronto para colar no chat
-  python3 ferramentas/tradutor/manual.py aplicar <resposta.json> [--corrigir "de=>para" ...]
+  python3 ferramentas/tradutor/manual.py todos <obra> <pasta> [--tam 40000]
+      todos os lotes que faltam, numerados (lote-01.txt…), para levar ao chat de uma vez
+  python3 ferramentas/tradutor/manual.py aplicar <resposta.json | pasta> [--corrigir "de=>para" ...]
       confere a resposta (marcadores [n], tamanho, inglês que sobrou) e guarda as seções aprovadas
   python3 ferramentas/tradutor/manual.py gravar
       põe as seções guardadas nos arquivos de data/pais e data/leituras (o gemini_pais.py faz o mesmo sozinho)"""
@@ -78,8 +80,36 @@ def cmd_lote(a):
     print(f"{len(lote)} seções, {tam / 1e3:.1f} mil caracteres (de {falta / 1e3:.0f} mil que faltam) -> {saida}")
 
 
+def cmd_todos(a):
+    """todos os lotes que faltam de uma obra, numerados, numa pasta (para o mantenedor levar ao chat no ritmo dele)"""
+    doc = gp.ler(gp.arquivo(a.obra), None)
+    manuais, lotes, lote, tam = ler_manuais(), [], {}, 0
+    for uid, s in secoes(doc):
+        if s.get("pt") or uid in manuais:
+            continue
+        if lote and tam + len(s["en"]) > a.tam:
+            lotes.append(lote); lote, tam = {}, 0
+        lote[uid] = s["en"]; tam += len(s["en"])
+    if lote:
+        lotes.append(lote)
+    pasta = Path(a.pasta); pasta.mkdir(parents=True, exist_ok=True)
+    prompt = gp.PROMPTS.get(doc["id"], (gp.PROMPT_PAIS,))[0]
+    for i, l in enumerate(lotes, 1):
+        (pasta / f"lote-{i:02d}.txt").write_text(prompt + INSTRUCAO_JSON + json.dumps(l, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"{len(lotes)} lotes de até {a.tam / 1e3:.0f} mil caracteres -> {pasta}")
+
+
 def cmd_aplicar(a):
-    resposta = Path(a.resposta).read_text(encoding="utf-8").strip()
+    for arq in sorted(Path(a.resposta).glob("*.txt")) if Path(a.resposta).is_dir() else [Path(a.resposta)]:
+        print(f"== {arq.name}")
+        try:
+            aplicar_um(arq, a)
+        except (ValueError, json.JSONDecodeError) as e:
+            print(f"  ! não consegui ler o JSON: {e}")
+
+
+def aplicar_um(arq, a):
+    resposta = arq.read_text(encoding="utf-8").strip()
     resposta = re.sub(r"^```(?:json)?\s*|\s*```$", "", resposta)
     dados = json.loads(resposta[resposta.find("{"):resposta.rfind("}") + 1])
     trocas = [x.split("=>", 1) for x in a.corrigir or []]
@@ -122,10 +152,11 @@ def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("lote"); p.add_argument("obra"); p.add_argument("--tam", type=int, default=20000); p.add_argument("--saida")
+    p = sub.add_parser("todos"); p.add_argument("obra"); p.add_argument("pasta"); p.add_argument("--tam", type=int, default=40000)
     p = sub.add_parser("aplicar"); p.add_argument("resposta"); p.add_argument("--corrigir", action="append")
     sub.add_parser("gravar")
     a = ap.parse_args()
-    {"lote": cmd_lote, "aplicar": cmd_aplicar, "gravar": cmd_gravar}[a.cmd](a)
+    {"lote": cmd_lote, "todos": cmd_todos, "aplicar": cmd_aplicar, "gravar": cmd_gravar}[a.cmd](a)
 
 
 if __name__ == "__main__":
