@@ -121,6 +121,9 @@ const UI = {
     recentesTit:"Leituras recentes", hoje:"hoje", ontem:"ontem", haDias:"há {n} dias", capsNoDia:"{n} capítulo(s) em {d}",
     diasSeguidos:"dia(s) seguidos", nNotasRot:"anotações", nMarcasRot:"versículos marcados", progLivros:"Progresso por livro",
     marcacoes:"Versículos marcados", semMarcas:"Nenhum versículo marcado ainda. Toque em um versículo e escolha uma cor.", verTodas:"Ver todas",
+    epoca:{ advRot:"Advento com Calvino", advDia:"dia {a} de {b}", advNota:"Do 1º Domingo do Advento ao Natal", advBtn:"Ler o dia de hoje",
+      anoRot:"Ano novo", anoTit:"Comece <em>{ano}</em> lendo a Bíblia", anoTxt:"O plano de M’Cheyne lê a Bíblia inteira em um ano, com o Novo Testamento e os Salmos duas vezes: quatro leituras por dia, para o estudo pessoal e para a família. Ou monte o seu próprio caminho de estudo, no seu tempo.",
+      anoBtn:"Começar o M’Cheyne", anoBtn2:"Montar meu caminho" },
     cm:{ titulo:"Seu caminho de estudo", chapeu1:"Seu caminho de estudo", q1:"O que você quer <em>aprender</em>?",
       s1:"Marque quantos quiser. Montamos um estudo diário com o que já existe no Sola, e você pode mudar quando quiser.",
       cont:"Continuar ›", chapeu2:"Seu ritmo", q2:"Quanto tempo você tem <em>por dia</em>?", s2:"É melhor pouco todo dia do que muito de vez em quando.",
@@ -279,6 +282,9 @@ const UI = {
     recentesTit:"Recent reading", hoje:"today", ontem:"yesterday", haDias:"{n} days ago", capsNoDia:"{n} chapter(s) on {d}",
     diasSeguidos:"day(s) in a row", nNotasRot:"notes", nMarcasRot:"highlighted verses", progLivros:"Progress by book",
     marcacoes:"Highlighted verses", semMarcas:"No highlighted verses yet. Tap a verse and pick a colour.", verTodas:"See all",
+    epoca:{ advRot:"Advent with Calvin", advDia:"day {a} of {b}", advNota:"From the first Sunday of Advent to Christmas", advBtn:"Read today",
+      anoRot:"New year", anoTit:"Start <em>{ano}</em> reading the Bible", anoTxt:"M’Cheyne’s plan reads the whole Bible in a year, the New Testament and Psalms twice: four readings a day, for personal study and for the family. Or build your own study path, at your pace.",
+      anoBtn:"Start M’Cheyne", anoBtn2:"Build my path" },
     cm:{ titulo:"Your study path", chapeu1:"Your study path", q1:"What do you want to <em>learn</em>?",
       s1:"Check as many as you like. We build a daily study from what is already in Sola, and you can change it any time.",
       cont:"Continue ›", chapeu2:"Your pace", q2:"How much time do you have <em>each day</em>?", s2:"A little every day beats a lot once in a while.",
@@ -437,6 +443,9 @@ const UI = {
     recentesTit:"Lecturas recientes", hoje:"hoy", ontem:"ayer", haDias:"hace {n} días", capsNoDia:"{n} capítulo(s) el {d}",
     diasSeguidos:"día(s) seguidos", nNotasRot:"notas", nMarcasRot:"versículos resaltados", progLivros:"Progreso por libro",
     marcacoes:"Versículos resaltados", semMarcas:"Aún no hay versículos resaltados. Toca un versículo y elige un color.", verTodas:"Ver todas",
+    epoca:{ advRot:"Adviento con Calvino", advDia:"día {a} de {b}", advNota:"Del primer domingo de Adviento a Navidad", advBtn:"Leer el día de hoy",
+      anoRot:"Año nuevo", anoTit:"Empieza <em>{ano}</em> leyendo la Biblia", anoTxt:"El plan de M’Cheyne lee toda la Biblia en un año, el Nuevo Testamento y los Salmos dos veces: cuatro lecturas al día, para el estudio personal y para la familia. O arma tu propio camino de estudio, a tu ritmo.",
+      anoBtn:"Empezar M’Cheyne", anoBtn2:"Armar mi camino" },
     cm:{ titulo:"Tu camino de estudio", chapeu1:"Tu camino de estudio", q1:"¿Qué quieres <em>aprender</em>?",
       s1:"Marca cuantos quieras. Armamos un estudio diario con lo que ya existe en Sola, y puedes cambiarlo cuando quieras.",
       cont:"Continuar ›", chapeu2:"Tu ritmo", q2:"¿Cuánto tiempo tienes <em>por día</em>?", s2:"Es mejor poco cada día que mucho de vez en cuando.",
@@ -1073,6 +1082,7 @@ function renderizarInicio(){
     <section class="inicio-sec">
       <h2>${x.paraHoje}</h2><p class="inicio-sub">${x.paraHojeSub}</p>
     <div class="hoje-faixa" id="hojeFaixa">
+      <article class="cartao-mesa cm-caminho comece cm-epoca oculto" id="epocaInicio"></article>
       ${temUlt ? `<article class="cartao-mesa cm-caminho oculto" id="caminhoInicio"></article>` : ""}
       <article class="cartao-mesa">
         <div>
@@ -1187,6 +1197,7 @@ function renderizarInicio(){
   faixa.addEventListener("scroll", ()=>requestAnimationFrame(atualizarPontos), { passive: true });
   atualizarPontos();
   est.atualizarPontosHoje = atualizarPontos;
+  preencherEpoca(x).then(()=>atualizarPontos()).catch(()=>{});
   // versículo e doutrina do dia: os mesmos para todos, mudam à meia-noite
   const vez = ++est.vez;
   carregarLivro(est.traducao, l).then(livro=>{
@@ -4982,6 +4993,45 @@ function montarCaminho(T){
     gravarLS("logos_planos", est.progresso); gravarLS("logos_caminho_dias", {});
     salvarCaminho({ ...c, ini: diaLocal(Date.now()) }); refazer();
   });
+}
+/* O cartão da época, no começo de "Para hoje": no Advento (as datas do plano "advento"), o dia de hoje do plano com o
+   tema e as leituras; do dia 26/12 ao dia 15/01, o convite para começar o ano lendo a Bíblia (M'Cheyne ou o Seu caminho).
+   Fora dessas datas não aparece. */
+async function preencherEpoca(x){
+  const caixa = $("epocaInicio");
+  if(!caixa) return;
+  const agora = new Date(), m = agora.getMonth(), d = agora.getDate(), y = x.epoca;
+  const ps = await planos(), adv = ps.find(p=>p.id === "advento");
+  const hoje = Date.UTC(agora.getFullYear(), m, d);
+  if(adv && adv.inicio){
+    const i = Math.floor((hoje - dataPlano(adv, 0)) / 864e5);
+    if(i >= 0 && i < adv.dias.length){
+      const ts = adv.titulos && (adv.titulos[est.idioma] || adv.titulos.pt);
+      const leit = adv.dias[i].map(([l, c, a, b])=>`${nomeLivro(l)} ${c}${a ? ":" + a + (b && b !== a ? "-" + b : "") : ""}`).join("; ");
+      caixa.innerHTML = `<div><p class="cm-rotulo">${y.advRot} <span>${y.advDia.replace("{a}", i + 1).replace("{b}", adv.dias.length)}</span></p>
+        <h2 class="cm-titulo">${esc(ts ? ts[i] : nomeLivro(adv.dias[i][0][0]))}</h2><p class="cm-nota">${esc(leit)}</p>
+        <p class="cm-nota cm-epoca-verso" id="epocaVerso"></p></div>
+        <div class="cm-rodape"><span>${y.advNota}</span><button type="button" class="cm-acao" id="btnEpoca">${y.advBtn}</button></div>`;
+      caixa.classList.remove("oculto");
+      $("btnEpoca").addEventListener("click", ()=>abrirPlano("advento"));
+      const k = adv.calvino && adv.calvino[i];          // o versículo-chave do dia, o que Calvino comenta
+      if(k) carregarLivro(est.traducao, k[0]).then(livro=>{
+        const txt = livro && livro[k[1] - 1] && livro[k[1] - 1][k[2] - 1];
+        if(txt && $("epocaVerso")) $("epocaVerso").textContent = `“${txt}” (${refStr(k[0], k[1], k[2])})`;
+      }).catch(()=>{});
+      return;
+    }
+  }
+  if((m === 11 && d >= 26) || (m === 0 && d <= 15)){
+    const ano = m === 11 ? agora.getFullYear() + 1 : agora.getFullYear();
+    caixa.innerHTML = `<div><p class="cm-rotulo">${y.anoRot}</p><h2 class="cm-titulo">${y.anoTit.replace("{ano}", ano)}</h2>
+      <p class="cm-nota">${y.anoTxt}</p></div>
+      <div class="cm-rodape"><button type="button" class="cm-acao" id="btnEpoca">${y.anoBtn}</button>
+      <button type="button" class="cm-acao cm-acao-2" id="btnEpoca2">${y.anoBtn2}</button></div>`;
+    caixa.classList.remove("oculto");
+    $("btnEpoca").addEventListener("click", ()=>abrirPlano("mcheyne"));
+    $("btnEpoca2").addEventListener("click", ()=>abrirCaminho());
+  }
 }
 /* O cartão da página inicial: "Comece aqui" para quem ainda não montou o caminho; para quem montou, o estudo de hoje. */
 function preencherCaminhoInicio(T){
