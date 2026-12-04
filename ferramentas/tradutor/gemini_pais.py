@@ -128,7 +128,9 @@ def usar_prompt(o):
 def traduzir_titulos(doc, chave):
     pedidos = {}
     for l in doc["livros"]:
-        if not l.get("resumo"):
+        if not l.get("resumo_en", "").strip():
+            l.pop("resumo", None)       # sem resumo no inglês o modelo inventava um (dez/2026: o das Confissões)
+        elif not l.get("resumo"):
             pedidos[f"L{l['n']}"] = l["resumo_en"]
         for c in l["caps"]:
             if not c.get("titulo"):
@@ -145,7 +147,7 @@ def traduzir_titulos(doc, chave):
     feitos = 0
     for l in doc["livros"]:
         r = dados.get(f"L{l['n']}")
-        if isinstance(r, str) and r.strip() and not l.get("resumo"):
+        if isinstance(r, str) and r.strip() and not l.get("resumo") and l.get("resumo_en", "").strip():
             l["resumo"] = r.strip(); feitos += 1
         for c in l["caps"]:
             t = dados.get(f"{l['n']}.{c['n']}")
