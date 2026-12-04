@@ -28,6 +28,8 @@ RAIZ = Path(__file__).resolve().parents[1]
 CCEL = RAIZ / "ferramentas" / "fontes" / "ccel" / "pais" / "watson-divinity.xml"
 ED1855 = RAIZ / "ferramentas" / "fontes" / "ia" / "watson-1855.txt"
 SAIDA = RAIZ / "ferramentas" / "watson_refs.json"
+# consertos à mão, conferidos no texto (valem por cima do alinhamento)
+MANUAL = {"v.i-p25.4": "Neh.9.33"}   # "chap 9:93" (Ne 9:33, "Thou art just in all that is brought upon us"), o livro faltava
 
 # abreviações da edição de 1855 (e algumas grafias do OCR) -> OSIS
 ABREV = {
@@ -156,6 +158,7 @@ def main():
         saida[r["id"]] = " ".join(partes)
         trocas.append((r["impresso"], saida[r["id"]], como))
 
+    saida.update(MANUAL)
     SAIDA.write_text(json.dumps(saida, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
     print(f"{len(ccel)} referências na CCEL, {len(ed)} na edição de 1855, {len(par)} alinhadas: {contagem}")
     if "--relatorio" in sys.argv:
