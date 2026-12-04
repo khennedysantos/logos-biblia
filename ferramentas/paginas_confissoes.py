@@ -298,7 +298,7 @@ ESTILO = """<style>
 .cf-cartao{display:flex;flex-direction:column;gap:.35rem;padding:1rem 1.1rem;border:1px solid var(--borda);border-radius:.6rem;
   background:var(--painel);text-decoration:none;color:var(--tinta);transition:border-color .15s,transform .15s}
 .cf-cartao:hover{border-color:var(--rubrica);transform:translateY(-1px)}
-.cf-cartao .cf-topo{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem}
+.cf-cartao .cf-cab{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem}
 .cf-cartao h3{margin:0;font:600 1.3rem/1.15 var(--titulo);color:var(--tinta)}
 .cf-cartao .cf-ano{font:600 .72rem/1 var(--ui);color:var(--ouro);white-space:nowrap}
 .cf-cartao p{margin:0;font-size:.86rem;line-height:1.5;color:var(--tinta-2)}
@@ -526,14 +526,14 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
            '<header class="cf-heroi"><p class="lex-sobre">Símbolos de fé</p><h1>Confissões e <em>catecismos</em></h1>'
            f'<p class="cf-sub">{e(desc)}</p></header>' +
            "".join(f'<h2 class="cf-trad"><b>{e(t)}</b><span>{e(sub)}</span></h2><div class="cf-cartoes">' +
-                   "".join(f'<a class="cf-cartao" href="/confissoes/{x["id"]}/"><div class="cf-topo"><h3>{e(x["titulo"])}</h3>'
+                   "".join(f'<a class="cf-cartao" href="/confissoes/{x["id"]}/"><div class="cf-cab"><h3>{e(x["titulo"])}</h3>'
                            f'<span class="cf-ano">{e(str(x["ano"]))}</span></div><p>{e(RESUMO[x["id"]])}</p>'
                            + (f'<p class="cf-onde">{e(onde(x["id"]))}</p>' if onde(x["id"]) else "") +
                            f'<span class="cf-ler">{e(tamanhos[x["id"]])} · Ler ›</span></a>'
                            for x in docs if x["id"] in ds) + "</div>"
                    for t, sub, ds in TRADICOES) +
            '<h2 class="cf-trad"><b>Pais da Igreja</b><span>Os escritos dos primeiros séculos</span></h2><div class="cf-cartoes">'
-           '<a class="cf-cartao" href="/pais/agostinho/confissoes/"><div class="cf-topo"><h3>Confissões de Agostinho</h3>'
+           '<a class="cf-cartao" href="/pais/agostinho/confissoes/"><div class="cf-cab"><h3>Confissões de Agostinho</h3>'
            '<span class="cf-ano">c. 400</span></div><p>A vida de Agostinho contada a Deus em forma de oração, da infância à '
            'conversão, e suas meditações sobre a memória, o tempo e a criação.</p><span class="cf-ler">Ler ›</span></a>'
            '</div>'
