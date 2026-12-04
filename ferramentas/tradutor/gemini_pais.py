@@ -128,7 +128,9 @@ def usar_prompt(o):
 def traduzir_titulos(doc, chave):
     pedidos = {}
     for l in doc["livros"]:
-        if not l.get("resumo"):
+        if not l.get("resumo_en", "").strip():
+            l.pop("resumo", None)       # sem resumo no inglês o modelo inventava um (dez/2026: o das Confissões)
+        elif not l.get("resumo"):
             pedidos[f"L{l['n']}"] = l["resumo_en"]
         for c in l["caps"]:
             if not c.get("titulo"):
@@ -145,7 +147,7 @@ def traduzir_titulos(doc, chave):
     feitos = 0
     for l in doc["livros"]:
         r = dados.get(f"L{l['n']}")
-        if isinstance(r, str) and r.strip() and not l.get("resumo"):
+        if isinstance(r, str) and r.strip() and not l.get("resumo") and l.get("resumo_en", "").strip():
             l["resumo"] = r.strip(); feitos += 1
         for c in l["caps"]:
             t = dados.get(f"{l['n']}.{c['n']}")
@@ -203,6 +205,11 @@ def main():
     obras = [x for x in a.obras.split(",") if x] or sorted(p.stem for pasta in PASTAS for p in pasta.glob("*.json"))
     feitos = ler(FEITOS, {"recusados": {}})
     docs = {o: ler(arquivo(o), None) for o in obras}
+    # as seções traduzidas à mão (manual.py: a Muse, pelo app) valem por cima: entram antes de calcular o que falta
+    import manual
+    for o, n in manual.aplicar_manuais(docs).items():
+        arquivo(o).write_text(json.dumps(docs[o], ensure_ascii=False, indent=1), encoding="utf-8")
+        print(f"{o}: {n} seções vieram do arquivo de traduções manuais")
     # a chave da seção leva o capítulo (nas Institutas, as seções recomeçam em cada capítulo)
     faltam = [(o, l["n"], c["n"], s) for o, d in docs.items() for l in d["livros"] for c in l["caps"] for s in c["secoes"]
               if not s.get("pt") and f"{o}|{l['n']}|{c['n']}|{s['n']}" not in feitos["recusados"]]
