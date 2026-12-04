@@ -83,6 +83,8 @@ def augsburgo():
             continue
         if l == "Preface to the Emperor Charles V.":
             continue
+        if l.startswith("Touching repentance,"):      # o título do art. XII se perde na troca de página
+            novo_cap("Of Repentance.")
         livros[-1]["caps"][-1]["secoes"].append(l)
     # a dedicatória e as assinaturas (linhas curtas no fim) ficam num parágrafo só
     fim = livros[-1]["caps"][-1]["secoes"]
@@ -92,7 +94,7 @@ def augsburgo():
     for l in livros:
         for c in l["caps"]:
             c["secoes"] = secoes(c["secoes"])
-    return {"id": "confissao-de-augsburgo", "autor": "Filipe Melanchthon", "autor_id": "luteranos",
+    return {"id": "confissao-de-augsburgo", "autor": "Filipe Melanchthon", "autor_id": "melanchthon",
             "obra_id": "confissao-de-augsburgo", "titulo": "Confissão de Augsburgo", "titulo_en": "The Augsburg Confession",
             "ano": "1530", "livros": livros,
             "fonte": "Confissão de Augsburgo (1530), apresentada ao imperador Carlos V na Dieta de Augsburgo. Tradução inglesa "
