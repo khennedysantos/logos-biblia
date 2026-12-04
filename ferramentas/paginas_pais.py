@@ -5,7 +5,7 @@ páginas de /confissoes/ (ESTILO e TOPO_CONF do paginas_confissoes.py).
 Só ganham página os capítulos já traduzidos (todas as seções com "pt"); os outros aparecem no índice da obra como
 "em tradução". Os marcadores [n] das citações bíblicas viram números que levam à lista logo abaixo da seção, com o
 versículo da Bíblia Livre. Devolve as páginas e o índice inverso (versículo -> onde a obra o cita), usado nas páginas de
-versículo ("Nos pais da Igreja"), e grava o mesmo índice em data/pais/citacoes/<LIVRO>.json ({cap: {v: [[rótulo,
+versículo ("Nos Pais e clássicos"), e grava o mesmo índice em data/pais/citacoes/<LIVRO>.json ({cap: {v: [[rótulo,
 endereço, trecho]]}}), que a Estante do app mostra.
 
 Chamado pelo gerar_paginas.py (não rode sozinho)."""
