@@ -25,7 +25,7 @@
           fechar: "Parar e fechar", vel: "Velocidade da voz", voz: "Voz", ouvindo: "Ouvindo", pausado: "Pausado",
           fim: "Fim da leitura", seguir: "Continuar:", semVoz: "Sem voz em português neste aparelho; o navegador usa a que tiver.",
           versiculo: "versículo", versiculos: "versículos", a: "a", paragrafo: "parágrafo", rotulo: "Ouvir o texto",
-          ajustes: "Velocidade e voz", velRot: "Velocidade", vozRot: "Voz", padrao: "a do aparelho",
+          ajustes: "Velocidade, volume e voz", velRot: "Velocidade", volRot: "Volume", vozRot: "Voz", padrao: "a do aparelho",
           dicaIos: "Para uma voz mais natural no iPhone: Ajustes › Acessibilidade › Leitura e Fala › Vozes › Português e baixe uma versão aprimorada (como a Luciana ou o Felipe). Depois, feche e abra o Safari e escolha a voz aqui.",
           dicaOutros: "Para uma voz mais natural, instale uma voz em português de alta qualidade nas configurações de fala do aparelho. No computador, o navegador Edge tem as vozes “Natural”, as melhores.",
           vozSola: "Sola (voz gravada)", carregando: "Carregando o áudio…", dicaSola: "A voz gravada do Sola toca mesmo com o celular no silencioso e com a tela bloqueada. Prefere a voz do aparelho? Escolha acima." },
@@ -33,7 +33,7 @@
           fechar: "Stop and close", vel: "Speech rate", voz: "Voice", ouvindo: "Listening", pausado: "Paused",
           fim: "End of reading", seguir: "Continue:", semVoz: "No English voice on this device; the browser uses what it has.",
           versiculo: "verse", versiculos: "verses", a: "to", paragrafo: "paragraph", rotulo: "Listen to the text",
-          ajustes: "Speed and voice", velRot: "Speed", vozRot: "Voice", padrao: "device default",
+          ajustes: "Speed, volume and voice", velRot: "Speed", volRot: "Volume", vozRot: "Voice", padrao: "device default",
           dicaIos: "For a more natural voice on iPhone: Settings › Accessibility › Read & Speak (Spoken Content on older versions) › Voices › English and download an Enhanced version. Then reopen Safari and pick it here.",
           dicaOutros: "For a more natural voice, install a high-quality voice in your device’s speech settings. On a computer, the Edge browser has the “Natural” voices, the best ones.",
           vozSola: "Sola (recorded voice)", carregando: "Loading audio…", dicaSola: "Sola’s recorded voice plays even with the phone on silent and the screen locked. Prefer the device voice? Choose it above." },
@@ -41,7 +41,7 @@
           fechar: "Detener y cerrar", vel: "Velocidad de la voz", voz: "Voz", ouvindo: "Escuchando", pausado: "En pausa",
           fim: "Fin de la lectura", seguir: "Continuar:", semVoz: "No hay voz en español en este aparato; el navegador usa la que tenga.",
           versiculo: "versículo", versiculos: "versículos", a: "a", paragrafo: "párrafo", rotulo: "Escuchar el texto",
-          ajustes: "Velocidad y voz", velRot: "Velocidad", vozRot: "Voz", padrao: "la del aparato",
+          ajustes: "Velocidad, volumen y voz", velRot: "Velocidad", volRot: "Volumen", vozRot: "Voz", padrao: "la del aparato",
           dicaIos: "Para una voz más natural en el iPhone: Ajustes › Accesibilidad › Leer y hablar (Contenido leído en versiones anteriores) › Voces › Español y descarga una versión mejorada. Después, vuelve a abrir Safari y elígela aquí.",
           dicaOutros: "Para una voz más natural, instala una voz en español de alta calidad en los ajustes de voz del aparato. En la computadora, el navegador Edge tiene las voces “Natural”, las mejores.",
           vozSola: "Sola (voz grabada)", carregando: "Cargando el audio…", dicaSola: "La voz grabada de Sola suena incluso con el teléfono en silencio y la pantalla bloqueada. ¿Prefieres la voz del aparato? Elígela arriba." }
@@ -90,6 +90,7 @@
     ".ouvir-barra .ouvir-ajustes .ouvir-chips button.ativo{background:var(--tinta,#1D1B18);color:var(--papel,#FAF7F0);border-color:var(--tinta,#1D1B18)}" +
     ".ouvir-ajustes select{width:100%;min-height:2.5rem;border:1px solid var(--borda,#DDD5C4);border-radius:10px;padding:0 .6rem;" +
     "background:var(--painel,#fff);color:var(--tinta,#1D1B18);font:inherit;margin-bottom:.65rem}" +
+    ".ouvir-ajustes .ouvir-vol{width:100%;margin:0 0 .75rem;accent-color:var(--rubrica,#8C2D23);cursor:pointer}" +
     ".ouvir-ajustes p{margin:0;color:var(--tinta-2,#454038);font-size:.78rem}" +
     ".ouvindo{background:color-mix(in srgb,var(--ouro-vivo,#C9A55A) 22%,transparent)!important;border-radius:.3rem;" +
     "box-shadow:0 0 0 .3rem color-mix(in srgb,var(--ouro-vivo,#C9A55A) 22%,transparent)}" +
@@ -178,6 +179,9 @@
     return lista[0] || null;
   }
   function velocidade(){ var v = +lerLS("logos_voz_vel", 1); return VELOCIDADES.indexOf(v) >= 0 ? v : 1; }
+  // volume (dez/2026, pedido do mantenedor: no computador não havia como baixar o som). No iPhone o Safari ignora o volume
+  // da página (só os botões do aparelho), então o controle não aparece lá
+  function volume(){ var v = +lerLS("logos_voz_volume", 1); return v >= 0 && v <= 1 ? v : 1; }
 
   function estilo(){
     if(document.getElementById("ouvirEstilo")) return;
@@ -191,7 +195,9 @@
     b.innerHTML = '<button type="button" data-o="voltar"></button><button type="button" class="ouvir-tocar" data-o="tocar"></button>' +
       '<button type="button" data-o="avancar"></button><span class="ouvir-rot" aria-live="polite"><small></small><b></b></span>' +
       '<button type="button" data-o="ajustes"></button><button type="button" data-o="fechar"></button>' +
-      '<div class="ouvir-ajustes"><b></b><div class="ouvir-chips"></div><b></b><select></select><p></p></div>';
+      '<div class="ouvir-ajustes"><b></b><div class="ouvir-chips"></div>' +
+      (EH_IOS ? "" : '<b class="ouvir-vol-rot"></b><input type="range" class="ouvir-vol" min="0" max="100" step="5">') +
+      '<b class="ouvir-voz-rot"></b><select></select><p></p></div>';
     b.addEventListener("click", function(ev){
       var alvo = ev.target.closest ? ev.target.closest("button") : null;
       if(!alvo) return;
@@ -206,6 +212,15 @@
       else if(o === "fechar") parar();
       else if(o === "seguir" && e.op.seguir){ liberarSom(); e.op.seguir.acao(); }
     });
+    var vol = b.querySelector(".ouvir-vol");
+    if(vol){
+      vol.value = Math.round(volume() * 100);
+      vol.addEventListener("input", function(){
+        gravarLS("logos_voz_volume", +vol.value / 100);
+        if(e.player) e.player.volume = volume();          // na voz gravada, na hora; na do aparelho, do próximo trecho
+        b.querySelector(".ouvir-vol-rot").textContent = T().volRot + " · " + vol.value + "%";
+      });
+    }
     b.querySelector("select").addEventListener("change", function(ev){
       var v = ev.target.value;
       if(v === "__sola__"){ gravarLS("logos_voz_sola", true); if(e.modo !== "audio") trocarModo(); return; }
@@ -241,8 +256,12 @@
     fc.innerHTML = ICO.fechar; fc.title = w.fechar; fc.setAttribute("aria-label", w.fechar);
     var aj = b.querySelector('[data-o="ajustes"]');
     aj.innerHTML = ICO.ajustes; aj.title = w.ajustes; aj.setAttribute("aria-label", w.ajustes);
-    var pa = b.querySelector(".ouvir-ajustes"), tit = pa.querySelectorAll("b");
-    tit[0].textContent = w.velRot; tit[1].textContent = w.vozRot;
+    var pa = b.querySelector(".ouvir-ajustes");
+    pa.querySelector("b").textContent = w.velRot; pa.querySelector(".ouvir-voz-rot").textContent = w.vozRot;
+    if(pa.querySelector(".ouvir-vol")){
+      pa.querySelector(".ouvir-vol-rot").textContent = w.volRot + " · " + Math.round(volume() * 100) + "%";
+      pa.querySelector(".ouvir-vol").setAttribute("aria-label", w.volRot);
+    }
     pa.querySelector(".ouvir-chips").innerHTML = VELOCIDADES.map(function(v){
       return '<button type="button" data-o="vel" data-v="' + v + '"' + (v === velocidade() ? ' class="ativo" aria-pressed="true"' : ' aria-pressed="false"') +
         ">" + String(v).replace(".", idioma() === "en" ? "." : ",") + "×</button>";
@@ -282,7 +301,7 @@
     var ger = ++e.ger, u = new SpeechSynthesisUtterance(p.t), voz = vozEscolhida();
     u.lang = voz ? voz.lang : (e.op.lang || "pt-BR");
     if(voz) u.voice = voz;
-    u.rate = velocidade();
+    u.rate = velocidade(); u.volume = volume();
     u.onend = function(){
       if(ger !== e.ger || !e.tocando) return;
       e.erros = 0; e.i++;
@@ -402,7 +421,7 @@
   function tocarAudio(p){
     var a = player(), au = e.op.audio, ger = e.ger;
     marcar(e.itens[p.item]);
-    if(a.getAttribute("data-src") === au.src && !e.mudando){ a.playbackRate = velocidade(); irAudio(p.t0); tentarTocar(a); return; }
+    if(a.getAttribute("data-src") === au.src && !e.mudando){ a.playbackRate = velocidade(); a.volume = volume(); irAudio(p.t0); tentarTocar(a); return; }
     // ainda não está na memória: dentro do toque, o player toca um silêncio (o Safari só libera o player assim) e o
     // capítulo entra quando chegar
     if(!a.getAttribute("data-src") || e.mudando){ e.mudando = true; a.loop = true; a.src = urlMudo(); tentarTocar(a); }
@@ -410,7 +429,7 @@
     baixar(au.src, au.reserva).then(function(url){
       if(ger !== e.ger || e.op.audio !== au || e.modo !== "audio" || !e.tocando){ e.aviso = ""; return; }
       e.mudando = true; a.loop = false;
-      a.setAttribute("data-src", au.src); a.src = url; a.playbackRate = velocidade();
+      a.setAttribute("data-src", au.src); a.src = url; a.playbackRate = velocidade(); a.volume = volume();
       e.aviso = ""; irAudio(p.t0); atualizarBarra(); tentarTocar(a);
     }, function(){
       if(e.op.audio !== au) return;
