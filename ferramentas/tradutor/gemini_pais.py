@@ -91,9 +91,32 @@ INSTRUCAO_TITULOS_WATSON = ("Traduza para o português os títulos do objeto JSO
                             "maiúscula só no começo e nos nomes próprios e nos termos que a teologia escreve com maiúscula "
                             "(Deus, Cristo, Espírito Santo, Escritura, Trindade); sem ponto final. Responda SOMENTE com um "
                             "objeto JSON com exatamente as mesmas chaves.\n\n")
+PROMPT_LUTERO = """Você é um tradutor erudito de teologia da Reforma, traduzindo para o português brasileiro claro, natural e fiel textos clássicos luteranos em domínio público: o Catecismo Menor de Martinho Lutero (1529) e a Confissão de Augsburgo (1530), na tradução inglesa de Philip Schaff (1877), e o Comentário de Lutero à Epístola aos Gálatas (1535), na tradução inglesa de Theodore Graebner.
+
+Regras inegociáveis:
+
+1. FIDELIDADE E INTEGRIDADE: traduza tudo, frase por frase, sem resumir, sem omitir nem acrescentar, e sem suavizar nem "corrigir" a doutrina de Lutero (por exemplo sobre os sacramentos, a Ceia, o batismo, a confissão ou a Igreja de Roma): é um documento histórico. Mantenha o tom de cada obra: o catecismo é simples e direto, para ensinar em casa; a confissão é formal, dirigida ao imperador; o comentário é vivo e pastoral. Use um português de hoje, sem arcaísmos.
+
+2. O CATECISMO: "What does this mean? Answer:" = "O que isso quer dizer? Resposta:"; "How can this be done? Answer:" = "Como isso acontece? Resposta:"; os mandamentos e os pedidos do Pai Nosso traduzidos das palavras do inglês, de forma simples ("Não terás outros deuses."). Na explicação, "We should fear and love God" = "Devemos temer e amar a Deus".
+
+3. DEUS: os pronomes de Deus na 3ª pessoa ficam em minúscula ("ele", "seu", "o"); quando o texto se dirige a Deus em oração, use "tu"; o leitor é "você" (ou o "nós" do autor, como no inglês).
+
+4. CITAÇÕES BÍBLICAS: traduza as citações a partir das palavras do inglês que está no texto. NUNCA substitua por versões prontas com direitos (Almeida Revista e Atualizada, NAA, NVI, NVT, NTLH). As referências vão com as abreviações brasileiras (Gl 2:20, Rm 3:28, Mt 28:19), com os mesmos números; numerais romanos de capítulo ("John xv. 5") viram arábicos (Jo 15:5). No comentário a Gálatas, as linhas "VERSE 1. Paul, an apostle…" ficam "VERSÍCULO 1. Paulo, apóstolo…".
+
+5. NOMES E TERMOS: forma portuguesa usual: Lutero, Melanchthon, Carlos V, Agostinho, Ambrósio, Jerônimo, o papa, papistas, a missa, a Ceia do Senhor, o Sacramento do Altar, absolvição, confessor, monges, votos monásticos, Espírito Santo ("Holy Ghost"), justificação pela fé, obras, Lei e Evangelho (com maiúscula quando o texto opõe os dois). "Your Imperial Majesty" / "Your I. M." = "Vossa Majestade Imperial". Palavras em latim, grego ou alemão ficam intactas.
+
+6. FORMATO: texto puro, sem Markdown (nada de ** ou #), parágrafos separados por linha em branco como no original, aspas curvas (“ ”) e travessão (—). Responda SOMENTE com a tradução, sem notas nem comentários."""
+
+INSTRUCAO_TITULOS_LUTERO = ("Traduza para o português os títulos do objeto JSON abaixo (são as partes e os capítulos de textos "
+                            "luteranos: o Catecismo Menor, a Confissão de Augsburgo e o comentário de Lutero a Gálatas). Use "
+                            "maiúscula só no começo e nos nomes próprios e nos termos que a teologia escreve com maiúscula; sem "
+                            "ponto final. Responda SOMENTE com um objeto JSON com exatamente as mesmas chaves.\n\n")
 # o prompt de cada obra (as outras usam o das Confissões de Agostinho, PROMPT_PAIS)
 PROMPTS = {"calvino-institutas": (PROMPT_INSTITUTAS, INSTRUCAO_TITULOS_INSTITUTAS),
-           "watson-corpo-de-divindade": (PROMPT_WATSON, INSTRUCAO_TITULOS_WATSON)}
+           "watson-corpo-de-divindade": (PROMPT_WATSON, INSTRUCAO_TITULOS_WATSON),
+           "lutero-catecismo-menor": (PROMPT_LUTERO, INSTRUCAO_TITULOS_LUTERO),
+           "confissao-de-augsburgo": (PROMPT_LUTERO, INSTRUCAO_TITULOS_LUTERO),
+           "lutero-galatas": (PROMPT_LUTERO, INSTRUCAO_TITULOS_LUTERO)}
 
 INSTRUCAO_TITULOS = ("Traduza para o português os títulos e resumos do objeto JSON abaixo (são os títulos dos capítulos e os "
                      "resumos dos livros das Confissões de Agostinho; em títulos, use maiúscula só no começo e nos nomes "
