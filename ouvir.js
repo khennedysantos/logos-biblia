@@ -27,21 +27,24 @@
           versiculo: "versículo", versiculos: "versículos", a: "a", paragrafo: "parágrafo", rotulo: "Ouvir o texto",
           ajustes: "Velocidade e voz", velRot: "Velocidade", vozRot: "Voz", padrao: "a do aparelho",
           dicaIos: "Para uma voz mais natural no iPhone: Ajustes › Acessibilidade › Leitura e Fala › Vozes › Português e baixe uma versão aprimorada (como a Luciana ou o Felipe). Depois, feche e abra o Safari e escolha a voz aqui.",
-          dicaOutros: "Para uma voz mais natural, instale uma voz em português de alta qualidade nas configurações de fala do aparelho. No computador, o navegador Edge tem as vozes “Natural”, as melhores." },
+          dicaOutros: "Para uma voz mais natural, instale uma voz em português de alta qualidade nas configurações de fala do aparelho. No computador, o navegador Edge tem as vozes “Natural”, as melhores.",
+          vozSola: "Sola (voz gravada)", dicaSola: "A voz gravada do Sola toca mesmo com o celular no silencioso e com a tela bloqueada. Prefere a voz do aparelho? Escolha acima." },
     en: { ouvir: "Listen", pausar: "Pause", continuar: "Listen", voltar: "Previous", avancar: "Next",
           fechar: "Stop and close", vel: "Speech rate", voz: "Voice", ouvindo: "Listening", pausado: "Paused",
           fim: "End of reading", seguir: "Continue:", semVoz: "No English voice on this device; the browser uses what it has.",
           versiculo: "verse", versiculos: "verses", a: "to", paragrafo: "paragraph", rotulo: "Listen to the text",
           ajustes: "Speed and voice", velRot: "Speed", vozRot: "Voice", padrao: "device default",
           dicaIos: "For a more natural voice on iPhone: Settings › Accessibility › Read & Speak (Spoken Content on older versions) › Voices › English and download an Enhanced version. Then reopen Safari and pick it here.",
-          dicaOutros: "For a more natural voice, install a high-quality voice in your device’s speech settings. On a computer, the Edge browser has the “Natural” voices, the best ones." },
+          dicaOutros: "For a more natural voice, install a high-quality voice in your device’s speech settings. On a computer, the Edge browser has the “Natural” voices, the best ones.",
+          vozSola: "Sola (recorded voice)", dicaSola: "Sola’s recorded voice plays even with the phone on silent and the screen locked. Prefer the device voice? Choose it above." },
     es: { ouvir: "Escuchar", pausar: "Pausar", continuar: "Escuchar", voltar: "Anterior", avancar: "Siguiente",
           fechar: "Detener y cerrar", vel: "Velocidad de la voz", voz: "Voz", ouvindo: "Escuchando", pausado: "En pausa",
           fim: "Fin de la lectura", seguir: "Continuar:", semVoz: "No hay voz en español en este aparato; el navegador usa la que tenga.",
           versiculo: "versículo", versiculos: "versículos", a: "a", paragrafo: "párrafo", rotulo: "Escuchar el texto",
           ajustes: "Velocidad y voz", velRot: "Velocidad", vozRot: "Voz", padrao: "la del aparato",
           dicaIos: "Para una voz más natural en el iPhone: Ajustes › Accesibilidad › Leer y hablar (Contenido leído en versiones anteriores) › Voces › Español y descarga una versión mejorada. Después, vuelve a abrir Safari y elígela aquí.",
-          dicaOutros: "Para una voz más natural, instala una voz en español de alta calidad en los ajustes de voz del aparato. En la computadora, el navegador Edge tiene las voces “Natural”, las mejores." }
+          dicaOutros: "Para una voz más natural, instala una voz en español de alta calidad en los ajustes de voz del aparato. En la computadora, el navegador Edge tiene las voces “Natural”, las mejores.",
+          vozSola: "Sola (voz grabada)", dicaSola: "La voz grabada de Sola suena incluso con el teléfono en silencio y la pantalla bloqueada. ¿Prefieres la voz del aparato? Elígela arriba." }
   };
   var VELOCIDADES = [0.8, 1, 1.15, 1.3, 1.5];
   var ICO = {
@@ -94,7 +97,8 @@
     "@media (max-width:759px){.ouvir-barra{bottom:calc(4.6rem + env(safe-area-inset-bottom))}" +
     "body.ouvir-aberto{padding-bottom:9rem}body.ouvir-aberto .rodape-nav{display:none}}";
 
-  var e = { itens: [], partes: [], i: 0, tocando: false, op: {}, ger: 0, erros: 0, barra: null, el: null, u: null, botao: null, mudo: null };
+  var e = { itens: [], partes: [], i: 0, tocando: false, op: {}, ger: 0, erros: 0, barra: null, el: null, u: null, botao: null, mudo: null,
+            modo: "voz", player: null };
   var EH_IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   // vozes de brincadeira que o iPhone e o Mac trazem (e as falam em português): ficam fora da lista
   var VOZES_FORA = /^(Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Eddy|Flo|Fred|Good News|Grandma|Grandpa|Jester|Junior|Kathy|Organ|Ralph|Reed|Rocko|Sandy|Shelley|Superstar|Trinoids|Whisper|Wobble|Zarvox|Vovó|Vovô)\b/i;
@@ -192,12 +196,16 @@
       else if(o === "avancar") pular(1);
       else if(o === "vel"){
         gravarLS("logos_voz_vel", +alvo.getAttribute("data-v")); atualizarBarra();   // vale do próximo trecho em diante: sem repetir
+        if(e.modo === "audio" && e.player) e.player.playbackRate = velocidade();       // no áudio gravado, na hora
       } else if(o === "ajustes"){ b.classList.toggle("com-ajustes"); alvo.setAttribute("aria-expanded", b.classList.contains("com-ajustes")); }
       else if(o === "fechar") parar();
       else if(o === "seguir" && e.op.seguir){ liberarSom(); e.op.seguir.acao(); }
     });
     b.querySelector("select").addEventListener("change", function(ev){
-      gravarLS("logos_voz_" + idioma(), ev.target.value);     // a voz nova entra no próximo trecho, sem repetir o atual
+      var v = ev.target.value;
+      if(v === "__sola__"){ gravarLS("logos_voz_sola", true); if(e.modo !== "audio") trocarModo(); return; }
+      gravarLS("logos_voz_" + idioma(), v);                 // a voz nova entra no próximo trecho, sem repetir o atual
+      if(e.modo === "audio"){ gravarLS("logos_voz_sola", false); trocarModo(); }
     });
     document.body.appendChild(b);
     e.barra = b;
@@ -211,6 +219,8 @@
         v.name.replace(/</g, "&lt;").replace(/^(Microsoft|Google)\s+/, "").replace(/\s*Online \(Natural\)/, " ✦").replace(/\s*-\s*(Portuguese|Português|English|Spanish|Español).*$/i, "") + "</option>";
     }).join("");
     if(!lista.length) sel.innerHTML = "<option>" + T().padrao + "</option>";
+    if(temAudio()) sel.innerHTML = '<option value="__sola__"' + (e.modo === "audio" ? " selected" : "") + ">" + T().vozSola + "</option>" +
+      sel.innerHTML.replace(/ selected/g, e.modo === "audio" ? "" : " selected");
     sel.title = T().voz; sel.setAttribute("aria-label", T().voz);
   }
   function atualizarBarra(fim){
@@ -232,7 +242,7 @@
       return '<button type="button" data-o="vel" data-v="' + v + '"' + (v === velocidade() ? ' class="ativo" aria-pressed="true"' : ' aria-pressed="false"') +
         ">" + String(v).replace(".", idioma() === "en" ? "." : ",") + "×</button>";
     }).join("");
-    pa.querySelector("p").textContent = EH_IOS ? w.dicaIos : w.dicaOutros;
+    pa.querySelector("p").textContent = e.modo === "audio" ? w.dicaSola : EH_IOS ? w.dicaIos : w.dicaOutros;
     var rot = b.querySelector(".ouvir-rot");
     if(fim){
       rot.querySelector("small").textContent = w.fim;
@@ -263,6 +273,7 @@
   function falar(){
     var p = e.partes[e.i];
     if(!p){ terminar(); return; }
+    if(e.modo === "audio"){ tocarAudio(p); return; }
     var ger = ++e.ger, u = new SpeechSynthesisUtterance(p.t), voz = vozEscolhida();
     u.lang = voz ? voz.lang : (e.op.lang || "pt-BR");
     if(voz) u.voice = voz;
@@ -283,6 +294,11 @@
     S.speak(u);
   }
   function recomecar(){
+    if(e.modo === "audio"){
+      try{ if(navigator.audioSession) navigator.audioSession.type = "playback"; }catch(x){}
+      e.tocando = true; atualizarBarra(); falar();     // sem esperar: o Safari só deixa tocar dentro do toque
+      return;
+    }
     liberarSom();
     e.ger++; S.cancel(); e.tocando = true; atualizarBarra();
     setTimeout(falar, 80);                           // logo depois do cancel, o Chrome às vezes engole a fala nova
@@ -291,21 +307,23 @@
     if(e.i >= e.partes.length) e.i = 0;
     recomecar();
   }
-  function pausar(){ e.tocando = false; e.ger++; S.cancel(); soltarSom(); atualizarBarra(); }
+  function pausar(){ e.tocando = false; e.ger++; S.cancel(); soltarSom(); if(e.player) e.player.pause(); atualizarBarra(); }
   function pular(d){
     if(!e.partes.length) return;
     var atual = e.partes[Math.min(e.i, e.partes.length - 1)].item, alvo = Math.max(0, Math.min(e.itens.length - 1, atual + d));
     for(var k = 0; k < e.partes.length; k++) if(e.partes[k].item === alvo){ e.i = k; break; }
-    if(e.tocando) recomecar(); else { atualizarBarra(); marcar(e.itens[alvo]); }
+    if(e.tocando) recomecar(); else { if(e.modo === "audio") irAudio(e.partes[e.i].t0); atualizarBarra(); marcar(e.itens[alvo]); }
   }
   function terminar(){
     e.tocando = false; e.i = e.partes.length; soltarSom();
     if(e.el) e.el.classList.remove("ouvindo");
     atualizarBarra(true);
     if(e.op.aoFim) e.op.aoFim();
+    // no áudio gravado, segue sozinho para o próximo capítulo, como um audiolivro (o mesmo player já foi liberado)
+    if(e.modo === "audio" && e.op.seguir){ var seg = e.op.seguir; setTimeout(function(){ if(e.op.seguir === seg && !e.tocando) seg.acao(); }, 700); }
   }
   function parar(){
-    e.tocando = false; e.ger++; S.cancel(); soltarSom();
+    e.tocando = false; e.ger++; S.cancel(); soltarSom(); if(e.player) e.player.pause();
     if(e.el) e.el.classList.remove("ouvindo");
     e.el = null;
     if(e.barra){ e.barra.remove(); e.barra = null; }
@@ -314,15 +332,85 @@
     try{ sessionStorage.removeItem("sola_ouvir_seguir"); }catch(x){}
   }
 
+  /* ---------- áudio gravado (dez/2026): a Bíblia Livre na voz "faber" do Piper, gerada antes no repositório sola-audio.
+     O app passa opcoes.audio = {src, inicios: [segundo em que cada item começa, ou null]}. Um <audio> comum toca no
+     silencioso e com a tela bloqueada; a voz do navegador fica de reserva (aparelho sem Opus, erro, ou a pessoa escolheu
+     a voz do aparelho nos ajustes: logos_voz_sola = false). Um player só, reaproveitado: depois do primeiro toque o
+     Safari deixa o mesmo player tocar o capítulo seguinte sozinho. */
+  var OPUS = (function(){ try{ return document.createElement("audio").canPlayType('audio/ogg; codecs="opus"') !== ""; }catch(x){ return false; } })();
+  function temAudio(){ return !!(OPUS && e.op.audio && e.op.audio.src); }
+  function player(){
+    if(e.player) return e.player;
+    var a = document.createElement("audio");
+    a.preload = "auto"; a.setAttribute("playsinline", ""); a.setAttribute("aria-hidden", "true");
+    a.addEventListener("timeupdate", function(){
+      if(e.modo !== "audio" || !e.tocando) return;
+      var t = a.currentTime + 0.05, k = e.i;
+      while(k + 1 < e.partes.length && e.partes[k + 1].t0 <= t) k++;
+      while(k > 0 && e.partes[k].t0 > t) k--;
+      if(k !== e.i){ e.i = k; marcar(e.itens[e.partes[k].item]); atualizarBarra(); }
+    });
+    a.addEventListener("ended", function(){ if(e.modo === "audio" && e.tocando) terminar(); });
+    a.addEventListener("pause", function(){ if(e.modo === "audio" && e.tocando && !a.ended){ e.tocando = false; atualizarBarra(); } });  // pausado pela tela de bloqueio
+    a.addEventListener("play", function(){ if(e.modo === "audio" && !e.tocando){ e.tocando = true; atualizarBarra(); } });
+    a.addEventListener("error", function(){
+      if(e.modo !== "audio" || !e.barra) return;
+      e.op.audio = null; trocarModo();                 // o áudio não veio: segue com a voz do navegador, do mesmo ponto
+    });
+    return (e.player = a);
+  }
+  function irAudio(t){
+    var a = player();
+    if(a.readyState >= 1){ if(Math.abs(a.currentTime - t) > 0.25) a.currentTime = t; }
+    else a.addEventListener("loadedmetadata", function(){ a.currentTime = t; }, { once: true });
+  }
+  function tocarAudio(p){
+    var a = player();
+    a.playbackRate = velocidade();
+    irAudio(p.t0);
+    marcar(e.itens[p.item]);
+    var pr = a.play();
+    if(pr && pr.catch) pr.catch(function(err){
+      if(err && err.name === "NotAllowedError"){ e.tocando = false; atualizarBarra(); }   // sem toque: espera o botão
+    });
+  }
+  function trocarModo(){
+    var item = e.partes[Math.min(e.i, e.partes.length - 1)], estava = e.tocando, op = {}, k;
+    for(k in e.op) op[k] = e.op[k];
+    op.inicio = item ? item.item : 0; op.parado = !estava;
+    if(e.player) e.player.pause();
+    S.cancel(); e.tocando = false;
+    tocar(e.itens, op);
+  }
+  function sessaoMidia(){
+    if(!("mediaSession" in navigator)) return;
+    try{
+      navigator.mediaSession.metadata = new window.MediaMetadata({ title: e.op.titulo || "", artist: "Sola", album: "Bíblia Livre" });
+      navigator.mediaSession.setActionHandler("previoustrack", function(){ pular(-1); });
+      navigator.mediaSession.setActionHandler("nexttrack", function(){ pular(1); });
+      navigator.mediaSession.setActionHandler("play", function(){ continuar(); });
+      navigator.mediaSession.setActionHandler("pause", function(){ pausar(); });
+    }catch(x){}
+  }
+
   /* itens: [{texto, el (opcional, para destacar), rot (o que a barra mostra)}]; opcoes: {lang, titulo, inicio, botao, seguir:
      {rotulo, acao}, parado (abre a barra sem falar: a fala só começa num toque)} */
   function tocar(itens, op){
     e.op = op || {}; e.itens = itens || []; e.partes = []; e.erros = 0; e.aviso = "";
     if(e.op.botao) e.botao = e.op.botao;
+    if(e.player && !e.player.paused) e.player.pause();
+    e.modo = temAudio() && lerLS("logos_voz_sola", true) !== false ? "audio" : "voz";
+    if(e.modo === "audio"){
+      e.itens.forEach(function(it, k){ var t0 = e.op.audio.inicios[k]; if(typeof t0 === "number") e.partes.push({ item: k, t0: t0 }); });
+      var pl = player();
+      if(pl.getAttribute("data-src") !== e.op.audio.src){ pl.setAttribute("data-src", e.op.audio.src); pl.src = e.op.audio.src; }
+      pl.playbackRate = velocidade();
+      sessaoMidia();
+    } else
     e.itens.forEach(function(it, k){ trechos(falado(it.texto)).forEach(function(t){ e.partes.push({ item: k, t: t }); }); });
     e.i = 0;
     if(e.op.inicio) for(var k = 0; k < e.partes.length; k++) if(e.partes[k].item >= e.op.inicio){ e.i = k; break; }
-    if(S.getVoices().length && !vozes().length) e.aviso = T().semVoz;
+    if(e.modo === "voz" && S.getVoices().length && !vozes().length) e.aviso = T().semVoz;
     if(e.op.parado){ e.tocando = false; atualizarBarra(); return; }
     recomecar();
   }
@@ -330,7 +418,7 @@
   else S.onvoiceschanged = function(){ if(e.barra) preencherVozes(); };
   S.getVoices();
   S.cancel();                                       // fala que ficou da página anterior
-  window.addEventListener("pagehide", function(){ S.cancel(); });
+  window.addEventListener("pagehide", function(){ S.cancel(); if(e.player) e.player.pause(); });
 
   window.SolaOuvir = { tocar: tocar, parar: parar, pausar: pausar, ativo: function(){ return !!e.barra; },
                        textos: function(){ return T(); }, ICO: ICO };
