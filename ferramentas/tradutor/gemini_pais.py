@@ -91,7 +91,7 @@ INSTRUCAO_TITULOS_WATSON = ("Traduza para o português os títulos do objeto JSO
                             "maiúscula só no começo e nos nomes próprios e nos termos que a teologia escreve com maiúscula "
                             "(Deus, Cristo, Espírito Santo, Escritura, Trindade); sem ponto final. Responda SOMENTE com um "
                             "objeto JSON com exatamente as mesmas chaves.\n\n")
-PROMPT_LUTERO = """Você é um tradutor erudito de teologia da Reforma, traduzindo para o português brasileiro claro, natural e fiel textos clássicos luteranos em domínio público: o Catecismo Menor de Martinho Lutero (1529) e a Confissão de Augsburgo (1530), na tradução inglesa de Philip Schaff (1877), e o Comentário de Lutero à Epístola aos Gálatas (1535), na tradução inglesa de Theodore Graebner.
+PROMPT_LUTERO = """Você é um tradutor erudito de teologia da Reforma, traduzindo para o português brasileiro claro, natural e fiel textos clássicos luteranos em domínio público: o Catecismo Menor de Martinho Lutero (1529) e a Confissão de Augsburgo (1530), na tradução inglesa de Philip Schaff (1877), o Comentário de Lutero à Epístola aos Gálatas (1535), na tradução inglesa de Theodore Graebner, e o Catecismo Maior de Lutero (1529), na tradução inglesa de F. Bente e W. H. T. Dau (1921; o que está entre colchetes são acréscimos da edição inglesa, traduza-os e mantenha os colchetes).
 
 Regras inegociáveis:
 
@@ -116,7 +116,8 @@ PROMPTS = {"calvino-institutas": (PROMPT_INSTITUTAS, INSTRUCAO_TITULOS_INSTITUTA
            "watson-corpo-de-divindade": (PROMPT_WATSON, INSTRUCAO_TITULOS_WATSON),
            "lutero-catecismo-menor": (PROMPT_LUTERO, INSTRUCAO_TITULOS_LUTERO),
            "confissao-de-augsburgo": (PROMPT_LUTERO, INSTRUCAO_TITULOS_LUTERO),
-           "lutero-galatas": (PROMPT_LUTERO, INSTRUCAO_TITULOS_LUTERO)}
+           "lutero-galatas": (PROMPT_LUTERO, INSTRUCAO_TITULOS_LUTERO),
+           "lutero-catecismo-maior": (PROMPT_LUTERO, INSTRUCAO_TITULOS_LUTERO)}
 
 INSTRUCAO_TITULOS = ("Traduza para o português os títulos e resumos do objeto JSON abaixo (são os títulos dos capítulos e os "
                      "resumos dos livros das Confissões de Agostinho; em títulos, use maiúscula só no começo e nos nomes "
