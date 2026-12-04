@@ -116,6 +116,24 @@ async function testar(motor, nomeMotor, rapido) {
     await p.click('#conteudoTempo [data-salto="1"]');
     await esperar(p, () => !!document.querySelector('#conteudoTempo a.ev-pag[href="/confissoes/credos/niceno/"]'));
   });
+  // "Ouvir" (dez/2026): o botão abre a barra de controle; num navegador sem voz (o WebKit de teste), o botão não aparece
+  await teste("ouvir o capítulo e o catecismo", 390, async (p) => {
+    await p.goto(BASE + "/biblia/salmos/23/");
+    await esperar(p, () => typeof iniciar === "function" && document.querySelectorAll(".verso").length >= 6);
+    const temVoz = await p.evaluate(() => !!window.SolaOuvir);
+    if (!temVoz) {
+      await esperar(p, () => !document.getElementById("btnOuvir"));
+      return;
+    }
+    await p.click("#btnOuvir");
+    await esperar(p, () => !!document.querySelector(".ouvir-barra") && /Salmos 23/.test(document.querySelector(".ouvir-barra").textContent));
+    await p.click('.ouvir-barra [data-o="fechar"]');
+    await esperar(p, () => !document.querySelector(".ouvir-barra"));
+    await p.goto(BASE + "/confissoes/breve-catecismo/1/");
+    await p.waitForSelector(".ouvir-botao", { state: "visible" });
+    await p.click(".ouvir-botao");
+    await esperar(p, () => !!document.querySelector(".ouvir-barra"));
+  });
   await teste("celular: versículo → original e comentário", 390, async (p) => {
     await p.goto(BASE + "/biblia/joao/3/");
     await esperar(p, () => typeof iniciar === "function" && document.querySelectorAll(".verso").length >= 36);

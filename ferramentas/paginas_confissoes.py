@@ -101,9 +101,17 @@ ESTUDAR = [  # (endereço, ícone, rótulo): o menu "Estudar" (no celular, o ⋯
     ("/familia/", "coracao", "Em família"),
     ("/pais/", "pomba", "Pais da Igreja"),
     ("/leituras/", "estante", "Leituras"), ("/?abrir=temas", "temas", "Temas"),
-    ("/?abrir=dicionario", "dicionario", "Dicionário"), ("/?abrir=atlas", "atlas", "Atlas"),
+    ("/?abrir=dicionario", "dicionario", "Dicionário"), ("/lexico/", "original", "Léxico"), ("/?abrir=atlas", "atlas", "Atlas"),
     ("/linha-do-tempo/", "tempo", "Linha do tempo"), ("/?abrir=notas", "anotacoes", "Anotações"), ("/?abrir=ajuda", "ajuda", "Como usar")]
 BARRA = [("/confissoes/", "ancora", "Confissões"), ("/planos/", "planos", "Planos")]
+# o botão "Ouvir" das páginas de leitura (confissões, catecismos, Pais, leituras, família): /ouvir.js, com a versão no
+# endereço (o service worker guarda o que não tem versão)
+def _ouvir():
+    import hashlib
+    from pathlib import Path
+    h = hashlib.sha1((Path(__file__).resolve().parents[1] / "ouvir.js").read_bytes()).hexdigest()[:10]
+    return f'<script src="/ouvir.js?v={h}" defer></script>'
+OUVIR = _ouvir()
 ABAS = [("/", "casa", "Início"), ("/?abrir=livros", "livro", "Bíblia"), ("/?abrir=buscar", "busca", "Buscar"),
         ("/?abrir=meu", "progresso", "Estudo"), ("/confissoes/", "ancora", "Confissões")]
 # quantos itens de BARRA cabem ao lado do "Estudar" em cada largura (o resto vai para o menu); medido no app (764 e 890 px)
@@ -395,7 +403,7 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
         arq = raiz / caminho.strip("/") / "index.html"
         arq.parent.mkdir(parents=True, exist_ok=True)
         js = MEMO_JS if "cf-memo" in corpo else ""
-        arq.write_text(pagina_versiculo(titulo, desc, css, corpo + js, seo, ESTILO, TOPO_CONF, "cf-pag"), encoding="utf-8")
+        arq.write_text(pagina_versiculo(titulo, desc, css, corpo + js, seo, ESTILO + OUVIR, TOPO_CONF, "cf-pag"), encoding="utf-8")
         urls.append(site + caminho)
 
     docs = [json.loads((raiz / "data" / "confissoes" / f"{d}.json").read_text(encoding="utf-8"))

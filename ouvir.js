@@ -1,0 +1,327 @@
+/* Ouvir (dez/2026): lê em voz alta o capítulo da Bíblia (no app) e os textos das páginas avulsas (confissões, catecismos,
+   credos, Pais da Igreja, leituras clássicas e leituras em família), com a voz do próprio navegador (Web Speech API,
+   speechSynthesis). Custo zero: nada de servidor nem de arquivos de áudio. Algumas vozes do navegador (as "Google" do
+   Chrome, as "Natural" do Edge) funcionam pela internet: o texto lido vai para quem fornece a voz (a página de
+   privacidade explica).
+
+   O app chama window.SolaOuvir.tocar(itens, opcoes) com os versículos; nas páginas avulsas (main.lex, sem o #leitor do
+   app), este arquivo acha sozinho os textos e põe o botão "Ouvir" debaixo do título. A barra de controle (voltar,
+   pausar, avançar, velocidade, voz, fechar) é a mesma nos dois lugares e traz o próprio CSS, com as cores do site.
+
+   Cuidados com os navegadores: o texto vai em trechos curtos (o Chrome corta falas longas depois de ~15 s), "pausar"
+   cancela e "continuar" recomeça o trecho (o pause() falha no Android), e a fala só começa num toque (o Chrome e o
+   Safari exigem um gesto da pessoa); por isso, na página seguinte, a barra aparece parada, esperando o toque. Sem
+   lookbehind nem sintaxe nova: o iOS antigo precisa entender este arquivo. */
+(function(){
+  "use strict";
+  var S = window.speechSynthesis;
+  if(!S || typeof window.SpeechSynthesisUtterance === "undefined"){ window.SolaOuvir = null; return; }
+
+  var TXT = {
+    pt: { ouvir: "Ouvir", pausar: "Pausar", continuar: "Ouvir", voltar: "Trecho anterior", avancar: "Próximo trecho",
+          fechar: "Parar e fechar", vel: "Velocidade da voz", voz: "Voz", ouvindo: "Ouvindo", pausado: "Pausado",
+          fim: "Fim da leitura", seguir: "Continuar:", semVoz: "Sem voz em português neste aparelho; o navegador usa a que tiver.",
+          versiculo: "versículo", versiculos: "versículos", a: "a", paragrafo: "parágrafo", rotulo: "Ouvir o texto" },
+    en: { ouvir: "Listen", pausar: "Pause", continuar: "Listen", voltar: "Previous", avancar: "Next",
+          fechar: "Stop and close", vel: "Speech rate", voz: "Voice", ouvindo: "Listening", pausado: "Paused",
+          fim: "End of reading", seguir: "Continue:", semVoz: "No English voice on this device; the browser uses what it has.",
+          versiculo: "verse", versiculos: "verses", a: "to", paragrafo: "paragraph", rotulo: "Listen to the text" },
+    es: { ouvir: "Escuchar", pausar: "Pausar", continuar: "Escuchar", voltar: "Anterior", avancar: "Siguiente",
+          fechar: "Detener y cerrar", vel: "Velocidad de la voz", voz: "Voz", ouvindo: "Escuchando", pausado: "En pausa",
+          fim: "Fin de la lectura", seguir: "Continuar:", semVoz: "No hay voz en español en este aparato; el navegador usa la que tenga.",
+          versiculo: "versículo", versiculos: "versículos", a: "a", paragrafo: "párrafo", rotulo: "Escuchar el texto" }
+  };
+  var VELOCIDADES = [0.8, 1, 1.15, 1.3, 1.5];
+  var ICO = {
+    tocar: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>',
+    pausar: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>',
+    voltar: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zM19 5.5v13L9.5 12z" fill="currentColor"/></svg>',
+    avancar: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM5 5.5v13l9.5-6.5z" fill="currentColor"/></svg>',
+    fechar: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6L19 6.4 17.6 5 12 10.6z" fill="currentColor"/></svg>',
+    som: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM13 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z" fill="currentColor"/></svg>'
+  };
+  var CSS =
+    ".ouvir-botao{display:inline-flex;align-items:center;gap:.4rem;border:1px solid var(--fio,var(--borda,#ccc));border-radius:999px;" +
+    "padding:.32rem .85rem;cursor:pointer;font:700 .7rem var(--ui,system-ui,sans-serif);letter-spacing:.08em;text-transform:uppercase;" +
+    "color:var(--tinta,#222);background:var(--painel,#fff);min-height:2rem}" +
+    ".ouvir-botao svg{width:1rem;height:1rem;color:var(--rubrica,#8C2D23)}" +
+    ".ouvir-botao:hover,.ouvir-botao[aria-pressed=true]{border-color:var(--rubrica,#8C2D23);color:var(--rubrica,#8C2D23)}" +
+    ".ouvir-linha{margin:.6rem 0 1rem}" +
+    ".ouvir-barra{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(1rem + env(safe-area-inset-bottom));z-index:60;" +
+    "display:flex;align-items:center;gap:.25rem;width:min(36rem,calc(100% - 1.5rem));padding:.4rem .45rem .4rem .5rem;" +
+    "background:var(--tinta,#1D1B18);color:var(--papel,#FAF7F0);border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.28);" +
+    "font:500 .8rem var(--ui,system-ui,sans-serif)}" +
+    ".ouvir-barra button,.ouvir-barra select{border:0;background:none;color:inherit;cursor:pointer;font:inherit;min-height:2.4rem;" +
+    "min-width:2.4rem;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;padding:0}" +
+    ".ouvir-barra button:hover,.ouvir-barra select:hover{background:rgba(255,255,255,.12)}" +
+    ".ouvir-barra svg{width:1.15rem;height:1.15rem}" +
+    ".ouvir-barra .ouvir-tocar{background:var(--rubrica-cheia,var(--rubrica,#8C2D23));color:#fff;min-width:2.6rem;min-height:2.6rem}" +
+    ".ouvir-barra .ouvir-tocar:hover{background:var(--rubrica-cheia,var(--rubrica,#8C2D23));filter:brightness(1.1)}" +
+    ".ouvir-rot{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2;padding:0 .35rem}" +
+    ".ouvir-rot small{font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;opacity:.7}" +
+    ".ouvir-rot b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" +
+    ".ouvir-rot button{min-height:0;min-width:0;justify-content:flex-start;font-weight:700;color:var(--ouro-noite,#E3C27F);" +
+    "text-decoration:underline;text-underline-offset:.15em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}" +
+    ".ouvir-barra .ouvir-vel{font-weight:700;font-size:.75rem;padding:0 .3rem}" +
+    ".ouvir-barra select{max-width:6.5rem;padding:0 .4rem;font-size:.72rem;-webkit-appearance:none;appearance:none;text-overflow:ellipsis}" +
+    ".ouvir-barra select option{color:#111;background:#fff}" +
+    ".ouvindo{background:color-mix(in srgb,var(--ouro-vivo,#C9A55A) 22%,transparent)!important;border-radius:.3rem;" +
+    "box-shadow:0 0 0 .3rem color-mix(in srgb,var(--ouro-vivo,#C9A55A) 22%,transparent)}" +
+    "body.ouvir-aberto{padding-bottom:4.5rem}" +
+    "@media (max-width:759px){.ouvir-barra{bottom:calc(4.6rem + env(safe-area-inset-bottom))}" +
+    ".ouvir-barra select{display:none}body.ouvir-aberto{padding-bottom:9rem}body.ouvir-aberto .rodape-nav{display:none}}" +
+    "@media (max-width:380px){.ouvir-barra .ouvir-vel{display:none}}";
+
+  var e = { itens: [], partes: [], i: 0, tocando: false, op: {}, ger: 0, erros: 0, barra: null, el: null, u: null, botao: null };
+
+  function lerLS(k, padrao){ try{ var v = localStorage.getItem(k); return v === null ? padrao : JSON.parse(v); }catch(x){ return padrao; } }
+  function gravarLS(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(x){} }
+  function idioma(){ var l = (e.op.lang || document.documentElement.lang || "pt").slice(0, 2); return TXT[l] ? l : "pt"; }
+  function T(){ return TXT[idioma()]; }
+
+  /* o texto como se fala: "João 3:16-18" -> "João 3, versículos 16 a 18"; "§ 4" -> "parágrafo 4"; sem os [n] */
+  function falado(t){
+    var w = T();
+    return String(t).replace(/\[\d+\]/g, "").replace(/§\s*/g, w.paragrafo + " ")
+      .replace(/(\d+):(\d+)(?:\s*[-–]\s*(\d+))?/g, function(m, c, v, v2){
+        return c + ", " + (v2 ? w.versiculos + " " + v + " " + w.a + " " + v2 : w.versiculo + " " + v);
+      }).replace(/\s+/g, " ").trim();
+  }
+  /* trechos de até ~220 letras, cortados no fim da frase (ou da oração, quando a frase é longa demais) */
+  function trechos(t){
+    var frases = t.match(/[^.!?;:]+[.!?;:]*["”’»)]*\s*/g) || [t], saida = [], atual = "";
+    frases.forEach(function(f){
+      while(f.length > 260){
+        var corte = f.lastIndexOf(", ", 220); if(corte < 80) corte = f.lastIndexOf(" ", 220); if(corte < 40) corte = 220;
+        if(atual){ saida.push(atual); atual = ""; }
+        saida.push(f.slice(0, corte + 1)); f = f.slice(corte + 1);
+      }
+      if((atual + f).length > 220 && atual){ saida.push(atual); atual = ""; }
+      atual += f;
+    });
+    if(atual.trim()) saida.push(atual);
+    return saida.map(function(s){ return s.trim(); }).filter(Boolean);
+  }
+
+  function vozes(){
+    var pref = (e.op.lang || "pt-BR").toLowerCase(), base = pref.slice(0, 2);
+    return S.getVoices().filter(function(v){ return (v.lang || "").toLowerCase().replace("_", "-").slice(0, 2) === base; })
+      .map(function(v){
+        var n = v.name || "", lang = (v.lang || "").toLowerCase().replace("_", "-"), p = 0;
+        if(lang === pref) p += 4;
+        if(/natural|neural|online|premium|enhanced|aprimorad/i.test(n)) p += 3;
+        if(/google/i.test(n)) p += 2;
+        if(/luciana|francisca|thalita|antonio|daniel|felipe|samantha|monica|paulina|jorge/i.test(n)) p += 1;
+        return { v: v, p: p };
+      }).sort(function(a, b){ return b.p - a.p; }).map(function(x){ return x.v; });
+  }
+  function vozEscolhida(){
+    var lista = vozes(), nome = lerLS("logos_voz_" + idioma(), "");
+    for(var k = 0; k < lista.length; k++) if(lista[k].name === nome) return lista[k];
+    return lista[0] || null;
+  }
+  function velocidade(){ var v = +lerLS("logos_voz_vel", 1); return VELOCIDADES.indexOf(v) >= 0 ? v : 1; }
+
+  function estilo(){
+    if(document.getElementById("ouvirEstilo")) return;
+    var s = document.createElement("style"); s.id = "ouvirEstilo"; s.textContent = CSS; document.head.appendChild(s);
+  }
+  function montarBarra(){
+    estilo();
+    if(e.barra) return e.barra;
+    var b = document.createElement("div");
+    b.className = "ouvir-barra"; b.setAttribute("role", "region");
+    b.innerHTML = '<button type="button" data-o="voltar"></button><button type="button" class="ouvir-tocar" data-o="tocar"></button>' +
+      '<button type="button" data-o="avancar"></button><span class="ouvir-rot" aria-live="polite"><small></small><b></b></span>' +
+      '<button type="button" class="ouvir-vel" data-o="vel"></button><select data-o="voz"></select><button type="button" data-o="fechar"></button>';
+    b.addEventListener("click", function(ev){
+      var alvo = ev.target.closest ? ev.target.closest("button") : null;
+      if(!alvo) return;
+      var o = alvo.getAttribute("data-o");
+      if(o === "tocar") e.tocando ? pausar() : continuar();
+      else if(o === "voltar") pular(-1);
+      else if(o === "avancar") pular(1);
+      else if(o === "vel"){
+        var v = VELOCIDADES[(VELOCIDADES.indexOf(velocidade()) + 1) % VELOCIDADES.length];
+        gravarLS("logos_voz_vel", v); atualizarBarra(); if(e.tocando) recomecar();
+      } else if(o === "fechar") parar();
+      else if(o === "seguir" && e.op.seguir) e.op.seguir.acao();
+    });
+    b.querySelector("select").addEventListener("change", function(ev){
+      gravarLS("logos_voz_" + idioma(), ev.target.value); if(e.tocando) recomecar();
+    });
+    document.body.appendChild(b);
+    e.barra = b;
+    return b;
+  }
+  function preencherVozes(){
+    if(!e.barra) return;
+    var sel = e.barra.querySelector("select"), lista = vozes(), atual = vozEscolhida();
+    sel.innerHTML = lista.map(function(v){
+      return '<option value="' + v.name.replace(/"/g, "&quot;") + '"' + (atual && v.name === atual.name ? " selected" : "") + ">" +
+        v.name.replace(/</g, "&lt;").replace(/^(Microsoft|Google)\s+/, "").replace(/\s*Online \(Natural\)/, " ✦").replace(/\s*-\s*(Portuguese|Português|English|Spanish|Español).*$/i, "") + "</option>";
+    }).join("");
+    sel.style.display = lista.length > 1 ? "" : "none";
+    sel.title = T().voz; sel.setAttribute("aria-label", T().voz);
+  }
+  function atualizarBarra(fim){
+    var b = montarBarra(), w = T(), it = e.itens[e.partes[e.i] ? e.partes[e.i].item : e.itens.length - 1];
+    b.setAttribute("aria-label", w.rotulo);
+    b.querySelector('[data-o="voltar"]').innerHTML = ICO.voltar;
+    b.querySelector('[data-o="voltar"]').title = w.voltar; b.querySelector('[data-o="voltar"]').setAttribute("aria-label", w.voltar);
+    b.querySelector('[data-o="avancar"]').innerHTML = ICO.avancar;
+    b.querySelector('[data-o="avancar"]').title = w.avancar; b.querySelector('[data-o="avancar"]').setAttribute("aria-label", w.avancar);
+    var tb = b.querySelector('[data-o="tocar"]');
+    tb.innerHTML = e.tocando ? ICO.pausar : ICO.tocar; tb.title = e.tocando ? w.pausar : w.continuar; tb.setAttribute("aria-label", tb.title);
+    var fc = b.querySelector('[data-o="fechar"]');
+    fc.innerHTML = ICO.fechar; fc.title = w.fechar; fc.setAttribute("aria-label", w.fechar);
+    var vb = b.querySelector('[data-o="vel"]');
+    vb.textContent = String(velocidade()).replace(".", idioma() === "en" ? "." : ",") + "×"; vb.title = w.vel; vb.setAttribute("aria-label", w.vel);
+    var rot = b.querySelector(".ouvir-rot");
+    if(fim){
+      rot.querySelector("small").textContent = w.fim;
+      rot.querySelector("b").innerHTML = e.op.seguir ? '<button type="button" data-o="seguir">' + w.seguir + " " +
+        String(e.op.seguir.rotulo).replace(/</g, "&lt;") + " ›</button>" : (e.op.titulo || "").replace(/</g, "&lt;");
+    } else {
+      rot.querySelector("small").textContent = e.aviso || (e.tocando ? w.ouvindo : w.pausado);
+      rot.querySelector("b").textContent = it ? (it.rot || e.op.titulo || "") : (e.op.titulo || "");
+    }
+    preencherVozes();
+    document.body.classList.add("ouvir-aberto");
+    if(e.botao) e.botao.setAttribute("aria-pressed", "true");
+  }
+
+  function marcar(item){
+    var el = item && item.el;
+    if(e.el && e.el !== el) e.el.classList.remove("ouvindo");
+    e.el = el || null;
+    if(!el || !el.isConnected) return;
+    el.classList.add("ouvindo");
+    var r = el.getBoundingClientRect(), alto = window.innerHeight || 600;
+    if(r.top < 70 || r.bottom > alto - 150){
+      var calmo = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      el.scrollIntoView({ block: "center", behavior: calmo ? "auto" : "smooth" });
+    }
+  }
+
+  function falar(){
+    var p = e.partes[e.i];
+    if(!p){ terminar(); return; }
+    var ger = ++e.ger, u = new SpeechSynthesisUtterance(p.t), voz = vozEscolhida();
+    u.lang = voz ? voz.lang : (e.op.lang || "pt-BR");
+    if(voz) u.voice = voz;
+    u.rate = velocidade();
+    u.onend = function(){
+      if(ger !== e.ger || !e.tocando) return;
+      e.erros = 0; e.i++;
+      if(e.i >= e.partes.length) terminar(); else { atualizarBarra(); marcar(e.itens[e.partes[e.i].item]); falar(); }
+    };
+    u.onerror = function(ev){
+      if(ger !== e.ger || !e.tocando) return;
+      if(ev && (ev.error === "interrupted" || ev.error === "canceled")) return;
+      if(++e.erros >= 3){ e.tocando = false; atualizarBarra(); return; }      // a voz não funciona: para, sem girar em falso
+      e.i++; if(e.i >= e.partes.length) terminar(); else falar();
+    };
+    e.u = u;                                         // guardado: o Chrome perde o onend de uma fala sem referência
+    marcar(e.itens[p.item]);
+    S.speak(u);
+  }
+  function recomecar(){
+    e.ger++; S.cancel(); e.tocando = true; atualizarBarra();
+    setTimeout(falar, 80);                           // logo depois do cancel, o Chrome às vezes engole a fala nova
+  }
+  function continuar(){
+    if(e.i >= e.partes.length) e.i = 0;
+    recomecar();
+  }
+  function pausar(){ e.tocando = false; e.ger++; S.cancel(); atualizarBarra(); }
+  function pular(d){
+    if(!e.partes.length) return;
+    var atual = e.partes[Math.min(e.i, e.partes.length - 1)].item, alvo = Math.max(0, Math.min(e.itens.length - 1, atual + d));
+    for(var k = 0; k < e.partes.length; k++) if(e.partes[k].item === alvo){ e.i = k; break; }
+    if(e.tocando) recomecar(); else { atualizarBarra(); marcar(e.itens[alvo]); }
+  }
+  function terminar(){
+    e.tocando = false; e.i = e.partes.length;
+    if(e.el) e.el.classList.remove("ouvindo");
+    atualizarBarra(true);
+    if(e.op.aoFim) e.op.aoFim();
+  }
+  function parar(){
+    e.tocando = false; e.ger++; S.cancel();
+    if(e.el) e.el.classList.remove("ouvindo");
+    e.el = null;
+    if(e.barra){ e.barra.remove(); e.barra = null; }
+    document.body.classList.remove("ouvir-aberto");
+    if(e.botao) e.botao.setAttribute("aria-pressed", "false");
+    try{ sessionStorage.removeItem("sola_ouvir_seguir"); }catch(x){}
+  }
+
+  /* itens: [{texto, el (opcional, para destacar), rot (o que a barra mostra)}]; opcoes: {lang, titulo, inicio, seguir:
+     {rotulo, acao}, parado (abre a barra sem falar: a fala só começa num toque)} */
+  function tocar(itens, op){
+    e.op = op || {}; e.itens = itens || []; e.partes = []; e.erros = 0; e.aviso = "";
+    e.itens.forEach(function(it, k){ trechos(falado(it.texto)).forEach(function(t){ e.partes.push({ item: k, t: t }); }); });
+    e.i = 0;
+    if(e.op.inicio) for(var k = 0; k < e.partes.length; k++) if(e.partes[k].item >= e.op.inicio){ e.i = k; break; }
+    if(S.getVoices().length && !vozes().length) e.aviso = T().semVoz;
+    if(e.op.parado){ e.tocando = false; atualizarBarra(); return; }
+    recomecar();
+  }
+  if(S.addEventListener) S.addEventListener("voiceschanged", function(){ if(e.barra) preencherVozes(); });
+  else S.onvoiceschanged = function(){ if(e.barra) preencherVozes(); };
+  S.getVoices();
+  S.cancel();                                       // fala que ficou da página anterior
+  window.addEventListener("pagehide", function(){ S.cancel(); });
+
+  window.SolaOuvir = { tocar: tocar, parar: parar, pausar: pausar, ativo: function(){ return !!e.barra; },
+                       textos: function(){ return T(); }, ICO: ICO };
+
+  /* ---------- páginas avulsas: confissões, catecismos, credos, Pais, leituras e família ---------- */
+  function iniciarPagina(){
+    if(document.getElementById("leitor")) return;    // o app chama o tocar() ele mesmo
+    var main = document.querySelector("main.lex"), h1 = main && main.querySelector("h1");
+    if(!h1) return;
+    var SEL = "h1, .lex-resumo, .pa-epigrafe, .fa-bloco > h2, .fa-tit, .fa-verso, .cf-texto, .pa-hino, h2.pa-cap, h2.cf-n";
+    var todos = [].filter.call(main.querySelectorAll(SEL), function(el){
+      return !el.closest("details, .cf-contexto, .cf-provas, nav, .lt-eventos");
+    });
+    if(!todos.some(function(el){ return el.matches(".cf-texto, .lex-resumo, .fa-verso"); })) return;
+    var titulo = h1.textContent.trim(), secao = "";
+
+    function itens(){
+      var lista = [], memo = document.body.classList.contains("cf-memorizar");
+      todos.forEach(function(el){
+        if(el.matches("h2.cf-n")){ secao = el.textContent.trim(); return; }   // "1.1", "§ 3": só o rótulo da barra
+        if(memo && el.closest(".cf-resposta") && !el.closest(".cf-resposta.vista")) return;   // memorizando: não lê a resposta
+        var c = el.cloneNode(true);
+        [].forEach.call(c.querySelectorAll("sup, button, .cf-ver"), function(x){ x.remove(); });
+        var t = c.textContent.replace(/\s+/g, " ").trim();
+        if(t) lista.push({ texto: t, el: el, rot: secao ? titulo + " · " + secao : titulo });
+      });
+      secao = "";
+      return lista;
+    }
+    var prox = [].slice.call(main.querySelectorAll("nav.lex-viz a")).filter(function(a){ return /›\s*$/.test(a.parentNode.textContent); })[0];
+    function opcoes(parado){
+      return { lang: document.documentElement.lang || "pt-BR", titulo: titulo, parado: parado,
+        seguir: prox ? { rotulo: prox.textContent.trim(), acao: function(){
+          try{ sessionStorage.setItem("sola_ouvir_seguir", "1"); }catch(x){}
+          location.href = prox.href; } } : null };
+    }
+    estilo();
+    var linha = document.createElement("p");
+    linha.className = "ouvir-linha";
+    linha.innerHTML = '<button type="button" class="ouvir-botao" aria-pressed="false">' + ICO.som + "<span>" + T().ouvir + "</span></button>";
+    var depois = h1.nextElementSibling && h1.nextElementSibling.matches(".lex-translit") ? h1.nextElementSibling : h1;
+    depois.parentNode.insertBefore(linha, depois.nextSibling);
+    e.botao = linha.querySelector("button");
+    e.botao.addEventListener("click", function(){ if(e.barra) parar(); else tocar(itens(), opcoes(false)); });
+    // veio do "Continuar:" da página anterior: a barra já aparece, parada, esperando o toque (a fala precisa de um gesto)
+    var seguir = false;
+    try{ seguir = sessionStorage.getItem("sola_ouvir_seguir") === "1"; sessionStorage.removeItem("sola_ouvir_seguir"); }catch(x){}
+    if(seguir) tocar(itens(), opcoes(true));
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciarPagina);
+  else iniciarPagina();
+})();

@@ -1,6 +1,6 @@
 /* Sola — service worker: deixa o site abrir e os capítulos já lidos funcionarem sem internet.
    A linha VERSAO é carimbada por ferramentas/gerar_paginas.py a cada mudança no app. */
-const VERSAO = "45fb4e5625";
+const VERSAO = "7f937a7746";
 const CACHE_APP = "sola-app-" + VERSAO;
 const CACHE_DADOS = "sola-dados-v1";   // o mesmo nome está no app.js (botão "Baixar a Bíblia")
 const BASE = ["/", "/data/books.json", "/favicon.svg", "/manifest.webmanifest",
@@ -12,8 +12,8 @@ self.addEventListener("install", (e)=>{
     const inicio = await fetch("/", { cache: "reload" });
     const html = await inicio.clone().text();
     await c.put("/", inicio);
-    // o app.js e o style.css com a versão que esta página usa
-    const versionados = [...html.matchAll(/(?:src|href)="(\/(?:app\.js|style\.css)[^"]*)"/g)].map(m=>m[1]);
+    // o app.js, o style.css e o ouvir.js com a versão que esta página usa
+    const versionados = [...html.matchAll(/(?:src|href)="(\/(?:app\.js|style\.css|ouvir\.js)[^"]*)"/g)].map(m=>m[1]);
     await Promise.all(BASE.slice(1).concat(versionados).map(u=>c.add(u).catch(()=>{})));
   }).then(()=>self.skipWaiting()));
 });
