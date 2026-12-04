@@ -8,6 +8,9 @@
    app), este arquivo acha sozinho os textos e põe o botão "Ouvir" debaixo do título. A barra de controle (voltar,
    pausar, avançar, velocidade, voz, fechar) é a mesma nos dois lugares e traz o próprio CSS, com as cores do site.
 
+   A velocidade e a voz escolhidas no meio da leitura valem a partir do próximo trecho (a fala em curso não muda de
+   velocidade, e recomeçá-la fazia a pessoa ouvir o versículo de novo).
+
    Cuidados com os navegadores: o texto vai em trechos curtos (o Chrome corta falas longas depois de ~15 s), "pausar"
    cancela e "continuar" recomeça o trecho (o pause() falha no Android), e a fala só começa num toque (o Chrome e o
    Safari exigem um gesto da pessoa); por isso, na página seguinte, a barra aparece parada, esperando o toque. Sem
@@ -23,21 +26,21 @@
           fim: "Fim da leitura", seguir: "Continuar:", semVoz: "Sem voz em português neste aparelho; o navegador usa a que tiver.",
           versiculo: "versículo", versiculos: "versículos", a: "a", paragrafo: "parágrafo", rotulo: "Ouvir o texto",
           ajustes: "Velocidade e voz", velRot: "Velocidade", vozRot: "Voz", padrao: "a do aparelho",
-          dicaIos: "Para uma voz mais natural no iPhone: Ajustes › Acessibilidade › Conteúdo Falado › Vozes › Português (Brasil) e baixe a Luciana ou o Felipe na versão aprimorada. Depois, feche e abra o Safari e escolha a voz aqui.",
+          dicaIos: "Para uma voz mais natural no iPhone: Ajustes › Acessibilidade › Leitura e Fala › Vozes › Português e baixe uma versão aprimorada (como a Luciana ou o Felipe). Depois, feche e abra o Safari e escolha a voz aqui.",
           dicaOutros: "Para uma voz mais natural, instale uma voz em português de alta qualidade nas configurações de fala do aparelho. No computador, o navegador Edge tem as vozes “Natural”, as melhores." },
     en: { ouvir: "Listen", pausar: "Pause", continuar: "Listen", voltar: "Previous", avancar: "Next",
           fechar: "Stop and close", vel: "Speech rate", voz: "Voice", ouvindo: "Listening", pausado: "Paused",
           fim: "End of reading", seguir: "Continue:", semVoz: "No English voice on this device; the browser uses what it has.",
           versiculo: "verse", versiculos: "verses", a: "to", paragrafo: "paragraph", rotulo: "Listen to the text",
           ajustes: "Speed and voice", velRot: "Speed", vozRot: "Voice", padrao: "device default",
-          dicaIos: "For a more natural voice on iPhone: Settings › Accessibility › Spoken Content › Voices › English and download an Enhanced voice. Then reopen Safari and pick it here.",
+          dicaIos: "For a more natural voice on iPhone: Settings › Accessibility › Read & Speak (Spoken Content on older versions) › Voices › English and download an Enhanced version. Then reopen Safari and pick it here.",
           dicaOutros: "For a more natural voice, install a high-quality voice in your device’s speech settings. On a computer, the Edge browser has the “Natural” voices, the best ones." },
     es: { ouvir: "Escuchar", pausar: "Pausar", continuar: "Escuchar", voltar: "Anterior", avancar: "Siguiente",
           fechar: "Detener y cerrar", vel: "Velocidad de la voz", voz: "Voz", ouvindo: "Escuchando", pausado: "En pausa",
           fim: "Fin de la lectura", seguir: "Continuar:", semVoz: "No hay voz en español en este aparato; el navegador usa la que tenga.",
           versiculo: "versículo", versiculos: "versículos", a: "a", paragrafo: "párrafo", rotulo: "Escuchar el texto",
           ajustes: "Velocidad y voz", velRot: "Velocidad", vozRot: "Voz", padrao: "la del aparato",
-          dicaIos: "Para una voz más natural en el iPhone: Ajustes › Accesibilidad › Contenido leído › Voces › Español y descarga una voz mejorada. Después, vuelve a abrir Safari y elígela aquí.",
+          dicaIos: "Para una voz más natural en el iPhone: Ajustes › Accesibilidad › Leer y hablar (Contenido leído en versiones anteriores) › Voces › Español y descarga una versión mejorada. Después, vuelve a abrir Safari y elígela aquí.",
           dicaOutros: "Para una voz más natural, instala una voz en español de alta calidad en los ajustes de voz del aparato. En la computadora, el navegador Edge tiene las voces “Natural”, las mejores." }
   };
   var VELOCIDADES = [0.8, 1, 1.15, 1.3, 1.5];
@@ -188,13 +191,13 @@
       else if(o === "voltar") pular(-1);
       else if(o === "avancar") pular(1);
       else if(o === "vel"){
-        gravarLS("logos_voz_vel", +alvo.getAttribute("data-v")); atualizarBarra(); if(e.tocando) recomecar();
+        gravarLS("logos_voz_vel", +alvo.getAttribute("data-v")); atualizarBarra();   // vale do próximo trecho em diante: sem repetir
       } else if(o === "ajustes"){ b.classList.toggle("com-ajustes"); alvo.setAttribute("aria-expanded", b.classList.contains("com-ajustes")); }
       else if(o === "fechar") parar();
       else if(o === "seguir" && e.op.seguir){ liberarSom(); e.op.seguir.acao(); }
     });
     b.querySelector("select").addEventListener("change", function(ev){
-      gravarLS("logos_voz_" + idioma(), ev.target.value); if(e.tocando) recomecar();
+      gravarLS("logos_voz_" + idioma(), ev.target.value);     // a voz nova entra no próximo trecho, sem repetir o atual
     });
     document.body.appendChild(b);
     e.barra = b;
