@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Arte do Sola</title>
+<!-- Modelo das artes de divulgação do Sola. Não é página do site: o ferramentas/artes/desenhar.cjs abre este arquivo
+     com ?p=<pedido.json>&f=feed|stories e fotografa o #arte. Os textos vêm do pedido (veja ferramentas/artes/LEIA-ME.md). -->
+<style>
+@font-face{font-family:"Cormorant Garamond";font-weight:500;src:url(/fontes/cormorant-garamond-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-weight:500;src:url(/fontes/cormorant-garamond-latin-ext-500-normal.woff2) format("woff2");unicode-range:U+0100-024F,U+1E00-1EFF}
+@font-face{font-family:"Cormorant Garamond";font-weight:600;src:url(/fontes/cormorant-garamond-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-weight:600;src:url(/fontes/cormorant-garamond-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-024F,U+1E00-1EFF}
+@font-face{font-family:"Cormorant Garamond";font-weight:500;font-style:italic;src:url(/fontes/cormorant-garamond-latin-500-italic.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-weight:500;font-style:italic;src:url(/fontes/cormorant-garamond-latin-ext-500-italic.woff2) format("woff2");unicode-range:U+0100-024F,U+1E00-1EFF}
+@font-face{font-family:"Inter";font-weight:100 900;src:url(/fontes/inter-latin-wght-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:100 900;src:url(/fontes/inter-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-024F,U+1E00-1EFF}
+@font-face{font-family:"Cardo";src:url(/fontes/cardo-greek-400-normal.woff2) format("woff2");unicode-range:U+0370-03FF,U+1F00-1FFF}
+@font-face{font-family:"Cardo";src:url(/fontes/cardo-hebrew-400-normal.woff2) format("woff2");unicode-range:U+0590-05FF}
+:root{--papel:#FAF7F0;--mesa:#EFEBE1;--tinta:#1D1B18;--tinta2:#454038;--suave:#6D665A;--rubrica:#8C2D23;--ouro:#9A7B2E;
+  --borda:#DDD5C4;--icone-fundo:rgba(140,45,35,.09);--caixa:#8C2D23;--caixa-tinta:#fff;--e:1}
+.escuro{--papel:#171613;--mesa:#11100E;--tinta:#EAE4D7;--tinta2:#C5BCA9;--suave:#9B9281;--rubrica:#DC7D6F;--ouro:#D2AD6B;
+  --borda:#302C25;--icone-fundo:rgba(220,125,111,.14);--caixa:#9E3429;--caixa-tinta:#fff}
+*{box-sizing:border-box;margin:0}
+html,body{background:#888}
+body{font-family:Inter,sans-serif;font-variant-numeric:lining-nums}
+.arte{position:relative;overflow:hidden;display:flex;flex-direction:column;background:var(--papel);color:var(--tinta);
+  background-image:radial-gradient(circle at 85% 12%,rgba(154,123,46,.13),transparent 42%),
+                   radial-gradient(circle at 10% 95%,rgba(140,45,35,.07),transparent 45%)}
+.arte::before{content:"";position:absolute;left:0;right:0;top:0;border-top:14px solid var(--rubrica)}
+.moldura{position:absolute;inset:34px;border:2px solid var(--borda);border-radius:28px;pointer-events:none}
+.feed{width:1080px;height:1350px;padding:84px 84px 76px}
+.stories{width:1080px;height:1920px;padding:250px 84px 250px}   /* o Instagram cobre ~250 px em cima e embaixo */
+.topo{display:flex;align-items:center;justify-content:space-between;margin-bottom:calc(52px*var(--e))}
+.marca{display:flex;align-items:center;gap:18px;font:600 46px "Cormorant Garamond";letter-spacing:.32em}
+.marca svg{width:52px;height:52px;color:var(--rubrica)}
+svg{stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.selo{font:800 20px Inter;letter-spacing:.2em;text-transform:uppercase;color:#fff;background:var(--rubrica);padding:12px 22px;border-radius:999px}
+.escuro .selo{color:#171613}
+.chapeu{font:700 24px Inter;letter-spacing:.24em;text-transform:uppercase;color:var(--rubrica);display:flex;align-items:center;gap:16px;
+  margin-bottom:calc(22px*var(--e))}
+.chapeu::before{content:"";width:14px;height:14px;background:var(--rubrica);transform:rotate(45deg);flex:none}
+h1{font:600 calc(100px*var(--e))/1 "Cormorant Garamond";letter-spacing:-.01em;text-wrap:balance}
+h1 em{font:italic 500 1.4em/.92 "Cormorant Garamond";color:var(--rubrica)}
+.stories h1{font-size:calc(116px*var(--e))}
+.texto{font:400 calc(34px*var(--e))/1.45 Inter;color:var(--tinta2);margin-top:calc(28px*var(--e));max-width:930px}
+.stories .texto{font-size:calc(36px*var(--e))}
+.texto b,.caixa b,.lista b{color:var(--tinta);font-weight:650}
+.corpo{display:flex;gap:44px;align-items:flex-start;margin-top:calc(48px*var(--e));flex:1;min-height:0}
+.stories .corpo{margin-top:calc(64px*var(--e))}
+.coluna{flex:1;display:flex;flex-direction:column;gap:calc(30px*var(--e));min-width:0}
+.lista{list-style:none;padding:0;display:flex;flex-direction:column;gap:calc(18px*var(--e))}
+.lista li{display:flex;gap:18px;align-items:center;font:500 calc(27px*var(--e))/1.3 Inter}
+.stories .lista li{font-size:calc(29px*var(--e))}
+.lista svg{flex:none;width:52px;height:52px;padding:12px;border-radius:50%;background:var(--icone-fundo);color:var(--rubrica);stroke-width:2}
+.caixa{background:var(--caixa);color:var(--caixa-tinta);font:400 calc(25px*var(--e))/1.42 Inter;border-radius:22px;padding:22px 28px}
+.caixa b{display:block;color:inherit;font-weight:700;font-size:1.12em;margin-bottom:4px}
+.stories .caixa{font-size:calc(28px*var(--e))}
+.celular{flex:none;width:350px;border-radius:62px;background:#111;padding:14px;transform:rotate(3deg);margin-top:-20px;
+  box-shadow:0 40px 90px rgba(29,27,24,.28),0 10px 24px rgba(29,27,24,.16)}
+.stories .celular{width:360px}
+.celular img{display:block;width:100%;border-radius:50px}
+.rodape{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-top:calc(36px*var(--e))}
+.site{font:700 40px Inter;color:var(--rubrica);letter-spacing:-.01em}
+.insta{font:500 26px Inter;color:var(--suave);margin-top:6px}
+.gratis{font:italic 500 36px "Cormorant Garamond";color:var(--ouro);text-align:right}
+/* citação: um versículo ou um trecho de confissão, catecismo, Calvino… */
+.citacao .corpo{flex-direction:column;justify-content:center;align-items:stretch;gap:0}
+.aspas{font:500 260px/0.6 "Cormorant Garamond";color:var(--ouro);opacity:.55;height:110px}
+.frase{font:italic 500 calc(64px*var(--e))/1.24 "Cormorant Garamond";color:var(--tinta);text-wrap:pretty}
+.stories .frase{font-size:calc(72px*var(--e))}
+.frase b{font-style:normal;font-weight:600;color:var(--rubrica)}
+.fonte{margin-top:calc(40px*var(--e));display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;white-space:nowrap;font:700 26px Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--rubrica)}
+.fonte::before{content:"";width:60px;height:2px;background:var(--rubrica)}
+.fonte span{flex-basis:100%;padding-left:80px;white-space:normal;font:500 24px Inter;letter-spacing:.02em;text-transform:none;color:var(--suave)}
+.convite{margin-top:calc(34px*var(--e));font:400 calc(28px*var(--e))/1.45 Inter;color:var(--tinta2)}
+</style>
+</head>
+<body>
+<div class="arte" id="arte"><div class="moldura"></div></div>
+<script>
+"use strict";
+const ICONES = {
+  som:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/>',
+  livro:'<path d="M3 6c3-1.8 6-1.8 9 0c3-1.8 6-1.8 9 0v13c-3-1.8-6-1.8-9 0c-3-1.8-6-1.8-9 0z"/><path d="M12 6v13"/>',
+  seta:'<path d="M5 12h12M13 7l5 5-5 5"/>',
+  marcar:'<path d="M5 5h14v14H5z"/><path d="M9 9h6M9 13h6"/>',
+  cruz:'<path d="M12 3v18M6 8h12"/>',
+  pergunta:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6"/><path d="M12 17h.01"/>',
+  estrela:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+  coracao:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+  lupa:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',
+  mapa:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
+  relogio:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  pessoas:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14c2.8 0 5 2.2 5 5"/>',
+  check:'<path d="M5 12l4.5 4.5L19 7"/>',
+  casa:'<path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/>',
+  original:'<path d="M4 6h10M9 6v12M14 12h6M17 12v6"/>',
+  calendario:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+  celular:'<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>',
+  pena:'<path d="M20 4c-6 0-11 5-12 11l-3 5"/><path d="M8 15c4 0 8-3 9-7"/>'
+};
+const MARCA = '<svg viewBox="0 0 24 24"><circle cx="12" cy="3.4" r="1.7" fill="currentColor" stroke="none"/><path d="M3 8c3-1.8 6-1.8 9 0c3-1.8 6-1.8 9 0v12c-3-1.8-6-1.8-9 0c-3-1.8-6-1.8-9 0z"/><path d="M12 8v12"/></svg>';
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+// *itálico em vinho* e **negrito**, nada mais (o pedido é texto, não HTML)
+const marcar = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<em>$1</em>").replace(/\n/g, "<br>");
+const icone = n => `<svg viewBox="0 0 24 24">${ICONES[n] || ICONES.check}</svg>`;
+
+async function montar(){
+  const q = new URLSearchParams(location.search), formato = q.get("f") || "feed";
+  const p = await (await fetch(q.get("p"))).json();
+  const a = document.getElementById("arte");
+  a.classList.add(formato, p.tipo === "citacao" ? "citacao" : "anuncio");
+  if(p.tema === "escuro") a.classList.add("escuro");
+  let h = `<div class="topo"><div class="marca">${MARCA}SOLA</div>${p.selo ? `<div class="selo">${esc(p.selo)}</div>` : ""}</div>`;
+  if(p.chapeu) h += `<p class="chapeu">${esc(p.chapeu)}</p>`;
+  if(p.tipo === "citacao"){
+    if(p.titulo) h += `<h1>${marcar(p.titulo)}</h1>`;
+    h += `<div class="corpo"><div class="aspas">“</div><p class="frase">${marcar(p.citacao)}</p>`
+       + `<p class="fonte">${esc(p.fonte || "")}${p.detalhe ? `<span>${esc(p.detalhe)}</span>` : ""}</p>`
+       + (p.convite ? `<p class="convite">${marcar(p.convite)}</p>` : "") + `</div>`;
+  } else {
+    h += `<h1>${marcar(p.titulo)}</h1>`;
+    if(p.texto) h += `<p class="texto">${marcar(p.texto)}</p>`;
+    const lista = (p.itens || []).slice(0, 4).map(i => `<li>${icone(i.icone)}<span>${marcar(i.texto)}</span></li>`).join("");
+    const caixa = p.caixa ? `<div class="caixa">${p.caixa.titulo ? `<b>${esc(p.caixa.titulo)}</b>` : ""}${marcar(p.caixa.texto)}</div>` : "";
+    const tela = q.get("tela");
+    h += `<div class="corpo"><div class="coluna">${lista ? `<ul class="lista">${lista}</ul>` : ""}${caixa}</div>`
+       + (tela ? `<div class="celular"><img src="${esc(tela)}" alt=""></div>` : "") + `</div>`;
+  }
+  h += `<div class="rodape"><div><p class="site">solabiblia.com.br</p><p class="insta">@projetosolabiblia</p></div>`
+     + `<p class="gratis">${esc(p.rodape || "Gratuito e sem anúncios")}</p></div>`;
+  a.insertAdjacentHTML("beforeend", h);
+  await document.fonts.ready;
+  await Promise.all([...a.querySelectorAll("img")].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
+  // texto grande demais: diminui tudo junto (--e) até caber na arte
+  // cabe quando nada passa do rodapé (o celular inclinado pode encostar nele) e o rodapé fica dentro da arte
+  const cabe = () => {
+    const rod = a.querySelector(".rodape").getBoundingClientRect(), fim = a.getBoundingClientRect().bottom;
+    const pecas = [...a.querySelectorAll(".corpo > *, .corpo .coluna > *, h1, .texto")];
+    return a.scrollHeight <= a.clientHeight + 1 && rod.bottom <= fim - 60 && pecas.every(x => x.getBoundingClientRect().bottom <= rod.top + 30);
+  };
+  for(let e = 1; e > 0.6 && !cabe(); e -= 0.03) a.style.setProperty("--e", e.toFixed(2));
+  document.body.dataset.pronto = cabe() ? "sim" : "apertado";
+}
+montar().catch(e => { document.body.dataset.pronto = "erro"; document.body.dataset.erro = e.message; });
+</script>
+</body>
+</html>
