@@ -1,0 +1,15 @@
+{
+ "tipo": "anuncio",
+ "selo": "Novo",
+ "chapeu": "Leituras clássicas",
+ "titulo": "Lutero agora\nem *português*",
+ "texto": "O **Catecismo Menor**, a **Confissão de Augsburgo** e o **Comentário a Gálatas**, traduzidos a partir de textos em domínio público.",
+ "itens": [
+  {"icone": "livro", "texto": "Os textos completos, de graça"},
+  {"icone": "pergunta", "texto": "\"Para entender\": onde, quando e por quê"},
+  {"icone": "som", "texto": "Botão \"Ouvir\" em cada página"}
+ ],
+ "caixa": {"titulo": "Pedido de um leitor.", "texto": "Ele pediu, e nós fizemos. Quer ver outra obra no Sola? Conte pra gente."},
+ "tela": "/leituras/lutero/catecismo-menor/",
+ "tema": "claro"
+}
