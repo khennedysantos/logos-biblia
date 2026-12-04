@@ -188,6 +188,18 @@ OBRAS = {
                  "Henry Beveridge (Edimburgo, Calvin Translation Society, 1845), domínio público. Texto da CCEL: "
                  "https://www.ccel.org/ccel/calvin/institutes.html",
     },
+    # Thomas Watson, A Body of Divinity: sermões sobre o Breve Catecismo (perguntas 1 a 38), na edição revista de 1890
+    # com a memória de Spurgeon; as referências da CCEL vêm estragadas e são consertadas pelo watson_refs.py
+    "watson-corpo-de-divindade": {
+        "arquivo": "watson-divinity.xml", "url": "https://ccel.org/ccel/watson/divinity.xml",
+        "leitor": "watson", "destino": "leituras",
+        "autor": "Thomas Watson", "autor_id": "thomas-watson", "obra_id": "corpo-de-divindade",
+        "titulo": "Corpo de Divindade", "titulo_en": "A Body of Divinity", "ano": "1692",
+        "fonte": "Thomas Watson, A Body of Divinity, sermões sobre o Breve Catecismo de Westminster (Londres, 1692; edição "
+                 "revista de 1890, com a memória de C. H. Spurgeon), domínio público. Texto da CCEL: "
+                 "https://ccel.org/ccel/watson/divinity.html; as referências bíblicas, que a digitalização estragou, foram "
+                 "conferidas com a edição de Nova York de 1855 (The Select Works of the Rev. Thomas Watson).",
+    },
 }
 # nomes que ficam com maiúscula quando o título do capítulo das Institutas (todo em maiúsculas na edição) é passado
 # para minúsculas
@@ -597,6 +609,143 @@ def secao_institutas(p, biblia, problemas):
     return limpo(texto), provas
 
 
+def _xml_inteiro(obra):
+    """o corpo (ThML.body) de um arquivo da CCEL, baixado se ainda não estiver em ferramentas/fontes/"""
+    arq = FONTES / obra["arquivo"]
+    if not arq.exists():
+        FONTES.mkdir(parents=True, exist_ok=True)
+        req = urllib.request.Request(obra["url"], headers={"User-Agent": "Mozilla/5.0 (Sola)"})
+        arq.write_bytes(urllib.request.urlopen(req, timeout=120).read())
+    s = arq.read_text(encoding="utf-8")
+    s = re.sub(r"<!DOCTYPE[^>]*>", "", s).replace("&nbsp;", " ")
+    s = re.sub(r"&(?!amp;|lt;|gt;|quot;|apos;|#)\w+;", " ", s)
+    return ET.fromstring(s.encode()).find("ThML.body")
+
+
+# referências da CCEL consertadas pela edição de 1855 ({id do scripRef: "OSIS" ou ""}), do ferramentas/watson_refs.py
+WATSON_REFS = RAIZ / "ferramentas" / "watson_refs.json"
+# palavra antes da referência que pede o nome no texto ("as in Rom 8:28", "see John 3"): ali ela não vira [n]
+RE_ANTES_INLINE = re.compile(r"\b(?:(?:in|see|compare|from|of|to|with|by|unto|read|chapter|verse)|(?:cf|chap|ver)\.?)\s*$", re.I)
+
+
+def watson(obra, biblia, problemas):
+    """A Body of Divinity: as 7 partes (div1 "N. Título"), os sermões (div2) e cada parágrafo como uma seção; as
+    referências viram [n] com as provas, consertadas pelo watson_refs.json"""
+    corr = json.loads(WATSON_REFS.read_text(encoding="utf-8"))
+    nomes = {b["id"]: b["en"] for b in json.loads((RAIZ / "data" / "books.json").read_text(encoding="utf-8"))["books"]}
+    corpo = _xml_inteiro(obra)
+    livros = []
+    for d1 in corpo.findall("div1"):
+        m = re.match(r"(\d+)\.\s*(.+)", d1.get("title", "").strip())
+        if not m:
+            continue                                    # a folha de rosto, a memória de Spurgeon e os índices
+        livro = {"n": int(m.group(1)), "resumo_en": m.group(2).strip(), "caps": []}
+        divs = d1.findall("div2") or [d1]               # o Discurso preliminar não tem sermões dentro
+        for k, d2 in enumerate(divs, 1):
+            mc = re.match(r"(\d+)\.\s*(.+)", d2.get("title", "").strip())
+            cap = {"n": int(mc.group(1)) if mc and d2 is not d1 else k,
+                   "titulo_en": (mc.group(2) if mc else d2.get("title", "")).strip(), "secoes": []}
+            for p in d2.findall("p"):
+                if p.get("class") not in (None, "Body"):
+                    continue
+                txt, provas = secao_watson(p, corr, nomes, biblia, problemas)
+                if txt:
+                    cap["secoes"].append({"n": str(len(cap["secoes"]) + 1), "en": txt, "provas": provas})
+            if not cap["secoes"]:
+                problemas.append(f"Watson {livro['n']}.{cap['n']} sem texto")
+            livro["caps"].append(cap)
+        livros.append(livro)
+    assert [l["n"] for l in livros] == list(range(1, 8)), "esperava as partes 1 a 7"
+    catecismo_watson(livros, problemas)
+    return livros
+
+
+def catecismo_watson(livros, problemas):
+    """as perguntas e respostas do Breve Catecismo que abrem os sermões ("Q-I: WHAT IS THE CHIEF END OF MAN?" e
+    "A: Man's chief end…") ficam com a tradução do próprio Sola (data/confissoes/breve-catecismo.json), achadas pelo
+    texto (a numeração da CCEL tem erros: "Q-35" é a 25); a pergunta, em maiúsculas como na edição"""
+    itens = json.loads((RAIZ / "data" / "confissoes" / "breve-catecismo.json").read_text(encoding="utf-8"))["itens"]
+
+    def pal(t):
+        return set(re.findall(r"[a-z]{3,}", re.sub(r"\[\d+\]", "", t).lower().replace("hath", "has").replace("doth", "does")))
+    usados = 0
+    for l in livros:
+        for c in l["caps"]:
+            anterior = None
+            for s in c["secoes"]:
+                mq = re.fullmatch(r"Q[-–.]?\s*[IVXLivxl\d]+[:.]\s*([A-Z0-9 ,'’;-]+\?)", s["en"])
+                ma = re.fullmatch(r"A:\s*([^\[\]]+)", s["en"])
+                if mq:
+                    q = pal(mq.group(1).replace("1S", "IS").replace("1N", "IN"))
+                    nota, it = max((len(q & pal(i["p_en"])) / max(1, len(q | pal(i["p_en"]))), i["n"]) for i in itens)
+                    it = next(i for i in itens if i["n"] == it)
+                    if nota >= .6:
+                        s["pt"] = f"P. {it['n']}: {it['p'].upper()}"
+                        anterior, usados = it, usados + 1
+                        continue
+                    problemas.append(f"Watson {l['n']}.{c['n']}: pergunta sem par no Breve Catecismo: {s['en'][:60]}")
+                elif ma and anterior:
+                    r = pal(ma.group(1))
+                    if len(r & pal(anterior["r_en"])) >= .8 * len(r | pal(anterior["r_en"])):   # resumida por Watson: tradução
+                        s["pt"] = "R.: " + re.sub(r"\[\d+\]", "", anterior["r"])
+                        usados += 1
+                anterior = None
+    return usados
+
+
+def secao_watson(p, corr, nomes, biblia, problemas):
+    """o texto de um parágrafo do Watson: as referências (seguidas, "Psa 23:1, Isa 40:11") viram um [n]"""
+    partes, refs = [], []
+
+    def andar(el):
+        for f in el:
+            if f.tag == "scripRef":
+                impresso = re.sub(r"\s+", " ", "".join(f.itertext())).strip().rstrip(".,;:")
+                osis = corr.get(f.get("id"))
+                if osis is None:
+                    osis = (f.get("osisRef") or "").replace("Bible:", "")
+                lista = []
+                for x in osis.split():
+                    lista += [r for r in converter(x, biblia, problemas) if r not in lista]
+                refs.append((impresso, lista))
+                partes.append(f" \x00{len(refs) - 1}\x00 ")
+            elif f.tag != "note":
+                partes.append(f.text or "")
+                andar(f)
+            partes.append(f.tail or "")
+
+    partes.append(p.text or "")
+    andar(p)
+    texto = re.sub(r"\s+", " ", "".join(partes)).strip()
+    texto = re.sub(r"\[(\d+)\]", r"(\1)", texto)      # a numeração do próprio Watson ("[1] The glory…"): não é marcador
+    provas = {}
+
+    def rotulo(r):
+        l, c, a, b = r[:4]
+        return f"{nomes[l]} {c}" + (f":{a}" + (f"-{b}" if b and b != a else "") if a else "")
+
+    def grupo(m):
+        ks = [int(k) for k in re.findall(r"\x00(\d+)\x00", m.group(0))]
+        lista = []
+        for k in ks:
+            lista += [r for r in refs[k][1] if r not in lista]
+        if not lista:                                   # sem prova: a referência como está impressa
+            return " " + ", ".join(refs[k][0] for k in ks) + " "
+        n = str(len(provas) + 1)
+        provas[n] = lista
+        if RE_ANTES_INLINE.search(texto[:m.start()]):   # "as in Rom 8:28": o nome fica no texto (consertado), com o [n]
+            return " " + "; ".join(rotulo(r) for r in lista) + f"[{n}] "
+        return f"[{n}]"
+
+    texto = re.sub(r"\x00\d+\x00(?:\s*(?:[,;&]|and)?\s*\x00\d+\x00)*", grupo, texto)
+    texto = re.sub(r"\(\s*(\[\d+\])\s*\)", r"\1", texto)               # "Cyrus ([1])" -> "Cyrus[1]"
+    texto = re.sub(r"\s*[,;]?\s*(\[\d+\])", r"\1", texto)            # marcador colado na palavra
+    texto = re.sub(r"([.!?][’'”\"]?)(\[\d+\])\s*[.:,;]", r"\1\2", texto)   # "actions.[2]. ‘Whether" -> "actions.[2] ‘Whether"
+    texto = re.sub(r"(\[\d+\])\s*[.,;]?\s*:", r"\1:", texto)         # "God[1] : ‘That" -> "God[1]: ‘That"
+    texto = re.sub(r"(\[\d+\])\s*\.\s*(?=[‘“'\"])", r"\1: ", texto)  # "God[1]. ‘That" -> "God[1]: ‘That"
+    return limpo(texto), provas
+
+
 def preservar(novo, antigo):
     """traz a tradução já feita (títulos e seções cujo inglês não mudou)"""
     if not antigo:
@@ -630,7 +779,7 @@ def main():
     biblia, problemas = bl(), []
     for oid, obra in OBRAS.items():
         leitor = {"sermao": sermao, "spurgeon": spurgeon, "curta": curta, "capitulos": capitulos, "cartas": cartas, "tomo": tomo,
-                  "institutas": institutas}.get(obra.get("leitor"), confissoes)
+                  "institutas": institutas, "watson": watson}.get(obra.get("leitor"), confissoes)
         livros = leitor(obra, biblia, problemas)
         destino = RAIZ / "data" / obra.get("destino", "pais")
         destino.mkdir(parents=True, exist_ok=True)

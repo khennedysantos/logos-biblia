@@ -32,6 +32,9 @@ SOBRE = {"gregorio-nazianzeno-natal": "O sermão de Natal pregado em Constantino
          "calvino-institutas": "A obra-prima da Reforma: o conhecimento de Deus Criador, de Deus Redentor em Cristo, o modo "
                                "de receber a graça de Cristo pelo Espírito e os meios externos da graça — a Igreja, os "
                                "sacramentos e o governo civil — na edição final de 1559.",
+         "watson-corpo-de-divindade": "Sermões do puritano Thomas Watson sobre o Breve Catecismo de Westminster, da "
+                                      "pergunta 1 à 38: o fim principal do homem, a Escritura, Deus, a queda, o pacto da "
+                                      "graça, Cristo e a aplicação da redenção, até a morte e a ressurreição.",
          "spurgeon-encarnacao": "Sermão pregado na New Park Street Chapel, em Londres, em 23 de dezembro de 1855, sobre "
                                 "Miqueias 5:2: quem enviou Cristo, aonde veio, para que veio e as suas saídas desde a eternidade.",
          "agostinho-confissoes": "O livro em que Agostinho conta a Deus, em forma de oração, a história da sua vida — a "
@@ -95,7 +98,7 @@ COLECOES = {
 ORDEM = ["clemente-corintios", "didaque", "inacio-cartas", "policarpo", "diogneto", "justino-apologia",
          "atanasio-encarnacao", "basilio-espirito-santo", "gregorio-nazianzeno-natal", "agostinho-confissoes",
          "agostinho-espirito-letra", "agostinho-enquiridio", "vicente-commonitorio", "leao-tomo",
-         "calvino-institutas", "edwards-pecadores", "spurgeon-encarnacao", "spurgeon-graca-soberana"]
+         "calvino-institutas", "watson-corpo-de-divindade", "edwards-pecadores", "spurgeon-encarnacao", "spurgeon-graca-soberana"]
 NATAL = ["natal", "encarnacao-e-nascimento-de-cristo"]      # obra_id das leituras de Natal, mostradas em /natal/
 DESC_NATAL = ("Para o Advento e o Natal: o plano de leitura com Calvino, o sermão de Natal de Gregório de Nazianzo (380) e "
               "o sermão de Spurgeon sobre Miqueias 5:2 (1855), em tradução do Sola a partir de textos em domínio público.")
