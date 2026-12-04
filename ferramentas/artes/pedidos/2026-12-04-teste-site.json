@@ -1,15 +1,15 @@
 {
- "tipo": "anuncio",
- "selo": "Grátis",
- "chapeu": "Estudo da Bíblia",
- "titulo": "Toda a Bíblia\n*de graça*",
- "texto": "Bíblia, léxico grego e hebraico, comentários de Calvino e Matthew Henry, confissões e planos de leitura — tudo gratuito e sem anúncios.",
- "itens": [
-  {"icone": "livro", "texto": "Bíblia em várias traduções"},
-  {"icone": "original", "texto": "Grego e hebraico com Strong"},
-  {"icone": "pergunta", "texto": "Confissões e catecismos"}
- ],
- "caixa": {"titulo": "Comece hoje.", "texto": "Abra solabiblia.com.br e estude sem cadastro, sem custo e sem anúncios."},
- "tela": "/",
- "tema": "claro"
+  "tipo": "anuncio",
+  "selo": "Grátis",
+  "chapeu": "Estudo da Bíblia",
+  "titulo": "Toda a Bíblia\n*de graça*",
+  "texto": "Bíblia, léxico grego e hebraico, comentários de Calvino e Matthew Henry, confissões e planos de leitura — tudo gratuito e sem anúncios.",
+  "itens": [
+    {"icone": "livro", "texto": "Bíblia Livre, em domínio público"},
+    {"icone": "original", "texto": "Grego e hebraico com Strong"},
+    {"icone": "pergunta", "texto": "Confissões e catecismos"}
+  ],
+  "caixa": {"titulo": "Comece hoje.", "texto": "Abra solabiblia.com.br e estude sem cadastro, sem custo e sem anúncios."},
+  "tela": "/",
+  "tema": "claro"
 }
