@@ -10,3 +10,4 @@ __pycache__/
 # dependências dos testes de navegação (o CI instala o Playwright aqui)
 node_modules/
 trabalho/
+ferramentas/artes/saida/
