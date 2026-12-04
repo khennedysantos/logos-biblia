@@ -45,7 +45,8 @@
     "padding:.32rem .85rem;cursor:pointer;font:700 .7rem var(--ui,system-ui,sans-serif);letter-spacing:.08em;text-transform:uppercase;" +
     "color:var(--tinta,#222);background:var(--painel,#fff);min-height:2rem}" +
     ".ouvir-botao svg{width:1rem;height:1rem;color:var(--rubrica,#8C2D23)}" +
-    ".ouvir-botao:hover,.ouvir-botao[aria-pressed=true]{border-color:var(--rubrica,#8C2D23);color:var(--rubrica,#8C2D23)}" +
+    ".ouvir-botao:hover{border-color:var(--rubrica,#8C2D23);color:var(--rubrica,#8C2D23)}" +
+    ".ouvir-botao.ativo{background:var(--tinta,#1D1B18);color:var(--papel,#FAF7F0);border-color:var(--tinta,#1D1B18)}.ouvir-botao.ativo svg{color:inherit}" +
     ".ouvir-linha{margin:.6rem 0 1rem}" +
     ".ouvir-barra{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(1rem + env(safe-area-inset-bottom));z-index:60;" +
     "display:flex;align-items:center;gap:.25rem;width:min(36rem,calc(100% - 1.5rem));padding:.4rem .45rem .4rem .5rem;" +
@@ -188,7 +189,7 @@
     }
     preencherVozes();
     document.body.classList.add("ouvir-aberto");
-    if(e.botao) e.botao.setAttribute("aria-pressed", "true");
+    if(e.botao){ e.botao.setAttribute("aria-pressed", "true"); e.botao.classList.add("ativo"); }
   }
 
   function marcar(item){
@@ -253,14 +254,15 @@
     e.el = null;
     if(e.barra){ e.barra.remove(); e.barra = null; }
     document.body.classList.remove("ouvir-aberto");
-    if(e.botao) e.botao.setAttribute("aria-pressed", "false");
+    if(e.botao){ e.botao.setAttribute("aria-pressed", "false"); e.botao.classList.remove("ativo"); }
     try{ sessionStorage.removeItem("sola_ouvir_seguir"); }catch(x){}
   }
 
-  /* itens: [{texto, el (opcional, para destacar), rot (o que a barra mostra)}]; opcoes: {lang, titulo, inicio, seguir:
+  /* itens: [{texto, el (opcional, para destacar), rot (o que a barra mostra)}]; opcoes: {lang, titulo, inicio, botao, seguir:
      {rotulo, acao}, parado (abre a barra sem falar: a fala só começa num toque)} */
   function tocar(itens, op){
     e.op = op || {}; e.itens = itens || []; e.partes = []; e.erros = 0; e.aviso = "";
+    if(e.op.botao) e.botao = e.op.botao;
     e.itens.forEach(function(it, k){ trechos(falado(it.texto)).forEach(function(t){ e.partes.push({ item: k, t: t }); }); });
     e.i = 0;
     if(e.op.inicio) for(var k = 0; k < e.partes.length; k++) if(e.partes[k].item >= e.op.inicio){ e.i = k; break; }
