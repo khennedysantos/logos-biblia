@@ -50,11 +50,11 @@ def cortar(texto, n=155):
 
 
 def carimbar_versoes():
-    """Põe ?v=<hash> no style.css e no app.js do index.html: quando o arquivo muda, o endereço muda,
+    """Põe ?v=<hash> no style.css, no app.js e no ouvir.js do index.html: quando o arquivo muda, o endereço muda,
     e o navegador baixa a versão nova na hora em vez de usar a guardada em cache (10 min no GitHub Pages)."""
     idx = RAIZ / "index.html"
     texto = idx.read_text(encoding="utf-8")
-    for arq in ("style.css", "app.js"):
+    for arq in ("style.css", "app.js", "ouvir.js"):
         h = hashlib.sha1((RAIZ / arq).read_bytes()).hexdigest()[:10]
         texto = re.sub(rf'"/{re.escape(arq)}(\?v=[0-9a-f]+)?"', f'"/{arq}?v={h}"', texto)
     idx.write_text(texto, encoding="utf-8")
@@ -63,7 +63,7 @@ def carimbar_versoes():
 def carimbar_sw():
     """O service worker guarda o app com o nome da versão: mudou qualquer arquivo do app, muda a versão,
     e o navegador troca o que tinha guardado."""
-    h = hashlib.sha1(b"".join((RAIZ / a).read_bytes() for a in ("index.html", "app.js", "style.css"))).hexdigest()[:10]
+    h = hashlib.sha1(b"".join((RAIZ / a).read_bytes() for a in ("index.html", "app.js", "style.css", "ouvir.js"))).hexdigest()[:10]
     sw = RAIZ / "sw.js"
     texto, n = re.subn(r'const VERSAO = "[^"]*";', f'const VERSAO = "{h}";', sw.read_text(encoding="utf-8"), count=1)
     assert n == 1, "linha VERSAO ausente no sw.js"

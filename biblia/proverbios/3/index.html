@@ -12,7 +12,7 @@ if(t!=="claro"&&t!=="escuro")t=matchMedia("(prefers-color-scheme: dark)").matche
 document.documentElement.dataset.tema=t;</script>
 <link rel="preload" href="/fontes/cardo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fontes/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=4f89c667d2">
+<link rel="stylesheet" href="/style.css?v=7f0cfc8e9c">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/icone-192.png" sizes="192x192" type="image/png">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
@@ -48,6 +48,7 @@ document.documentElement.dataset.tema=t;</script>
 <symbol id="i-contexto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><path d="M12 7.2v.01"/></symbol>
 <symbol id="i-anotacoes" viewBox="0 0 24 24"><path d="M17 3l4 4L8 20l-5 1 1-5z"/><path d="M14.5 5.5l4 4"/></symbol>
 <symbol id="i-estudo" viewBox="0 0 24 24"><rect x="3" y="4" width="8" height="16" rx="1"/><rect x="13" y="4" width="8" height="16" rx="1"/></symbol>
+<symbol id="i-som" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
 <symbol id="i-corrida" viewBox="0 0 24 24"><path d="M4 6h16M4 10h16M4 14h16M4 18h10"/></symbol>
 <symbol id="i-lua" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></symbol>
 <symbol id="i-ajustes" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></symbol>
@@ -95,6 +96,7 @@ document.documentElement.dataset.tema=t;</script>
     <button id="navLeituras" data-nav="leituras" class="em-estudar"><svg class="ico"><use href="#i-estante"/></svg><span data-label>Leituras</span></button>
     <button id="navTemas" data-nav="temas" class="em-estudar"><svg class="ico"><use href="#i-temas"/></svg><span data-label>Temas</span></button>
     <button id="navDic" data-nav="dicionario" class="em-estudar"><svg class="ico"><use href="#i-dicionario"/></svg><span data-label>Dicionário</span></button>
+    <button id="navLexico" data-nav="lexico" class="em-estudar"><svg class="ico"><use href="#i-original"/></svg><span data-label>Léxico</span></button>
     <button id="navAtlas" data-nav="atlas" class="em-estudar"><svg class="ico"><use href="#i-atlas"/></svg><span data-label>Atlas</span></button>
     <button id="navTempo" data-nav="tempo" class="em-estudar"><svg class="ico"><use href="#i-tempo"/></svg><span data-label>Linha do tempo</span></button>
     <button id="navContexto" data-nav="contexto" class="em-estudar"><svg class="ico"><use href="#i-contexto"/></svg><span data-label>Contexto</span></button>
@@ -125,6 +127,7 @@ document.documentElement.dataset.tema=t;</script>
 </div>
 
 <div id="areaLeitura" class="area-leitura">
+  <noscript><p class="sem-js">O Sola funciona melhor com o JavaScript ligado (leitura, original, comentários e busca). Sem ele, abra os livros pelos links abaixo: cada capítulo e cada versículo também tem uma página própria.</p></noscript>
   <main id="leitor" class="leitor" tabindex="-1"><!--CONTEUDO--><header class="cap-cabeca">
 <p class="cap-sobre"><a href="/">Antigo Testamento</a> · <a href="/biblia/proverbios/">Poéticos e sapienciais</a></p>
 <h1 class="titulo-cap">Provérbios 3</h1><div class="ornamento" aria-hidden="true"><i></i></div>
@@ -376,6 +379,7 @@ document.documentElement.dataset.tema=t;</script>
   Interlinear: STEPBible/Tyndale House (CC BY) · Referências: openbible.info (CC-BY)</p>
 </footer>
 
-<script defer src="/app.js?v=d388c078a5"></script>
+<script defer src="/ouvir.js?v=b81fa47ecc"></script>
+<script defer src="/app.js?v=03c6ca6015"></script>
 </body>
 </html>

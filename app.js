@@ -10,7 +10,7 @@ const UI = {
     grego:"Grego — Textus Receptus", hebraico:"Hebraico — Códice de Leningrado",
     sugerir:"Sugerir correção", lexDef:"Definição (Strong)", lexKjv:"Como a KJV traduz", lexPagina:"Página completa, com todos os versículos", lexFonte:"Léxico de Strong (1890), definições em tradução automática (Claude) · Texto marcado: STEPBible/Tyndale House (CC BY)",
     referencias:"Referências", semRefs:"Sem referências para este versículo.", refFonte:"Referências: openbible.info (CC-BY)",
-    leituraCorrida:"Leitura contínua", prefNumeros:"Contar minha visita nos números públicos (anônimo)", soTexto:"Só o texto", dicaGesto:"Arraste para o lado para trocar de capítulo",
+    leituraCorrida:"Leitura contínua", prefNumeros:"Contar minha visita nos números públicos (anônimo)", soTexto:"Só o texto", ouvir:"Ouvir", ouvirOrig:"O texto original não tem voz: escolha uma tradução para ouvir", capituloFalado:"capítulo", dicaGesto:"Arraste para o lado para trocar de capítulo",
     prefChave:"Palavras-chave sublinhadas", chaveTrad:"Tradução", chaveAqui:"Neste versículo", chavePalavra:"A palavra",
     chaveVer:"Ver o versículo no original", chaveFonte:"Nota de estudo do Sola", fontesRot:"Fontes", chaveDica:"palavra-chave: ver o original e a explicação",
     prefVoc:"Significado das palavras difíceis", vocSig:"Significado", vocOrig:"No original", vocFonte:"Vocabulário do Sola",
@@ -171,7 +171,7 @@ const UI = {
     grego:"Greek — Textus Receptus", hebraico:"Hebrew — Leningrad Codex",
     sugerir:"Suggest a correction", lexDef:"Definition (Strong)", lexKjv:"KJV renderings", lexPagina:"Full page with every verse (in Portuguese)", lexFonte:"Strong's Lexicon (1890) · Tagged text: STEPBible/Tyndale House (CC BY)",
     referencias:"Cross-refs", semRefs:"No cross-references for this verse.", refFonte:"Cross-references: openbible.info (CC-BY)",
-    leituraCorrida:"Continuous reading", prefNumeros:"Count my visit in the public numbers (anonymous)", soTexto:"Text only", dicaGesto:"Swipe sideways to change chapter",
+    leituraCorrida:"Continuous reading", prefNumeros:"Count my visit in the public numbers (anonymous)", soTexto:"Text only", ouvir:"Listen", ouvirOrig:"The original text has no voice: choose a translation to listen", capituloFalado:"chapter", dicaGesto:"Swipe sideways to change chapter",
     prefChave:"Underlined key words", chaveTrad:"Translation", chaveAqui:"In this verse", chavePalavra:"The word",
     chaveVer:"See the verse in the original", chaveFonte:"Sola study note", fontesRot:"Sources", chaveDica:"key word: see the original and the explanation",
     prefVoc:"Meaning of hard words", vocSig:"Meaning", vocOrig:"In the original", vocFonte:"Sola glossary",
@@ -332,7 +332,7 @@ const UI = {
     grego:"Griego — Textus Receptus", hebraico:"Hebreo — Códice de Leningrado",
     sugerir:"Sugerir corrección", lexDef:"Definición (Strong)", lexKjv:"Traducciones en la KJV", lexPagina:"Página completa con todos los versículos (en portugués)", lexFonte:"Léxico de Strong (1890) · Texto marcado: STEPBible/Tyndale House (CC BY)",
     referencias:"Referencias", semRefs:"Sin referencias para este versículo.", refFonte:"Referencias: openbible.info (CC-BY)",
-    leituraCorrida:"Lectura continua", prefNumeros:"Contar mi visita en los números públicos (anónimo)", soTexto:"Solo el texto", dicaGesto:"Desliza de lado para cambiar de capítulo",
+    leituraCorrida:"Lectura continua", prefNumeros:"Contar mi visita en los números públicos (anónimo)", soTexto:"Solo el texto", ouvir:"Escuchar", ouvirOrig:"El texto original no tiene voz: elige una traducción para escuchar", capituloFalado:"capítulo", dicaGesto:"Desliza de lado para cambiar de capítulo",
     prefChave:"Palabras clave subrayadas", chaveTrad:"Traducción", chaveAqui:"En este versículo", chavePalavra:"La palabra",
     chaveVer:"Ver el versículo en el original", chaveFonte:"Nota de estudio de Sola", fontesRot:"Fuentes", chaveDica:"palabra clave: ver el original y la explicación",
     prefVoc:"Significado de palabras difíciles", vocSig:"Significado", vocOrig:"En el original", vocFonte:"Vocabulario de Sola",
@@ -488,9 +488,9 @@ const UI = {
     conviteTexto:"Entra con Google para guardar notas, resaltados y capítulos leídos y continuar en cualquier dispositivo. Es gratis." },
 };
 const NAV = {
-  pt:{caminho:"Seu caminho",familia:"Em família",pais:"Pais da Igreja",leituras:"Leituras",meu:"Meu estudo",buscar:"Buscar",temas:"Temas",confissoes:"Confissões",dicionario:"Dicionário",planos:"Planos",tempo:"Linha do tempo",atlas:"Atlas",contexto:"Contexto",notas:"Anotações",ajuda:"Como usar",estudo:"Estante",apoiar:"Apoiar",mais:"Mais",prefs:"Tradução e idioma",estudar:"Estudar",inicio:"Início",biblia:"Bíblia",estudoCurto:"Estudo"},
-  en:{caminho:"Your path",familia:"Family reading",pais:"Church Fathers",leituras:"Readings",meu:"My study",buscar:"Search",temas:"Topics",confissoes:"Confessions",dicionario:"Dictionary",planos:"Plans",tempo:"Timeline",atlas:"Atlas",contexto:"Context",notas:"Notes",ajuda:"How to use",apoiar:"Support",estudo:"Study pane",mais:"More",prefs:"Translation and language",estudar:"Study",inicio:"Home",biblia:"Bible",estudoCurto:"Study"},
-  es:{caminho:"Tu camino",familia:"En familia",pais:"Padres de la Iglesia",leituras:"Lecturas",meu:"Mi estudio",buscar:"Buscar",temas:"Temas",confissoes:"Confesiones",dicionario:"Diccionario",planos:"Planes",tempo:"Cronología",atlas:"Atlas",contexto:"Contexto",notas:"Notas",ajuda:"Cómo usar",estudo:"Estante",apoiar:"Apoyar",mais:"Más",prefs:"Traducción e idioma",estudar:"Estudiar",inicio:"Inicio",biblia:"Biblia",estudoCurto:"Estudio"}
+  pt:{caminho:"Seu caminho",familia:"Em família",pais:"Pais da Igreja",leituras:"Leituras",lexico:"Léxico",meu:"Meu estudo",buscar:"Buscar",temas:"Temas",confissoes:"Confissões",dicionario:"Dicionário",planos:"Planos",tempo:"Linha do tempo",atlas:"Atlas",contexto:"Contexto",notas:"Anotações",ajuda:"Como usar",estudo:"Estante",apoiar:"Apoiar",mais:"Mais",prefs:"Tradução e idioma",estudar:"Estudar",inicio:"Início",biblia:"Bíblia",estudoCurto:"Estudo"},
+  en:{caminho:"Your path",familia:"Family reading",pais:"Church Fathers",leituras:"Readings",lexico:"Lexicon",meu:"My study",buscar:"Search",temas:"Topics",confissoes:"Confessions",dicionario:"Dictionary",planos:"Plans",tempo:"Timeline",atlas:"Atlas",contexto:"Context",notas:"Notes",ajuda:"How to use",apoiar:"Support",estudo:"Study pane",mais:"More",prefs:"Translation and language",estudar:"Study",inicio:"Home",biblia:"Bible",estudoCurto:"Study"},
+  es:{caminho:"Tu camino",familia:"En familia",pais:"Padres de la Iglesia",leituras:"Lecturas",lexico:"Léxico",meu:"Mi estudio",buscar:"Buscar",temas:"Temas",confissoes:"Confesiones",dicionario:"Diccionario",planos:"Planes",tempo:"Cronología",atlas:"Atlas",contexto:"Contexto",notas:"Notas",ajuda:"Cómo usar",estudo:"Estante",apoiar:"Apoyar",mais:"Más",prefs:"Traducción e idioma",estudar:"Estudiar",inicio:"Inicio",biblia:"Biblia",estudoCurto:"Estudio"}
 };
 /* Guia "Como usar": grupos → [ação, ícone, título, texto]. A ação (mesma nos três idiomas) está em ACOES_AJUDA. */
 const AJUDA = {
@@ -500,6 +500,7 @@ const AJUDA = {
       ["Ler a Bíblia", [
         ["livros","livro","Escolher livro e capítulo","Toque no nome do livro no alto da tela. Também dá para digitar uma referência na busca (tecla /) ou na página inicial, como “Jo 3:16” ou “Sl 23”. Para mudar de capítulo, use as setas no rodapé (no computador, as setas ← → do teclado)."],
         ["traducoes","dicionario","Traduções e comparação","Leia na Bíblia Livre, na King James ou na Reina-Valera, e compare com outra tradução ou com o grego e o hebraico lado a lado. No computador, os seletores ficam acima do texto; no celular, no botão ⋯ do alto (ou no Perfil)."],
+        ["ouvir","som","Ouvir o capítulo","O botão “Ouvir”, no começo do capítulo, lê o texto em voz alta com a voz do seu aparelho, versículo por versículo, destacando o que está sendo lido. Dá para pausar, voltar, avançar, mudar a velocidade e, no computador, escolher a voz. No fim, continue no capítulo seguinte. As confissões, os catecismos, os Pais da Igreja e as leituras em família também têm o botão “Ouvir”."],
         ["corrida","corrida","Leitura contínua","O botão de linhas no alto (no celular, “Só o texto”, no começo do capítulo) junta os versículos num texto corrido, como num livro, sem números nem sublinhados. No celular, as barras somem enquanto você lê e voltam ao rolar para cima; e, em qualquer modo, arrastar o dedo para o lado troca de capítulo."],
         ["tema","lua","Tema claro e escuro","O botão da lua (ou do sol) alterna entre Papel Linho (claro) e Vigília (escuro). A escolha fica guardada no aparelho."],
         ["modoEstudo","estudo","Estante exegética","No computador, a estante ao lado do texto reúne quatro abas sincronizadas ao versículo clicado: Léxico & Original, Comentário, Confissão de Westminster & Referências, e sua Nota pessoal. O botão de mira no topo faz a estante acompanhar a leitura enquanto você rola o texto."],
@@ -535,6 +536,7 @@ const AJUDA = {
       ["Reading", [
         ["livros","livro","Choose a book and chapter","Tap the book name at the top. You can also type a reference in search (press /) or on the home page, like “John 3:16”. To change chapters, use the arrows at the bottom (on a computer, the ← → keys)."],
         ["traducoes","dicionario","Translations and comparison","Read the Bíblia Livre, the King James or the Reina-Valera, and compare with another translation or with the Greek and Hebrew side by side. On a computer the selectors are above the text; on a phone, under the ⋯ button at the top (or in Profile)."],
+        ["ouvir","som","Listen to the chapter","The “Listen” button at the start of the chapter reads the text aloud with your device’s voice, verse by verse, highlighting what is being read. You can pause, go back, skip, change the speed and, on a computer, pick the voice. At the end, go on to the next chapter. The confessions, catechisms, Church Fathers and family readings have a “Listen” button too."],
         ["corrida","corrida","Continuous reading","The lines button at the top (on phones, “Text only” at the start of the chapter) joins the verses into running text, like a book. On phones the bars hide while you read and come back when you scroll up; in any mode, swipe sideways to change chapter."],
         ["tema","lua","Light and dark theme","The moon (or sun) button switches colors. Your choice is saved on this device."],
         ["modoEstudo","estudo","Study pane","On desktop, the side study pane gathers four tabs synced to the verse you click: Lexicon & Original, Commentary, Westminster Confession & Cross-refs, and your personal Note. The target button at the top makes the pane follow your reading as you scroll."],
@@ -570,6 +572,7 @@ const AJUDA = {
       ["Leer la Biblia", [
         ["livros","livro","Elegir libro y capítulo","Toca el nombre del libro arriba. También puedes escribir una referencia en la búsqueda (tecla /) o en el inicio, como “Juan 3:16”. Para cambiar de capítulo, usa las flechas de abajo (en la computadora, las teclas ← →)."],
         ["traducoes","dicionario","Traducciones y comparación","Lee la Bíblia Livre, la King James o la Reina-Valera, y compara con otra traducción o con el griego y el hebreo lado a lado. En la computadora los selectores están sobre el texto; en el celular, en el botón ⋯ de arriba (o en Perfil)."],
+        ["ouvir","som","Escuchar el capítulo","El botón “Escuchar”, al comienzo del capítulo, lee el texto en voz alta con la voz de tu aparato, versículo por versículo, resaltando lo que se lee. Puedes pausar, volver, avanzar, cambiar la velocidad y, en la computadora, elegir la voz. Al final, sigue al capítulo siguiente. Las confesiones, los catecismos, los Padres de la Iglesia y las lecturas en familia también tienen el botón “Escuchar”."],
         ["corrida","corrida","Lectura continua","El botón de líneas arriba (en el celular, “Solo el texto”, al comienzo del capítulo) une los versículos en texto corrido, como un libro. En el celular las barras se esconden mientras lees y vuelven al subir; en cualquier modo, desliza de lado para cambiar de capítulo."],
         ["tema","lua","Tema claro y oscuro","El botón de la luna (o del sol) cambia los colores. La elección queda guardada en el dispositivo."],
         ["modoEstudo","estudo","Estante de estudio","En computadora, el estante lateral reúne cuatro pestañas sincronizadas al versículo seleccionado: Léxico y Original, Comentario, Confesión de Westminster y Referencias, y tu Nota. El botón de mira arriba hace que el estante siga tu lectura mientras te desplazas."],
@@ -606,6 +609,7 @@ const ACOES_AJUDA = {
   livros: ()=>{ montarListaLivros(); alternarPainel("painelLivros", true); },
   traducoes: ()=>innerWidth > 700 ? irPara("JHN", 1, 1) : abrirMais(),   // no celular os seletores ficam no "Mais"
   corrida: ()=>irPara("PSA", 23),
+  ouvir: ()=>{ est.ouvirSeguir = true; irPara("PSA", 23); },
   tema: ()=>{ est.tema = est.tema==="escuro" ? "claro" : "escuro"; gravarLS("logos_tema", est.tema); aplicarTema(); },
   modoEstudo: ()=>{ fecharPaineis(); est.estudo = true; gravarLS("logos_estudo", true); aplicarEstudo(); if(est.vista!=="cap") irPara("JHN", 1, 1); else atualizarEstudo(est.versoEstudo || 1); },
   lido: ()=>irPara("PSA", 23),
@@ -984,9 +988,12 @@ async function renderizar(op){
     if(atual) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   });
   fecharPalavra();
+  if(window.SolaOuvir && window.SolaOuvir.ativo() && !est.ouvirSeguir) window.SolaOuvir.parar();
+  vigiarBuscaHeroi(false);
   est.versoAtivo = null; est.gaveta = null;
   if(est.vista==="inicio"){
     renderizarInicio();
+    vigiarBuscaHeroi(true);
     $("lblLivroAtual").textContent = (NAV[est.idioma] || NAV.pt).biblia;
     document.title = "Sola — Estudo Bíblico";
   } else if(est.vista==="livro"){
@@ -1240,7 +1247,7 @@ function renderizarInicio(){
     const d = doutDia = douts[dia % douts.length];
     $("doutDiaFonte").textContent = d.f.split(";")[0].trim();
     $("doutDiaTit").textContent = doutTitulo(d);
-    $("doutDiaRes").textContent = encurtar(doutResumo(d), 260);
+    $("doutDiaRes").textContent = encurtarFrase(doutResumo(d), 400);
     const v0 = d.sec && d.sec[0] && d.sec[0].v && d.sec[0].v[0];
     if(v0) $("doutDiaRef").textContent = refStr(v0[0], v0[1], v0[2]);
   });
@@ -1309,7 +1316,7 @@ async function renderizarCapitulo(op){
       <p class="sub-cap"><span>${esc(nomeTraducao(est.traducao))}${est.comparar ? " · " + esc(nomeTraducao(est.comparar)) : ""}</span>
         <button class="btn-contexto" id="btnCtxCap">${x.contexto}</button>
         <a class="btn-contexto" href="${urlLivro(est.livro)}">${x.todosCaps}</a></p>
-      <p class="so-texto-linha"><button type="button" class="chip-so-texto${est.corrida ? " ativo" : ""}" id="btnSoTexto" aria-pressed="${est.corrida}">${ico("corrida")} ${x.soTexto}</button></p>
+      <p class="so-texto-linha">${window.SolaOuvir ? `<button type="button" class="chip-so-texto" id="btnOuvir" aria-pressed="false"${["orig", "byz"].includes(est.traducao) ? ` disabled title="${esc(x.ouvirOrig)}"` : ""}>${ico("som")} ${x.ouvir}</button>` : ""}<button type="button" class="chip-so-texto${est.corrida ? " ativo" : ""}" id="btnSoTexto" aria-pressed="${est.corrida}">${ico("corrida")} ${x.soTexto}</button></p>
     </header>`;
   if(!livro){
     leitor.innerHTML = html + `<p class="erro-leitura">${x.erroCarregar}<br><br><button class="btn-ouro" id="btnTentar">${x.tentar}</button></p>`;
@@ -1367,6 +1374,8 @@ async function renderizarCapitulo(op){
   if(est.capAberto !== est.livro + "." + est.cap){ est.capAberto = est.livro + "." + est.cap; est.capAbertoEm = Date.now(); }
   $("btnCtxCap").addEventListener("click", abrirContexto);
   $("btnSoTexto").addEventListener("click", ()=>$("btnCorrida").click());
+  if($("btnOuvir")) $("btnOuvir").addEventListener("click", ()=>window.SolaOuvir.ativo() ? window.SolaOuvir.parar() : ouvirCapitulo());
+  if(est.ouvirSeguir){ est.ouvirSeguir = false; ouvirCapitulo(); }
   dicaGestoCapitulo();
   leitor.querySelectorAll(".mref-mais").forEach(b=>b.addEventListener("click", (e)=>{
     e.stopPropagation();
@@ -1825,6 +1834,37 @@ function gaveta(rotulo, corpo, destaque){
 }
 
 /* ---------- navegação ---------- */
+/* na página inicial, a busca do topo vira só a lupa enquanto a busca grande do herói está à vista (body.busca-no-heroi):
+   uma busca em destaque de cada vez */
+function vigiarBuscaHeroi(ligar){
+  if(est.obsBusca){ est.obsBusca.disconnect(); est.obsBusca = null; }
+  const f = ligar && $("formInicio");
+  document.body.classList.toggle("busca-no-heroi", !!f);
+  if(!f || !window.IntersectionObserver) return;
+  est.obsBusca = new IntersectionObserver((ent)=>{
+    const ver = ent[ent.length - 1].isIntersecting;
+    if(document.body.classList.contains("busca-no-heroi") !== ver){ document.body.classList.toggle("busca-no-heroi", ver); ajustarNav(); }
+  }, { rootMargin: "-56px 0px 0px 0px" });
+  est.obsBusca.observe(f);
+}
+/* Ouvir o capítulo (dez/2026): os versículos vão para o /ouvir.js, que lê com a voz do navegador e destaca o versículo
+   lido; no fim, "Continuar: <próximo capítulo>" abre o seguinte e continua lendo (est.ouvirSeguir) */
+function ouvirCapitulo(){
+  const lang = { blivre:"pt-BR", kjv:"en-US", rva:"es-ES" }[est.traducao];
+  if(!window.SolaOuvir || !lang || est.vista !== "cap") return;
+  const x = t(), nome = nomeLivro(est.livro);
+  const itens = [{ texto: `${nome}, ${x.capituloFalado} ${est.cap}.`, el: document.querySelector(".titulo-cap"), rot: `${nome} ${est.cap}` }];
+  let inicio = 0;
+  (est.versos || []).forEach((texto, i)=>{
+    if(!texto) return;
+    if(est.alvoV && i + 1 === est.alvoV) inicio = itens.length;
+    itens.push({ texto, el: document.getElementById("v" + (i + 1)), rot: refStr(est.livro, est.cap, i + 1) });
+  });
+  const { pro } = vizinhos();
+  window.SolaOuvir.tocar(itens, { lang, titulo: `${nome} ${est.cap}`, inicio,
+    seguir: pro ? { rotulo: `${nomeLivro(pro.l)} ${pro.c}`, acao: ()=>{ est.ouvirSeguir = true; leuAoAvancar(); irPara(pro.l, pro.c); } } : null });
+  contar("ferr:ouvir");
+}
 function vizinhos(){
   const idx = est.meta.books.findIndex(b=>b.id===est.livro), info = est.meta.books[idx];
   return {
@@ -2281,6 +2321,15 @@ const doutTitulo = (d)=>est.idioma==="en" && d.te ? d.te : d.t;
 const doutTexto = (s)=>est.idioma==="en" && s.pe ? s.pe : s.p;
 const doutResumo = (d)=>est.idioma==="en" && d.sec && d.sec[0] ? (d.sec[0].pe.match(/^[\s\S]*?[.;:](?=\s)/) || [d.sec[0].pe])[0] : d.r;
 function encurtar(txt, n){ return txt.length > n ? txt.slice(0, n).replace(/\s+\S*$/, "") + "…" : txt; }
+/* corta no fim de uma frase (ou, sem frase que caiba, de uma oração), nunca no meio de uma palavra solta: o cartão
+   da Confissão na página inicial não termina mais em "santíssimo… que..." */
+function encurtarFrase(txt, n){
+  if(txt.length <= n) return txt.replace(/[;:,]\s*$/, ".");     // o resumo é o começo do parágrafo: termina em ponto
+  const antes = txt.slice(0, n), fim = Math.max(antes.lastIndexOf(". "), antes.lastIndexOf("; "), antes.lastIndexOf(": "));
+  if(fim > n * .45) return antes.slice(0, fim) + ".";
+  const virgula = antes.lastIndexOf(", ");
+  return (virgula > n * .5 ? antes.slice(0, virgula) : antes.replace(/\s+\S*$/, "")) + "…";
+}
 function htmlDoutrina(d){
   const x = t();
   const refs = (lista)=>lista.map(([l, c, a, b])=>linkRef(l, c, b===999 && a===1 ? 0 : a,
@@ -5519,6 +5568,7 @@ async function iniciar(){
   $("navCaminho").addEventListener("click", ()=>abrirCaminho());
   $("navPais").addEventListener("click", ()=>{ location.href = "/pais/"; });
   $("navLeituras").addEventListener("click", ()=>{ location.href = "/leituras/"; });
+  $("navLexico").addEventListener("click", ()=>{ contar("ferr:lexico"); location.href = "/lexico/"; });
   $("navDic").addEventListener("click", ()=>abrirBusca("dicionario"));
   $("navTempo").addEventListener("click", ()=>{ montarTempo(); alternarPainel("painelTempo"); });
   $("navAtlas").addEventListener("click", abrirAtlas);

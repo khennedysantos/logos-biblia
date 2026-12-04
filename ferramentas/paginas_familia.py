@@ -10,6 +10,7 @@ from contexto import caixa, linha
 
 from paginas_confissoes import TOPO_CONF
 from paginas_pais import ESTILO_PAIS
+from paginas_confissoes import OUVIR
 from paginas_versiculos import pagina_versiculo
 
 MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro",
@@ -82,7 +83,7 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
         seo = cabeca_seo(site + cam, titulo.split(" | ")[0], desc, "article", migalhas).replace("/og.png", "/og-confissoes.png")
         arq = raiz / cam.strip("/") / "index.html"
         arq.parent.mkdir(parents=True, exist_ok=True)
-        arq.write_text(pagina_versiculo(titulo, desc, css, corpo, seo, ESTILO_FAMILIA, TOPO_CONF, "cf-pag"), encoding="utf-8")
+        arq.write_text(pagina_versiculo(titulo, desc, css, corpo, seo, ESTILO_FAMILIA + OUVIR, TOPO_CONF, "cf-pag"), encoding="utf-8")
         urls.append(site + cam)
 
     for i, dt in enumerate(dias):
