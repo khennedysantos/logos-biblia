@@ -21,15 +21,24 @@
     pt: { ouvir: "Ouvir", pausar: "Pausar", continuar: "Ouvir", voltar: "Trecho anterior", avancar: "Próximo trecho",
           fechar: "Parar e fechar", vel: "Velocidade da voz", voz: "Voz", ouvindo: "Ouvindo", pausado: "Pausado",
           fim: "Fim da leitura", seguir: "Continuar:", semVoz: "Sem voz em português neste aparelho; o navegador usa a que tiver.",
-          versiculo: "versículo", versiculos: "versículos", a: "a", paragrafo: "parágrafo", rotulo: "Ouvir o texto" },
+          versiculo: "versículo", versiculos: "versículos", a: "a", paragrafo: "parágrafo", rotulo: "Ouvir o texto",
+          ajustes: "Velocidade e voz", velRot: "Velocidade", vozRot: "Voz", padrao: "a do aparelho",
+          dicaIos: "Para uma voz mais natural no iPhone: Ajustes › Acessibilidade › Conteúdo Falado › Vozes › Português (Brasil) e baixe a Luciana ou o Felipe na versão aprimorada. Depois, feche e abra o Safari e escolha a voz aqui.",
+          dicaOutros: "Para uma voz mais natural, instale uma voz em português de alta qualidade nas configurações de fala do aparelho. No computador, o navegador Edge tem as vozes “Natural”, as melhores." },
     en: { ouvir: "Listen", pausar: "Pause", continuar: "Listen", voltar: "Previous", avancar: "Next",
           fechar: "Stop and close", vel: "Speech rate", voz: "Voice", ouvindo: "Listening", pausado: "Paused",
           fim: "End of reading", seguir: "Continue:", semVoz: "No English voice on this device; the browser uses what it has.",
-          versiculo: "verse", versiculos: "verses", a: "to", paragrafo: "paragraph", rotulo: "Listen to the text" },
+          versiculo: "verse", versiculos: "verses", a: "to", paragrafo: "paragraph", rotulo: "Listen to the text",
+          ajustes: "Speed and voice", velRot: "Speed", vozRot: "Voice", padrao: "device default",
+          dicaIos: "For a more natural voice on iPhone: Settings › Accessibility › Spoken Content › Voices › English and download an Enhanced voice. Then reopen Safari and pick it here.",
+          dicaOutros: "For a more natural voice, install a high-quality voice in your device’s speech settings. On a computer, the Edge browser has the “Natural” voices, the best ones." },
     es: { ouvir: "Escuchar", pausar: "Pausar", continuar: "Escuchar", voltar: "Anterior", avancar: "Siguiente",
           fechar: "Detener y cerrar", vel: "Velocidad de la voz", voz: "Voz", ouvindo: "Escuchando", pausado: "En pausa",
           fim: "Fin de la lectura", seguir: "Continuar:", semVoz: "No hay voz en español en este aparato; el navegador usa la que tenga.",
-          versiculo: "versículo", versiculos: "versículos", a: "a", paragrafo: "párrafo", rotulo: "Escuchar el texto" }
+          versiculo: "versículo", versiculos: "versículos", a: "a", paragrafo: "párrafo", rotulo: "Escuchar el texto",
+          ajustes: "Velocidad y voz", velRot: "Velocidad", vozRot: "Voz", padrao: "la del aparato",
+          dicaIos: "Para una voz más natural en el iPhone: Ajustes › Accesibilidad › Contenido leído › Voces › Español y descarga una voz mejorada. Después, vuelve a abrir Safari y elígela aquí.",
+          dicaOutros: "Para una voz más natural, instala una voz en español de alta calidad en los ajustes de voz del aparato. En la computadora, el navegador Edge tiene las voces “Natural”, las mejores." }
   };
   var VELOCIDADES = [0.8, 1, 1.15, 1.3, 1.5];
   var ICO = {
@@ -38,6 +47,7 @@
     voltar: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zM19 5.5v13L9.5 12z" fill="currentColor"/></svg>',
     avancar: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM5 5.5v13l9.5-6.5z" fill="currentColor"/></svg>',
     fechar: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6L19 6.4 17.6 5 12 10.6z" fill="currentColor"/></svg>',
+    ajustes: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/><circle cx="15" cy="7" r="2.2" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="9" cy="17" r="2.2" stroke="currentColor" stroke-width="2" fill="none"/></svg>',
     som: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM13 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z" fill="currentColor"/></svg>'
   };
   var CSS =
@@ -63,17 +73,50 @@
     ".ouvir-rot b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" +
     ".ouvir-rot button{min-height:0;min-width:0;justify-content:flex-start;font-weight:700;color:var(--ouro-noite,#E3C27F);" +
     "text-decoration:underline;text-underline-offset:.15em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}" +
-    ".ouvir-barra .ouvir-vel{font-weight:700;font-size:.75rem;padding:0 .3rem}" +
-    ".ouvir-barra select{max-width:6.5rem;padding:0 .4rem;font-size:.72rem;-webkit-appearance:none;appearance:none;text-overflow:ellipsis}" +
-    ".ouvir-barra select option{color:#111;background:#fff}" +
+    ".ouvir-ajustes{display:none;position:absolute;left:0;right:0;bottom:calc(100% + .55rem);background:var(--papel,#FAF7F0);" +
+    "color:var(--tinta,#1D1B18);border:1px solid var(--borda,#DDD5C4);border-radius:18px;padding:.85rem 1rem 1rem;" +
+    "box-shadow:0 14px 34px rgba(0,0,0,.22);font:500 .82rem/1.45 var(--ui,system-ui,sans-serif)}" +
+    ".ouvir-barra.com-ajustes .ouvir-ajustes{display:block}" +
+    ".ouvir-ajustes b{display:block;font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--rubrica,#8C2D23);margin:.2rem 0 .4rem}" +
+    ".ouvir-ajustes .ouvir-chips{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.7rem}" +
+    ".ouvir-barra .ouvir-ajustes .ouvir-chips button{min-height:2.2rem;min-width:3.1rem;padding:0 .7rem;border:1px solid var(--borda,#DDD5C4);" +
+    "background:var(--painel,#fff);color:var(--tinta,#1D1B18);font-weight:700}" +
+    ".ouvir-barra .ouvir-ajustes .ouvir-chips button.ativo{background:var(--tinta,#1D1B18);color:var(--papel,#FAF7F0);border-color:var(--tinta,#1D1B18)}" +
+    ".ouvir-ajustes select{width:100%;min-height:2.5rem;border:1px solid var(--borda,#DDD5C4);border-radius:10px;padding:0 .6rem;" +
+    "background:var(--painel,#fff);color:var(--tinta,#1D1B18);font:inherit;margin-bottom:.65rem}" +
+    ".ouvir-ajustes p{margin:0;color:var(--tinta-2,#454038);font-size:.78rem}" +
     ".ouvindo{background:color-mix(in srgb,var(--ouro-vivo,#C9A55A) 22%,transparent)!important;border-radius:.3rem;" +
     "box-shadow:0 0 0 .3rem color-mix(in srgb,var(--ouro-vivo,#C9A55A) 22%,transparent)}" +
     "body.ouvir-aberto{padding-bottom:4.5rem}" +
     "@media (max-width:759px){.ouvir-barra{bottom:calc(4.6rem + env(safe-area-inset-bottom))}" +
-    ".ouvir-barra select{display:none}body.ouvir-aberto{padding-bottom:9rem}body.ouvir-aberto .rodape-nav{display:none}}" +
-    "@media (max-width:380px){.ouvir-barra .ouvir-vel{display:none}}";
+    "body.ouvir-aberto{padding-bottom:9rem}body.ouvir-aberto .rodape-nav{display:none}}";
 
-  var e = { itens: [], partes: [], i: 0, tocando: false, op: {}, ger: 0, erros: 0, barra: null, el: null, u: null, botao: null };
+  var e = { itens: [], partes: [], i: 0, tocando: false, op: {}, ger: 0, erros: 0, barra: null, el: null, u: null, botao: null, mudo: null };
+  var EH_IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  // vozes de brincadeira que o iPhone e o Mac trazem (e as falam em português): ficam fora da lista
+  var VOZES_FORA = /^(Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Eddy|Flo|Fred|Good News|Grandma|Grandpa|Jester|Junior|Kathy|Organ|Ralph|Reed|Rocko|Sandy|Shelley|Superstar|Trinoids|Whisper|Wobble|Zarvox|Vovó|Vovô)\b/i;
+
+  /* o silencioso do iPhone cala a voz do Safari: um áudio mudo tocando junto (e a sessão de áudio em "playback", no
+     Safari 17+) faz a página falar como um player de mídia, que ignora a chave do silencioso. Só no iPhone/iPad, e
+     sempre dentro de um toque (o Safari só deixa tocar áudio assim) */
+  function audioMudo(){
+    if(e.mudo) return e.mudo;
+    var n = 8000, b = new Uint8Array(44 + n), dv = new DataView(b.buffer);
+    function txt(o, t){ for(var k = 0; k < t.length; k++) b[o + k] = t.charCodeAt(k); }
+    txt(0, "RIFF"); dv.setUint32(4, 36 + n, true); txt(8, "WAVE"); txt(12, "fmt "); dv.setUint32(16, 16, true);
+    dv.setUint16(20, 1, true); dv.setUint16(22, 1, true); dv.setUint32(24, 8000, true); dv.setUint32(28, 8000, true);
+    dv.setUint16(32, 1, true); dv.setUint16(34, 8, true); txt(36, "data"); dv.setUint32(40, n, true);
+    for(var k = 44; k < b.length; k++) b[k] = 128;                       // 1 s de silêncio (8 bits, 8 kHz)
+    var a = new Audio(URL.createObjectURL(new Blob([b], { type: "audio/wav" })));
+    a.loop = true; a.setAttribute("playsinline", ""); a.setAttribute("aria-hidden", "true");
+    return (e.mudo = a);
+  }
+  function liberarSom(){
+    try{ if(navigator.audioSession) navigator.audioSession.type = "playback"; }catch(x){}
+    if(!EH_IOS) return;
+    try{ var p = audioMudo().play(); if(p && p.catch) p.catch(function(){}); }catch(x){}
+  }
+  function soltarSom(){ if(e.mudo) try{ e.mudo.pause(); }catch(x){} }
 
   function lerLS(k, padrao){ try{ var v = localStorage.getItem(k); return v === null ? padrao : JSON.parse(v); }catch(x){ return padrao; } }
   function gravarLS(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(x){} }
@@ -106,11 +149,12 @@
 
   function vozes(){
     var pref = (e.op.lang || "pt-BR").toLowerCase(), base = pref.slice(0, 2);
-    return S.getVoices().filter(function(v){ return (v.lang || "").toLowerCase().replace("_", "-").slice(0, 2) === base; })
-      .map(function(v){
+    return S.getVoices().filter(function(v){
+        return (v.lang || "").toLowerCase().replace("_", "-").slice(0, 2) === base && !VOZES_FORA.test(v.name || "");
+      }).map(function(v){
         var n = v.name || "", lang = (v.lang || "").toLowerCase().replace("_", "-"), p = 0;
         if(lang === pref) p += 4;
-        if(/natural|neural|online|premium|enhanced|aprimorad/i.test(n)) p += 3;
+        if(/natural|neural|online|premium|enhanced|aprimorad|melhorad/i.test(n + " " + (v.voiceURI || ""))) p += 5;
         if(/google/i.test(n)) p += 2;
         if(/luciana|francisca|thalita|antonio|daniel|felipe|samantha|monica|paulina|jorge/i.test(n)) p += 1;
         return { v: v, p: p };
@@ -134,7 +178,8 @@
     b.className = "ouvir-barra"; b.setAttribute("role", "region");
     b.innerHTML = '<button type="button" data-o="voltar"></button><button type="button" class="ouvir-tocar" data-o="tocar"></button>' +
       '<button type="button" data-o="avancar"></button><span class="ouvir-rot" aria-live="polite"><small></small><b></b></span>' +
-      '<button type="button" class="ouvir-vel" data-o="vel"></button><select data-o="voz"></select><button type="button" data-o="fechar"></button>';
+      '<button type="button" data-o="ajustes"></button><button type="button" data-o="fechar"></button>' +
+      '<div class="ouvir-ajustes"><b></b><div class="ouvir-chips"></div><b></b><select></select><p></p></div>';
     b.addEventListener("click", function(ev){
       var alvo = ev.target.closest ? ev.target.closest("button") : null;
       if(!alvo) return;
@@ -143,10 +188,10 @@
       else if(o === "voltar") pular(-1);
       else if(o === "avancar") pular(1);
       else if(o === "vel"){
-        var v = VELOCIDADES[(VELOCIDADES.indexOf(velocidade()) + 1) % VELOCIDADES.length];
-        gravarLS("logos_voz_vel", v); atualizarBarra(); if(e.tocando) recomecar();
-      } else if(o === "fechar") parar();
-      else if(o === "seguir" && e.op.seguir) e.op.seguir.acao();
+        gravarLS("logos_voz_vel", +alvo.getAttribute("data-v")); atualizarBarra(); if(e.tocando) recomecar();
+      } else if(o === "ajustes"){ b.classList.toggle("com-ajustes"); alvo.setAttribute("aria-expanded", b.classList.contains("com-ajustes")); }
+      else if(o === "fechar") parar();
+      else if(o === "seguir" && e.op.seguir){ liberarSom(); e.op.seguir.acao(); }
     });
     b.querySelector("select").addEventListener("change", function(ev){
       gravarLS("logos_voz_" + idioma(), ev.target.value); if(e.tocando) recomecar();
@@ -162,7 +207,7 @@
       return '<option value="' + v.name.replace(/"/g, "&quot;") + '"' + (atual && v.name === atual.name ? " selected" : "") + ">" +
         v.name.replace(/</g, "&lt;").replace(/^(Microsoft|Google)\s+/, "").replace(/\s*Online \(Natural\)/, " ✦").replace(/\s*-\s*(Portuguese|Português|English|Spanish|Español).*$/i, "") + "</option>";
     }).join("");
-    sel.style.display = lista.length > 1 ? "" : "none";
+    if(!lista.length) sel.innerHTML = "<option>" + T().padrao + "</option>";
     sel.title = T().voz; sel.setAttribute("aria-label", T().voz);
   }
   function atualizarBarra(fim){
@@ -176,8 +221,15 @@
     tb.innerHTML = e.tocando ? ICO.pausar : ICO.tocar; tb.title = e.tocando ? w.pausar : w.continuar; tb.setAttribute("aria-label", tb.title);
     var fc = b.querySelector('[data-o="fechar"]');
     fc.innerHTML = ICO.fechar; fc.title = w.fechar; fc.setAttribute("aria-label", w.fechar);
-    var vb = b.querySelector('[data-o="vel"]');
-    vb.textContent = String(velocidade()).replace(".", idioma() === "en" ? "." : ",") + "×"; vb.title = w.vel; vb.setAttribute("aria-label", w.vel);
+    var aj = b.querySelector('[data-o="ajustes"]');
+    aj.innerHTML = ICO.ajustes; aj.title = w.ajustes; aj.setAttribute("aria-label", w.ajustes);
+    var pa = b.querySelector(".ouvir-ajustes"), tit = pa.querySelectorAll("b");
+    tit[0].textContent = w.velRot; tit[1].textContent = w.vozRot;
+    pa.querySelector(".ouvir-chips").innerHTML = VELOCIDADES.map(function(v){
+      return '<button type="button" data-o="vel" data-v="' + v + '"' + (v === velocidade() ? ' class="ativo" aria-pressed="true"' : ' aria-pressed="false"') +
+        ">" + String(v).replace(".", idioma() === "en" ? "." : ",") + "×</button>";
+    }).join("");
+    pa.querySelector("p").textContent = EH_IOS ? w.dicaIos : w.dicaOutros;
     var rot = b.querySelector(".ouvir-rot");
     if(fim){
       rot.querySelector("small").textContent = w.fim;
@@ -228,6 +280,7 @@
     S.speak(u);
   }
   function recomecar(){
+    liberarSom();
     e.ger++; S.cancel(); e.tocando = true; atualizarBarra();
     setTimeout(falar, 80);                           // logo depois do cancel, o Chrome às vezes engole a fala nova
   }
@@ -235,7 +288,7 @@
     if(e.i >= e.partes.length) e.i = 0;
     recomecar();
   }
-  function pausar(){ e.tocando = false; e.ger++; S.cancel(); atualizarBarra(); }
+  function pausar(){ e.tocando = false; e.ger++; S.cancel(); soltarSom(); atualizarBarra(); }
   function pular(d){
     if(!e.partes.length) return;
     var atual = e.partes[Math.min(e.i, e.partes.length - 1)].item, alvo = Math.max(0, Math.min(e.itens.length - 1, atual + d));
@@ -243,13 +296,13 @@
     if(e.tocando) recomecar(); else { atualizarBarra(); marcar(e.itens[alvo]); }
   }
   function terminar(){
-    e.tocando = false; e.i = e.partes.length;
+    e.tocando = false; e.i = e.partes.length; soltarSom();
     if(e.el) e.el.classList.remove("ouvindo");
     atualizarBarra(true);
     if(e.op.aoFim) e.op.aoFim();
   }
   function parar(){
-    e.tocando = false; e.ger++; S.cancel();
+    e.tocando = false; e.ger++; S.cancel(); soltarSom();
     if(e.el) e.el.classList.remove("ouvindo");
     e.el = null;
     if(e.barra){ e.barra.remove(); e.barra = null; }
