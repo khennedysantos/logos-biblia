@@ -93,6 +93,39 @@ RESUMO = {"credos": "Apostólico, Niceno, Atanásio e Calcedônia: a fé que tod
           "confissao-batista-1644": "A Primeira Confissão de Londres, das sete igrejas batistas particulares.",
           "confissao-batista-1689": "A Segunda Confissão de Londres, feita sobre a de Westminster.",
           "catecismo-batista": "O catecismo de Benjamin Keach, feito sobre o Breve Catecismo, com o batismo dos que creem."}
+# a tradição luterana: as obras ficam em /leituras/ (data/leituras/), e o índice de /confissoes/ só leva até elas;
+# entra a que já tem tradução
+LUTERANOS = [("lutero-catecismo-menor", "/leituras/lutero/catecismo-menor/", "Catecismo Menor de Lutero",
+              "O pequeno manual de fé para ensinar em casa: os Dez Mandamentos, o Credo, o Pai-Nosso e os sacramentos."),
+             ("lutero-catecismo-maior", "/leituras/lutero/catecismo-maior/", "Catecismo Maior de Lutero",
+              "A explicação mais longa das mesmas cinco partes, para pastores e pais de família."),
+             ("confissao-de-augsburgo", "/leituras/melanchthon/confissao-de-augsburgo/", "Confissão de Augsburgo",
+              "Apresentada ao imperador Carlos V: os artigos da fé e os abusos que a Reforma corrigiu.")]
+
+
+def cartoes_luteranos(raiz):
+    cartoes = []
+    for oid, url, nome, resumo in LUTERANOS:
+        arq = raiz / "data" / "leituras" / f"{oid}.json"
+        if not arq.exists():
+            continue
+        obra = json.loads(arq.read_text(encoding="utf-8"))
+        caps = [c for l in obra["livros"] for c in l["caps"]]
+        if not any(s.get("pt") for c in caps for s in c["secoes"]):
+            continue
+        unidade = "artigos" if oid == "confissao-de-augsburgo" else "partes"
+        n = sum(1 for c in caps if oid != "confissao-de-augsburgo" or c["titulo_en"] not in ("Preface to the Emperor Charles V.", "Conclusion"))
+        lugar = onde("obra:" + oid)
+        cartoes.append(f'<a class="cf-cartao" href="{url}"><div class="cf-cab"><h3>{e(nome)}</h3>'
+                       f'<span class="cf-ano">{e(obra["ano"])}</span></div><p>{e(resumo)}</p>'
+                       + (f'<p class="cf-onde">{e(lugar)}</p>' if lugar else "") +
+                       f'<span class="cf-ler">{n} {unidade} · Ler ›</span></a>')
+    if not cartoes:
+        return ""
+    return ('<h2 class="cf-trad"><b>Luterana</b><span>Wittenberg e Augsburgo, 1529–1530</span></h2>'
+            '<div class="cf-cartoes">' + "".join(cartoes) + "</div>")
+
+
 # o topo é o mesmo do app, mas em HTML puro: cada botão é um link para o app com ?abrir=<botão> (o app abre o painel
 # ao carregar, lerAbrir). No computador: marca, busca, Bíblia, "Estudar ▾" (um <details>), Confissões e Planos; no
 # celular (< 760px): uma faixa só no alto, com o ⋯ (outro <details>), e as abas fixas embaixo, como no app
@@ -521,7 +554,8 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
     desc = ("Os símbolos de fé em português: os credos da Igreja antiga e, da tradição reformada, os Padrões de "
             "Westminster (a Confissão de Fé, o Catecismo Maior e o Breve Catecismo) e as Três Formas de Unidade (a "
             "Confissão Belga, o Catecismo de Heidelberg e os Cânones de Dort), com os textos de prova, e, da tradição "
-            "batista reformada, as Confissões de Londres de 1644 e de 1689 e o Catecismo Batista.")
+            "batista reformada, as Confissões de Londres de 1644 e de 1689 e o Catecismo Batista; e, da tradição luterana, "
+            "o Catecismo Menor de Lutero e a Confissão de Augsburgo.")
     gravar("/confissoes/", "Confissões e catecismos reformados em português | Sola", desc,
            '<header class="cf-heroi"><p class="lex-sobre">Símbolos de fé</p><h1>Confissões e <em>catecismos</em></h1>'
            f'<p class="cf-sub">{e(desc)}</p></header>' +
@@ -532,6 +566,7 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
                            f'<span class="cf-ler">{e(tamanhos[x["id"]])} · Ler ›</span></a>'
                            for x in docs if x["id"] in ds) + "</div>"
                    for t, sub, ds in TRADICOES) +
+           cartoes_luteranos(raiz) +
            '<h2 class="cf-trad"><b>Pais da Igreja</b><span>Os escritos dos primeiros séculos</span></h2><div class="cf-cartoes">'
            '<a class="cf-cartao" href="/pais/agostinho/confissoes/"><div class="cf-cab"><h3>Confissões de Agostinho</h3>'
            '<span class="cf-ano">c. 400</span></div><p>A vida de Agostinho contada a Deus em forma de oração, da infância à '
