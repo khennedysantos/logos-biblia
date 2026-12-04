@@ -95,7 +95,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           MAIN=$(git rev-parse HEAD)
           if git fetch --depth 1 origin "$RAMO"; then git checkout -B "$RAMO" FETCH_HEAD; else git checkout -B "$RAMO"; fi
-          git checkout "$MAIN" -- ferramentas/tradutor/gemini_pais.py ferramentas/tradutor/gemini_calvino.py ferramentas/tradutor/calvino_llm.py ferramentas/tradutor/muse.py
+          git checkout "$MAIN" -- ferramentas/tradutor/gemini_pais.py ferramentas/tradutor/gemini_calvino.py ferramentas/tradutor/calvino_llm.py ferramentas/tradutor/muse.py ferramentas/tradutor/manual.py ferramentas/tradutor/entradas/traducoes_manuais.json
           # obra nova na main (importada pelo pais_ccel.py) que o branch ainda não tem
           for f in $(git ls-tree --name-only "$MAIN" data/pais/ data/leituras/); do [ -e "$f" ] || git checkout "$MAIN" -- "$f"; done
       - uses: actions/setup-python@v5
