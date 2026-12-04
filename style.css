@@ -779,6 +779,9 @@ body[data-vista="inicio"] .leitor,body[data-vista="livro"] .leitor{max-width:non
 .cartao-mesa.cm-caminho.comece .cm-nota{color:rgba(244,239,228,.82)}
 .cartao-mesa.cm-caminho.comece .cm-rodape{border-color:rgba(244,239,228,.15);color:rgba(244,239,228,.6)}
 .cartao-mesa.cm-caminho.comece .cm-acao{background:var(--ouro-noite);color:#1D1B18;padding:.5rem 1rem;border-radius:999px;font-size:.85rem}
+.cartao-mesa.cm-epoca .cm-epoca-verso{font:italic 400 1.05rem/1.55 var(--escritura);margin-top:.5rem}
+.cartao-mesa.cm-epoca .cm-rodape{flex-wrap:wrap;gap:.5rem;justify-content:flex-start}
+.cartao-mesa.cm-caminho.comece .cm-acao.cm-acao-2{background:none;color:var(--ouro-noite);border:1px solid rgba(244,239,228,.35)}
 .cmh-ponto{display:inline-block;width:.55rem;height:.55rem;border-radius:50%;border:1.5px solid var(--ouro);margin-right:.3rem}
 .cmh-ponto.ok{background:var(--ouro)}
 .painel-caminho{max-width:34rem}
