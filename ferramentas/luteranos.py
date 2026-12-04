@@ -14,6 +14,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parents[1]
 SCHAFF = RAIZ / "ferramentas/fontes/ccel/creeds3.xml"
 GALATAS = RAIZ / "ferramentas/fontes/gutenberg/galatas-1549.txt"
+MAIOR = RAIZ / "ferramentas/fontes/gutenberg/maior-1722.txt"
 SAIDA = RAIZ / "data/leituras"
 
 
@@ -161,6 +162,54 @@ def galatas():
                      "https://www.gutenberg.org/ebooks/1549. O prefácio do tradutor fica de fora."}
 
 
+def maior():
+    """Catecismo Maior (1529), na tradução de Bente e Dau (Concordia Triglotta, 1921), do Projeto Gutenberg nº 1722:
+    livros = os prefácios e as cinco partes; capítulos = cada mandamento, artigo, pedido ou sacramento (o texto de uma
+    parte antes do primeiro deles fica num capítulo "Introdução"); seções = os parágrafos"""
+    t = MAIOR.read_text(encoding="utf-8").replace("\r", "")
+    t = t[t.index("We have no slight reasons"):t.index("This text was converted to ASCII")]
+    paragrafos = [re.sub(r"\s+", " ", b).strip() for b in re.split(r"\n\s*\n", t)]
+    PARTES = {"Part First. The Ten Commandments.": "The Ten Commandments", "Part Second. OF THE CREED.": "The Creed",
+              "Part Third. OF PRAYER.": "Prayer", "Part Fourth.": "Baptism", "OF THE SACRAMENT OF THE ALTAR.": "The Sacrament of the Altar"}
+    CAP = re.compile(r"(SHORT PREFACE OF DR\. MARTIN LUTHER\.|The \w+ Commandment\.|The Ninth and Tenth Commandments|"
+                     r"Conclusion of the Ten Commandments\.|Article I+\.|The \w+ Petition\.|The Seventh and Last Petition\.|"
+                     r"Conclusion)$")
+    livros = [{"n": 1, "resumo_en": "Prefaces", "caps": [{"n": 1, "titulo_en": "A Christian and necessary preface", "secoes": []}]}]
+    for p in paragrafos:
+        if not p or p in ("OF BAPTISM.", "[Part Fifth.]"):
+            continue
+        p = p.replace("Sacrament of the Altar!", "Sacrament of the Altar?")    # erro de digitalização
+        if p in PARTES:
+            livros.append({"n": len(livros) + 1, "resumo_en": PARTES[p], "caps": []})
+            continue
+        caps = livros[-1]["caps"]
+        if CAP.match(p):
+            titulo = p.rstrip(".")
+            titulo = "Short preface" if titulo.startswith("SHORT") else titulo
+            caps.append({"n": len(caps) + 1, "titulo_en": titulo, "secoes": []})
+            continue
+        if not caps:
+            caps.append({"n": 1, "titulo_en": "Introduction" if livros[-1]["resumo_en"] not in ("Baptism", "The Sacrament of the Altar")
+                         else livros[-1]["resumo_en"], "secoes": []})
+        caps[-1]["secoes"].append(p)
+    # no breve prefácio, as listas (mandamentos, artigos, pedidos) vêm uma linha por parágrafo: junta as linhas curtas
+    junto = []
+    for s in livros[0]["caps"][1]["secoes"]:
+        if junto and len(s) < 90 and len(junto[-1].split("\n")[-1]) < 90:
+            junto[-1] += "\n" + s
+        else:
+            junto.append(s)
+    livros[0]["caps"][1]["secoes"] = junto
+    for l in livros:
+        for c in l["caps"]:
+            c["secoes"] = secoes(c["secoes"])
+    return {"id": "lutero-catecismo-maior", "autor": "Martinho Lutero", "autor_id": "lutero", "obra_id": "catecismo-maior",
+            "titulo": "Catecismo Maior", "titulo_en": "The Large Catechism", "ano": "1529", "livros": livros,
+            "fonte": "Martinho Lutero, Catecismo Maior (1529). Tradução inglesa de F. Bente e W. H. T. Dau, Concordia "
+                     "Triglotta (St. Louis, 1921), domínio público. Texto do Projeto Wittenberg no Projeto Gutenberg (nº 1722): "
+                     "https://www.gutenberg.org/ebooks/1722."}
+
+
 def preservar(novo):
     """mantém a tradução já feita (por seção, se o inglês não mudou)"""
     arq = SAIDA / f"{novo['id']}.json"
@@ -180,7 +229,7 @@ def preservar(novo):
 
 
 def main():
-    for obra in (catecismo(), augsburgo(), galatas()):
+    for obra in (catecismo(), augsburgo(), galatas(), maior()):
         obra = preservar(obra)
         (SAIDA / f"{obra['id']}.json").write_text(json.dumps(obra, ensure_ascii=False, indent=1), encoding="utf-8")
         n = sum(len(c["secoes"]) for l in obra["livros"] for c in l["caps"])

@@ -85,7 +85,7 @@ def cmd_todos(a):
     doc = gp.ler(gp.arquivo(a.obra), None)
     manuais, lotes, lote, tam = ler_manuais(), [], {}, 0
     for uid, s in secoes(doc):
-        if s.get("pt") or uid in manuais:
+        if s.get("pt") or uid in manuais or (a.livros and uid.split("|")[1] not in a.livros.split(",")):
             continue
         if lote and tam + len(s["en"]) > a.tam:
             lotes.append(lote); lote, tam = {}, 0
@@ -95,7 +95,7 @@ def cmd_todos(a):
     pasta = Path(a.pasta); pasta.mkdir(parents=True, exist_ok=True)
     prompt = gp.PROMPTS.get(doc["id"], (gp.PROMPT_PAIS,))[0]
     for i, l in enumerate(lotes, 1):
-        (pasta / f"lote-{i:02d}.txt").write_text(prompt + INSTRUCAO_JSON + json.dumps(l, ensure_ascii=False, indent=1), encoding="utf-8")
+        (pasta / f"{doc['id']}-lote-{i:02d}.txt").write_text(prompt + INSTRUCAO_JSON + json.dumps(l, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"{len(lotes)} lotes de até {a.tam / 1e3:.0f} mil caracteres -> {pasta}")
 
 
@@ -153,6 +153,7 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("lote"); p.add_argument("obra"); p.add_argument("--tam", type=int, default=20000); p.add_argument("--saida")
     p = sub.add_parser("todos"); p.add_argument("obra"); p.add_argument("pasta"); p.add_argument("--tam", type=int, default=40000)
+    p.add_argument("--livros", help="só estes livros da obra (ex.: 4 ou 3,4)")
     p = sub.add_parser("aplicar"); p.add_argument("resposta"); p.add_argument("--corrigir", action="append")
     sub.add_parser("gravar")
     a = ap.parse_args()
