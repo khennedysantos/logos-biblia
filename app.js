@@ -1848,11 +1848,21 @@ function vigiarBuscaHeroi(ligar){
   est.obsBusca.observe(f);
 }
 /* Áudio gravado da Bíblia Livre (dez/2026): o repositório sola-audio gera no GitHub Actions o áudio de cada capítulo
-   (voz "faber" do Piper, Opus 24 kbps) e o publica no GitHub Pages, com audio/indice.json (livros e capítulos que têm
-   áudio) e audio/<LIVRO>/tempos.json (onde começa cada versículo e o hash do texto). prepararAudio() roda ao abrir o
-   capítulo, para o "Ouvir" já ter tudo na hora do toque (o Safari só deixa tocar dentro do toque); se o texto mudou
-   (hash diferente) ou o capítulo não tem áudio, o /ouvir.js usa a voz do navegador, como antes. */
-const AUDIO_SOLA = "https://khennedysantos.github.io/sola-audio/audio/";
+   (voz "faber" do Piper, Opus 24 kbps) e o publica no Cloudflare Pages (endereço principal, sem limite de tamanho) e no
+   GitHub Pages (reserva), com audio/indice.json (livros e capítulos que têm áudio) e audio/<LIVRO>/tempos.json (onde
+   começa cada versículo e o hash do texto). prepararAudio() roda ao abrir o capítulo e só lê esses dois arquivos
+   pequenos; o /ouvir.js baixa o capítulo no toque. Se o texto mudou (hash diferente) ou o capítulo não tem áudio, o
+   /ouvir.js usa a voz do navegador, como antes. */
+const AUDIO_SOLA = ["https://sola-audio-pages.pages.dev/audio/", "https://khennedysantos.github.io/sola-audio/audio/"];
+function lerIndiceAudio(){
+  const tentar = (k)=>fetch(AUDIO_SOLA[k] + "indice.json", { cache: "no-cache" }).then(r=>{ if(!r.ok) throw 0; return r.json(); })
+    .then(idx=>({ ...idx, base: k }));
+  return tentar(0).catch(()=>tentar(1)).catch(()=>({}));
+}
+function urlAudio(idx, livro, cap){
+  const caminho = `${livro}/${cap}.ogg?v=${idx.gerado}`;
+  return { src: AUDIO_SOLA[idx.base] + caminho, reserva: idx.base === 0 ? AUDIO_SOLA[1] + caminho : null };
+}
 async function sha1Curto(texto){
   if(!(window.crypto && crypto.subtle)) return null;
   const h = await crypto.subtle.digest("SHA-1", new TextEncoder().encode(texto));
@@ -1863,17 +1873,20 @@ async function prepararAudio(){
   est.audioCap = null;
   if(est.traducao !== "blivre" || est.vista !== "cap" || !versos.length) return;
   try{
-    if(!est.audioIdx) est.audioIdx = fetch(AUDIO_SOLA + "indice.json").then(r=>r.ok ? r.json() : {}).catch(()=>({}));
+    if(!est.audioIdx) est.audioIdx = lerIndiceAudio();
     const idx = await est.audioIdx;
     if(!idx.livros || !(est.cap <= (idx.livros[est.livro] || 0))) return;
     est.audioTempos = est.audioTempos || {};
-    if(!est.audioTempos[est.livro]) est.audioTempos[est.livro] = fetch(`${AUDIO_SOLA}${est.livro}/tempos.json?v=${idx.gerado}`)
+    if(!est.audioTempos[est.livro]) est.audioTempos[est.livro] = fetch(`${AUDIO_SOLA[idx.base]}${est.livro}/tempos.json?v=${idx.gerado}`)
       .then(r=>r.ok ? r.json() : null).catch(()=>null);
     const tempos = await est.audioTempos[est.livro], tc = tempos && tempos[est.cap];
     if(!tc || tc.t.length !== versos.length) return;
     const h = await sha1Curto(versos.join("\n"));
     if(h && tc.h && h !== tc.h) return;                    // o texto mudou depois de gerar o áudio
-    if(chave === `${est.livro}.${est.cap}`) est.audioCap = { chave, src: `${AUDIO_SOLA}${est.livro}/${est.cap}.ogg?v=${idx.gerado}`, t: tc.t };
+    if(chave !== `${est.livro}.${est.cap}`) return;
+    const { pro } = vizinhos();
+    est.audioCap = { chave, ...urlAudio(idx, est.livro, est.cap), t: tc.t,
+      proximo: pro && pro.c <= (idx.livros[pro.l] || 0) ? urlAudio(idx, pro.l, pro.c) : null };
   }catch(e){ /* sem áudio: fica a voz do navegador */ }
 }
 /* Ouvir o capítulo (dez/2026): os versículos vão para o /ouvir.js, que toca o áudio gravado (quando há) ou lê com a voz
@@ -1893,7 +1906,7 @@ function ouvirCapitulo(){
   });
   const { pro } = vizinhos();
   window.SolaOuvir.tocar(itens, { lang, titulo: `${nome} ${est.cap}`, inicio, botao: $("btnOuvir"),
-    audio: gravado ? { src: gravado.src, inicios } : null,
+    audio: gravado ? { src: gravado.src, reserva: gravado.reserva, proximo: gravado.proximo, inicios } : null,
     seguir: pro ? { rotulo: `${nomeLivro(pro.l)} ${pro.c}`, acao: ()=>{ est.ouvirSeguir = true; leuAoAvancar(); irPara(pro.l, pro.c); } } : null });
   contar("ferr:ouvir");
 }
