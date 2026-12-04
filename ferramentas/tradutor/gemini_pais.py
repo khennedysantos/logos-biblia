@@ -66,8 +66,34 @@ INSTRUCAO_TITULOS_INSTITUTAS = ("Traduza para o português os títulos do objeto
                                 "Espírito Santo, Escritura, Lei, Evangelho, Igreja); troque o travessão do inglês por ponto e "
                                 "vírgula ou dois-pontos quando ficar melhor; sem ponto final. Responda SOMENTE com um objeto "
                                 "JSON com exatamente as mesmas chaves.\n\n")
+PROMPT_WATSON = """Você é um tradutor erudito de teologia reformada, traduzindo para o português brasileiro claro, natural e fiel o Corpo de Divindade (A Body of Divinity, 1692) do puritano Thomas Watson: sermões sobre o Breve Catecismo de Westminster, na edição inglesa revista de 1890, em domínio público.
+
+Regras inegociáveis:
+
+1. FIDELIDADE E INTEGRIDADE: traduza tudo, frase por frase, sem resumir, sem omitir nem acrescentar. Mantenha o estilo de Watson: frases curtas e vivas, imagens e comparações do dia a dia, aforismos, perguntas e respostas, aplicações ("Use", "Uso"), e a mesma numeração dos tópicos ("(1)", "1.", "I.", "First", "Secondly" = "Primeiro", "Segundo"). Use um português de hoje, sem os arcaísmos do inglês ("viz." = "a saber"; "ere" = "antes que"; "Christian" = "cristão"; "saints" = "santos").
+
+2. DEUS: os pronomes de Deus na 3ª pessoa ficam em minúscula ("ele", "seu", "o"). Quando Watson se dirige a Deus em oração, use "tu"; quando se dirige ao leitor ou ouvinte, use "vocês"/"você" (ou o "nós" do pregador, como no inglês).
+
+3. CITAÇÕES BÍBLICAS: traduza as citações a partir das palavras do inglês que está no texto (a versão King James, às vezes citada de memória). NUNCA substitua por versões prontas com direitos (Almeida Revista e Atualizada, NAA, NVI, NVT, NTLH).
+
+4. MARCADORES DE CITAÇÃO: o texto tem marcadores como [1], [2] no lugar das referências bíblicas. Mantenha TODOS os marcadores, com os mesmos números, colados logo depois das palavras correspondentes na tradução. Não crie marcadores novos nem tire nenhum.
+
+5. REFERÊNCIAS QUE FICARAM NO TEXTO: as referências bíblicas escritas por extenso ("Romans 8:28", "Verse 5", "Ch 42") vão com as abreviações brasileiras (Rm 8:28, versículo 5, cap. 42), com os mesmos números.
+
+6. O CATECISMO: as linhas de pergunta ("Q-21: WHO IS THE REDEEMER OF GOD'S ELECT?") ficam "P. 21: QUEM É O REDENTOR DOS ELEITOS DE DEUS?", em maiúsculas, com o número em algarismos arábicos; as respostas ("A: …") ficam "R.: …".
+
+7. NOMES E TERMOS: use a forma portuguesa usual: Agostinho, Crisóstomo, Jerônimo, Ambrósio, Bernardo, Lutero, Calvino, papistas, arminianos, socinianos, anabatistas, o papa, a missa, a Ceia do Senhor, o pacto das obras, o pacto da graça, vocação eficaz, justificação, adoção, santificação, perseverança, Espírito Santo ("Holy Ghost"), os Pais (da Igreja). Preserve intactas as palavras e frases em latim, grego ou hebraico.
+
+8. FORMATO: texto puro, sem Markdown (nada de ** ou #), parágrafos separados por linha em branco, aspas curvas (“ ”) e travessão (—). Responda SOMENTE com a tradução, sem notas nem comentários."""
+
+INSTRUCAO_TITULOS_WATSON = ("Traduza para o português os títulos do objeto JSON abaixo (são os títulos das partes e dos "
+                            "sermões do Corpo de Divindade de Thomas Watson, sobre o Breve Catecismo de Westminster). Use "
+                            "maiúscula só no começo e nos nomes próprios e nos termos que a teologia escreve com maiúscula "
+                            "(Deus, Cristo, Espírito Santo, Escritura, Trindade); sem ponto final. Responda SOMENTE com um "
+                            "objeto JSON com exatamente as mesmas chaves.\n\n")
 # o prompt de cada obra (as outras usam o das Confissões de Agostinho, PROMPT_PAIS)
-PROMPTS = {"calvino-institutas": (PROMPT_INSTITUTAS, INSTRUCAO_TITULOS_INSTITUTAS)}
+PROMPTS = {"calvino-institutas": (PROMPT_INSTITUTAS, INSTRUCAO_TITULOS_INSTITUTAS),
+           "watson-corpo-de-divindade": (PROMPT_WATSON, INSTRUCAO_TITULOS_WATSON)}
 
 INSTRUCAO_TITULOS = ("Traduza para o português os títulos e resumos do objeto JSON abaixo (são os títulos dos capítulos e os "
                      "resumos dos livros das Confissões de Agostinho; em títulos, use maiúscula só no começo e nos nomes "
@@ -154,11 +180,25 @@ def traduzir_sozinha(en, chave):
     return None, motivos
 
 
+def fazer_lote(lote, chave):
+    """traduz um lote (de uma obra só) -> [(uid, (obra, livro, cap, seção), pt ou None, motivos)]"""
+    uids = {f"{o}|{l}|{c}|{s['n']}": (o, l, c, s) for o, l, c, s in lote}
+    certos = traduzir_lote([(u, x[3]["en"]) for u, x in uids.items()], chave) if len(lote) > 1 else {}
+    saida = []
+    for u, x in uids.items():
+        pt, motivos = (certos[u], []) if u in certos else traduzir_sozinha(x[3]["en"], chave)
+        saida.append((u, x, pt, motivos))
+    return saida
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--obras", default="")
     ap.add_argument("--minutos", type=float, default=60)
     ap.add_argument("--situacao", action="store_true")
+    ap.add_argument("--motor", default="gemini", choices=["gemini", "muse"])
+    ap.add_argument("--paralelo", type=int, default=1, help="lotes ao mesmo tempo (só com a Muse, que não tem cota por minuto)")
+    ap.add_argument("--amostra", type=int, default=0, help="traduz só N seções, mostra e não grava nada")
     a = ap.parse_args()
     obras = [x for x in a.obras.split(",") if x] or sorted(p.stem for pasta in PASTAS for p in pasta.glob("*.json"))
     feitos = ler(FEITOS, {"recusados": {}})
@@ -171,9 +211,33 @@ def main():
           f"({sum(len(s['en']) for *_, s in faltam) / 1e3:.0f} mil caracteres)")
     if a.situacao or not faltam and all(c.get("titulo") for d in docs.values() for l in d["livros"] for c in l["caps"]):
         return
-    chave = os.environ.get("GEMINI_API_KEY", "").strip()
+    if a.motor == "muse":
+        import muse
+        gc.chamar = muse.chamar                           # o mesmo prompt, os mesmos lotes e as mesmas checagens
+        gc.PEDIDOS = muse.PEDIDOS
+        chave = os.environ.get("META_API_KEY", "").strip()
+    else:
+        chave = os.environ.get("GEMINI_API_KEY", "").strip()
     if not chave:
-        sys.exit("falta a variável GEMINI_API_KEY")
+        sys.exit("falta a chave (GEMINI_API_KEY ou META_API_KEY)")
+
+    if a.amostra:                                         # só para comparar: nada é gravado
+        lote = faltam[:a.amostra]
+        usar_prompt(lote[0][0])
+        linhas = []
+        try:
+            feitos_amostra = fazer_lote(lote, chave)
+        except gc.CotaDoDia as e:
+            sys.exit(f"o motor recusou: {e}")
+        for u, x, pt, motivos in feitos_amostra:
+            linhas.append(f"### {u}\n\n**Inglês:**\n\n{x[3]['en']}\n\n**{a.motor}:**\n\n{pt or '(recusada: ' + '; '.join(motivos) + ')'}\n")
+        texto = "\n".join(linhas)
+        print(texto)
+        (RAIZ / "trabalho").mkdir(exist_ok=True)
+        (RAIZ / "trabalho" / f"amostra_{a.motor}.md").write_text(texto, encoding="utf-8")
+        print(f"pedidos: {gc.PEDIDOS}")
+        return
+
     fim = time.time() + a.minutos * 60
     agora = 0
 
@@ -182,29 +246,53 @@ def main():
             arquivo(o).write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
         FEITOS.write_text(json.dumps(feitos, ensure_ascii=False, indent=0), encoding="utf-8")
 
+    def aplicar(resultado):
+        nonlocal agora
+        for u, (o, l, c, s), pt, motivos in resultado:
+            if pt:
+                s["pt"] = pt
+                print(f"  {u}: ok ({len(s['en'])} → {len(pt)} caracteres)")
+            else:
+                feitos["recusados"][u] = motivos
+                print(f"  {u}: recusada ({'; '.join(motivos)})")
+            agora += 1
+
+    # os lotes: até gc.LOTE caracteres, sempre de uma obra só (cada obra com o seu prompt)
+    lotes, i = [], 0
+    while i < len(faltam):
+        lote, tam = [], 0
+        while i < len(faltam) and (not lote or (tam + len(faltam[i][3]["en"]) <= gc.LOTE and faltam[i][0] == lote[0][0])):
+            lote.append(faltam[i]); tam += len(faltam[i][3]["en"]); i += 1
+        lotes.append(lote)
     try:
         for o, d in docs.items():
             n = traduzir_titulos(d, chave)
             if n:
                 print(f"  {o}: {n} títulos e resumos traduzidos")
-        i = 0
-        while i < len(faltam) and time.time() < fim:
-            lote, tam = [], 0
-            while i < len(faltam) and (not lote or (tam + len(faltam[i][3]["en"]) <= gc.LOTE and faltam[i][0] == lote[0][0])):
-                lote.append(faltam[i]); tam += len(faltam[i][3]["en"]); i += 1
-            usar_prompt(lote[0][0])                       # um lote é sempre de uma obra só (cada uma com o seu prompt)
-            uids = {f"{o}|{l}|{c}|{s['n']}": (o, l, c, s) for o, l, c, s in lote}
-            certos = traduzir_lote([(u, x[3]["en"]) for u, x in uids.items()], chave) if len(lote) > 1 else {}
-            for u, (o, l, c, s) in uids.items():
-                pt, motivos = (certos[u], []) if u in certos else traduzir_sozinha(s["en"], chave)
-                if pt:
-                    s["pt"] = pt
-                    print(f"  {u}: ok ({len(s['en'])} → {len(pt)} caracteres)")
-                else:
-                    feitos["recusados"][u] = motivos
-                    print(f"  {u}: recusada ({'; '.join(motivos)})")
-                agora += 1
-            gravar()
+        if a.paralelo > 1:
+            from concurrent.futures import ThreadPoolExecutor, as_completed
+            for o in docs:
+                da_obra = [lt for lt in lotes if lt[0][0] == o]
+                if not da_obra or time.time() >= fim:
+                    continue
+                usar_prompt(o)
+                with ThreadPoolExecutor(a.paralelo) as ex:
+                    futuros = [ex.submit(fazer_lote, lt, chave) for lt in da_obra]
+                    for k, f in enumerate(as_completed(futuros)):
+                        aplicar(f.result())
+                        if k % 5 == 4:
+                            gravar()
+                        if time.time() >= fim:
+                            for g in futuros:
+                                g.cancel()
+                            break
+        else:
+            for lote in lotes:
+                if time.time() >= fim:
+                    break
+                usar_prompt(lote[0][0])
+                aplicar(fazer_lote(lote, chave))
+                gravar()
     except gc.CotaDoDia as e:
         print(f"cota do dia esgotada ({e}); continua amanhã")
     finally:
