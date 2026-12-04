@@ -739,6 +739,7 @@ def secao_watson(p, corr, nomes, biblia, problemas):
 
     texto = re.sub(r"\x00\d+\x00(?:\s*(?:[,;&]|and)?\s*\x00\d+\x00)*", grupo, texto)
     texto = re.sub(r"\(\s*(\[\d+\])\s*\)", r"\1", texto)               # "Cyrus ([1])" -> "Cyrus[1]"
+    texto = re.sub(r"(\[\d+\])\s+I\.\s+(?=[A-Z‘'“])", r"\1 ", texto)     # "joy.[4] I. ‘The Lord…": o "I." é lixo da digitalização
     texto = re.sub(r"\s*[,;]?\s*(\[\d+\])", r"\1", texto)            # marcador colado na palavra
     texto = re.sub(r"([.!?][’'”\"]?)(\[\d+\])\s*[.:,;]", r"\1\2", texto)   # "actions.[2]. ‘Whether" -> "actions.[2] ‘Whether"
     texto = re.sub(r"(\[\d+\])\s*[.,;]?\s*:", r"\1:", texto)         # "God[1] : ‘That" -> "God[1]: ‘That"
