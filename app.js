@@ -1861,7 +1861,7 @@ function ouvirCapitulo(){
     itens.push({ texto, el: document.getElementById("v" + (i + 1)), rot: refStr(est.livro, est.cap, i + 1) });
   });
   const { pro } = vizinhos();
-  window.SolaOuvir.tocar(itens, { lang, titulo: `${nome} ${est.cap}`, inicio,
+  window.SolaOuvir.tocar(itens, { lang, titulo: `${nome} ${est.cap}`, inicio, botao: $("btnOuvir"),
     seguir: pro ? { rotulo: `${nomeLivro(pro.l)} ${pro.c}`, acao: ()=>{ est.ouvirSeguir = true; leuAoAvancar(); irPara(pro.l, pro.c); } } : null });
   contar("ferr:ouvir");
 }
