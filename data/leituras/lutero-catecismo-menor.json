@@ -1,0 +1,240 @@
+{
+ "id": "lutero-catecismo-menor",
+ "autor": "Martinho Lutero",
+ "autor_id": "lutero",
+ "obra_id": "catecismo-menor",
+ "titulo": "Catecismo Menor",
+ "titulo_en": "The Small Catechism",
+ "ano": "1529",
+ "livros": [
+  {
+   "n": 1,
+   "resumo_en": "",
+   "caps": [
+    {
+     "n": 1,
+     "titulo_en": "The ten commandments",
+     "secoes": [
+      {
+       "n": 1,
+       "en": "As they should be clearly and simply explained to every household by the head of the family.",
+       "provas": {},
+       "pt": "Como devem ser explicados de forma clara e simples a cada família pelo chefe da casa."
+      },
+      {
+       "n": 2,
+       "en": "The First Commandment.\n\nThou shalt have no other gods.\n\nWhat does this mean? Answer:\n\nWe should fear and love God, and trust in him, above all things.",
+       "provas": {},
+       "pt": "O Primeiro Mandamento.\n\nNão terás outros deuses.\n\nO que isso quer dizer? Resposta:\n\nDevemos temer e amar a Deus e confiar nele acima de todas as coisas."
+      },
+      {
+       "n": 3,
+       "en": "The Second Commandment.\n\nThou shalt not take the name of thy God in vain.\n\nWhat does this mean? Answer:\n\nWe should so fear and love God as not to curse, swear, conjure, lie, or deceive, by his name; but call upon it in every time of need, pray, praise and give thanks.",
+       "provas": {},
+       "pt": "O Segundo Mandamento.\n\nNão tomarás o nome do teu Deus em vão.\n\nO que isso quer dizer? Resposta:\n\nDevemos temer e amar a Deus de tal modo que não amaldiçoemos, juremos, conjuremos, mintamos nem enganemos usando o seu nome; mas que o invoquemos em toda necessidade, oremos, louvemos e demos graças."
+      },
+      {
+       "n": 4,
+       "en": "The Third Commandment.\n\nThou shalt keep holy the Sabbath day.\n\nWhat does this mean? Answer:\n\nWe should so fear and love God as not to despise preaching and his Word, but deem it holy, and willingly hear and learn it.",
+       "provas": {},
+       "pt": "O Terceiro Mandamento.\n\nGuardarás santo o dia de sábado.\n\nO que isso quer dizer? Resposta:\n\nDevemos temer e amar a Deus de tal modo que não desprezemos a pregação e a sua Palavra, mas a tenhamos por santa e a ouçamos e aprendamos de boa vontade."
+      },
+      {
+       "n": 5,
+       "en": "The Fourth Commandment.\n\nThou shalt honor thy father and thy mother.\n\nWhat does this mean? Answer:\n\nWe should so fear and love God as not to despise nor provoke our parents and rulers, but honor, serve, obey, love, and esteem them.",
+       "provas": {},
+       "pt": "O Quarto Mandamento.\n\nHonrarás teu pai e tua mãe.\n\nO que isso quer dizer? Resposta:\n\nDevemos temer e amar a Deus de tal modo que não desprezemos nem provoquemos nossos pais e governantes, mas os honremos, sirvamos, obedeçamos, amemos e estimemos."
+      },
+      {
+       "n": 6,
+       "en": "The Fifth Commandment.\n\nThou shalt not kill.\n\nWhat does this mean? Answer:\n\nWe should so fear and love God as not to do our neighbor any injury or harm in his body, but help and befriend him in all bodily troubles.",
+       "provas": {},
+       "pt": "O Quinto Mandamento.\n\nNão matarás.\n\nO que isso quer dizer? Resposta:\n\nDevemos temer e amar a Deus de tal modo que não causemos ao nosso próximo nenhuma injúria nem dano em seu corpo, mas o ajudemos e sejamos amigos dele em todas as aflições do corpo."
+      },
+      {
+       "n": 7,
+       "en": "The Sixth Commandment.\n\nThou shalt not commit adultery.\n\nWhat does this mean? Answer:\n\nWe should so fear and love God as to be chaste and pure in our words and deeds, and that husband and wife should love and honor each other.",
+       "provas": {},
+       "pt": "O Sexto Mandamento.\n\nNão adulterarás.\n\nO que isso quer dizer? Resposta:\n\nDevemos temer e amar a Deus de tal modo que sejamos castos e puros em nossas palavras e ações, e que marido e mulher se amem e se honrem mutuamente."
+      },
+      {
+       "n": 8,
+       "en": "The Seventh Commandment.\n\nThou shalt not steal.\n\nWhat does this mean? Answer:\n\nWe should so fear and love God as not to take our neighbor's money or property, nor get it by false ware or dealing, but help him to improve and protect his property and livelihood.",
+       "provas": {},
+       "pt": "O Sétimo Mandamento.\n\nNão furtarás.\n\nO que isso quer dizer? Resposta:\n\nDevemos temer e amar a Deus de tal modo que não tomemos o dinheiro nem os bens do nosso próximo, nem os obtenhamos com mercadoria falsa ou negócio desonesto, mas o ajudemos a melhorar e proteger seus bens e seu sustento."
+      },
+      {
+       "n": 9,
+       "en": "The Eighth Commandment.\n\nThou shalt not bear false witness against thy neighbor.\n\nWhat does this mean? Answer:\n\nWe should so fear and love God as not to belie, betray, or slander our neighbor, nor injure his character, but defend him, speak well of him, and make the best of all he does.",
+       "provas": {},
+       "pt": "O Oitavo Mandamento.\n\nNão dirás falso testemunho contra o teu próximo.\n\nO que isso quer dizer? Resposta:\n\nDevemos temer e amar a Deus de tal modo que não mintamos contra o nosso próximo, nem o traiamos ou caluniemos, nem prejudiquemos a sua reputação, mas o defendamos, falemos bem dele e interpretemos da melhor maneira tudo o que ele faz."
+      },
+      {
+       "n": 10,
+       "en": "The Ninth Commandment.\n\nThou shall not covet thy neighbor's house.\n\nWhat does this mean? Answer:\n\nWe should so fear and love God as not to try to defraud our neighbor of his inheritance or home, nor obtain it under pretext of a legal right, but aid and assist him to keep it.",
+       "provas": {},
+       "pt": "O Nono Mandamento.\n\nNão cobiçarás a casa do teu próximo.\n\nO que isso quer dizer? Resposta:\n\nDevemos temer e amar a Deus de tal modo que não tentemos defraudar o nosso próximo de sua herança ou de sua casa, nem obtê-la sob pretexto de um direito legal, mas o ajudemos e auxiliemos a conservá-la."
+      },
+      {
+       "n": 11,
+       "en": "The Tenth Commandment.\n\nThou shalt not covet thy neighbor's wife, nor his man-servant, nor his maid-servant, nor his cattle, nor any thing that is his own.\n\nWhat does this mean? Answer:\n\nWe should so fear and love God as not to detach, extort, or alienate from our neighbor his wife, servants, or cattle, but induce them to stay and do their duty.\n\nWhat does God say about all these Commandments?\n\nHe says this:\n\nI the Lord, thy God am a jealous God, visiting the iniquity of the fathers upon the children unto the third and fourth generation of them that hate me, and showing mercy unto thousands of them that love me and keep my commandments.\n\nWhat does this mean? Answer:\n\nGod threatens to punish all who transgress these Commandments: we should, therefore, fear his anger, and do nothing against such Commandments. But he promises grace and every blessing to all who keep them: we should, therefore, love and trust in him, and gladly obey his Commandments.",
+       "provas": {},
+       "pt": "O Décimo Mandamento.\n\nNão cobiçarás a mulher do teu próximo, nem o seu servo, nem a sua serva, nem o seu gado, nem coisa alguma que lhe pertença.\n\nO que isso quer dizer? Resposta:\n\nDevemos temer e amar a Deus de tal modo que não afastemos, extorquamos nem alienemos do nosso próximo sua mulher, seus servos ou seu gado, mas os induzamos a ficar e a cumprir seu dever.\n\nO que Deus diz sobre todos estes Mandamentos?\n\nEle diz isto:\n\nEu, o Senhor, teu Deus, sou um Deus zeloso, que visito a iniquidade dos pais nos filhos até a terceira e a quarta geração daqueles que me odeiam, e mostro misericórdia a milhares daqueles que me amam e guardam os meus mandamentos.\n\nO que isso quer dizer? Resposta:\n\nDeus ameaça punir todos os que transgridem estes Mandamentos: devemos, portanto, temer a sua ira e não fazer nada contra tais Mandamentos. Mas ele promete graça e toda bênção a todos os que os guardam: devemos, portanto, amá-lo e confiar nele, e obedecer alegremente aos seus Mandamentos."
+      }
+     ],
+     "titulo": "Os Dez Mandamentos"
+    },
+    {
+     "n": 2,
+     "titulo_en": "The creed",
+     "secoes": [
+      {
+       "n": 1,
+       "en": "As it should be clearly and simply explained to every household by the head of the family.",
+       "provas": {},
+       "pt": "Como deve ser explicado de forma clara e simples a cada família pelo chefe da casa."
+      },
+      {
+       "n": 2,
+       "en": "The First Article.\n\nOf Creation.\n\nI believe in God the Father Almighty, Maker of heaven and earth.\n\nWhat does this mean? Answer:\n\nI believe that God has created me and all that exists; that he has given and still preserves to me body and soul, eyes, ears, and all my limbs, my reason and all my senses; and also clothing and shoes, food and drink, house and home, wife and child, land, cattle, and all my property; that he provides me richly and daily with all the necessaries of life, protects me from all danger, and preserves and guards me against all evil; and all this out of pure paternal, divine goodness and mercy, without any merit or worthiness of mine; for all which I am in duty bound to thank, praise, serve, and obey him. This is most certainly true.",
+       "provas": {},
+       "pt": "O Primeiro Artigo.\n\nDa Criação.\n\nCreio em Deus Pai Todo-Poderoso, Criador do céu e da terra.\n\nO que isso quer dizer? Resposta:\n\nCreio que Deus me criou e criou tudo o que existe; que ele me deu e ainda me conserva corpo e alma, olhos, ouvidos e todos os meus membros, minha razão e todos os meus sentidos; e também roupa e calçado, comida e bebida, casa e lar, esposa e filho, terra, gado e todos os meus bens; que ele me provê rica e diariamente de tudo o que é necessário para a vida, me protege de todo perigo e me preserva e guarda de todo mal; e tudo isso por pura bondade e misericórdia paternal e divina, sem nenhum mérito ou dignidade da minha parte; por tudo isso estou obrigado por dever a agradecer-lhe, louvá-lo, servi-lo e obedecê-lo. Isto é certamente verdade."
+      },
+      {
+       "n": 3,
+       "en": "The Second Article.\n\nOf Redemption.\n\nAnd in Jesus Christ his only Son, our Lord; who was conceived by the Holy Ghost, born of the Virgin Mary; suffered under Pontius Pilate; was crucified, dead, and buried; he descended into hell; the third day he rose again from the dead; he ascended into heaven, and sitteth on the right hand of God the Father Almighty; from thence he shall come to judge the quick and the dead.\n\nWhat does this mean? Answer:\n\nI believe that Jesus Christ, true God, begotten of the Father from eternity, and also true man, born of the Virgin Mary, is my Lord; who has redeemed me, a lost and condemned man, secured and delivered me [even] from all sins, from death, and from the power of the devil, not with gold or silver, but with his holy, precious blood, and with his innocent sufferings and death; in order that I might be his own, live under him in his kingdom, and serve him in everlasting righteousness, innocence, and blessedness, even as he is risen from the dead, and lives and reigns forever. This is most certainly true.",
+       "provas": {},
+       "pt": "O Segundo Artigo.\n\nDa Redenção.\n\nE em Jesus Cristo, seu único Filho, nosso Senhor; que foi concebido pelo Espírito Santo, nasceu da Virgem Maria; padeceu sob Pôncio Pilatos; foi crucificado, morto e sepultado; desceu ao inferno; ao terceiro dia ressuscitou dos mortos; subiu ao céu e está assentado à direita de Deus Pai Todo-Poderoso; de onde há de vir para julgar os vivos e os mortos.\n\nO que isso quer dizer? Resposta:\n\nCreio que Jesus Cristo, verdadeiro Deus, gerado do Pai desde a eternidade, e também verdadeiro homem, nascido da Virgem Maria, é o meu Senhor; que me resgatou, a mim, homem perdido e condenado, me adquiriu e me livrou de todos os pecados, da morte e do poder do diabo, não com ouro nem prata, mas com o seu santo e precioso sangue e com os seus inocentes sofrimentos e morte; para que eu seja dele, viva sob ele em seu reino e o sirva em eterna justiça, inocência e bem-aventurança, assim como ele ressuscitou dos mortos e vive e reina para sempre. Isto é certamente verdade."
+      },
+      {
+       "n": 4,
+       "en": "The Third Article.\n\nOf Sanctification.\n\nI believe in the Holy Ghost; one holy Christian Church; the Communion of Saints; the Forgiveness of Sins; the Resurrection of the Body; and the Life Everlasting. Amen.\n\nWhat does this mean? Answer:\n\nI believe that I can not, by my own reason or strength, believe in Jesus Christ my Lord, or come to him; but the Holy Ghost has called me through the Gospel, enlightened me by his gifts, and sanctified and preserved me in the true faith; just as he calls, gathers, enlightens, and sanctifies the whole Christian Church on earth, and preserves it in union with Jesus Christ in the one true faith; in which Christian Church he daily forgives richly all my sins, and the sins of all believers; and will raise up me and all the dead at the last day, and will grant everlasting life to me and to all who believe in Christ. This is most certainly true.",
+       "provas": {},
+       "pt": "O Terceiro Artigo.\n\nDa Santificação.\n\nCreio no Espírito Santo; na santa Igreja Cristã; na Comunhão dos Santos; no Perdão dos Pecados; na Ressurreição do Corpo; e na Vida Eterna. Amém.\n\nO que isso quer dizer? Resposta:\n\nCreio que eu não posso, por minha própria razão ou força, crer em Jesus Cristo, meu Senhor, nem vir a ele; mas o Espírito Santo me chamou pelo Evangelho, me iluminou com os seus dons e me santificou e me conservou na verdadeira fé; assim como ele chama, reúne, ilumina e santifica toda a Igreja Cristã na terra e a conserva em união com Jesus Cristo na única fé verdadeira; na qual Igreja Cristã ele perdoa diariamente e abundantemente todos os meus pecados e os pecados de todos os crentes; e ressuscitará a mim e a todos os mortos no último dia e concederá a vida eterna a mim e a todos os que creem em Cristo. Isto é certamente verdade."
+      }
+     ],
+     "titulo": "O Credo"
+    },
+    {
+     "n": 3,
+     "titulo_en": "The lord's prayer",
+     "secoes": [
+      {
+       "n": 1,
+       "en": "As it should be clearly and simply explained to every household by the head of the family.\n\nOur Father, who art in heaven.\n\nWhat does this mean? Answer:\n\nGod would thereby affectionately encourage us to believe that he is truly our Father, and that we are truly his children, so that we may cheerfully and with all confidence pray to him, even as dear children ask their dear father.",
+       "provas": {},
+       "pt": "Como deve ser explicado de forma clara e simples a cada família pelo chefe da casa.\n\nPai nosso, que estás no céu.\n\nO que isso quer dizer? Resposta:\n\nDeus, com isso, quer nos encorajar com carinho a crer que ele é verdadeiramente nosso Pai e que nós somos verdadeiramente seus filhos, para que possamos orar a ele com alegria e com toda a confiança, assim como filhos queridos pedem ao seu querido pai."
+      },
+      {
+       "n": 2,
+       "en": "The First Petition.\n\nHallowed be thy name.\n\nWhat does this mean? Answer:\n\nThe name of God is indeed in itself holy; but we pray in this petition that it may be hallowed also by us.\n\nHow can this be done? Answer:\n\nWhen the Word of God is taught in its truth and purity, and we, as the children of God, lead holy lives accordingly. To this may our blessed Father in heaven help us! But whoever teaches and lives otherwise than as God's Word teaches, profanes the name of God among us. From this preserve us, heavenly Father!",
+       "provas": {},
+       "pt": "O Primeiro Pedido.\n\nSantificado seja o teu nome.\n\nO que isso quer dizer? Resposta:\n\nO nome de Deus é de fato santo em si mesmo; mas oramos neste pedido para que ele também seja santificado por nós.\n\nComo isso acontece? Resposta:\n\nQuando a Palavra de Deus é ensinada em sua verdade e pureza, e nós, como filhos de Deus, levamos uma vida santa de acordo com ela. Que nosso bendito Pai no céu nos ajude nisso! Mas quem ensina e vive de modo diferente do que a Palavra de Deus ensina profana o nome de Deus entre nós. Disso preserva-nos, Pai celestial!"
+      },
+      {
+       "n": 3,
+       "en": "The Second Petition.\n\nThy kingdom come.\n\nWhat does this mean? Answer:\n\nThe kingdom of God comes indeed of itself, without our prayer; but we pray in this petition that it may come also to us.\n\nHow can this be done? Answer:\n\nWhen our heavenly Father gives us his Holy Spirit, so that by his grace we believe his holy Word, and live a godly life here in time, and hereafter in eternity.",
+       "provas": {},
+       "pt": "O Segundo Pedido.\n\nVenha o teu reino.\n\nO que isso quer dizer? Resposta:\n\nO Reino de Deus vem de fato por si mesmo, sem a nossa oração; mas oramos neste pedido para que ele venha também a nós.\n\nComo isso acontece? Resposta:\n\nQuando nosso Pai celestial nos dá o seu Espírito Santo, para que, por sua graça, creiamos em sua santa Palavra e vivamos uma vida piedosa aqui no tempo e depois na eternidade."
+      },
+      {
+       "n": 4,
+       "en": "The Third Petition.\n\nThy will be done on earth, as it is in heaven.\n\nWhat does this mean? Answer:\n\nGod's good, gracious will is done indeed without our prayer; but we pray in this petition that it may be done also by us.\n\nHow can this be done? Answer:\n\nWhen God breaks and brings to naught every evil counsel and will which would hinder us from hallowing the name of God, and prevent his kingdom from coming to us (such as the will of the devil, of the world, and of our own flesh); but makes us strong and steadfast in his Word and faith even unto our end: this is his gracious, good will.",
+       "provas": {},
+       "pt": "O Terceiro Pedido.\n\nSeja feita a tua vontade na terra, como no céu.\n\nO que isso quer dizer? Resposta:\n\nA boa e graciosa vontade de Deus é feita de fato sem a nossa oração; mas oramos neste pedido para que ela também seja feita por nós.\n\nComo isso acontece? Resposta:\n\nQuando Deus quebra e anula todo mau conselho e vontade que nos impediria de santificar o nome de Deus e impediria que o seu Reino viesse a nós (como a vontade do diabo, do mundo e da nossa própria carne); mas nos faz fortes e firmes em sua Palavra e na fé até o nosso fim: esta é a sua vontade graciosa e boa."
+      },
+      {
+       "n": 5,
+       "en": "The Fourth Petition.\n\nGive us this day our daily bread.\n\nWhat does this mean? Answer:\n\nGod gives indeed, without our prayer, even to the wicked their daily bread; but we pray in this petition that he would make us sensible [of his benefits] and enable us to receive our daily bread with thanksgiving.\n\nHow can this be done? Answer:\n\nAll that pertains to the nourishment and needs of the body, as drink, food, clothing, shoes, house. home, land, cattle, money, property, pious husband or wife, pious children, pious servants, pious and faithful rulers, good government, good seasons, peace, health, education, honor, good friends, trusty neighbors, and the like.",
+       "provas": {},
+       "pt": "O Quarto Pedido.\n\nDá-nos hoje o nosso pão de cada dia.\n\nO que isso quer dizer? Resposta:\n\nDeus dá de fato, sem a nossa oração, até aos ímpios o pão de cada dia; mas oramos neste pedido para que ele nos faça perceber [os seus benefícios] e nos capacite a receber o nosso pão de cada dia com ações de graças.\n\nComo isso acontece? Resposta:\n\nTudo o que diz respeito ao sustento e às necessidades do corpo, como bebida, comida, roupa, calçado, casa, lar, terra, gado, dinheiro, bens, marido ou esposa piedosos, filhos piedosos, servos piedosos, governantes piedosos e fiéis, bom governo, boas estações, paz, saúde, educação, honra, bons amigos, vizinhos confiáveis e coisas semelhantes."
+      },
+      {
+       "n": 6,
+       "en": "The Fifth Petition.\n\nAnd forgive us our debts, as we forgive our debtors.\n\nWhat does this mean? Answer:\n\nWe pray in this petition that our Father in heaven would not look upon our sins, nor on account of them deny our request; for we are not worthy of any thing for which we pray, and have not merited it; but that he would grant us all things through grace; for we daily sin much, and deserve nothing but punishment. We will, therefore, also on our part, heartily forgive and willingly do good to those who sin against us.",
+       "provas": {},
+       "pt": "O Quinto Pedido.\n\nE perdoa-nos as nossas dívidas, assim como nós perdoamos aos nossos devedores.\n\nO que isso quer dizer? Resposta:\n\nOramos neste pedido para que nosso Pai no céu não olhe para os nossos pecados, nem por causa deles negue o nosso pedido; pois não somos dignos de coisa alguma pela qual oramos e não a merecemos; mas que ele nos conceda todas as coisas por graça; pois pecamos muito todos os dias e não merecemos nada além de castigo. Por isso, também da nossa parte, perdoaremos de coração e faremos o bem de boa vontade àqueles que pecam contra nós."
+      },
+      {
+       "n": 7,
+       "en": "The Sixth Petition.\n\nAnd lead us not into temptation.\n\nWhat does this mean? Answer:\n\nGod indeed tempts no one, but we pray in this petition that God would so guard and preserve us that the devil, the world, and our own flesh may not deceive us, nor lead us into misbelief, despair, and other great shame and vice; and that, though we may be thus tempted, we may nevertheless finally prevail and gain the victory.",
+       "provas": {},
+       "pt": "O Sexto Pedido.\n\nE não nos conduzas à tentação.\n\nO que isso quer dizer? Resposta:\n\nDeus de fato não tenta ninguém, mas oramos neste pedido para que Deus nos guarde e nos preserve de tal modo que o diabo, o mundo e a nossa própria carne não nos enganem nem nos conduzam à incredulidade, ao desespero e a outras grandes vergonhas e vícios; e que, embora possamos ser assim tentados, possamos, apesar disso, prevalecer por fim e alcançar a vitória."
+      },
+      {
+       "n": 8,
+       "en": "The Seventh Petition.\n\nBut deliver us from evil.\n\nWhat does this mean? Answer:\n\nWe pray in this petition, as in a summary, that our Father in heaven may deliver us from all manner of evil—in body or soul, property or honor—and, at last, when our time comes, may grant us a happy end, and graciously take us from this world of sorrow to himself in heaven.\n\nAmen.\n\nWhat does this mean? Answer:\n\nThat I should be sure that such petitions are pleasing to our Father in heaven, and are heard by him; for he himself has commanded us thus to pray, and has promised that he will hear us. Amen, Amen: that is, Yea, yea, so shall it be.",
+       "provas": {},
+       "pt": "O Sétimo Pedido.\n\nMas livra-nos do mal.\n\nO que isso quer dizer? Resposta:\n\nOramos neste pedido, como em um resumo, para que nosso Pai no céu nos livre de todo tipo de mal — no corpo ou na alma, nos bens ou na honra — e, por fim, quando chegar a nossa hora, nos conceda um fim feliz e, graciosamente, nos leve deste mundo de tristeza para junto de si no céu.\n\nAmém.\n\nO que isso quer dizer? Resposta:\n\nQue eu devo estar certo de que tais pedidos agradam a nosso Pai no céu e são ouvidos por ele; pois ele mesmo nos ordenou que orássemos assim e prometeu que nos ouvirá. Amém, amém: isto é, sim, sim, assim será."
+      }
+     ],
+     "titulo": "O Pai Nosso"
+    },
+    {
+     "n": 4,
+     "titulo_en": "The sacrament of holy baptism",
+     "secoes": [
+      {
+       "n": 1,
+       "en": "As it should be clearly and simply explained to every household by the head of the family.",
+       "provas": {},
+       "pt": "Como deve ser explicado de forma clara e simples a cada família pelo chefe da casa."
+      },
+      {
+       "n": 2,
+       "en": "I.\n\nWhat is Baptism? Answer:\n\nBaptism is not simply common water, but it is the water comprehended in God's command, and connected with God's Word.\n\nWhat is that Word of God? Answer:\n\nIt is that which our Lord Christ speaks in the last chapter of Matthew [xxviii. 19]:\n\n'Go ye [into all the world], and teach all nations, baptizing them in the name of the Father, and of the Son, and of the Holy Ghost.'",
+       "provas": {},
+       "pt": "I.\n\nO que é o Batismo? Resposta:\n\nO Batismo não é simplesmente água comum, mas é a água contida no mandamento de Deus e ligada à Palavra de Deus.\n\nQual é essa Palavra de Deus? Resposta:\n\nÉ aquela que nosso Senhor Cristo diz no último capítulo de Mateus [Mt 28:19]:\n\n“Vão [por todo o mundo] e ensinem todas as nações, batizando-as em nome do Pai, e do Filho, e do Espírito Santo.”"
+      },
+      {
+       "n": 3,
+       "en": "II.\n\nWhat does Baptism give, or of what use is it? Answer:\n\nIt worketh forgiveness of sins, delivers from death and the devil, and gives everlasting salvation to all who believe, as the Word and promise of God declare.\n\nWhat are such words and promises of God? Answer:\n\nThose which our Lord Christ speaks in the last chapter of Mark:\n\n'He that believeth and is baptized, shall be saved; but he that believeth not, shall be damned.'",
+       "provas": {},
+       "pt": "II.\n\nO que o Batismo dá, ou para que ele serve? Resposta:\n\nEle opera o perdão dos pecados, livra da morte e do diabo e dá a salvação eterna a todos os que creem, como declaram a Palavra e a promessa de Deus.\n\nQuais são essas palavras e promessas de Deus? Resposta:\n\nAquelas que nosso Senhor Cristo diz no último capítulo de Marcos:\n\n“Quem crer e for batizado será salvo; mas quem não crer será condenado.”"
+      },
+      {
+       "n": 4,
+       "en": "III.\n\nHow can water do such great things? Answer:\n\nIt is not water, indeed, that does it, but the Word of God which is with and in the water, and faith, which trusts in the Word of God in the water. For without the Word of God the water is nothing but water, and no baptism; but with the Word of God it is a baptism—that is, a gracious water of life and a washing of regeneration in the Holy Ghost, as St. Paul says, Titus, third chapter [iii. 5–7]:\n\n'By the washing of regeneration, and renewing of the Holy Ghost, which he shed on. us abundantly through Jesus Christ our Saviour; that being justified by his grace, we should be made heirs according to the hope of eternal life.' This is certainly true. [Or, 'This is a faithful saying,' ver. 8.]",
+       "provas": {},
+       "pt": "III.\n\nComo pode a água fazer coisas tão grandes? Resposta:\n\nNão é a água, de fato, que faz isso, mas a Palavra de Deus que está com a água e na água, e a fé, que confia na Palavra de Deus na água. Pois sem a Palavra de Deus a água não é nada além de água, e não é batismo; mas com a Palavra de Deus ela é um batismo — isto é, uma graciosa água de vida e um lavar de regeneração no Espírito Santo, como diz São Paulo, em Tito, capítulo terceiro [Tt 3:5–7]:\n\n“Pelo lavar da regeneração e da renovação do Espírito Santo, que ele derramou sobre nós abundantemente por meio de Jesus Cristo, nosso Salvador; para que, sendo justificados por sua graça, fôssemos feitos herdeiros segundo a esperança da vida eterna.” Isto é certamente verdade. [Ou: “Esta é uma palavra fiel”, v. 8.]"
+      },
+      {
+       "n": 5,
+       "en": "IV.\n\nWhat does such baptising with water signify? Answer:\n\nIt signifies that the old Adam in us is to be drowned by daily sorrow and repentance, and perish with all sins and evil lusts; and that the new man should daily come forth again and rise, who shall live before God in righteousness and purity forever.\n\nWhere is it so written? Answer:\n\nSt. Paul, in the 6th chapter of Romans, says:\n\n'We are buried with Christ by baptism into death; that like as he was raised up from the dead by the glory of the Father, even, so we also should walk in newness of life.'",
+       "provas": {},
+       "pt": "IV.\n\nO que significa esse batizar com água? Resposta:\n\nSignifica que o velho Adão em nós deve ser afogado pela tristeza e pelo arrependimento diários e perecer com todos os pecados e maus desejos; e que o novo homem deve surgir novamente todos os dias e ressurgir, para viver diante de Deus em justiça e pureza para sempre.\n\nOnde está isso escrito? Resposta:\n\nSão Paulo, no capítulo 6 de Romanos, diz:\n\n“Fomos sepultados com Cristo pelo batismo na morte; para que, assim como ele foi ressuscitado dos mortos pela glória do Pai, assim também nós andemos em novidade de vida.”"
+      }
+     ],
+     "titulo": "O Sacramento do Santo Batismo"
+    },
+    {
+     "n": 5,
+     "titulo_en": "How the unlearned should be taught to confess",
+     "secoes": [
+      {
+       "n": 1,
+       "en": "What sins should we confess? Answer:\n\nBefore God we should accuse ourselves of all manner of sins, even of those which we do not ourselves perceive; as we do in the Lord's Prayer. But to the confessor we should confess those sins only which we know and feel in our hearts.\n\nWhich are these? Answer:\n\nHere consider your condition, according to the Ten Commandments, whether you are a father or mother, a son or daughter, a master or mistress, a man-servant or maid-servant; whether you have been disobedient, unfaithful, lazy, angry, unchaste, spiteful; whether you have injured any one by words or deeds; whether yon have stolen, neglected, or wasted any thing, or done any harm.\n\nShow me a short way to confess. Answer:\n\nSpeak thus to the confessor:\n\nWorthy, dear sir, I beseech you to hear my confession, and absolve me for God's sake.\n\nSay:\n\nI, poor sinner, confess before God that I am guilty of all manner of sin; in particular I confess before you that I am a man-servant, maid-servant, etc.; but, alas ! I serve my master unfaithfully, for I have not done what they told me; I have moved them to anger and to cursing, have neglected my duty, and let things go to waste; I have also been immodest in words and deeds, have quarreled with my equals, have grumbled and sworn at my wife, etc. For all this I am sorry, and plead for mercy; I will do so no more.\n\nA master or mistress should say thus:\n\nIn particular I confess before you, that I have not brought up my child, household, and wife to the glory of God; I have cursed, have set a bad example with unchaste words and actions, have injured my neighbor, have slandered, overcharged, given spurious goods and short measure.\n\n[And so on with any thing he has done contrary to the commands of God, and to his position, etc. If, however, the conscience of any one of you is not troubled with such or greater sins, do not worry, or hunt up, or invent other sins, and thereby make a torture out of confession, but mention one or two you know of Thus:]\n\nIn particular, I confess that I have once sworn; also, I have once used improper language, once neglected some duty, etc.\n\n[And then stop. But if you should know of no sin (which, however, is hardly possible), then mention none in particular, but receive absolution after the general confession which you make to God before the confessor.]\n\nThen shall the father confessor say:\n\nGod be merciful unto thee, and strengthen thy faith. Amen.\n\nFurther:\n\nDost thou believe that my forgiveness is the forgiveness of God?\n\nAnswer:\n\nYes, dear sir.\n\nThen let him say:\n\nAs thou believest, so be it unto thee. And I, by command of our Lord Jesus Christ, forgive thee thy sins in the name of the Father, and of the Son, and of the Holy Ghost. Amen.\n\nDepart in peace.\n\n[Those, however, who are much troubled in conscience, or who are in distress or temptation, a father confessor will know how to comfort with Scripture passages, and stir up to faith. This is only a general method of confession for the unlearned.]",
+       "provas": {},
+       "pt": "Quais pecados devemos confessar? Resposta:\n\nDiante de Deus devemos nos acusar de todo tipo de pecado, até daqueles que nós mesmos não percebemos; como fazemos no Pai Nosso. Mas ao confessor devemos confessar somente aqueles pecados que conhecemos e sentimos em nosso coração.\n\nQuais são estes? Resposta:\n\nConsidere aqui a sua condição, segundo os Dez Mandamentos, se você é pai ou mãe, filho ou filha, senhor ou senhora, servo ou serva; se você foi desobediente, infiel, preguiçoso, irado, impuro, rancoroso; se você prejudicou alguém com palavras ou ações; se você furtou, negligenciou ou desperdiçou alguma coisa, ou causou algum mal.\n\nMostre-me um modo breve de confessar. Resposta:\n\nFale assim ao confessor:\n\nDigno e querido senhor, peço-lhe que ouça a minha confissão e me absolva por amor de Deus.\n\nDiga:\n\nEu, pobre pecador, confesso diante de Deus que sou culpado de todo tipo de pecado; em particular confesso diante do senhor que sou servo, serva, etc.; mas, ai de mim! Sirvo ao meu senhor com infidelidade, pois não fiz o que me mandaram; eu os levei à ira e à maldição, negligenciei o meu dever e deixei as coisas se perderem; também fui imodesto em palavras e ações, briguei com os meus iguais, resmunguei e praguejei contra a minha esposa, etc. Por tudo isso estou arrependido e peço misericórdia; não farei mais isso.\n\nUm senhor ou uma senhora deve dizer assim:\n\nEm particular confesso diante do senhor que não eduquei meu filho, minha casa e minha esposa para a glória de Deus; praguejei, dei mau exemplo com palavras e ações impuras, prejudiquei o meu próximo, caluniei, cobrei demais, dei mercadorias falsas e medida curta.\n\n[E assim por diante com qualquer coisa que ele tenha feito contrária aos mandamentos de Deus e à sua posição, etc. Se, porém, a consciência de algum de vocês não estiver atormentada por pecados tais ou maiores, não se preocupem, nem procurem, nem inventem outros pecados, fazendo assim da confissão um tormento, mas mencionem um ou dois que vocês conheçam. Assim:]\n\nEm particular, confesso que jurei uma vez; também usei uma vez linguagem imprópria, negligenciei uma vez algum dever, etc.\n\n[E então parem. Mas se vocês não souberem de nenhum pecado (o que, porém, dificilmente é possível), então não mencionem nenhum em particular, mas recebam a absolvição depois da confissão geral que vocês fazem a Deus diante do confessor.]\n\nEntão o pai confessor dirá:\n\nDeus tenha misericórdia de você e fortaleça a sua fé. Amém.\n\nAlém disso:\n\nVocê crê que o meu perdão é o perdão de Deus?\n\nResposta:\n\nSim, querido senhor.\n\nEntão que ele diga:\n\nComo você crê, assim lhe seja feito. E eu, por ordem de nosso Senhor Jesus Cristo, perdoo os seus pecados em nome do Pai, e do Filho, e do Espírito Santo. Amém.\n\nVá em paz.\n\n[Aqueles, porém, que estão muito atormentados na consciência, ou que estão em aflição ou tentação, um pai confessor saberá como consolar com passagens da Escritura e despertar para a fé. Este é apenas um método geral de confissão para os não instruídos.]"
+      }
+     ],
+     "titulo": "Como ensinar os simples a se confessar"
+    },
+    {
+     "n": 6,
+     "titulo_en": "The sacrament of the altar",
+     "secoes": [
+      {
+       "n": 1,
+       "en": "As it should be clearly and simply explained to every household by the head of the family.\n\nWhat is the Sacrament of the Altar? Answer:\n\nIt is the true body and blood of our Lord Jesus Christ, under the bread and wine, given unto us Christians to eat and to drink, as it was instituted by Christ himself.\n\nWhere is it so written? Answer:\n\nThe holy Evangelists, Matthew, Mark, and Luke, together with St. Paul, write thus:\n\n'Our Lord Jesus Christ, the same night in which he was betrayed, took bread/ and when he had given thanks, he brake it, and gave it to the disciples, and said, Take, eat; this is my body, which is given for you; this do, in remembrance of me.\n\n'After the same manner also he took the cup, when he had supped, gave thanks, and gave it to them, saying, Drink ye all of it: this cup is the New Testament in my blood, which is shed for you, for the remission of sins: this do ye, as oft as ye drink it, in remembrance of me!\n\nWhat is the use, then, of such eating and drinking? Answer:\n\nIt is pointed out to us in the words: 'Given, and shed for you, for the remission of sins.' Namely, through these words, the remission of sins, life and salvation are given us in the Sacrament: for where there is remission of sins, there are also life and salvation.\n\nHow can bodily eating and drinking do such great things? Answer:\n\nEating and drinking, indeed, do not do them, but the words which stand here: 'Given, and shed for you, for the remission of sins.' Which words, besides the bodily eating and drinking, are the main point in the sacrament; and he who believes these words has that which they declare and mean, namely, forgiveness of sins.\n\nWho, then, receives this Sacrament worthily? Answer:\n\nFasting and bodily preparation are, indeed, a good external discipline, but he is truly worthy and well prepared who has faith in these words: 'Given, and shed for you, for the remission of sins.' But he who does not believe these words, or who doubts, is unworthy and unfit, for the words 'for you' require truly believing hearts.",
+       "provas": {},
+       "pt": "Como deve ser explicado de forma clara e simples a cada família pelo chefe da casa.\n\nO que é o Sacramento do Altar? Resposta:\n\nÉ o verdadeiro corpo e sangue de nosso Senhor Jesus Cristo, sob o pão e o vinho, dados a nós, cristãos, para comer e beber, como foi instituído pelo próprio Cristo.\n\nOnde está isso escrito? Resposta:\n\nOs santos evangelistas Mateus, Marcos e Lucas, junto com São Paulo, escrevem assim:\n\n“Nosso Senhor Jesus Cristo, na mesma noite em que foi traído, tomou o pão e, depois de dar graças, o partiu e o deu aos discípulos, dizendo: Tomem, comam; isto é o meu corpo, que é dado por vocês; façam isto em memória de mim.”\n\n“Do mesmo modo, também tomou o cálice, depois de cear, deu graças e o deu a eles, dizendo: Bebam todos dele: este cálice é o Novo Testamento no meu sangue, que é derramado por vocês, para a remissão dos pecados: façam isto, todas as vezes que o beberem, em memória de mim!”\n\nO que adianta, então, esse comer e beber? Resposta:\n\nIsso nos é indicado nas palavras: “Dado e derramado por vocês, para a remissão dos pecados.” Ou seja, por meio dessas palavras, a remissão dos pecados, a vida e a salvação nos são dadas no Sacramento: pois onde há remissão dos pecados, há também vida e salvação.\n\nComo pode o comer e o beber corporais fazer coisas tão grandes? Resposta:\n\nComer e beber, de fato, não fazem isso, mas as palavras que estão aqui: “Dado e derramado por vocês, para a remissão dos pecados.” Essas palavras, além do comer e do beber corporais, são o ponto principal no sacramento; e quem crê nessas palavras tem aquilo que elas declaram e significam, ou seja, o perdão dos pecados.\n\nQuem, então, recebe este Sacramento dignamente? Resposta:\n\nO jejum e a preparação corporal são, de fato, uma boa disciplina externa, mas é verdadeiramente digno e bem preparado quem tem fé nestas palavras: “Dado e derramado por vocês, para a remissão dos pecados.” Mas quem não crê nessas palavras, ou duvida, é indigno e inapto, pois as palavras “por vocês” exigem corações que creem de verdade."
+      }
+     ],
+     "titulo": "O Sacramento do Altar"
+    }
+   ]
+  }
+ ],
+ "fonte": "Martinho Lutero, Catecismo Menor (Enchiridion, 1529). Tradução inglesa em Philip Schaff, The Creeds of Christendom, vol. 3 (Nova York, 1877), domínio público. Texto da CCEL: https://ccel.org/ccel/schaff/creeds3.html."
+}
