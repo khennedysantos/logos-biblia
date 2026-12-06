@@ -24,6 +24,7 @@ AVISO = ("Texto de domínio público (tradução inglesa do Nicene and Post-Nice
          "inglesa, no texto da Bíblia Livre.")
 SOBRE = {"lutero-catecismo-menor": "O pequeno manual de fé de Lutero (1529), em perguntas e respostas simples, para ensinar "
                                   "os Dez Mandamentos, o Credo, o Pai-Nosso e os sacramentos em casa.",
+         "lutero-catecismo-maior": "A explicação longa de Lutero aos Dez Mandamentos, ao Credo, ao Pai Nosso e aos sacramentos, para pastores e pais ensinarem a fé em casa.",
          "confissao-de-augsburgo": "A confissão de fé apresentada ao imperador Carlos V em 1530, que resume o que as igrejas "
                                    "da Reforma ensinavam e o que pediam para corrigir.",
          "lutero-galatas": "O comentário de Lutero à carta aos Gálatas (1535), versículo por versículo, sobre a justificação "
@@ -104,7 +105,7 @@ COLECOES = {
 ORDEM = ["clemente-corintios", "didaque", "inacio-cartas", "policarpo", "diogneto", "justino-apologia",
          "atanasio-encarnacao", "basilio-espirito-santo", "gregorio-nazianzeno-natal", "agostinho-confissoes",
          "agostinho-espirito-letra", "agostinho-enquiridio", "vicente-commonitorio", "leao-tomo",
-         "lutero-catecismo-menor", "confissao-de-augsburgo", "lutero-galatas",
+         "lutero-catecismo-menor", "lutero-catecismo-maior", "confissao-de-augsburgo", "lutero-galatas",
          "calvino-institutas", "watson-corpo-de-divindade", "edwards-pecadores", "spurgeon-encarnacao", "spurgeon-graca-soberana"]
 NATAL = ["natal", "encarnacao-e-nascimento-de-cristo"]      # obra_id das leituras de Natal, mostradas em /natal/
 DESC_NATAL = ("Para o Advento e o Natal: o plano de leitura com Calvino, o sermão de Natal de Gregório de Nazianzo (380) e "
@@ -120,7 +121,8 @@ def traduzido(cap):
 # como chamar as divisões de cada obra (o padrão é livro e capítulo)
 UNIDADES = {"watson-corpo-de-divindade": ("parte", "partes", "sermão", "sermões"),
             "confissao-de-augsburgo": ("parte", "partes", "artigo", "artigos"),
-            "lutero-catecismo-menor": ("livro", "livros", "parte", "partes")}
+            "lutero-catecismo-menor": ("livro", "livros", "parte", "partes"),
+            "lutero-catecismo-maior": ("parte", "partes", "capítulo", "capítulos")}
 
 
 def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):

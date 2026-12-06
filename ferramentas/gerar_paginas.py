@@ -158,7 +158,7 @@ def pagina_inicial(livros):
 <div class="conf-grupo"><h3>Três Formas de Unidade</h3><a href="/confissoes/confissao-belga/">Confissão Belga<span>1561</span></a><a href="/confissoes/heidelberg/">Catecismo de Heidelberg<span>1563</span></a><a href="/confissoes/canones-de-dort/">Cânones de Dort<span>1619</span></a></div>
 <div class="conf-grupo"><h3>Outras reformadas</h3><a href="/confissoes/confissao-escocesa/">Confissão Escocesa<span>1560</span></a><a href="/confissoes/segunda-helvetica/">Segunda Helvética<span>1566</span></a></div>
 <div class="conf-grupo"><h3>Batista reformada</h3><a href="/confissoes/confissao-batista-1644/">1ª Confissão de Londres<span>1644</span></a><a href="/confissoes/confissao-batista-1689/">2ª Confissão de Londres<span>1689</span></a><a href="/confissoes/catecismo-batista/">Catecismo Batista<span>1693</span></a></div>
-<div class="conf-grupo"><h3>Luterana</h3><a href="/leituras/lutero/catecismo-menor/">Catecismo Menor de Lutero<span>1529</span></a><a href="/leituras/melanchthon/confissao-de-augsburgo/">Confissão de Augsburgo<span>1530</span></a></div>
+<div class="conf-grupo"><h3>Luterana</h3><a href="/leituras/lutero/catecismo-menor/">Catecismo Menor de Lutero<span>1529</span></a><a href="/leituras/lutero/catecismo-maior/">Catecismo Maior de Lutero<span>1529</span></a><a href="/leituras/melanchthon/confissao-de-augsburgo/">Confissão de Augsburgo<span>1530</span></a></div>
 </div></section></div>"""
 
 

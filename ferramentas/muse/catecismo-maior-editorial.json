@@ -1,0 +1,58 @@
+{
+ "linha_do_tempo_1529": {
+  "t": "Lutero publica os Catecismos Menor e Maior, para ensinar a fé em casa",
+  "t_en": "Luther publishes the Small and Large Catechisms, to teach the faith at home",
+  "t_es": "Lutero publica los Catecismos Menor y Mayor, para enseñar la fe en casa"
+ },
+ "lutero-catecismo-maior": {
+  "leitura_reformada": {
+   "aproveitar": "O leitor reformado aproveita a clareza e a ordem do ensino: a exposição dos Dez Mandamentos, do Credo, com a Trindade, Cristo e o Espírito Santo, do Pai Nosso, pedido por pedido, e dos sacramentos. Aproveita também a defesa da justificação somente pela fé, a diferença entre a Lei e o Evangelho, e o tom pastoral, que insiste que a fé se aprende em casa, com a Palavra, e se vive todos os dias.",
+   "pesar": "O leitor reformado pesa a linguagem de Lutero sobre os sacramentos, sem deixar de ouvir o que ele ensina. No Batismo, Lutero ensina que ele perdoa pecados, livra da morte e do diabo e dá a salvação eterna; as confissões reformadas veem o Batismo como sinal e selo da graça, cuja eficácia não está presa ao momento da administração (Confissão de Westminster 28.1 e 28.6; Catecismo de Heidelberg 69 a 72; Confissão Belga 34). Na Ceia, Lutero ensina que se come o verdadeiro corpo e sangue de Cristo sob o pão e o vinho; as confissões reformadas ensinam que Cristo é recebido na Ceia pela fé, de modo espiritual, e não corporal (Confissão de Westminster 29.7; Confissão Belga 35; Catecismo de Heidelberg 75 a 79). É um irmão da Reforma, e o seu ensino é lido como documento histórico, à luz da Escritura e das confissões reformadas."
+  },
+  "para_entender": {
+   "hoje": "Ainda é a explicação mais completa de Lutero sobre a fé cristã. Para o leitor de hoje, ele mostra, passo a passo, o que crer, como orar e o que são o Batismo e a Ceia, com exemplos do dia a dia.",
+   "onde": "Na Alemanha, em Wittenberg, onde Lutero era pastor e professor. O catecismo foi escrito para ser pregado e ensinado, e não só lido em casa.",
+   "porque": "Porque muita gente não sabia nem os Dez Mandamentos, nem o Credo, nem o Pai Nosso, e os pastores precisavam de uma explicação longa e clara para pregar e ensinar. O Menor é o texto curto, para a família decorar; o Maior é a explicação longa, para pastores e pais ensinarem.",
+   "quando": "Em 1529, no mesmo ano do Catecismo Menor, doze anos depois de Lutero ter começado a Reforma com as suas teses contra as indulgências.",
+   "quem": "Martinho Lutero (1483-1546), monge agostiniano que se tornou o reformador mais conhecido da Alemanha. Ele escreveu o catecismo para pastores e pais ensinarem a fé."
+  },
+  "sobre": "A explicação longa de Lutero aos Dez Mandamentos, ao Credo, ao Pai Nosso e aos sacramentos, para pastores e pais ensinarem a fé em casa.",
+  "titulos_capitulos": [
+   "Prefácio cristão e necessário",
+   "Prefácio breve",
+   "O primeiro mandamento",
+   "O segundo mandamento",
+   "O terceiro mandamento",
+   "O quarto mandamento",
+   "O quinto mandamento",
+   "O sexto mandamento",
+   "O sétimo mandamento",
+   "O oitavo mandamento",
+   "O nono e o décimo mandamentos",
+   "Conclusão dos Dez Mandamentos",
+   "Introdução",
+   "Artigo I",
+   "Artigo II",
+   "Artigo III",
+   "Introdução",
+   "O primeiro pedido",
+   "O segundo pedido",
+   "O terceiro pedido",
+   "O quarto pedido",
+   "O quinto pedido",
+   "O sexto pedido",
+   "O sétimo e último pedido",
+   "O Batismo",
+   "O Sacramento do Altar",
+   "Conclusão"
+  ],
+  "titulos_partes": [
+   "Prefácios",
+   "Os Dez Mandamentos",
+   "O Credo",
+   "A Oração",
+   "O Batismo",
+   "O Sacramento do Altar"
+  ]
+ }
+}

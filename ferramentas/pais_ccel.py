@@ -493,7 +493,7 @@ def tomo(obra, biblia, problemas):
 
 def _titulo_institutas(t):
     """'CHAPTER 2. - WHAT IT IS TO KNOW GOD,—TENDENCY…' -> 'What it is to know God,—tendency…'"""
-    t = limpo(re.sub(r"^CHAPTER \d+\.\s*-\s*", "", t)).rstrip(".")
+    t = limpo(re.sub(r"^CHAPTER \d+\.?\s*-\s*", "", t)).rstrip(".")
     pal = re.split(r"(\W+)", t.lower())
     pal = [NOMES_INSTITUTAS.get(p, p) for p in pal]
     t = "".join(pal)
@@ -521,7 +521,7 @@ def institutas(obra, biblia, problemas):
         n = ["FIRST", "SECOND", "THIRD", "FOURTH"].index(m.group(1)) + 1
         livro = {"n": n, "resumo_en": _titulo_institutas(m.group(2)), "caps": []}
         for d2 in d1.findall("div2"):
-            mc = re.match(r"CHAPTER (\d+)\.", d2.get("title", ""))
+            mc = re.match(r"CHAPTER (\d+)\.?\s*-", d2.get("title", ""))
             if not mc:
                 continue                                    # o "Argument" do livro
             cap = {"n": int(mc.group(1)), "titulo_en": _titulo_institutas(d2.get("title", "")), "secoes": []}
