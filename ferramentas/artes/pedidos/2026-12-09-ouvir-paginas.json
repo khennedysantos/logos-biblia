@@ -1,0 +1,15 @@
+{
+ "tipo": "anuncio",
+ "selo": "Novo",
+ "chapeu": "Ouvir no Sola",
+ "titulo": "Agora as leituras\ntambém *têm voz*",
+ "texto": "Confissões, catecismos, Pais da Igreja, clássicos e a leitura em família, com **voz gravada**.",
+ "itens": [
+  {"icone": "som", "texto": "Quase 2 mil páginas, além da Bíblia"},
+  {"icone": "seta", "texto": "Passa sozinho para a página seguinte"},
+  {"icone": "check", "texto": "Gratuito, como todo o Sola"}
+ ],
+ "caixa": {"titulo": "Um primeiro passo.", "texto": "Ainda não é a voz que queremos. Estamos de olho em como fazer isso de um jeito ainda melhor."},
+ "tela": "/confissoes/breve-catecismo/1/",
+ "tema": "escuro"
+}
