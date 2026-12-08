@@ -1,567 +1,567 @@
 {
- "duracao": 179.38,
+ "duracao": 170.37,
  "blocos": [
   {
    "ini": 0.0,
-   "fim": 11.7,
+   "fim": 11.97,
    "texto": "Cristo não é sobrenome. Jesus não se chamava Jesus Cristo como alguém se chama João da Silva. Cristo é um título. E ele quer dizer exatamente a mesma coisa que Messias."
   },
   {
-   "ini": 12.23,
-   "fim": 21.65,
+   "ini": 12.51,
+   "fim": 21.5,
    "texto": "Em hebraico, a palavra é mashiach. Ela vem do verbo mashach, que é passar óleo, ungir. Mashiach é o ungido."
   },
   {
-   "ini": 22.49,
-   "fim": 35.33,
+   "ini": 22.18,
+   "fim": 34.25,
    "texto": "Quando o Novo Testamento foi escrito em grego, a palavra foi traduzida por Christós, que também quer dizer ungido. Messias é o hebraico. Cristo é o grego. As duas são a mesma palavra."
   },
   {
-   "ini": 35.86,
-   "fim": 44.42,
+   "ini": 34.77,
+   "fim": 42.9,
    "texto": "O próprio Evangelho de João mostra isso. André encontra o irmão e diz: Já achamos ao Messias, que traduzido, é o Cristo."
   },
   {
-   "ini": 44.96,
-   "fim": 61.54,
+   "ini": 43.69,
+   "fim": 58.45,
    "texto": "Mas por que ungir alguém? Em Israel, o óleo derramado na cabeça separava uma pessoa para uma missão de Deus. Moisés recebe a ordem: Ungirás também a Arão e a seus filhos, e os consagrarás para que sejam meus sacerdotes."
   },
   {
-   "ini": 62.09,
-   "fim": 78.27,
+   "ini": 59.14,
+   "fim": 73.38,
    "texto": "Os reis também eram ungidos. Samuel vai a Belém, à casa de Jessé, e o texto diz: Samuel tomou o chifre do azeite, e ungiu-o dentre seus irmãos, e desde aquele dia em diante o espírito do Senhor tomou a Davi."
   },
   {
-   "ini": 78.84,
-   "fim": 90.04,
+   "ini": 74.02,
+   "fim": 84.3,
    "texto": "Por isso Davi não quis tocar em Saul, mesmo perseguido por ele: era o ungido do Senhor. Calvino observa que ungido era a designação comum dos reis."
   },
   {
-   "ini": 90.55,
-   "fim": 107.22,
+   "ini": 84.77,
+   "fim": 100.5,
    "texto": "Mas, com o tempo, a palavra começou a apontar para alguém maior. O Salmo 2 fala dos reis da terra que se levantam contra o Senhor, e contra seu Ungido. E Daniel fala de um Messias, o Príncipe, que seria morto, e nada teria para si."
   },
   {
-   "ini": 107.8,
-   "fim": 123.03,
+   "ini": 101.11,
+   "fim": 115.85,
    "texto": "Calvino diz que Daniel não aplica o nome a um rei qualquer, mas exclusivamente ao Redentor. Desde então, quando alguém dizia Messias, todos sabiam de quem se falava. Até a mulher samaritana diz: Eu sei que o Messias vem."
   },
   {
-   "ini": 123.62,
-   "fim": 135.83,
+   "ini": 116.43,
+   "fim": 128.41,
    "texto": "E Jesus, na sinagoga de Nazaré, abre Isaías e lê: O Espírito do Senhor está sobre mim, porque ele me ungiu. E diz: Hoje esta escritura se cumpriu em vossos ouvidos."
   },
   {
-   "ini": 136.34,
-   "fim": 145.74,
+   "ini": 129.02,
+   "fim": 138.53,
    "texto": "Ele é o ungido completo: profeta, sacerdote e rei, ungido não com óleo, mas com o Espírito Santo e com poder, como diz Pedro."
   },
   {
-   "ini": 146.35,
-   "fim": 158.28,
+   "ini": 139.15,
+   "fim": 151.02,
    "texto": "Então, cada vez que você diz Jesus Cristo, você está fazendo uma confissão de fé: Jesus é o Ungido. O Rei prometido a Davi. O Messias que Israel esperava."
   },
   {
-   "ini": 158.97,
-   "fim": 171.46,
+   "ini": 151.69,
+   "fim": 162.97,
    "texto": "No Sola, toque em Cristo no original para ver a palavra em grego, e em ungido no Antigo Testamento para ver o hebraico, com todos os versículos. E leia o comentário de Calvino em João 1."
   },
   {
-   "ini": 172.11,
-   "fim": 179.38,
+   "ini": 163.43,
+   "fim": 170.37,
    "texto": "Acesse solabiblia.com.br. É gratuito, e sem anúncios. Sola Scriptura."
   }
  ],
  "frases": [
   {
    "ini": 0.0,
-   "fim": 1.78,
+   "fim": 1.66,
    "texto": "Cristo não é sobrenome.",
    "bloco": 0
   },
   {
-   "ini": 2.36,
-   "fim": 6.42,
+   "ini": 2.19,
+   "fim": 6.2,
    "texto": "Jesus não se chamava Jesus Cristo como alguém se chama João da Silva.",
    "bloco": 0
   },
   {
-   "ini": 6.9,
-   "fim": 7.98,
+   "ini": 6.75,
+   "fim": 8.19,
    "texto": "Cristo é um título.",
    "bloco": 0
   },
   {
-   "ini": 8.46,
-   "fim": 11.7,
+   "ini": 8.6,
+   "fim": 11.97,
    "texto": "E ele quer dizer exatamente a mesma coisa que Messias.",
    "bloco": 0
   },
   {
-   "ini": 12.23,
-   "fim": 13.14,
+   "ini": 12.51,
+   "fim": 13.45,
    "texto": "Em hebraico,",
    "bloco": 1
   },
   {
-   "ini": 13.14,
-   "fim": 14.67,
+   "ini": 13.45,
+   "fim": 15.01,
    "texto": "a palavra é mashiach.",
    "bloco": 1
   },
   {
-   "ini": 15.05,
-   "fim": 16.58,
+   "ini": 15.51,
+   "fim": 17.31,
    "texto": "Ela vem do verbo mashach,",
    "bloco": 1
   },
   {
-   "ini": 16.96,
-   "fim": 18.47,
+   "ini": 17.31,
+   "fim": 18.72,
    "texto": "que é passar óleo,",
    "bloco": 1
   },
   {
-   "ini": 18.8,
-   "fim": 19.31,
+   "ini": 18.72,
+   "fim": 19.19,
    "texto": "ungir.",
    "bloco": 1
   },
   {
-   "ini": 19.86,
-   "fim": 21.65,
+   "ini": 19.72,
+   "fim": 21.5,
    "texto": "Mashiach é o ungido.",
    "bloco": 1
   },
   {
-   "ini": 22.49,
-   "fim": 24.95,
+   "ini": 22.18,
+   "fim": 24.81,
    "texto": "Quando o Novo Testamento foi escrito em grego,",
    "bloco": 2
   },
   {
-   "ini": 25.25,
-   "fim": 27.53,
+   "ini": 24.81,
+   "fim": 26.87,
    "texto": "a palavra foi traduzida por Christós,",
    "bloco": 2
   },
   {
-   "ini": 27.89,
-   "fim": 29.58,
+   "ini": 26.87,
+   "fim": 28.53,
    "texto": "que também quer dizer ungido.",
    "bloco": 2
   },
   {
-   "ini": 30.22,
-   "fim": 31.78,
+   "ini": 29.04,
+   "fim": 30.51,
    "texto": "Messias é o hebraico.",
    "bloco": 2
   },
   {
-   "ini": 32.11,
-   "fim": 33.28,
+   "ini": 30.89,
+   "fim": 32.06,
    "texto": "Cristo é o grego.",
    "bloco": 2
   },
   {
-   "ini": 33.67,
-   "fim": 35.33,
+   "ini": 32.45,
+   "fim": 34.25,
    "texto": "As duas são a mesma palavra.",
    "bloco": 2
   },
   {
-   "ini": 35.86,
-   "fim": 38.52,
+   "ini": 34.77,
+   "fim": 36.91,
    "texto": "O próprio Evangelho de João mostra isso.",
    "bloco": 3
   },
   {
-   "ini": 38.91,
-   "fim": 40.67,
+   "ini": 37.35,
+   "fim": 39.06,
    "texto": "André encontra o irmão e diz:",
    "bloco": 3
   },
   {
-   "ini": 41.04,
-   "fim": 42.62,
+   "ini": 39.47,
+   "fim": 41.08,
    "texto": "Já achamos ao Messias,",
    "bloco": 3
   },
   {
-   "ini": 42.62,
-   "fim": 43.63,
+   "ini": 41.08,
+   "fim": 42.1,
    "texto": "que traduzido,",
    "bloco": 3
   },
   {
-   "ini": 43.63,
-   "fim": 44.42,
+   "ini": 42.1,
+   "fim": 42.9,
    "texto": "é o Cristo.",
    "bloco": 3
   },
   {
-   "ini": 44.96,
-   "fim": 46.33,
+   "ini": 43.69,
+   "fim": 45.15,
    "texto": "Mas por que ungir alguém?",
    "bloco": 4
   },
   {
-   "ini": 46.81,
-   "fim": 47.49,
+   "ini": 45.78,
+   "fim": 46.38,
    "texto": "Em Israel,",
    "bloco": 4
   },
   {
-   "ini": 47.49,
-   "fim": 52.31,
+   "ini": 46.38,
+   "fim": 50.64,
    "texto": "o óleo derramado na cabeça separava uma pessoa para uma missão de Deus.",
    "bloco": 4
   },
   {
-   "ini": 52.84,
-   "fim": 54.39,
+   "ini": 51.11,
+   "fim": 52.52,
    "texto": "Moisés recebe a ordem:",
    "bloco": 4
   },
   {
-   "ini": 54.86,
-   "fim": 57.87,
+   "ini": 52.97,
+   "fim": 55.39,
    "texto": "Ungirás também a Arão e a seus filhos,",
    "bloco": 4
   },
   {
-   "ini": 58.28,
-   "fim": 61.54,
+   "ini": 55.39,
+   "fim": 58.45,
    "texto": "e os consagrarás para que sejam meus sacerdotes.",
    "bloco": 4
   },
   {
-   "ini": 62.09,
-   "fim": 63.97,
+   "ini": 59.14,
+   "fim": 60.89,
    "texto": "Os reis também eram ungidos.",
    "bloco": 5
   },
   {
-   "ini": 64.49,
-   "fim": 65.86,
+   "ini": 61.32,
+   "fim": 62.61,
    "texto": "Samuel vai a Belém,",
    "bloco": 5
   },
   {
-   "ini": 66.36,
-   "fim": 67.49,
+   "ini": 62.61,
+   "fim": 63.7,
    "texto": "à casa de Jessé,",
    "bloco": 5
   },
   {
-   "ini": 67.98,
-   "fim": 68.95,
+   "ini": 63.7,
+   "fim": 64.65,
    "texto": "e o texto diz:",
    "bloco": 5
   },
   {
-   "ini": 69.56,
-   "fim": 71.79,
+   "ini": 65.05,
+   "fim": 67.2,
    "texto": "Samuel tomou o chifre do azeite,",
    "bloco": 5
   },
   {
-   "ini": 71.79,
-   "fim": 73.82,
+   "ini": 67.2,
+   "fim": 69.15,
    "texto": "e ungiu-o dentre seus irmãos,",
    "bloco": 5
   },
   {
-   "ini": 74.19,
-   "fim": 78.27,
+   "ini": 69.15,
+   "fim": 73.38,
    "texto": "e desde aquele dia em diante o espírito do Senhor tomou a Davi.",
    "bloco": 5
   },
   {
-   "ini": 78.84,
-   "fim": 81.38,
+   "ini": 74.02,
+   "fim": 76.12,
    "texto": "Por isso Davi não quis tocar em Saul,",
    "bloco": 6
   },
   {
-   "ini": 81.83,
-   "fim": 83.32,
+   "ini": 76.12,
+   "fim": 77.54,
    "texto": "mesmo perseguido por ele:",
    "bloco": 6
   },
   {
-   "ini": 83.81,
-   "fim": 85.23,
+   "ini": 77.99,
+   "fim": 79.45,
    "texto": "era o ungido do Senhor.",
    "bloco": 6
   },
   {
-   "ini": 85.88,
-   "fim": 90.04,
+   "ini": 80.19,
+   "fim": 84.3,
    "texto": "Calvino observa que ungido era a designação comum dos reis.",
    "bloco": 6
   },
   {
-   "ini": 90.55,
-   "fim": 90.79,
+   "ini": 84.77,
+   "fim": 85.01,
    "texto": "Mas,",
    "bloco": 7
   },
   {
-   "ini": 90.79,
-   "fim": 91.5,
+   "ini": 85.01,
+   "fim": 85.73,
    "texto": "com o tempo,",
    "bloco": 7
   },
   {
-   "ini": 91.88,
-   "fim": 94.65,
+   "ini": 85.73,
+   "fim": 88.47,
    "texto": "a palavra começou a apontar para alguém maior.",
    "bloco": 7
   },
   {
-   "ini": 95.26,
-   "fim": 99.34,
+   "ini": 89.08,
+   "fim": 93.34,
    "texto": "O Salmo 2 fala dos reis da terra que se levantam contra o Senhor,",
    "bloco": 7
   },
   {
-   "ini": 99.67,
-   "fim": 100.94,
+   "ini": 93.34,
+   "fim": 94.59,
    "texto": "e contra seu Ungido.",
    "bloco": 7
   },
   {
-   "ini": 101.44,
-   "fim": 103.44,
+   "ini": 95.05,
+   "fim": 97.06,
    "texto": "E Daniel fala de um Messias,",
    "bloco": 7
   },
   {
-   "ini": 103.44,
-   "fim": 104.22,
+   "ini": 97.06,
+   "fim": 97.85,
    "texto": "o Príncipe,",
    "bloco": 7
   },
   {
-   "ini": 104.53,
-   "fim": 105.46,
+   "ini": 97.85,
+   "fim": 98.99,
    "texto": "que seria morto,",
    "bloco": 7
   },
   {
-   "ini": 105.86,
-   "fim": 107.22,
+   "ini": 98.99,
+   "fim": 100.5,
    "texto": "e nada teria para si.",
    "bloco": 7
   },
   {
-   "ini": 107.8,
-   "fim": 111.14,
+   "ini": 101.11,
+   "fim": 104.68,
    "texto": "Calvino diz que Daniel não aplica o nome a um rei qualquer,",
    "bloco": 8
   },
   {
-   "ini": 111.51,
-   "fim": 113.41,
+   "ini": 104.68,
+   "fim": 106.56,
    "texto": "mas exclusivamente ao Redentor.",
    "bloco": 8
   },
   {
-   "ini": 114.0,
-   "fim": 114.69,
+   "ini": 107.26,
+   "fim": 108.0,
    "texto": "Desde então,",
    "bloco": 8
   },
   {
-   "ini": 115.03,
-   "fim": 116.61,
+   "ini": 108.0,
+   "fim": 109.72,
    "texto": "quando alguém dizia Messias,",
    "bloco": 8
   },
   {
-   "ini": 116.98,
-   "fim": 118.85,
+   "ini": 110.03,
+   "fim": 111.75,
    "texto": "todos sabiam de quem se falava.",
    "bloco": 8
   },
   {
-   "ini": 119.39,
-   "fim": 121.15,
+   "ini": 112.22,
+   "fim": 113.9,
    "texto": "Até a mulher samaritana diz:",
    "bloco": 8
   },
   {
-   "ini": 121.62,
-   "fim": 123.03,
+   "ini": 114.22,
+   "fim": 115.85,
    "texto": "Eu sei que o Messias vem.",
    "bloco": 8
   },
   {
-   "ini": 123.62,
-   "fim": 124.19,
+   "ini": 116.43,
+   "fim": 117.0,
    "texto": "E Jesus,",
    "bloco": 9
   },
   {
-   "ini": 124.19,
-   "fim": 125.75,
+   "ini": 117.0,
+   "fim": 118.57,
    "texto": "na sinagoga de Nazaré,",
    "bloco": 9
   },
   {
-   "ini": 126.12,
-   "fim": 127.45,
+   "ini": 118.57,
+   "fim": 119.78,
    "texto": "abre Isaías e lê:",
    "bloco": 9
   },
   {
-   "ini": 128.03,
-   "fim": 130.0,
+   "ini": 120.21,
+   "fim": 122.59,
    "texto": "O Espírito do Senhor está sobre mim,",
    "bloco": 9
   },
   {
-   "ini": 130.31,
-   "fim": 131.44,
+   "ini": 122.59,
+   "fim": 123.91,
    "texto": "porque ele me ungiu.",
    "bloco": 9
   },
   {
-   "ini": 131.84,
-   "fim": 132.31,
+   "ini": 124.43,
+   "fim": 124.94,
    "texto": "E diz:",
    "bloco": 9
   },
   {
-   "ini": 132.75,
-   "fim": 135.83,
+   "ini": 125.35,
+   "fim": 128.41,
    "texto": "Hoje esta escritura se cumpriu em vossos ouvidos.",
    "bloco": 9
   },
   {
-   "ini": 136.34,
-   "fim": 137.9,
+   "ini": 129.02,
+   "fim": 130.77,
    "texto": "Ele é o ungido completo:",
    "bloco": 10
   },
   {
-   "ini": 138.23,
-   "fim": 138.89,
+   "ini": 131.07,
+   "fim": 131.82,
    "texto": "profeta,",
    "bloco": 10
   },
   {
-   "ini": 138.89,
-   "fim": 140.21,
+   "ini": 131.82,
+   "fim": 133.3,
    "texto": "sacerdote e rei,",
    "bloco": 10
   },
   {
-   "ini": 140.64,
-   "fim": 141.97,
+   "ini": 133.75,
+   "fim": 135.08,
    "texto": "ungido não com óleo,",
    "bloco": 10
   },
   {
-   "ini": 142.27,
-   "fim": 144.48,
+   "ini": 135.08,
+   "fim": 137.54,
    "texto": "mas com o Espírito Santo e com poder,",
    "bloco": 10
   },
   {
-   "ini": 144.87,
-   "fim": 145.74,
+   "ini": 137.54,
+   "fim": 138.53,
    "texto": "como diz Pedro.",
    "bloco": 10
   },
   {
-   "ini": 146.35,
-   "fim": 146.75,
+   "ini": 139.15,
+   "fim": 139.54,
    "texto": "Então,",
    "bloco": 11
   },
   {
-   "ini": 146.75,
-   "fim": 149.09,
+   "ini": 139.54,
+   "fim": 141.86,
    "texto": "cada vez que você diz Jesus Cristo,",
    "bloco": 11
   },
   {
-   "ini": 149.41,
-   "fim": 151.54,
+   "ini": 141.86,
+   "fim": 144.37,
    "texto": "você está fazendo uma confissão de fé:",
    "bloco": 11
   },
   {
-   "ini": 152.35,
-   "fim": 153.77,
+   "ini": 144.87,
+   "fim": 146.66,
    "texto": "Jesus é o Ungido.",
    "bloco": 11
   },
   {
-   "ini": 154.27,
-   "fim": 155.68,
+   "ini": 147.06,
+   "fim": 148.64,
    "texto": "O Rei prometido a Davi.",
    "bloco": 11
   },
   {
-   "ini": 156.27,
-   "fim": 158.28,
+   "ini": 149.05,
+   "fim": 151.02,
    "texto": "O Messias que Israel esperava.",
    "bloco": 11
   },
   {
-   "ini": 158.97,
-   "fim": 159.55,
+   "ini": 151.69,
+   "fim": 152.18,
    "texto": "No Sola,",
    "bloco": 12
   },
   {
-   "ini": 159.91,
-   "fim": 163.13,
+   "ini": 152.18,
+   "fim": 155.57,
    "texto": "toque em Cristo no original para ver a palavra em grego,",
    "bloco": 12
   },
   {
-   "ini": 163.53,
-   "fim": 166.9,
+   "ini": 155.57,
+   "fim": 158.78,
    "texto": "e em ungido no Antigo Testamento para ver o hebraico,",
    "bloco": 12
   },
   {
-   "ini": 166.9,
-   "fim": 168.42,
+   "ini": 158.78,
+   "fim": 160.23,
    "texto": "com todos os versículos.",
    "bloco": 12
   },
   {
-   "ini": 168.8,
-   "fim": 171.46,
+   "ini": 160.68,
+   "fim": 162.97,
    "texto": "E leia o comentário de Calvino em João 1.",
    "bloco": 12
   },
   {
-   "ini": 172.11,
-   "fim": 175.01,
+   "ini": 163.43,
+   "fim": 166.17,
    "texto": "Acesse solabiblia.com.br.",
    "bloco": 13
   },
   {
-   "ini": 175.57,
-   "fim": 176.38,
+   "ini": 166.52,
+   "fim": 167.31,
    "texto": "É gratuito,",
    "bloco": 13
   },
   {
-   "ini": 176.38,
-   "fim": 177.49,
+   "ini": 167.31,
+   "fim": 168.39,
    "texto": "e sem anúncios.",
    "bloco": 13
   },
   {
-   "ini": 177.95,
-   "fim": 179.38,
+   "ini": 168.87,
+   "fim": 170.37,
    "texto": "Sola Scriptura.",
    "bloco": 13
   }
@@ -569,337 +569,337 @@
  "legendas": [
   {
    "ini": 0.0,
-   "fim": 1.78,
+   "fim": 1.66,
    "texto": "Cristo não é sobrenome.",
    "bloco": 0
   },
   {
-   "ini": 2.36,
-   "fim": 6.42,
+   "ini": 2.19,
+   "fim": 6.2,
    "texto": "Jesus não se chamava Jesus Cristo como alguém se chama João da Silva.",
    "bloco": 0
   },
   {
-   "ini": 6.9,
-   "fim": 7.98,
+   "ini": 6.75,
+   "fim": 8.19,
    "texto": "Cristo é um título.",
    "bloco": 0
   },
   {
-   "ini": 8.46,
-   "fim": 11.7,
+   "ini": 8.6,
+   "fim": 11.97,
    "texto": "E ele quer dizer exatamente a mesma coisa que Messias.",
    "bloco": 0
   },
   {
-   "ini": 12.23,
-   "fim": 14.67,
+   "ini": 12.51,
+   "fim": 15.01,
    "texto": "Em hebraico, a palavra é mashiach.",
    "bloco": 1
   },
   {
-   "ini": 15.05,
-   "fim": 19.31,
+   "ini": 15.51,
+   "fim": 19.19,
    "texto": "Ela vem do verbo mashach, que é passar óleo, ungir.",
    "bloco": 1
   },
   {
-   "ini": 19.86,
-   "fim": 21.65,
+   "ini": 19.72,
+   "fim": 21.5,
    "texto": "Mashiach é o ungido.",
    "bloco": 1
   },
   {
-   "ini": 22.49,
-   "fim": 24.95,
+   "ini": 22.18,
+   "fim": 24.81,
    "texto": "Quando o Novo Testamento foi escrito em grego,",
    "bloco": 2
   },
   {
-   "ini": 25.25,
-   "fim": 27.53,
+   "ini": 24.81,
+   "fim": 26.87,
    "texto": "a palavra foi traduzida por Christós,",
    "bloco": 2
   },
   {
-   "ini": 27.89,
-   "fim": 29.58,
+   "ini": 26.87,
+   "fim": 28.53,
    "texto": "que também quer dizer ungido.",
    "bloco": 2
   },
   {
-   "ini": 30.22,
-   "fim": 31.78,
+   "ini": 29.04,
+   "fim": 30.51,
    "texto": "Messias é o hebraico.",
    "bloco": 2
   },
   {
-   "ini": 32.11,
-   "fim": 33.28,
+   "ini": 30.89,
+   "fim": 32.06,
    "texto": "Cristo é o grego.",
    "bloco": 2
   },
   {
-   "ini": 33.67,
-   "fim": 35.33,
+   "ini": 32.45,
+   "fim": 34.25,
    "texto": "As duas são a mesma palavra.",
    "bloco": 2
   },
   {
-   "ini": 35.86,
-   "fim": 38.52,
+   "ini": 34.77,
+   "fim": 36.91,
    "texto": "O próprio Evangelho de João mostra isso.",
    "bloco": 3
   },
   {
-   "ini": 38.91,
-   "fim": 42.62,
+   "ini": 37.35,
+   "fim": 41.08,
    "texto": "André encontra o irmão e diz: Já achamos ao Messias,",
    "bloco": 3
   },
   {
-   "ini": 42.62,
-   "fim": 44.42,
+   "ini": 41.08,
+   "fim": 42.9,
    "texto": "que traduzido, é o Cristo.",
    "bloco": 3
   },
   {
-   "ini": 44.96,
-   "fim": 46.33,
+   "ini": 43.69,
+   "fim": 45.15,
    "texto": "Mas por que ungir alguém?",
    "bloco": 4
   },
   {
-   "ini": 46.81,
-   "fim": 47.49,
+   "ini": 45.78,
+   "fim": 46.38,
    "texto": "Em Israel,",
    "bloco": 4
   },
   {
-   "ini": 47.49,
-   "fim": 52.31,
+   "ini": 46.38,
+   "fim": 50.64,
    "texto": "o óleo derramado na cabeça separava uma pessoa para uma missão de Deus.",
    "bloco": 4
   },
   {
-   "ini": 52.84,
-   "fim": 57.87,
+   "ini": 51.11,
+   "fim": 55.39,
    "texto": "Moisés recebe a ordem: Ungirás também a Arão e a seus filhos,",
    "bloco": 4
   },
   {
-   "ini": 58.28,
-   "fim": 61.54,
+   "ini": 55.39,
+   "fim": 58.45,
    "texto": "e os consagrarás para que sejam meus sacerdotes.",
    "bloco": 4
   },
   {
-   "ini": 62.09,
-   "fim": 63.97,
+   "ini": 59.14,
+   "fim": 60.89,
    "texto": "Os reis também eram ungidos.",
    "bloco": 5
   },
   {
-   "ini": 64.49,
-   "fim": 68.95,
+   "ini": 61.32,
+   "fim": 64.65,
    "texto": "Samuel vai a Belém, à casa de Jessé, e o texto diz:",
    "bloco": 5
   },
   {
-   "ini": 69.56,
-   "fim": 73.82,
+   "ini": 65.05,
+   "fim": 69.15,
    "texto": "Samuel tomou o chifre do azeite, e ungiu-o dentre seus irmãos,",
    "bloco": 5
   },
   {
-   "ini": 74.19,
-   "fim": 78.27,
+   "ini": 69.15,
+   "fim": 73.38,
    "texto": "e desde aquele dia em diante o espírito do Senhor tomou a Davi.",
    "bloco": 5
   },
   {
-   "ini": 78.84,
-   "fim": 83.32,
+   "ini": 74.02,
+   "fim": 77.54,
    "texto": "Por isso Davi não quis tocar em Saul, mesmo perseguido por ele:",
    "bloco": 6
   },
   {
-   "ini": 83.81,
-   "fim": 85.23,
+   "ini": 77.99,
+   "fim": 79.45,
    "texto": "era o ungido do Senhor.",
    "bloco": 6
   },
   {
-   "ini": 85.88,
-   "fim": 90.04,
+   "ini": 80.19,
+   "fim": 84.3,
    "texto": "Calvino observa que ungido era a designação comum dos reis.",
    "bloco": 6
   },
   {
-   "ini": 90.55,
-   "fim": 94.65,
+   "ini": 84.77,
+   "fim": 88.47,
    "texto": "Mas, com o tempo, a palavra começou a apontar para alguém maior.",
    "bloco": 7
   },
   {
-   "ini": 95.26,
-   "fim": 99.34,
+   "ini": 89.08,
+   "fim": 93.34,
    "texto": "O Salmo 2 fala dos reis da terra que se levantam contra o Senhor,",
    "bloco": 7
   },
   {
-   "ini": 99.67,
-   "fim": 100.94,
+   "ini": 93.34,
+   "fim": 94.59,
    "texto": "e contra seu Ungido.",
    "bloco": 7
   },
   {
-   "ini": 101.44,
-   "fim": 105.46,
+   "ini": 95.05,
+   "fim": 98.99,
    "texto": "E Daniel fala de um Messias, o Príncipe, que seria morto,",
    "bloco": 7
   },
   {
-   "ini": 105.86,
-   "fim": 107.22,
+   "ini": 98.99,
+   "fim": 100.5,
    "texto": "e nada teria para si.",
    "bloco": 7
   },
   {
-   "ini": 107.8,
-   "fim": 111.14,
+   "ini": 101.11,
+   "fim": 104.68,
    "texto": "Calvino diz que Daniel não aplica o nome a um rei qualquer,",
    "bloco": 8
   },
   {
-   "ini": 111.51,
-   "fim": 113.41,
+   "ini": 104.68,
+   "fim": 106.56,
    "texto": "mas exclusivamente ao Redentor.",
    "bloco": 8
   },
   {
-   "ini": 114.0,
-   "fim": 116.61,
+   "ini": 107.26,
+   "fim": 109.72,
    "texto": "Desde então, quando alguém dizia Messias,",
    "bloco": 8
   },
   {
-   "ini": 116.98,
-   "fim": 118.85,
+   "ini": 110.03,
+   "fim": 111.75,
    "texto": "todos sabiam de quem se falava.",
    "bloco": 8
   },
   {
-   "ini": 119.39,
-   "fim": 123.03,
+   "ini": 112.22,
+   "fim": 115.85,
    "texto": "Até a mulher samaritana diz: Eu sei que o Messias vem.",
    "bloco": 8
   },
   {
-   "ini": 123.62,
-   "fim": 127.45,
+   "ini": 116.43,
+   "fim": 119.78,
    "texto": "E Jesus, na sinagoga de Nazaré, abre Isaías e lê:",
    "bloco": 9
   },
   {
-   "ini": 128.03,
-   "fim": 131.44,
+   "ini": 120.21,
+   "fim": 123.91,
    "texto": "O Espírito do Senhor está sobre mim, porque ele me ungiu.",
    "bloco": 9
   },
   {
-   "ini": 131.84,
-   "fim": 135.83,
+   "ini": 124.43,
+   "fim": 128.41,
    "texto": "E diz: Hoje esta escritura se cumpriu em vossos ouvidos.",
    "bloco": 9
   },
   {
-   "ini": 136.34,
-   "fim": 140.21,
+   "ini": 129.02,
+   "fim": 133.3,
    "texto": "Ele é o ungido completo: profeta, sacerdote e rei,",
    "bloco": 10
   },
   {
-   "ini": 140.64,
-   "fim": 144.48,
+   "ini": 133.75,
+   "fim": 137.54,
    "texto": "ungido não com óleo, mas com o Espírito Santo e com poder,",
    "bloco": 10
   },
   {
-   "ini": 144.87,
-   "fim": 145.74,
+   "ini": 137.54,
+   "fim": 138.53,
    "texto": "como diz Pedro.",
    "bloco": 10
   },
   {
-   "ini": 146.35,
-   "fim": 149.09,
+   "ini": 139.15,
+   "fim": 141.86,
    "texto": "Então, cada vez que você diz Jesus Cristo,",
    "bloco": 11
   },
   {
-   "ini": 149.41,
-   "fim": 153.77,
+   "ini": 141.86,
+   "fim": 146.66,
    "texto": "você está fazendo uma confissão de fé: Jesus é o Ungido.",
    "bloco": 11
   },
   {
-   "ini": 154.27,
-   "fim": 155.68,
+   "ini": 147.06,
+   "fim": 148.64,
    "texto": "O Rei prometido a Davi.",
    "bloco": 11
   },
   {
-   "ini": 156.27,
-   "fim": 158.28,
+   "ini": 149.05,
+   "fim": 151.02,
    "texto": "O Messias que Israel esperava.",
    "bloco": 11
   },
   {
-   "ini": 158.97,
-   "fim": 159.55,
+   "ini": 151.69,
+   "fim": 152.18,
    "texto": "No Sola,",
    "bloco": 12
   },
   {
-   "ini": 159.91,
-   "fim": 163.13,
+   "ini": 152.18,
+   "fim": 155.57,
    "texto": "toque em Cristo no original para ver a palavra em grego,",
    "bloco": 12
   },
   {
-   "ini": 163.53,
-   "fim": 166.9,
+   "ini": 155.57,
+   "fim": 158.78,
    "texto": "e em ungido no Antigo Testamento para ver o hebraico,",
    "bloco": 12
   },
   {
-   "ini": 166.9,
-   "fim": 168.42,
+   "ini": 158.78,
+   "fim": 160.23,
    "texto": "com todos os versículos.",
    "bloco": 12
   },
   {
-   "ini": 168.8,
-   "fim": 171.46,
+   "ini": 160.68,
+   "fim": 162.97,
    "texto": "E leia o comentário de Calvino em João 1.",
    "bloco": 12
   },
   {
-   "ini": 172.11,
-   "fim": 175.01,
+   "ini": 163.43,
+   "fim": 166.17,
    "texto": "Acesse solabiblia.com.br.",
    "bloco": 13
   },
   {
-   "ini": 175.57,
-   "fim": 177.49,
+   "ini": 166.52,
+   "fim": 168.39,
    "texto": "É gratuito, e sem anúncios.",
    "bloco": 13
   },
   {
-   "ini": 177.95,
-   "fim": 179.38,
+   "ini": 168.87,
+   "fim": 170.37,
    "texto": "Sola Scriptura.",
    "bloco": 13
   }

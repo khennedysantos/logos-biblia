@@ -2,7 +2,7 @@
 
 A chave fica no secret ELEVENLABS_API_KEY do repositório e só é lida no GitHub Actions (workflow voz.yml); nunca a
 escreva aqui nem no chat. A voz é a de sempre, "Carlos – Resonant, Majestic Storyteller" (precisa estar em My Voices),
-no modelo Multilingual v2, em MP3 44,1 kHz/128 kbps, como os mp3 baixados à mão até então. O texto é o mesmo do
+no modelo Eleven v4 com os ajustes do site (estabilidade 0,5, semelhança 0,75), em MP3 44,1 kHz/128 kbps: os mesmos das vozes feitas à mão no site (conferido no histórico, --historico); o Multilingual v2 saiu robótico. O texto é o mesmo do
 `alinhar.py <ep> --texto`: o roteiro com a parte falada de {mostrado|falado}.
 
     ELEVENLABS_API_KEY=... python3 ferramentas/video/narrado/voz.py <episódio> [<episódio> ...]   → entrada/<ep>/voz.mp3
