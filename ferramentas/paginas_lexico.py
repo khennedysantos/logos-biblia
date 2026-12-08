@@ -238,4 +238,17 @@ def gerar(raiz, site, livros, slug, cortar, cabeca_seo):
                               css=css, corpo=corpo,
                               seo=cabeca_seo(site + "/lexico/", "Léxico de Strong em português", desc, "website",
                                              [("Sola", "/"), ("Léxico", "/lexico/")])))
+    # números estendidos da STEPBible (G6000+) que páginas antigas chegaram a linkar e o Google guardou: cada um leva à
+    # entrada de Strong da mesma palavra (fora do sitemap). A forma do texto recebido que o Strong não tem à parte.
+    for n, (alvo, nome) in ESTENDIDOS.items():
+        arq = destino / "grego" / str(n) / "index.html"
+        arq.parent.mkdir(parents=True, exist_ok=True)
+        url = url_de(alvo)
+        arq.write_text(f'<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>{nome} | Sola</title>'
+                       f'<link rel="canonical" href="{site}{url}"><meta http-equiv="refresh" content="0; url={url}">'
+                       f'<p>Veja <a href="{url}">{alvo} · {nome}</a>.</p></html>\n', encoding="utf-8")
     return urls
+
+
+ESTENDIDOS = {6064: ("G3610", "οἰκέτης"),        # οἰκετεία (Mt 24:45), "criadagem": a família de οἰκέτης, servo da casa
+              6080: ("G4773", "συγγενής")}       # συγγενίς (Lc 1:36), "parenta": a forma feminina de συγγενής
