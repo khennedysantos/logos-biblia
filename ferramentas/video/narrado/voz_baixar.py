@@ -15,7 +15,7 @@ for linha in sys.stdin:
     elif linha.startswith("=== VOZ-FIM") and ep:
         dados = base64.b64decode("".join(partes))
         ok = hashlib.sha1(dados).hexdigest() == sha
-        destino = AQUI / "entrada" / ep / "voz.mp3"
+        destino = AQUI / "entrada" / (ep + ".mp3" if "/" in ep else f"{ep}/voz.mp3")
         if ok:
             destino.parent.mkdir(parents=True, exist_ok=True)
             destino.write_bytes(dados)

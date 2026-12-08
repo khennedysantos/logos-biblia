@@ -16,7 +16,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from alinhar import AQUI, ler_roteiro, falado
 
 API = "https://api.elevenlabs.io/v1"
-MODELO = "eleven_multilingual_v2"
+MODELO = os.environ.get("MODELO", "eleven_v4")          # o do site (dez/2026); o multilingual_v2 saiu robótico pela API
+AJUSTES = {"stability": 0.5, "similarity_boost": 0.75, "style": 0.0, "use_speaker_boost": True}   # os do site
 NOME_VOZ = "Carlos"
 
 
@@ -60,6 +61,13 @@ def main():
     chave = os.environ.get("ELEVENLABS_API_KEY", "")
     if "--historico" in sys.argv and chave:
         return historico(chave)
+    if "--amostra" in sys.argv and chave:             # só o 1º parágrafo, para ouvir antes de gastar o episódio inteiro
+        ep = eps[0]; texto = falado(ler_roteiro(ep)[0])
+        mp3 = pedir(f"/text-to-speech/{achar_voz(chave)}?output_format=mp3_44100_128",
+                    {"text": texto, "model_id": MODELO, "voice_settings": AJUSTES}, chave)
+        destino = AQUI / "entrada" / ep / f"amostra-{MODELO}.mp3"
+        destino.parent.mkdir(parents=True, exist_ok=True); destino.write_bytes(mp3)
+        return print(f"amostra {ep} ({MODELO}): {len(texto)} caracteres → {destino.name}")
     if not eps or not chave:
         sys.exit(__doc__)
     # créditos contados (o plano tem 30 mil por mês): episódio já gerado não é gerado de novo, nem por engano
@@ -77,7 +85,7 @@ def main():
     for ep in eps:
         texto = "\n\n".join(falado(b) for b in ler_roteiro(ep))
         total += len(texto)
-        mp3 = pedir(f"/text-to-speech/{voz}?output_format=mp3_44100_128", {"text": texto, "model_id": MODELO}, chave)
+        mp3 = pedir(f"/text-to-speech/{voz}?output_format=mp3_44100_128", {"text": texto, "model_id": MODELO, "voice_settings": AJUSTES}, chave)
         destino = AQUI / "entrada" / ep / "voz.mp3"
         destino.parent.mkdir(parents=True, exist_ok=True)
         destino.write_bytes(mp3)
