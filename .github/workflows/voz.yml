@@ -1,0 +1,40 @@
+name: Gerar voz dos vídeos
+
+# Narração dos vídeos pelo ElevenLabs (secret ELEVENLABS_API_KEY). Roda na mão (episódios separados por espaço) ou
+# quando um branch do agente muda ferramentas/video/narrado/voz-pedido.txt (um episódio por linha). O mp3 sai em
+# Artifacts ("voz"); nada é gravado no repositório, porque a voz é de terceiros.
+on:
+  workflow_dispatch:
+    inputs:
+      episodios:
+        description: "Episódios (ex.: palavra-messias advento-03)"
+        required: true
+  push:
+    branches: ["claude/**"]
+    paths: ["ferramentas/video/narrado/voz-pedido.txt"]
+
+permissions:
+  contents: read
+
+jobs:
+  voz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Gerar a narração
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          EPISODIOS: ${{ github.event.inputs.episodios }}
+        run: |
+          eps="$EPISODIOS"
+          if [ -z "$eps" ]; then eps=$(grep -v '^\s*#' ferramentas/video/narrado/voz-pedido.txt | xargs); fi
+          python3 ferramentas/video/narrado/voz.py $eps
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voz
+          path: ferramentas/video/narrado/entrada/*/voz.mp3
+          retention-days: 7

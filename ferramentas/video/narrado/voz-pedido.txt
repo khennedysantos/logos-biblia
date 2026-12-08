@@ -1,0 +1,2 @@
+# episódios para o workflow voz.yml gerar a narração (um por linha)
+palavra-messias
