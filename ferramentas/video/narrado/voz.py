@@ -45,9 +45,9 @@ def achar_voz(chave):
 
 def historico(chave):
     """as últimas gerações da conta (no site ou pela API), com modelo e ajustes da voz: não gasta créditos"""
-    itens = json.loads(pedir("/history?page_size=30", chave=chave)).get("history", [])
+    itens = json.loads(pedir("/history?page_size=8", chave=chave)).get("history", [])
     for h in itens:
-        print(json.dumps({k: h.get(k) for k in ("date_unix", "voice_name", "model_id", "source", "settings",
+        print(json.dumps({k: h.get(k) for k in ("date_unix", "voice_id", "voice_name", "model_id", "source", "settings",
                                                   "character_count_change_from", "character_count_change_to")}, ensure_ascii=False))
         print("   texto:", (h.get("text") or "")[:90].replace("\n", " "))
     if itens:
