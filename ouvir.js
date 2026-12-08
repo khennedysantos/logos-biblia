@@ -5,7 +5,8 @@
    privacidade explica).
 
    O app chama window.SolaOuvir.tocar(itens, opcoes) com os versículos; nas páginas avulsas (main.lex, sem o #leitor do
-   app), este arquivo acha sozinho os textos e põe o botão "Ouvir" debaixo do título. A barra de controle (voltar,
+   app), este arquivo acha sozinho os textos e põe o botão "Ouvir" debaixo do título. Desde dez/2026 as páginas avulsas
+   também têm a voz gravada do Sola (gerada no repositório sola-audio, como a da Bíblia): veja paginaGravada() no fim. A barra de controle (voltar,
    pausar, avançar, velocidade, voz, fechar) é a mesma nos dois lugares e traz o próprio CSS, com as cores do site.
 
    A velocidade e a voz escolhidas no meio da leitura valem a partir do próximo trecho (a fala em curso não muda de
@@ -99,7 +100,7 @@
     "body.ouvir-aberto{padding-bottom:9rem}body.ouvir-aberto .rodape-nav{display:none}}";
 
   var e = { itens: [], partes: [], i: 0, tocando: false, op: {}, ger: 0, erros: 0, barra: null, el: null, u: null, botao: null, mudo: null,
-            modo: "voz", player: null };
+            modo: "voz", player: null, parte: 0 };
   var EH_IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   // vozes de brincadeira que o iPhone e o Mac trazem (e as falam em português): ficam fora da lista
   var VOZES_FORA = /^(Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Eddy|Flo|Fred|Good News|Grandma|Grandpa|Jester|Junior|Kathy|Organ|Ralph|Reed|Rocko|Sandy|Shelley|Superstar|Trinoids|Whisper|Wobble|Zarvox|Vovó|Vovô)\b/i;
@@ -334,9 +335,10 @@
   function pausar(){ e.tocando = false; e.ger++; e.aviso = ""; S.cancel(); soltarSom(); if(e.player) e.player.pause(); atualizarBarra(); }
   function pular(d){
     if(!e.partes.length) return;
-    var atual = e.partes[Math.min(e.i, e.partes.length - 1)].item, alvo = Math.max(0, Math.min(e.itens.length - 1, atual + d));
-    for(var k = 0; k < e.partes.length; k++) if(e.partes[k].item === alvo){ e.i = k; break; }
-    if(e.tocando) recomecar(); else { if(e.modo === "audio") irAudio(e.partes[e.i].t0); atualizarBarra(); marcar(e.itens[alvo]); }
+    var atual = e.partes[Math.min(e.i, e.partes.length - 1)].item, alvo = Math.max(0, Math.min(e.itens.length - 1, atual + d)), k;
+    if(d > 0){ for(k = 0; k < e.partes.length; k++) if(e.partes[k].item >= alvo){ e.i = k; break; } }
+    else for(k = e.partes.length - 1; k >= 0; k--) if(e.partes[k].item <= alvo){ e.i = k; break; }
+    if(e.tocando) recomecar(); else { if(e.modo === "audio") irAudio(e.partes[e.i].t0); atualizarBarra(); marcar(e.itens[e.partes[e.i].item]); }
   }
   function terminar(){
     e.tocando = false; e.i = e.partes.length; soltarSom();
@@ -357,29 +359,51 @@
   }
 
   /* ---------- áudio gravado (dez/2026): a Bíblia Livre na voz "faber" do Piper, gerada antes no repositório sola-audio.
-     O app passa opcoes.audio = {src, reserva, inicios: [segundo em que cada item começa, ou null], proximo: {src, reserva}}. Um <audio> comum toca no
+     O app passa opcoes.audio = {src, reserva, inicios: [segundo em que cada item começa, ou null], proximo: {src, reserva}}; as
+     páginas avulsas passam {partes: [{src, reserva, ini}], inicios} (texto longo vem em arquivos de até ~15 min, e o
+     segundo de cada item conta desde o começo da 1ª parte; ini = onde a parte começa). Um <audio> comum toca no
      silencioso e com a tela bloqueada; a voz do navegador fica de reserva (aparelho sem Opus, erro, ou a pessoa escolheu
      a voz do aparelho nos ajustes: logos_voz_sola = false). Um player só, reaproveitado: depois do primeiro toque o
      Safari deixa o mesmo player tocar o capítulo seguinte sozinho. */
   var OPUS = (function(){ try{ return document.createElement("audio").canPlayType('audio/ogg; codecs="opus"') !== ""; }catch(x){ return false; } })();
-  function temAudio(){ return !!(OPUS && e.op.audio && e.op.audio.src); }
+  function temAudio(){ var au = e.op.audio; return !!(OPUS && au && (au.src || (au.partes && au.partes.length))); }
+  function parteDe(t){
+    var ps = e.op.audio.partes, k = 0;
+    while(k + 1 < ps.length && ps[k + 1].ini <= t + 0.01) k++;
+    return k;
+  }
   function player(){
     if(e.player) return e.player;
     var a = document.createElement("audio");
     a.preload = "auto"; a.setAttribute("playsinline", ""); a.setAttribute("aria-hidden", "true");
     a.addEventListener("timeupdate", function(){
-      if(e.modo !== "audio" || !e.tocando || e.mudando) return;
-      var t = a.currentTime + 0.05, k = e.i;
+      if(e.modo !== "audio" || !e.tocando || e.mudando || !e.op.audio) return;
+      var pa = e.op.audio.partes[e.parte], t = (pa ? pa.ini : 0) + a.currentTime + 0.05, k = e.i, p = e.partes[e.i];
+      // o trecho acabou e o seguinte não vem logo depois (resposta escondida no "Memorizar"): pula para ele
+      if(p && p.fim !== null && t >= p.fim && (k + 1 >= e.partes.length || e.partes[k + 1].t0 > p.fim + 0.1)){
+        if(k + 1 >= e.partes.length){ a.pause(); terminar(); return; }
+        e.i = k + 1; atualizarBarra();
+        if(!irAudio(e.partes[e.i].t0)) falar(); else marcar(e.itens[e.partes[e.i].item]);
+        return;
+      }
       while(k + 1 < e.partes.length && e.partes[k + 1].t0 <= t) k++;
       while(k > 0 && e.partes[k].t0 > t) k--;
       if(k !== e.i){ e.i = k; marcar(e.itens[e.partes[k].item]); atualizarBarra(); }
     });
-    a.addEventListener("ended", function(){ if(e.modo === "audio" && e.tocando && !e.mudando) terminar(); });
+    a.addEventListener("ended", function(){
+      if(e.modo !== "audio" || !e.tocando || e.mudando) return;
+      var au = e.op.audio, k;
+      if(au && au.partes && e.parte + 1 < au.partes.length){        // texto longo: segue na parte seguinte
+        for(k = 0; k < e.partes.length; k++) if(e.partes[k].t0 >= au.partes[e.parte + 1].ini - 0.01) break;
+        if(k < e.partes.length){ e.i = k; atualizarBarra(); falar(); return; }
+      }
+      terminar();
+    });
     a.addEventListener("pause", function(){ if(e.modo === "audio" && e.tocando && !a.ended && !e.mudando){ e.tocando = false; atualizarBarra(); } });  // pausado pela tela de bloqueio
     a.addEventListener("play", function(){ if(e.modo === "audio" && !e.tocando && !e.mudando){ e.tocando = true; atualizarBarra(); } });
     a.addEventListener("playing", function(){
       if(e.mudando && !a.loop && a.getAttribute("data-src")) e.mudando = false;
-      var px = e.op.audio && e.op.audio.proximo;      // enquanto toca, já baixa o capítulo seguinte
+      var au = e.op.audio, px = au && au.partes && e.parte + 1 < au.partes.length ? au.partes[e.parte + 1] : au && au.proximo;   // enquanto toca, já baixa a parte ou o capítulo seguinte
       if(!e.mudando && px) baixar(px.src, px.reserva).catch(function(){});
     });
     a.addEventListener("error", function(){
@@ -388,10 +412,19 @@
     });
     return (e.player = a);
   }
-  function irAudio(t){
+  function irLocal(t){
     var a = player();
     if(a.readyState >= 1){ if(Math.abs(a.currentTime - t) > 0.25) a.currentTime = t; }
     else a.addEventListener("loadedmetadata", function(){ a.currentTime = t; }, { once: true });
+  }
+  // vai ao segundo t (contado desde o começo da 1ª parte); false se ele está noutra parte (o tocarAudio a carrega)
+  function irAudio(t){
+    var au = e.op.audio, a = player();
+    if(!au || !au.partes) return false;
+    var k = parteDe(t), pa = au.partes[k];
+    if(a.getAttribute("data-src") !== pa.src || k !== e.parte) return false;
+    irLocal(t - pa.ini);
+    return true;
   }
   /* o capítulo vem inteiro para a memória (blob) antes de tocar: o Cloudflare, onde o áudio mora, não responde a pedidos
      por trecho, que o Safari usa para tocar e pular; da memória, pular de versículo não depende do servidor. Guarda os
@@ -419,18 +452,18 @@
     });
   }
   function tocarAudio(p){
-    var a = player(), au = e.op.audio, ger = e.ger;
+    var a = player(), au = e.op.audio, ger = e.ger, k = parteDe(p.t0), pa = au.partes[k];
     marcar(e.itens[p.item]);
-    if(a.getAttribute("data-src") === au.src && !e.mudando){ a.playbackRate = velocidade(); a.volume = volume(); irAudio(p.t0); tentarTocar(a); return; }
+    if(a.getAttribute("data-src") === pa.src && !e.mudando){ e.parte = k; a.playbackRate = velocidade(); a.volume = volume(); irLocal(p.t0 - pa.ini); tentarTocar(a); return; }
     // ainda não está na memória: dentro do toque, o player toca um silêncio (o Safari só libera o player assim) e o
     // capítulo entra quando chegar
     if(!a.getAttribute("data-src") || e.mudando){ e.mudando = true; a.loop = true; a.src = urlMudo(); tentarTocar(a); }
     e.aviso = T().carregando; atualizarBarra();
-    baixar(au.src, au.reserva).then(function(url){
+    baixar(pa.src, pa.reserva).then(function(url){
       if(ger !== e.ger || e.op.audio !== au || e.modo !== "audio" || !e.tocando){ e.aviso = ""; return; }
-      e.mudando = true; a.loop = false;
-      a.setAttribute("data-src", au.src); a.src = url; a.playbackRate = velocidade(); a.volume = volume();
-      e.aviso = ""; irAudio(p.t0); atualizarBarra(); tentarTocar(a);
+      e.mudando = true; a.loop = false; e.parte = k;
+      a.setAttribute("data-src", pa.src); a.src = url; a.playbackRate = velocidade(); a.volume = volume();
+      e.aviso = ""; irLocal(p.t0 - pa.ini); atualizarBarra(); tentarTocar(a);
     }, function(){
       if(e.op.audio !== au) return;
       e.mudando = false; e.aviso = ""; e.op.audio = null; trocarModo();   // sem áudio: segue com a voz do navegador
@@ -447,7 +480,7 @@
   function sessaoMidia(){
     if(!("mediaSession" in navigator)) return;
     try{
-      navigator.mediaSession.metadata = new window.MediaMetadata({ title: e.op.titulo || "", artist: "Sola", album: "Bíblia Livre" });
+      navigator.mediaSession.metadata = new window.MediaMetadata({ title: e.op.titulo || "", artist: "Sola", album: e.op.album || "Bíblia Livre" });
       navigator.mediaSession.setActionHandler("previoustrack", function(){ pular(-1); });
       navigator.mediaSession.setActionHandler("nexttrack", function(){ pular(1); });
       navigator.mediaSession.setActionHandler("play", function(){ continuar(); });
@@ -462,12 +495,21 @@
     if(e.op.botao) e.botao = e.op.botao;
     if(e.player && !e.player.paused) e.player.pause();
     e.modo = temAudio() && lerLS("logos_voz_sola", true) !== false ? "audio" : "voz";
+    // it.pular: trecho que não se lê agora (a resposta escondida no "Memorizar"); no áudio gravado ele continua no
+    // arquivo, e o timeupdate salta por cima dele (fim = onde começa o item seguinte)
     if(e.modo === "audio"){
-      e.itens.forEach(function(it, k){ var t0 = e.op.audio.inicios[k]; if(typeof t0 === "number") e.partes.push({ item: k, t0: t0 }); });
+      var au = e.op.audio, ini = au.inicios;
+      if(!au.partes) au.partes = [{ src: au.src, reserva: au.reserva, ini: 0 }];
+      e.itens.forEach(function(it, k){
+        var t0 = ini[k], fim = null, j;
+        if(typeof t0 !== "number" || it.pular) return;
+        for(j = k + 1; j < ini.length; j++) if(typeof ini[j] === "number"){ fim = ini[j]; break; }
+        e.partes.push({ item: k, t0: t0, fim: fim });
+      });
       player().playbackRate = velocidade();
       sessaoMidia();
     } else
-    e.itens.forEach(function(it, k){ trechos(falado(it.texto)).forEach(function(t){ e.partes.push({ item: k, t: t }); }); });
+    e.itens.forEach(function(it, k){ if(!it.pular) trechos(falado(it.texto)).forEach(function(t){ e.partes.push({ item: k, t: t }); }); });
     e.i = 0;
     if(e.op.inicio) for(var k = 0; k < e.partes.length; k++) if(e.partes[k].item >= e.op.inicio){ e.i = k; break; }
     if(e.modo === "voz" && S.getVoices().length && !vozes().length) e.aviso = T().semVoz;
@@ -484,37 +526,142 @@
                        textos: function(){ return T(); }, ICO: ICO };
 
   /* ---------- páginas avulsas: confissões, catecismos, credos, Pais, leituras e família ---------- */
-  function iniciarPagina(){
-    if(document.getElementById("leitor")) return;    // o app chama o tocar() ele mesmo
-    var main = document.querySelector("main.lex"), h1 = main && main.querySelector("h1");
-    if(!h1) return;
-    var SEL = "h1, .lex-resumo, .pa-epigrafe, .fa-bloco > h2, .fa-tit, .fa-verso, .cf-texto, .pa-hino, h2.pa-cap, h2.cf-n";
-    var todos = [].filter.call(main.querySelectorAll(SEL), function(el){
+  var SEL_PAGINA = "h1, .lex-resumo, .pa-epigrafe, .fa-bloco > h2, .fa-tit, .fa-verso, .cf-texto, .pa-hino, h2.pa-cap, h2.cf-n";
+
+  /* os trechos que se leem numa página (o gerar.py do sola-audio escolhe os mesmos, com os mesmos seletores, para o
+     áudio gravado: mudou aqui, mude lá). Cada item: {texto, el, rot, resp (está na resposta de um catecismo)} */
+  function trechosPagina(main){
+    var h1 = main.querySelector("h1");
+    if(!h1) return null;
+    var todos = [].filter.call(main.querySelectorAll(SEL_PAGINA), function(el){
       return !el.closest("details, .cf-contexto, .cf-provas, nav, .lt-eventos");
     });
-    if(!todos.some(function(el){ return el.matches(".cf-texto, .lex-resumo, .fa-verso"); })) return;
-    var titulo = h1.textContent.trim(), secao = "";
+    if(!todos.some(function(el){ return el.matches(".cf-texto, .lex-resumo, .fa-verso"); })) return null;
+    var titulo = h1.textContent.trim(), secao = "", lista = [];
+    todos.forEach(function(el){
+      if(el.matches("h2.cf-n")){ secao = el.textContent.trim(); return; }     // "1.1", "§ 3": só o rótulo da barra
+      var c = el.cloneNode(true);
+      [].forEach.call(c.querySelectorAll("sup, button, .cf-ver"), function(x){ x.parentNode.removeChild(x); });
+      var t = c.textContent.replace(/\s+/g, " ").trim();
+      if(t) lista.push({ texto: t, el: el, rot: secao ? titulo + " · " + secao : titulo, resp: !!el.closest(".cf-resposta") });
+    });
+    return { titulo: titulo, itens: lista };
+  }
 
-    function itens(){
-      var lista = [], memo = document.body.classList.contains("cf-memorizar");
-      todos.forEach(function(el){
-        if(el.matches("h2.cf-n")){ secao = el.textContent.trim(); return; }   // "1.1", "§ 3": só o rótulo da barra
-        if(memo && el.closest(".cf-resposta") && !el.closest(".cf-resposta.vista")) return;   // memorizando: não lê a resposta
-        var c = el.cloneNode(true);
-        [].forEach.call(c.querySelectorAll("sup, button, .cf-ver"), function(x){ x.remove(); });
-        var t = c.textContent.replace(/\s+/g, " ").trim();
-        if(t) lista.push({ texto: t, el: el, rot: secao ? titulo + " · " + secao : titulo });
+  /* ---------- voz gravada nas páginas (dez/2026): o mesmo esquema da Bíblia no app. O sola-audio publica, por coleção
+     (confissoes/heidelberg, familia/marco, leituras/calvino/institutas…), audio/p/<coleção>/tempos.json com, para cada
+     página, o início de cada trecho (t), o hash do texto (h) e o início de cada parte (p: texto longo vem em arquivos de
+     até ~15 min, audio/p/<página>/<n>.ogg). Página sem áudio, ou com o texto mudado depois de gerar (hash diferente),
+     fica com a voz do aparelho, como antes. ---------- */
+  var AUDIO_SOLA = ["https://sola-audio-pages.pages.dev/audio/", "https://khennedysantos.github.io/sola-audio/audio/"];
+  var SECOES = { confissoes: 2, familia: 2, leituras: 3, pais: 3 };   // partes do endereço que formam a coleção (gerar.py)
+  var idxAudio = null, temposCol = {};
+  function lerIndiceAudio(){
+    if(idxAudio) return idxAudio;
+    function tentar(k){
+      return fetch(AUDIO_SOLA[k] + "indice.json", { cache: "no-cache" }).then(function(r){ if(!r.ok) throw new Error("http " + r.status); return r.json(); })
+        .then(function(idx){ idx.base = k; return idx; });
+    }
+    return (idxAudio = tentar(0).catch(function(){ return tentar(1); }).catch(function(){ return {}; }));
+  }
+  function sha1Curto(texto){
+    if(!(window.crypto && crypto.subtle && window.TextEncoder)) return Promise.resolve(null);
+    return crypto.subtle.digest("SHA-1", new TextEncoder().encode(texto)).then(function(h){
+      return [].map.call(new Uint8Array(h), function(b){ return ("0" + b.toString(16)).slice(-2); }).join("").slice(0, 10);
+    });
+  }
+  function enderecoPagina(caminho){ return caminho.replace(/^\/+|\/+$/g, ""); }
+  // {partes, inicios} do áudio gravado da página, ou null (sem áudio, texto mudado, sem rede…)
+  function paginaGravada(pg, itens){
+    var p = pg.split("/"), n = SECOES[p[0]], col = n && p.length >= n ? p.slice(0, n).join("/") : null;
+    if(!col || !OPUS) return Promise.resolve(null);
+    return lerIndiceAudio().then(function(idx){
+      if(!idx.paginas || !idx.paginas[col]) return null;
+      var base = AUDIO_SOLA[idx.base];
+      if(!temposCol[col]) temposCol[col] = fetch(base + "p/" + col + "/tempos.json?v=" + idx.gerado)
+        .then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; });
+      return temposCol[col].then(function(tempos){
+        var ent = tempos && tempos[pg];
+        if(!ent || !ent.t || ent.t.length !== itens.length) return null;
+        return sha1Curto(itens.map(function(it){ return it.texto; }).join("\n")).then(function(h){
+          if(!h || h !== ent.h) return null;                   // o texto mudou depois de gerar o áudio
+          return { inicios: ent.t, partes: (ent.p || [0]).map(function(ini, k){
+            var arq = "p/" + pg + "/" + (k + 1) + ".ogg?v=" + idx.gerado;
+            return { src: base + arq, reserva: idx.base === 0 ? AUDIO_SOLA[1] + arq : null, ini: ini };
+          }) };
+        });
       });
-      secao = "";
-      return lista;
+    }).catch(function(){ return null; });
+  }
+
+  // o "Memorizar" dos catecismos: o script da própria página não roda quando o conteúdo é trocado (trocarPagina)
+  function ligarMemorizar(main){
+    var m = main.querySelector(".cf-memo"), r = main.querySelector(".cf-resposta"), on = false;
+    if(!m || !r){ document.body.classList.remove("cf-memorizar"); return; }
+    try{ on = JSON.parse(localStorage.getItem("logos_memorizar")) === true; }catch(x){}
+    function por(v, salvar){
+      on = v; document.body.classList.toggle("cf-memorizar", v); m.setAttribute("aria-pressed", v); r.classList.remove("vista");
+      if(salvar) gravarLS("logos_memorizar", v);
     }
+    por(on);
+    m.onclick = function(){ por(!on, true); };
+    var ver = r.querySelector(".cf-ver");
+    if(ver) ver.onclick = function(){ r.classList.add("vista"); };
+  }
+
+  var trocouPagina = false;
+  /* "Continuar:" com a voz gravada tocando: em vez de abrir a página seguinte (o que pararia o áudio e pediria outro toque),
+     traz o conteúdo dela para esta, troca o endereço e segue no mesmo <audio>, como um audiolivro, inclusive com a tela
+     bloqueada. Sem áudio gravado na seguinte (ou se algo falhar), abre a página como antes. */
+  function trocarPagina(url){
+    function abrir(){ try{ sessionStorage.setItem("sola_ouvir_seguir", "1"); }catch(x){} location.href = url; }
+    fetch(url).then(function(r){ if(!r.ok) throw new Error("http " + r.status); return r.text(); }).then(function(html){
+      var doc = new DOMParser().parseFromString(html, "text/html"), novo = doc.querySelector("main.lex");
+      if(!novo) throw new Error("sem conteúdo");
+      [].forEach.call(novo.querySelectorAll("script"), function(x){ x.parentNode.removeChild(x); });
+      var achados = trechosPagina(novo), destino = new URL(url, location.href);
+      if(!achados) throw new Error("sem texto");
+      return paginaGravada(enderecoPagina(destino.pathname), achados.itens).then(function(au){
+        var velho = document.querySelector("main.lex");
+        if(!e.barra) return;                                // a pessoa fechou a barra enquanto isso: fica onde está
+        if(!au || !velho) throw new Error("sem áudio");
+        var main = document.importNode(novo, true);
+        velho.parentNode.replaceChild(main, velho);
+        if(doc.title) document.title = doc.title;
+        try{ history.pushState({ sola: 1 }, "", destino.pathname + destino.search + destino.hash); }catch(x){}
+        trocouPagina = true;
+        window.scrollTo(0, 0);
+        var pag = montarPagina(main);
+        if(!pag){ location.reload(); return; }
+        pag.audio = au;
+        tocar(pag.itens(), pag.opcoes(false));
+      });
+    }).catch(abrir);
+  }
+  // voltar depois de uma troca: o endereço mudou, mas o conteúdo não; recarrega a página do endereço
+  window.addEventListener("popstate", function(){ if(trocouPagina) location.reload(); });
+
+  function montarPagina(main){
+    var achados = trechosPagina(main), h1 = main.querySelector("h1");
+    if(!achados) return null;
+    var pg = enderecoPagina(location.pathname);
     var prox = [].slice.call(main.querySelectorAll("nav.lex-viz a")).filter(function(a){ return /›\s*$/.test(a.parentNode.textContent); })[0];
-    function opcoes(parado){
-      return { lang: document.documentElement.lang || "pt-BR", titulo: titulo, parado: parado,
+    var pag = { audio: null };
+    // a resposta escondida no "Memorizar" não é lida (it.pular); vale o que está na tela na hora de tocar
+    pag.itens = function(){
+      var memo = document.body.classList.contains("cf-memorizar");
+      return achados.itens.map(function(it){
+        return { texto: it.texto, el: it.el, rot: it.rot, pular: memo && it.resp && !it.el.closest(".cf-resposta.vista") };
+      });
+    };
+    pag.opcoes = function(parado){
+      return { lang: document.documentElement.lang || "pt-BR", titulo: achados.titulo, parado: parado, album: "Sola",
+        audio: pag.audio,
         seguir: prox ? { rotulo: prox.textContent.trim(), acao: function(){
-          try{ sessionStorage.setItem("sola_ouvir_seguir", "1"); }catch(x){}
-          location.href = prox.href; } } : null };
-    }
+          if(e.modo === "audio" && e.player && pag.audio) trocarPagina(prox.href);
+          else { try{ sessionStorage.setItem("sola_ouvir_seguir", "1"); }catch(x){} location.href = prox.href; }
+        } } : null };
+    };
     estilo();
     var linha = document.createElement("p");
     linha.className = "ouvir-linha";
@@ -522,11 +669,28 @@
     var depois = h1.nextElementSibling && h1.nextElementSibling.matches(".lex-translit") ? h1.nextElementSibling : h1;
     depois.parentNode.insertBefore(linha, depois.nextSibling);
     e.botao = linha.querySelector("button");
-    e.botao.addEventListener("click", function(){ if(e.barra) parar(); else tocar(itens(), opcoes(false)); });
+    e.botao.addEventListener("click", function(){ if(e.barra) parar(); else tocar(pag.itens(), pag.opcoes(false)); });
+    // o áudio gravado é procurado já ao abrir a página: no toque, o Safari só deixa tocar o que já está à mão
+    paginaGravada(pg, achados.itens).then(function(au){
+      if(!au) return;
+      pag.audio = au;
+      // a barra já aberta (veio do "Continuar:", parada) passa a oferecer a voz gravada
+      if(e.barra && !e.tocando && e.op && e.op.parado && e.i === 0 && e.op.titulo === achados.titulo && !e.op.audio) tocar(pag.itens(), pag.opcoes(true));
+    });
+    if(main === document.querySelector("main.lex") && trocouPagina) ligarMemorizar(main);
+    return pag;
+  }
+
+  function iniciarPagina(){
+    if(document.getElementById("leitor")) return;    // o app chama o tocar() ele mesmo
+    var main = document.querySelector("main.lex");
+    if(!main) return;
+    var pag = montarPagina(main);
+    if(!pag) return;
     // veio do "Continuar:" da página anterior: a barra já aparece, parada, esperando o toque (a fala precisa de um gesto)
     var seguir = false;
     try{ seguir = sessionStorage.getItem("sola_ouvir_seguir") === "1"; sessionStorage.removeItem("sola_ouvir_seguir"); }catch(x){}
-    if(seguir) tocar(itens(), opcoes(true));
+    if(seguir) tocar(pag.itens(), pag.opcoes(true));
   }
   if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciarPagina);
   else iniciarPagina();
