@@ -33,6 +33,7 @@ jobs:
           eps="$EPISODIOS"
           if [ -z "$eps" ]; then eps=$(grep -v '^\s*#' ferramentas/video/narrado/voz-pedido.txt | xargs); fi
           if [ -z "$eps" ]; then echo "nenhum episódio pedido"; exit 0; fi
+          if [ "$eps" = "historico" ]; then python3 ferramentas/video/narrado/voz.py --historico; exit 0; fi
           python3 ferramentas/video/narrado/voz.py $eps
       - name: Mandar o mp3 ao agente
         # o agente não alcança o servidor dos Artifacts; ele lê o mp3 do próprio log, em base64 (só nos pedidos dele)

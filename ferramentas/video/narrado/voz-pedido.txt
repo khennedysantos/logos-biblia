@@ -1,1 +1,2 @@
-# episódios para o workflow voz.yml gerar a narração (um por linha; os de voz-feitos.txt são pulados)
+# episódios para o workflow voz.yml gerar a narração (um por linha; os de voz-feitos.txt são pulados; "historico" só lista)
+historico

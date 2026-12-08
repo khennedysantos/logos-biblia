@@ -43,9 +43,23 @@ def achar_voz(chave):
     return achadas[0]["voice_id"]
 
 
+def historico(chave):
+    """as últimas gerações da conta (no site ou pela API), com modelo e ajustes da voz: não gasta créditos"""
+    itens = json.loads(pedir("/history?page_size=30", chave=chave)).get("history", [])
+    for h in itens:
+        print(json.dumps({k: h.get(k) for k in ("date_unix", "voice_name", "model_id", "source", "settings",
+                                                  "character_count_change_from", "character_count_change_to")}, ensure_ascii=False))
+        print("   texto:", (h.get("text") or "")[:90].replace("\n", " "))
+    if itens:
+        vid = itens[0].get("voice_id")
+        print("ajustes salvos da voz:", pedir(f"/voices/{vid}/settings", chave=chave).decode())
+
+
 def main():
     eps = [a for a in sys.argv[1:] if not a.startswith("-")]
     chave = os.environ.get("ELEVENLABS_API_KEY", "")
+    if "--historico" in sys.argv and chave:
+        return historico(chave)
     if not eps or not chave:
         sys.exit(__doc__)
     # créditos contados (o plano tem 30 mil por mês): episódio já gerado não é gerado de novo, nem por engano
