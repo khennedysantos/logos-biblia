@@ -7,6 +7,7 @@ no modelo Multilingual v2, em MP3 44,1 kHz/128 kbps, como os mp3 baixados à mã
 
     ELEVENLABS_API_KEY=... python3 ferramentas/video/narrado/voz.py <episódio> [<episódio> ...]   → entrada/<ep>/voz.mp3
     (VOZ_ID=<id> troca a voz; sem ele, procura "Carlos" em My Voices)
+    Episódio listado em voz-feitos.txt não é gerado de novo (gasta créditos); --refazer força.
 """
 import json, os, sys, urllib.request, urllib.error
 from pathlib import Path
@@ -47,6 +48,16 @@ def main():
     chave = os.environ.get("ELEVENLABS_API_KEY", "")
     if not eps or not chave:
         sys.exit(__doc__)
+    # créditos contados (o plano tem 30 mil por mês): episódio já gerado não é gerado de novo, nem por engano
+    feitos = AQUI / "voz-feitos.txt"
+    ja = {l.split()[0] for l in feitos.read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")} if feitos.exists() else set()
+    if "--refazer" not in sys.argv:
+        pulados = [e for e in eps if e in ja]
+        eps = [e for e in eps if e not in ja]
+        if pulados:
+            print(f"já gerados (voz-feitos.txt), pulados: {' '.join(pulados)}; use --refazer para gastar créditos de novo")
+    if not eps:
+        return print("nada a gerar")
     voz = achar_voz(chave)
     total = 0
     for ep in eps:

@@ -32,12 +32,14 @@ jobs:
         run: |
           eps="$EPISODIOS"
           if [ -z "$eps" ]; then eps=$(grep -v '^\s*#' ferramentas/video/narrado/voz-pedido.txt | xargs); fi
+          if [ -z "$eps" ]; then echo "nenhum episódio pedido"; exit 0; fi
           python3 ferramentas/video/narrado/voz.py $eps
       - name: Mandar o mp3 ao agente
         # o agente não alcança o servidor dos Artifacts; ele lê o mp3 do próprio log, em base64 (só nos pedidos dele)
         if: github.event_name == 'push'
         run: |
           for f in ferramentas/video/narrado/entrada/*/voz.mp3; do
+            [ -f "$f" ] || continue
             ep=$(basename "$(dirname "$f")")
             echo "=== VOZ-INICIO $ep $(sha1sum "$f" | cut -c1-40)"
             base64 -w 0 "$f" | fold -w 4000
@@ -48,4 +50,5 @@ jobs:
         with:
           name: voz
           path: ferramentas/video/narrado/entrada/*/voz.mp3
+          if-no-files-found: ignore
           retention-days: 7
