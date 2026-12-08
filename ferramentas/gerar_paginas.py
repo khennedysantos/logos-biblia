@@ -127,6 +127,22 @@ def abrev_curta():
     return dict(re.findall(r'"?([0-9A-Z]{3})"?:"([^"]+)"', m.group(1)))
 
 
+MESES_CURTOS = ["jan.", "fev.", "mar.", "abr.", "mai.", "jun.", "jul.", "ago.", "set.", "out.", "nov.", "dez."]
+
+
+def novidades_html():
+    """a seção Novidades da página inicial, de data/novidades.json (o app a refaz com o mesmo arquivo)"""
+    lista = json.loads((RAIZ / "data" / "novidades.json").read_text(encoding="utf-8"))[:4]
+    if not lista:
+        return ""
+    itens = "".join(
+        f'<a class="novidade" href="{html.escape(n["url"])}"><span class="novidade-data">{int(n["data"][8:])} de '
+        f'{MESES_CURTOS[int(n["data"][5:7]) - 1]}</span><span class="novidade-t">{html.escape(n["titulo"])}</span>'
+        f'<span class="novidade-x">{html.escape(n["texto"])}</span></a>' for n in lista)
+    return (f'<section class="inicio-sec novidades" id="novidadesInicio"><h2>Novidades no Sola</h2>'
+            f'<div class="novidades-lista">{itens}</div></section>\n')
+
+
 def pagina_inicial(livros):
     """a página inicial como a vê quem chega pela primeira vez (o app a refaz ao carregar, com o "Para hoje")"""
     ab = abrev_curta()
@@ -148,7 +164,7 @@ def pagina_inicial(livros):
 <div class="inicio-destaques">""" + "".join(
         f'<a class="destaque" href="{h}"><span class="destaque-demo">{d}</span><span><span class="destaque-k">{k}</span>'
         f'<span class="destaque-t">{t}</span><span class="destaque-x">{x}</span></span></a>' for h, d, k, t, x in destaques) + f"""</div></section>
-<section class="inicio-sec inicio-livros"><h2>Livros da Bíblia</h2>
+""" + novidades_html() + f"""<section class="inicio-sec inicio-livros"><h2>Livros da Bíblia</h2>
 <h3>Antigo Testamento · 39</h3><nav class="livros-blocos" aria-label="Antigo Testamento">{blocos("AT")}</nav>
 <h3>Novo Testamento · 27</h3><nav class="livros-blocos" aria-label="Novo Testamento">{blocos("NT")}</nav>
 </section>

@@ -197,7 +197,7 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
         arq.write_text(pagina_versiculo(titulo, desc, css, corpo, seo, ESTILO_PAIS + OUVIR, TOPO_CONF, "cf-pag"), encoding="utf-8")
         urls.append(site + caminho)
 
-    busca, nomes_busca = [], {}           # o texto de todas as obras, para a aba Pais da busca do app
+    busca, nomes_busca, urls_busca = [], {}, {}   # o texto de todas as obras, para a aba Pais da busca do app
 
     def obra_paginas(obra, col):
         """as páginas de uma obra: um capítulo por página e o índice; obra de capítulo único (um sermão) numa página só"""
@@ -224,6 +224,7 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
         if not prontos:                                # obra ainda sem nenhum capítulo traduzido: não aparece
             return ""
         nomes_busca[obra["id"]] = f"{autor_curto}, {obra['titulo']}" if obra["autor"] not in obra["titulo"] else obra["titulo"]
+        urls_busca[obra["id"]] = base              # a busca acha a obra pelo nome ("Institutas") e leva à página dela
         for i, (l, c) in enumerate(prontos):
             caminho = base if unica else url_cap(l, c)
             rot_cit = (f"{obra['autor']}, {obra['titulo']}" if unica or obra["autor"] == obra["titulo"]
@@ -342,7 +343,7 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
     # data/confissoes/busca.json, em data/pais/busca/indice.json ({docs: {id: nome}, itens: [[id, rótulo, endereço, texto]]})
     (raiz / "data" / "pais" / "busca").mkdir(exist_ok=True)       # numa pasta: data/pais/*.json são as obras
     (raiz / "data" / "pais" / "busca" / "indice.json").write_text(
-        json.dumps({"docs": nomes_busca, "itens": busca}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        json.dumps({"docs": nomes_busca, "urls": urls_busca, "itens": busca}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     # o índice também em data/, por livro, para a Estante do app
     pasta = raiz / "data" / "pais" / "citacoes"
     if pasta.exists():

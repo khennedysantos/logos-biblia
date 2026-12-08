@@ -62,7 +62,7 @@ const UI = {
       ["Comentário","Calvino em cada versículo","47 livros, e Matthew Henry nos outros."],
       ["Confissões","A fé da Reforma","Westminster, Heidelberg, 1689 e os credos."]],
     paraHoje:"Para hoje", paraHojeSub:"Muda todo dia: versículo, palavra no original, Confissão, catecismo e leitura em família.",
-    livrosBiblia:"Livros da Bíblia", verIndice:"Ver o índice com os nomes e os capítulos", maisEstudar:"Mais para estudar",
+    livrosBiblia:"Livros da Bíblia", verIndice:"Ver o índice com os nomes e os capítulos", maisEstudar:"Mais para estudar", novidades:"Novidades no Sola",
     maisItens:["Original e Strong","Comentários","Referências","Temas e dicionário","Atlas bíblico","Planos de leitura","Pais da Igreja","Em família","Linha do tempo"],
     comoUsarSola:"Como usar o Sola",
     versoDia:"Versículo do dia",
@@ -223,7 +223,7 @@ const UI = {
       ["Commentary","Calvin on every verse","47 books, and Matthew Henry on the rest."],
       ["Confessions","The faith of the Reformation","Westminster, Heidelberg, 1689 and the creeds."]],
     paraHoje:"For today", paraHojeSub:"Changes every day: verse, word in the original, Confession, catechism and family reading.",
-    livrosBiblia:"Books of the Bible", verIndice:"See the index with names and chapters", maisEstudar:"More to study",
+    livrosBiblia:"Books of the Bible", verIndice:"See the index with names and chapters", maisEstudar:"More to study", novidades:"New on Sola",
     maisItens:["Original and Strong's","Commentaries","Cross-references","Topics and dictionary","Bible atlas","Reading plans","Church Fathers","Family","Timeline"],
     comoUsarSola:"How to use Sola",
     versoDia:"Verse of the day",
@@ -384,7 +384,7 @@ const UI = {
       ["Comentario","Calvino en cada versículo","47 libros, y Matthew Henry en los demás."],
       ["Confesiones","La fe de la Reforma","Westminster, Heidelberg, 1689 y los credos."]],
     paraHoje:"Para hoy", paraHojeSub:"Cambia cada día: versículo, palabra en el original, Confesión, catecismo y lectura en familia.",
-    livrosBiblia:"Libros de la Biblia", verIndice:"Ver el índice con los nombres y los capítulos", maisEstudar:"Más para estudiar",
+    livrosBiblia:"Libros de la Biblia", verIndice:"Ver el índice con los nombres y los capítulos", maisEstudar:"Más para estudiar", novidades:"Novedades en Sola",
     maisItens:["Original y Strong","Comentarios","Referencias","Temas y diccionario","Atlas bíblico","Planes de lectura","Padres de la Iglesia","En familia","Línea de tiempo"],
     comoUsarSola:"Cómo usar Sola",
     versoDia:"Versículo del día",
@@ -1037,6 +1037,17 @@ function htmlConfInicio(x){
 }
 const MESES_URL = ["janeiro", "fevereiro", "marco", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro",
   "novembro", "dezembro"];
+/* Novidades (dez/2026): as publicações recentes, de data/novidades.json (o mesmo arquivo que o gerar_paginas.py usa na
+   página inicial estática), para quem chega pela divulgação achar o que foi anunciado. Os textos ficam em português. */
+async function preencherNovidades(){
+  const sec = $("novidadesInicio");
+  const lista = await comCache(est.cachePalavras, "novidades", "data/novidades.json").catch(()=>null);
+  if(!sec || !Array.isArray(lista) || !lista.length) return;
+  sec.querySelector(".novidades-lista").innerHTML = lista.slice(0, 4).map(n=>`<a class="novidade" href="${esc(n.url)}">
+    <span class="novidade-data">${new Date(n.data + "T12:00:00").toLocaleDateString(est.idioma, {day:"numeric", month:"short"})}</span>
+    <span class="novidade-t">${esc(n.titulo)}</span><span class="novidade-x">${esc(n.texto)}</span></a>`).join("");
+  sec.classList.remove("oculto");
+}
 function renderizarInicio(){
   const x = t(), ult = lerLS("logos_ultimo", null);
   const temUlt = ult && infoLivro(ult.livro) && ult.cap >= 1 && ult.cap <= infoLivro(ult.livro).ch;
@@ -1155,6 +1166,7 @@ function renderizarInicio(){
     </div>
     <div class="hoje-pontos" id="hojePontos" aria-hidden="true"></div>
     </section>
+    <section class="inicio-sec novidades oculto" id="novidadesInicio"><h2>${x.novidades}</h2><div class="novidades-lista"></div></section>
     <section class="inicio-sec inicio-livros">
       <h2>${x.livrosBiblia}</h2>
       <h3>${x.at} · 39</h3><nav class="livros-blocos" aria-label="${x.at}">${blocos("AT")}</nav>
@@ -1166,6 +1178,7 @@ function renderizarInicio(){
       <div class="inicio-sec-cabeca"><h2>${x.maisEstudar}</h2><button type="button" class="inicio-mais" id="btnAjudaInicio">${ico("ajuda")} ${x.comoUsarSola}</button></div>
       <div class="mais-estudar">` + x.maisItens.map((r, i)=>`<button type="button" data-mais="${i}">${ico(acoesMais[i])}<span>${r}</span></button>`).join("") + `</div>
     </section></div>`;
+  preencherNovidades();
   const dicaInicio = document.createElement("div");
   dicaInicio.className = "dica-ref-linha"; dicaInicio.setAttribute("aria-live", "polite");
   $("formInicio").after(dicaInicio);
@@ -2463,14 +2476,20 @@ const itensConf = (termo)=>itensIdx("confissoes", termo);
 async function itensIdx(qual, termo){
   const idx = await idxBusca(qual), frase = normStr(termo).replace(/\s+/g, " ").trim();
   if(!idx || frase.length < 3) return [];
-  const palavras = frase.split(" ").filter(p=>p.length > 2), exatos = [], soltos = [];
+  const palavras = frase.split(" ").filter(p=>p.length > 2), exatos = [], soltos = [], obras = [];
+  for(const [doc, nome] of Object.entries(idx.docs || {})){      // o nome da obra ("Institutas", "Heidelberg"): a obra primeiro
+    const n = normStr(nome);
+    if(n.includes(frase) || (palavras.length > 1 && palavras.every(p=>n.includes(p))))
+      obras.push({ doc, rot:"", url: (idx.urls && idx.urls[doc]) || (qual === "confissoes" ? `/confissoes/${doc}/` : ""), texto: nome,
+        termos: [frase], pos: 0, obra: true });
+  }
   for(const [doc, rot, url, texto] of idx.itens){
     const n = normStr(texto);
     if(n.includes(frase)) exatos.push({doc, rot, url, texto, termos:[frase], pos:n.indexOf(frase)});
     else if(palavras.length > 1 && palavras.every(p=>n.includes(p))) soltos.push({doc, rot, url, texto, termos:palavras, pos:n.indexOf(palavras[0])});
   }
-  return exatos.concat(soltos).map(a=>({ ...a, nome: idx.docs[a.doc] || a.doc,
-    html: `<b>${esc(idx.docs[a.doc] || a.doc)}</b> · ${esc(a.rot)}` }));
+  return obras.filter(a=>a.url).concat(exatos, soltos).map(a=>({ ...a, nome: idx.docs[a.doc] || a.doc,
+    html: `<b>${esc(idx.docs[a.doc] || a.doc)}</b>` + (a.obra ? "" : ` · ${esc(a.rot)}`) }));
 }
 function trechoConf(a){                                  // ~220 caracteres em volta da primeira ocorrência
   const ini = Math.max(0, a.pos - 80), fim = Math.min(a.texto.length, ini + 220);
@@ -2490,7 +2509,7 @@ async function buscarConf(){
   status.textContent = !itens.length ? x.nadaEncontrado
     : `${itens.length.toLocaleString(est.idioma)} ${x.resultados}` + (itens.length > LIMITE ? ` — ${x.mostrando} ${LIMITE}` : "");
   res.innerHTML = itens.slice(0, LIMITE).map(a=>`<a class="res" href="${a.url}" style="display:block;text-decoration:none;color:inherit">
-    <div class="ref">${a.html}</div><p>${trechoConf(a)}</p></a>`).join("");
+    <div class="ref">${a.html}</div>${a.obra ? "" : `<p>${trechoConf(a)}</p>`}</a>`).join("");
 }
 /* Busca universal (aba Texto): acima dos versículos, os temas e doutrinas, os verbetes do dicionário e as palavras do
    original que batem com o termo. Cada item abre na aba dele já aberto; "ver todos" leva à aba com a busca feita.
