@@ -1,0 +1,4 @@
+# episódios cuja voz já foi gerada pelo ElevenLabs (o voz.py não gera de novo): episódio · data · caracteres · modelo
+palavra-messias 2026-12-08 2343 eleven_v4
+advento-03 2026-12-08 2422 eleven_v4
+heidelberg-04 2026-12-08 2364 eleven_v4

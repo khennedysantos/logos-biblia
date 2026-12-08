@@ -1,0 +1,57 @@
+name: Gerar voz dos vídeos
+
+# Narração dos vídeos pelo ElevenLabs (secret ELEVENLABS_API_KEY). Roda na mão (episódios separados por espaço) ou
+# quando um branch do agente muda ferramentas/video/narrado/voz-pedido.txt (um episódio por linha). O mp3 sai em
+# Artifacts ("voz"); nada é gravado no repositório, porque a voz é de terceiros.
+on:
+  workflow_dispatch:
+    inputs:
+      episodios:
+        description: "Episódios (ex.: palavra-messias advento-03)"
+        required: true
+  push:
+    branches: ["claude/**"]
+    paths: ["ferramentas/video/narrado/voz-pedido.txt"]
+
+permissions:
+  contents: read
+
+jobs:
+  voz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Gerar a narração
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          EPISODIOS: ${{ github.event.inputs.episodios }}
+        run: |
+          eps="$EPISODIOS"
+          if [ -z "$eps" ]; then eps=$(grep -v '^\s*#' ferramentas/video/narrado/voz-pedido.txt | xargs); fi
+          if [ -z "$eps" ]; then echo "nenhum episódio pedido"; exit 0; fi
+          if [ "$eps" = "historico" ]; then python3 ferramentas/video/narrado/voz.py --historico; exit 0; fi
+          case "$eps" in refazer\ *) python3 ferramentas/video/narrado/voz.py ${eps#refazer } --refazer; exit 0;; esac
+          case "$eps" in amostra\ *) python3 ferramentas/video/narrado/voz.py ${eps#amostra } --amostra; exit 0;; esac
+          python3 ferramentas/video/narrado/voz.py $eps
+      - name: Mandar o mp3 ao agente
+        # o agente não alcança o servidor dos Artifacts; ele lê o mp3 do próprio log, em base64 (só nos pedidos dele)
+        if: github.event_name == 'push'
+        run: |
+          for f in ferramentas/video/narrado/entrada/*/*.mp3; do
+            [ -f "$f" ] || continue
+            ep=$(basename "$(dirname "$f")")/$(basename "$f" .mp3)
+            echo "=== VOZ-INICIO $ep $(sha1sum "$f" | cut -c1-40)"
+            base64 -w 0 "$f" | fold -w 4000
+            echo
+            echo "=== VOZ-FIM $ep"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voz
+          path: ferramentas/video/narrado/entrada/*/voz.mp3
+          if-no-files-found: ignore
+          retention-days: 7

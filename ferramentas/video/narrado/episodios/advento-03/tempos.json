@@ -1,0 +1,966 @@
+{
+ "duracao": 179.64,
+ "blocos": [
+  {
+   "ini": 0.0,
+   "fim": 11.22,
+   "texto": "Jacó está morrendo no Egito. Ele chama os doze filhos para uma última palavra. E, quando chega a vez de Judá, o velho patriarca olha para muito além do seu tempo."
+  },
+  {
+   "ini": 11.82,
+   "fim": 25.57,
+   "texto": "Judá não era o primogênito. Rúben, Simeão e Levi vinham antes dele. Mas Jacó diz: Judá, teus irmãos te louvarão. Os filhos de teu pai se inclinarão a ti. Jovem leão é Judá."
+  },
+  {
+   "ini": 26.13,
+   "fim": 36.51,
+   "texto": "E então vem a promessa: Não será tirado o cetro de Judá, e o legislador dentre seus pés, até que venha Siló; e a ele se congregarão os povos."
+  },
+  {
+   "ini": 37.23,
+   "fim": 47.91,
+   "texto": "O cetro é o bastão do rei. Jacó está dizendo que o governo ficaria na tribo de Judá até a chegada de alguém. E esse alguém tem um nome misterioso: Siló."
+  },
+  {
+   "ini": 48.55,
+   "fim": 55.15,
+   "texto": "Calvino não tem dúvida: é certo que o Messias, que haveria de surgir da tribo de Judá, é aqui prometido."
+  },
+  {
+   "ini": 55.74,
+   "fim": 68.35,
+   "texto": "Séculos depois, a promessa começa a se cumprir. Davi, da tribo de Judá, se torna rei. Calvino diz que o reino de Davi foi um prelúdio, uma representação da graça maior que ainda viria."
+  },
+  {
+   "ini": 68.9,
+   "fim": 91.46,
+   "texto": "Mas a história parece contradizer Jacó. O reino se divide. Os reis de Judá são infiéis. Babilônia destrói Jerusalém. Ezequiel anuncia: Tira o turbante, tira a coroa. Ruína! Ruína! Ruína a farei; e ela não será restaurada, até que venha aquele a quem lhe pertence por direito, e a ele a darei."
+  },
+  {
+   "ini": 92.07,
+   "fim": 102.9,
+   "texto": "Calvino explica que a coroa foi derrubada não por um só dia, mas por longo tempo, e de vários modos, até que Deus a colocou sobre Cristo, seu próprio rei legítimo."
+  },
+  {
+   "ini": 103.4,
+   "fim": 122.72,
+   "texto": "E Isaías tinha avisado como seria: uma vara brotará do tronco cortado de Jessé. Não de Davi, o rei, mas de Jessé, o pai de família. Calvino diz que o Messias viria da cabana rústica de um homem comum, e não de um palácio. De uma árvore cortada, que só tinha a raiz."
+  },
+  {
+   "ini": 123.24,
+   "fim": 133.66,
+   "texto": "E foi assim. O Rei de Judá nasce numa manjedoura, em Belém, a cidade de Davi. Descendente de reis, mas sem trono, sem coroa, sem palácio."
+  },
+  {
+   "ini": 134.19,
+   "fim": 143.89,
+   "texto": "E a última parte da promessa também se cumpre: a ele se congregarão os povos. Não só Israel. Todas as nações vêm ao Rei que nasceu em Judá."
+  },
+  {
+   "ini": 144.48,
+   "fim": 155.88,
+   "texto": "No fim da Bíblia, João chora porque ninguém pode abrir o livro. E um dos anciãos lhe diz: Não chores; eis que o Leão da tribo de Judá, a raiz de Davi, venceu."
+  },
+  {
+   "ini": 156.44,
+   "fim": 164.41,
+   "texto": "O leão que Jacó viu em Judá é o Cordeiro que foi morto. E o cetro que nunca foi tirado está nas mãos dele para sempre."
+  },
+  {
+   "ini": 165.09,
+   "fim": 172.35,
+   "texto": "No Sola, abra o plano Advento com Calvino e leia Gênesis 49 com o comentário dele, versículo por versículo."
+  },
+  {
+   "ini": 172.77,
+   "fim": 179.64,
+   "texto": "Acesse solabiblia.com.br. É gratuito, e sem anúncios. Sola Scriptura."
+  }
+ ],
+ "frases": [
+  {
+   "ini": 0.0,
+   "fim": 1.96,
+   "texto": "Jacó está morrendo no Egito.",
+   "bloco": 0
+  },
+  {
+   "ini": 2.46,
+   "fim": 5.23,
+   "texto": "Ele chama os doze filhos para uma última palavra.",
+   "bloco": 0
+  },
+  {
+   "ini": 5.8,
+   "fim": 5.92,
+   "texto": "E,",
+   "bloco": 0
+  },
+  {
+   "ini": 5.92,
+   "fim": 7.64,
+   "texto": "quando chega a vez de Judá,",
+   "bloco": 0
+  },
+  {
+   "ini": 8.08,
+   "fim": 11.22,
+   "texto": "o velho patriarca olha para muito além do seu tempo.",
+   "bloco": 0
+  },
+  {
+   "ini": 11.82,
+   "fim": 13.29,
+   "texto": "Judá não era o primogênito.",
+   "bloco": 1
+  },
+  {
+   "ini": 13.73,
+   "fim": 14.16,
+   "texto": "Rúben,",
+   "bloco": 1
+  },
+  {
+   "ini": 14.16,
+   "fim": 16.48,
+   "texto": "Simeão e Levi vinham antes dele.",
+   "bloco": 1
+  },
+  {
+   "ini": 17.02,
+   "fim": 17.87,
+   "texto": "Mas Jacó diz:",
+   "bloco": 1
+  },
+  {
+   "ini": 18.44,
+   "fim": 18.91,
+   "texto": "Judá,",
+   "bloco": 1
+  },
+  {
+   "ini": 19.24,
+   "fim": 20.74,
+   "texto": "teus irmãos te louvarão.",
+   "bloco": 1
+  },
+  {
+   "ini": 21.19,
+   "fim": 23.58,
+   "texto": "Os filhos de teu pai se inclinarão a ti.",
+   "bloco": 1
+  },
+  {
+   "ini": 24.07,
+   "fim": 25.57,
+   "texto": "Jovem leão é Judá.",
+   "bloco": 1
+  },
+  {
+   "ini": 26.13,
+   "fim": 27.45,
+   "texto": "E então vem a promessa:",
+   "bloco": 2
+  },
+  {
+   "ini": 27.98,
+   "fim": 30.14,
+   "texto": "Não será tirado o cetro de Judá,",
+   "bloco": 2
+  },
+  {
+   "ini": 30.51,
+   "fim": 32.66,
+   "texto": "e o legislador dentre seus pés,",
+   "bloco": 2
+  },
+  {
+   "ini": 32.66,
+   "fim": 33.98,
+   "texto": "até que venha Siló;",
+   "bloco": 2
+  },
+  {
+   "ini": 34.38,
+   "fim": 36.51,
+   "texto": "e a ele se congregarão os povos.",
+   "bloco": 2
+  },
+  {
+   "ini": 37.23,
+   "fim": 38.9,
+   "texto": "O cetro é o bastão do rei.",
+   "bloco": 3
+  },
+  {
+   "ini": 39.44,
+   "fim": 44.24,
+   "texto": "Jacó está dizendo que o governo ficaria na tribo de Judá até a chegada de alguém.",
+   "bloco": 3
+  },
+  {
+   "ini": 44.76,
+   "fim": 47.01,
+   "texto": "E esse alguém tem um nome misterioso:",
+   "bloco": 3
+  },
+  {
+   "ini": 47.39,
+   "fim": 47.91,
+   "texto": "Siló.",
+   "bloco": 3
+  },
+  {
+   "ini": 48.55,
+   "fim": 49.78,
+   "texto": "Calvino não tem dúvida:",
+   "bloco": 4
+  },
+  {
+   "ini": 50.2,
+   "fim": 51.59,
+   "texto": "é certo que o Messias,",
+   "bloco": 4
+  },
+  {
+   "ini": 51.59,
+   "fim": 54.07,
+   "texto": "que haveria de surgir da tribo de Judá,",
+   "bloco": 4
+  },
+  {
+   "ini": 54.07,
+   "fim": 55.15,
+   "texto": "é aqui prometido.",
+   "bloco": 4
+  },
+  {
+   "ini": 55.74,
+   "fim": 56.69,
+   "texto": "Séculos depois,",
+   "bloco": 5
+  },
+  {
+   "ini": 56.69,
+   "fim": 58.64,
+   "texto": "a promessa começa a se cumprir.",
+   "bloco": 5
+  },
+  {
+   "ini": 59.17,
+   "fim": 59.54,
+   "texto": "Davi,",
+   "bloco": 5
+  },
+  {
+   "ini": 59.54,
+   "fim": 60.8,
+   "texto": "da tribo de Judá,",
+   "bloco": 5
+  },
+  {
+   "ini": 60.8,
+   "fim": 61.77,
+   "texto": "se torna rei.",
+   "bloco": 5
+  },
+  {
+   "ini": 62.31,
+   "fim": 65.05,
+   "texto": "Calvino diz que o reino de Davi foi um prelúdio,",
+   "bloco": 5
+  },
+  {
+   "ini": 65.37,
+   "fim": 68.35,
+   "texto": "uma representação da graça maior que ainda viria.",
+   "bloco": 5
+  },
+  {
+   "ini": 68.9,
+   "fim": 71.09,
+   "texto": "Mas a história parece contradizer Jacó.",
+   "bloco": 6
+  },
+  {
+   "ini": 71.57,
+   "fim": 72.74,
+   "texto": "O reino se divide.",
+   "bloco": 6
+  },
+  {
+   "ini": 73.15,
+   "fim": 75.03,
+   "texto": "Os reis de Judá são infiéis.",
+   "bloco": 6
+  },
+  {
+   "ini": 75.39,
+   "fim": 77.29,
+   "texto": "Babilônia destrói Jerusalém.",
+   "bloco": 6
+  },
+  {
+   "ini": 77.9,
+   "fim": 79.1,
+   "texto": "Ezequiel anuncia:",
+   "bloco": 6
+  },
+  {
+   "ini": 79.65,
+   "fim": 80.81,
+   "texto": "Tira o turbante,",
+   "bloco": 6
+  },
+  {
+   "ini": 80.81,
+   "fim": 81.76,
+   "texto": "tira a coroa.",
+   "bloco": 6
+  },
+  {
+   "ini": 82.07,
+   "fim": 82.71,
+   "texto": "Ruína!",
+   "bloco": 6
+  },
+  {
+   "ini": 82.71,
+   "fim": 83.36,
+   "texto": "Ruína!",
+   "bloco": 6
+  },
+  {
+   "ini": 83.36,
+   "fim": 84.86,
+   "texto": "Ruína a farei;",
+   "bloco": 6
+  },
+  {
+   "ini": 85.23,
+   "fim": 86.93,
+   "texto": "e ela não será restaurada,",
+   "bloco": 6
+  },
+  {
+   "ini": 86.93,
+   "fim": 90.41,
+   "texto": "até que venha aquele a quem lhe pertence por direito,",
+   "bloco": 6
+  },
+  {
+   "ini": 90.41,
+   "fim": 91.46,
+   "texto": "e a ele a darei.",
+   "bloco": 6
+  },
+  {
+   "ini": 92.07,
+   "fim": 95.43,
+   "texto": "Calvino explica que a coroa foi derrubada não por um só dia,",
+   "bloco": 7
+  },
+  {
+   "ini": 95.74,
+   "fim": 97.15,
+   "texto": "mas por longo tempo,",
+   "bloco": 7
+  },
+  {
+   "ini": 97.15,
+   "fim": 98.42,
+   "texto": "e de vários modos,",
+   "bloco": 7
+  },
+  {
+   "ini": 98.76,
+   "fim": 101.2,
+   "texto": "até que Deus a colocou sobre Cristo,",
+   "bloco": 7
+  },
+  {
+   "ini": 101.2,
+   "fim": 102.9,
+   "texto": "seu próprio rei legítimo.",
+   "bloco": 7
+  },
+  {
+   "ini": 103.4,
+   "fim": 105.5,
+   "texto": "E Isaías tinha avisado como seria:",
+   "bloco": 8
+  },
+  {
+   "ini": 106.02,
+   "fim": 109.17,
+   "texto": "uma vara brotará do tronco cortado de Jessé.",
+   "bloco": 8
+  },
+  {
+   "ini": 109.79,
+   "fim": 110.63,
+   "texto": "Não de Davi,",
+   "bloco": 8
+  },
+  {
+   "ini": 110.63,
+   "fim": 111.05,
+   "texto": "o rei,",
+   "bloco": 8
+  },
+  {
+   "ini": 111.4,
+   "fim": 112.33,
+   "texto": "mas de Jessé,",
+   "bloco": 8
+  },
+  {
+   "ini": 112.33,
+   "fim": 113.54,
+   "texto": "o pai de família.",
+   "bloco": 8
+  },
+  {
+   "ini": 114.07,
+   "fim": 118.13,
+   "texto": "Calvino diz que o Messias viria da cabana rústica de um homem comum,",
+   "bloco": 8
+  },
+  {
+   "ini": 118.13,
+   "fim": 119.32,
+   "texto": "e não de um palácio.",
+   "bloco": 8
+  },
+  {
+   "ini": 119.79,
+   "fim": 121.33,
+   "texto": "De uma árvore cortada,",
+   "bloco": 8
+  },
+  {
+   "ini": 121.33,
+   "fim": 122.72,
+   "texto": "que só tinha a raiz.",
+   "bloco": 8
+  },
+  {
+   "ini": 123.24,
+   "fim": 123.91,
+   "texto": "E foi assim.",
+   "bloco": 9
+  },
+  {
+   "ini": 124.37,
+   "fim": 126.89,
+   "texto": "O Rei de Judá nasce numa manjedoura,",
+   "bloco": 9
+  },
+  {
+   "ini": 126.89,
+   "fim": 127.52,
+   "texto": "em Belém,",
+   "bloco": 9
+  },
+  {
+   "ini": 127.52,
+   "fim": 128.72,
+   "texto": "a cidade de Davi.",
+   "bloco": 9
+  },
+  {
+   "ini": 129.18,
+   "fim": 130.78,
+   "texto": "Descendente de reis,",
+   "bloco": 9
+  },
+  {
+   "ini": 130.78,
+   "fim": 131.9,
+   "texto": "mas sem trono,",
+   "bloco": 9
+  },
+  {
+   "ini": 131.9,
+   "fim": 132.7,
+   "texto": "sem coroa,",
+   "bloco": 9
+  },
+  {
+   "ini": 132.7,
+   "fim": 133.66,
+   "texto": "sem palácio.",
+   "bloco": 9
+  },
+  {
+   "ini": 134.19,
+   "fim": 136.72,
+   "texto": "E a última parte da promessa também se cumpre:",
+   "bloco": 10
+  },
+  {
+   "ini": 137.16,
+   "fim": 139.35,
+   "texto": "a ele se congregarão os povos.",
+   "bloco": 10
+  },
+  {
+   "ini": 139.79,
+   "fim": 140.7,
+   "texto": "Não só Israel.",
+   "bloco": 10
+  },
+  {
+   "ini": 141.15,
+   "fim": 143.89,
+   "texto": "Todas as nações vêm ao Rei que nasceu em Judá.",
+   "bloco": 10
+  },
+  {
+   "ini": 144.48,
+   "fim": 145.49,
+   "texto": "No fim da Bíblia,",
+   "bloco": 11
+  },
+  {
+   "ini": 145.49,
+   "fim": 148.15,
+   "texto": "João chora porque ninguém pode abrir o livro.",
+   "bloco": 11
+  },
+  {
+   "ini": 148.59,
+   "fim": 150.03,
+   "texto": "E um dos anciãos lhe diz:",
+   "bloco": 11
+  },
+  {
+   "ini": 150.52,
+   "fim": 151.33,
+   "texto": "Não chores;",
+   "bloco": 11
+  },
+  {
+   "ini": 151.73,
+   "fim": 154.19,
+   "texto": "eis que o Leão da tribo de Judá,",
+   "bloco": 11
+  },
+  {
+   "ini": 154.19,
+   "fim": 155.34,
+   "texto": "a raiz de Davi,",
+   "bloco": 11
+  },
+  {
+   "ini": 155.34,
+   "fim": 155.88,
+   "texto": "venceu.",
+   "bloco": 11
+  },
+  {
+   "ini": 156.44,
+   "fim": 159.86,
+   "texto": "O leão que Jacó viu em Judá é o Cordeiro que foi morto.",
+   "bloco": 12
+  },
+  {
+   "ini": 160.28,
+   "fim": 164.41,
+   "texto": "E o cetro que nunca foi tirado está nas mãos dele para sempre.",
+   "bloco": 12
+  },
+  {
+   "ini": 165.09,
+   "fim": 165.59,
+   "texto": "No Sola,",
+   "bloco": 13
+  },
+  {
+   "ini": 165.59,
+   "fim": 170.87,
+   "texto": "abra o plano Advento com Calvino e leia Gênesis 49 com o comentário dele,",
+   "bloco": 13
+  },
+  {
+   "ini": 170.87,
+   "fim": 172.35,
+   "texto": "versículo por versículo.",
+   "bloco": 13
+  },
+  {
+   "ini": 172.77,
+   "fim": 175.49,
+   "texto": "Acesse solabiblia.com.br.",
+   "bloco": 14
+  },
+  {
+   "ini": 175.81,
+   "fim": 176.6,
+   "texto": "É gratuito,",
+   "bloco": 14
+  },
+  {
+   "ini": 176.6,
+   "fim": 177.68,
+   "texto": "e sem anúncios.",
+   "bloco": 14
+  },
+  {
+   "ini": 178.12,
+   "fim": 179.64,
+   "texto": "Sola Scriptura.",
+   "bloco": 14
+  }
+ ],
+ "legendas": [
+  {
+   "ini": 0.0,
+   "fim": 1.96,
+   "texto": "Jacó está morrendo no Egito.",
+   "bloco": 0
+  },
+  {
+   "ini": 2.46,
+   "fim": 5.23,
+   "texto": "Ele chama os doze filhos para uma última palavra.",
+   "bloco": 0
+  },
+  {
+   "ini": 5.8,
+   "fim": 7.64,
+   "texto": "E, quando chega a vez de Judá,",
+   "bloco": 0
+  },
+  {
+   "ini": 8.08,
+   "fim": 11.22,
+   "texto": "o velho patriarca olha para muito além do seu tempo.",
+   "bloco": 0
+  },
+  {
+   "ini": 11.82,
+   "fim": 13.29,
+   "texto": "Judá não era o primogênito.",
+   "bloco": 1
+  },
+  {
+   "ini": 13.73,
+   "fim": 16.48,
+   "texto": "Rúben, Simeão e Levi vinham antes dele.",
+   "bloco": 1
+  },
+  {
+   "ini": 17.02,
+   "fim": 20.74,
+   "texto": "Mas Jacó diz: Judá, teus irmãos te louvarão.",
+   "bloco": 1
+  },
+  {
+   "ini": 21.19,
+   "fim": 23.58,
+   "texto": "Os filhos de teu pai se inclinarão a ti.",
+   "bloco": 1
+  },
+  {
+   "ini": 24.07,
+   "fim": 25.57,
+   "texto": "Jovem leão é Judá.",
+   "bloco": 1
+  },
+  {
+   "ini": 26.13,
+   "fim": 30.14,
+   "texto": "E então vem a promessa: Não será tirado o cetro de Judá,",
+   "bloco": 2
+  },
+  {
+   "ini": 30.51,
+   "fim": 33.98,
+   "texto": "e o legislador dentre seus pés, até que venha Siló;",
+   "bloco": 2
+  },
+  {
+   "ini": 34.38,
+   "fim": 36.51,
+   "texto": "e a ele se congregarão os povos.",
+   "bloco": 2
+  },
+  {
+   "ini": 37.23,
+   "fim": 38.9,
+   "texto": "O cetro é o bastão do rei.",
+   "bloco": 3
+  },
+  {
+   "ini": 39.44,
+   "fim": 44.24,
+   "texto": "Jacó está dizendo que o governo ficaria na tribo de Judá até a chegada de alguém.",
+   "bloco": 3
+  },
+  {
+   "ini": 44.76,
+   "fim": 47.91,
+   "texto": "E esse alguém tem um nome misterioso: Siló.",
+   "bloco": 3
+  },
+  {
+   "ini": 48.55,
+   "fim": 51.59,
+   "texto": "Calvino não tem dúvida: é certo que o Messias,",
+   "bloco": 4
+  },
+  {
+   "ini": 51.59,
+   "fim": 55.15,
+   "texto": "que haveria de surgir da tribo de Judá, é aqui prometido.",
+   "bloco": 4
+  },
+  {
+   "ini": 55.74,
+   "fim": 58.64,
+   "texto": "Séculos depois, a promessa começa a se cumprir.",
+   "bloco": 5
+  },
+  {
+   "ini": 59.17,
+   "fim": 61.77,
+   "texto": "Davi, da tribo de Judá, se torna rei.",
+   "bloco": 5
+  },
+  {
+   "ini": 62.31,
+   "fim": 65.05,
+   "texto": "Calvino diz que o reino de Davi foi um prelúdio,",
+   "bloco": 5
+  },
+  {
+   "ini": 65.37,
+   "fim": 68.35,
+   "texto": "uma representação da graça maior que ainda viria.",
+   "bloco": 5
+  },
+  {
+   "ini": 68.9,
+   "fim": 71.09,
+   "texto": "Mas a história parece contradizer Jacó.",
+   "bloco": 6
+  },
+  {
+   "ini": 71.57,
+   "fim": 72.74,
+   "texto": "O reino se divide.",
+   "bloco": 6
+  },
+  {
+   "ini": 73.15,
+   "fim": 75.03,
+   "texto": "Os reis de Judá são infiéis.",
+   "bloco": 6
+  },
+  {
+   "ini": 75.39,
+   "fim": 77.29,
+   "texto": "Babilônia destrói Jerusalém.",
+   "bloco": 6
+  },
+  {
+   "ini": 77.9,
+   "fim": 81.76,
+   "texto": "Ezequiel anuncia: Tira o turbante, tira a coroa.",
+   "bloco": 6
+  },
+  {
+   "ini": 82.07,
+   "fim": 82.71,
+   "texto": "Ruína!",
+   "bloco": 6
+  },
+  {
+   "ini": 82.71,
+   "fim": 83.36,
+   "texto": "Ruína!",
+   "bloco": 6
+  },
+  {
+   "ini": 83.36,
+   "fim": 86.93,
+   "texto": "Ruína a farei; e ela não será restaurada,",
+   "bloco": 6
+  },
+  {
+   "ini": 86.93,
+   "fim": 90.41,
+   "texto": "até que venha aquele a quem lhe pertence por direito,",
+   "bloco": 6
+  },
+  {
+   "ini": 90.41,
+   "fim": 91.46,
+   "texto": "e a ele a darei.",
+   "bloco": 6
+  },
+  {
+   "ini": 92.07,
+   "fim": 95.43,
+   "texto": "Calvino explica que a coroa foi derrubada não por um só dia,",
+   "bloco": 7
+  },
+  {
+   "ini": 95.74,
+   "fim": 98.42,
+   "texto": "mas por longo tempo, e de vários modos,",
+   "bloco": 7
+  },
+  {
+   "ini": 98.76,
+   "fim": 102.9,
+   "texto": "até que Deus a colocou sobre Cristo, seu próprio rei legítimo.",
+   "bloco": 7
+  },
+  {
+   "ini": 103.4,
+   "fim": 105.5,
+   "texto": "E Isaías tinha avisado como seria:",
+   "bloco": 8
+  },
+  {
+   "ini": 106.02,
+   "fim": 109.17,
+   "texto": "uma vara brotará do tronco cortado de Jessé.",
+   "bloco": 8
+  },
+  {
+   "ini": 109.79,
+   "fim": 113.54,
+   "texto": "Não de Davi, o rei, mas de Jessé, o pai de família.",
+   "bloco": 8
+  },
+  {
+   "ini": 114.07,
+   "fim": 118.13,
+   "texto": "Calvino diz que o Messias viria da cabana rústica de um homem comum,",
+   "bloco": 8
+  },
+  {
+   "ini": 118.13,
+   "fim": 119.32,
+   "texto": "e não de um palácio.",
+   "bloco": 8
+  },
+  {
+   "ini": 119.79,
+   "fim": 122.72,
+   "texto": "De uma árvore cortada, que só tinha a raiz.",
+   "bloco": 8
+  },
+  {
+   "ini": 123.24,
+   "fim": 123.91,
+   "texto": "E foi assim.",
+   "bloco": 9
+  },
+  {
+   "ini": 124.37,
+   "fim": 128.72,
+   "texto": "O Rei de Judá nasce numa manjedoura, em Belém, a cidade de Davi.",
+   "bloco": 9
+  },
+  {
+   "ini": 129.18,
+   "fim": 133.66,
+   "texto": "Descendente de reis, mas sem trono, sem coroa, sem palácio.",
+   "bloco": 9
+  },
+  {
+   "ini": 134.19,
+   "fim": 136.72,
+   "texto": "E a última parte da promessa também se cumpre:",
+   "bloco": 10
+  },
+  {
+   "ini": 137.16,
+   "fim": 139.35,
+   "texto": "a ele se congregarão os povos.",
+   "bloco": 10
+  },
+  {
+   "ini": 139.79,
+   "fim": 140.7,
+   "texto": "Não só Israel.",
+   "bloco": 10
+  },
+  {
+   "ini": 141.15,
+   "fim": 143.89,
+   "texto": "Todas as nações vêm ao Rei que nasceu em Judá.",
+   "bloco": 10
+  },
+  {
+   "ini": 144.48,
+   "fim": 148.15,
+   "texto": "No fim da Bíblia, João chora porque ninguém pode abrir o livro.",
+   "bloco": 11
+  },
+  {
+   "ini": 148.59,
+   "fim": 151.33,
+   "texto": "E um dos anciãos lhe diz: Não chores;",
+   "bloco": 11
+  },
+  {
+   "ini": 151.73,
+   "fim": 155.88,
+   "texto": "eis que o Leão da tribo de Judá, a raiz de Davi, venceu.",
+   "bloco": 11
+  },
+  {
+   "ini": 156.44,
+   "fim": 159.86,
+   "texto": "O leão que Jacó viu em Judá é o Cordeiro que foi morto.",
+   "bloco": 12
+  },
+  {
+   "ini": 160.28,
+   "fim": 164.41,
+   "texto": "E o cetro que nunca foi tirado está nas mãos dele para sempre.",
+   "bloco": 12
+  },
+  {
+   "ini": 165.09,
+   "fim": 165.59,
+   "texto": "No Sola,",
+   "bloco": 13
+  },
+  {
+   "ini": 165.59,
+   "fim": 170.87,
+   "texto": "abra o plano Advento com Calvino e leia Gênesis 49 com o comentário dele,",
+   "bloco": 13
+  },
+  {
+   "ini": 170.87,
+   "fim": 172.35,
+   "texto": "versículo por versículo.",
+   "bloco": 13
+  },
+  {
+   "ini": 172.77,
+   "fim": 175.49,
+   "texto": "Acesse solabiblia.com.br.",
+   "bloco": 14
+  },
+  {
+   "ini": 175.81,
+   "fim": 177.68,
+   "texto": "É gratuito, e sem anúncios.",
+   "bloco": 14
+  },
+  {
+   "ini": 178.12,
+   "fim": 179.64,
+   "texto": "Sola Scriptura.",
+   "bloco": 14
+  }
+ ]
+}
