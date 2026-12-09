@@ -157,6 +157,12 @@ async function testar(motor, nomeMotor, rapido) {
     await p.goto(BASE + "/planos/advento/");
     await esperar(p, () => !document.getElementById("painelPlanos").classList.contains("oculto"));
   });
+  await teste("Seu caminho: \"monte para mim\" (/comece/)", 390, async (p) => {
+    await p.goto(BASE + "/comece/");
+    await esperar(p, () => document.getElementById("cmhRapido"));
+    await p.click("#cmhRapido");
+    await esperar(p, () => document.querySelectorAll("#conteudoCaminho .cmh-tarefa").length > 0 && /biblia/.test(localStorage.getItem("logos_caminho") || ""));
+  });
   await teste("endereço desconhecido abre o app (404.html)", 1280, async (p) => {
     const r = await p.goto(BASE + "/nao-existe/");
     if (r.status() !== 404) throw new Error("esperava 404, veio " + r.status());
