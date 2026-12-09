@@ -10,7 +10,7 @@
 try{var t=JSON.parse(localStorage.getItem("logos_tema"));}catch(e){}
 if(t!=="claro"&&t!=="escuro")t=matchMedia("(prefers-color-scheme: dark)").matches?"escuro":"claro";
 document.documentElement.dataset.tema=t;</script>
-<link rel="stylesheet" href="/style.css?v=79132a85ec">
+<link rel="stylesheet" href="/style.css?v=67aa1ec7e8">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://solabiblia.com.br/transparencia/">
 </head>
@@ -90,7 +90,7 @@ Veja abaixo <a href="#como">como contamos</a>.</p>
     "ferr:estante": "Estante", "ferr:atlas": "Atlas", "ferr:marcar": "Marcar versículo", "ferr:anotar": "Anotação",
     "ferr:imagem": "Imagem do versículo", "ferr:trecho": "Marcar no comentário", "ferr:exportar": "Exportar", "ferr:plano": "Planos",
     "ferr:confissoes": "Confissões", "ferr:familia": "Em família", "ferr:sotexto": "Só o texto",
-    "ferr:pais": "Pais da Igreja", "ferr:lexico": "Léxico (página)", "ferr:dicionario": "Dicionário e temas", "ferr:copiar": "Copiar versículo", "ferr:ouvir": "Ouvir o capítulo"
+    "ferr:pais": "Pais da Igreja", "ferr:lexico": "Léxico (página)", "ferr:dicionario": "Dicionário e temas", "ferr:copiar": "Copiar versículo", "ferr:ouvir": "Ouvir o capítulo", "ferr:ouvirpag": "Ouvir (confissões e leituras)"
   };
   var LIVROS = {GEN:"Gênesis",EXO:"Êxodo",LEV:"Levítico",NUM:"Números",DEU:"Deuteronômio",JOS:"Josué",JDG:"Juízes",RUT:"Rute","1SA":"1 Samuel","2SA":"2 Samuel","1KI":"1 Reis","2KI":"2 Reis","1CH":"1 Crônicas","2CH":"2 Crônicas",EZR:"Esdras",NEH:"Neemias",EST:"Ester",JOB:"Jó",PSA:"Salmos",PRO:"Provérbios",ECC:"Eclesiastes",SNG:"Cantares",ISA:"Isaías",JER:"Jeremias",LAM:"Lamentações",EZK:"Ezequiel",DAN:"Daniel",HOS:"Oseias",JOL:"Joel",AMO:"Amós",OBA:"Obadias",JON:"Jonas",MIC:"Miqueias",NAM:"Naum",HAB:"Habacuque",ZEP:"Sofonias",HAG:"Ageu",ZEC:"Zacarias",MAL:"Malaquias",MAT:"Mateus",MRK:"Marcos",LUK:"Lucas",JHN:"João",ACT:"Atos",ROM:"Romanos","1CO":"1 Coríntios","2CO":"2 Coríntios",GAL:"Gálatas",EPH:"Efésios",PHP:"Filipenses",COL:"Colossenses","1TH":"1 Tessalonicenses","2TH":"2 Tessalonicenses","1TI":"1 Timóteo","2TI":"2 Timóteo",TIT:"Tito",PHM:"Filemom",HEB:"Hebreus",JAS:"Tiago","1PE":"1 Pedro","2PE":"2 Pedro","1JN":"1 João","2JN":"2 João","3JN":"3 João",JUD:"Judas",REV:"Apocalipse"};
   var ORIGENS = { google: "Google", bing: "Bing", duckduckgo: "DuckDuckGo", yahoo: "Yahoo", instagram: "Instagram", facebook: "Facebook",
@@ -111,7 +111,7 @@ Veja abaixo <a href="#como">como contamos</a>.</p>
       add("visita", 1); add("pag:cap", 2.6); add("ferr:busca", .55); add("ferr:original", .42); add("ferr:comentario", .38); add("ferr:refs", .21);
       add("ferr:estante", .17); add("ferr:marcar", .15); add("ferr:anotar", .07); add("ferr:atlas", .05); add("ferr:imagem", .04); add("ferr:trecho", .03);
       add("ferr:sotexto", .06); add("ferr:confissoes", .19); add("ferr:familia", .09); add("ferr:plano", .12); add("ferr:exportar", .01);
-      add("cam:aberto", .09); add("cam:montado", .05); add("cam:passo", .035);
+      add("cam:aberto", .09); add("cam:montado", .05); add("cam:passo", .035); add("cam:rapido", .03); add("cam:escolhido", .02);
       add("disp:celular", .71); add("disp:computador", .29); add("tema:claro", .62); add("tema:escuro", .38);
       add("idioma:pt", .96); add("idioma:en", .03); add("idioma:es", .01); add("app:instalado", .08); add("app:navegador", .92);
       ["JHN","ROM","PSA","GEN","MAT","EPH","ISA","LUK","ACT","PRO","HEB","1CO"].forEach(function(l, i){ add("livro:" + l, .5 / (i + 1.4)); });
@@ -176,8 +176,9 @@ Veja abaixo <a href="#como">como contamos</a>.</p>
           barras(entradas.slice(0, 10), somaDe(entradas)) : "") +
         "<h3>Livros mais abertos</h3><p class=\"nm-sub\">Quantas vezes um capítulo de cada livro foi aberto.</p>" + barras(livros) +
         "<h3>Ferramentas mais usadas</h3><p class=\"nm-sub\">Quantas vezes cada uma foi usada no período.</p>" + barras(ferr.slice(0, 12)) +
-        "<h3>Seu caminho de estudo</h3><p class=\"nm-sub\">Das visitas em que alguém abriu o “Seu caminho” sem ter um estudo montado, em quantas montou o estudo; e em quantas visitas alguém fez um passo do estudo. Contado assim desde 04/12/2026.</p>" +
+        "<h3>Seu caminho de estudo</h3><p class=\"nm-sub\">Das visitas em que alguém abriu o “Seu caminho” sem ter um estudo montado, em quantas montou o estudo; e em quantas visitas alguém fez um passo do estudo. Contado assim desde 04/12/2026; a porta usada para montar (o botão “Monte para mim” ou escolhendo os objetivos), desde dez/2026.</p>" +
         barras([["Abriram sem estudo", s("cam:aberto")], ["Montaram o estudo", s("cam:montado")]], s("cam:aberto"), "nm-funil") +
+        (s("cam:rapido") + s("cam:escolhido") ? '<div style="margin-top:.9rem">' + barras([["Pelo “Monte para mim”", s("cam:rapido")], ["Escolhendo os objetivos", s("cam:escolhido")]], s("cam:montado"), "nm-funil") + "</div>" : "") +
         '<div style="margin-top:.9rem">' + barras([["Fizeram um passo", s("cam:passo")]], 0, "nm-funil") + "</div>" +
         "<h3>Como as pessoas acessam</h3><p class=\"nm-sub\">Em cada visita.</p>" +
         '<div class="nm-divisoes">' +

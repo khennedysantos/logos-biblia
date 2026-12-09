@@ -125,6 +125,8 @@ const UI = {
       anoRot:"Ano novo", anoTit:"Comece <em>{ano}</em> lendo a Bíblia", anoTxt:"O plano de M’Cheyne lê a Bíblia inteira em um ano, com o Novo Testamento e os Salmos duas vezes: quatro leituras por dia, para o estudo pessoal e para a família. Ou monte o seu próprio caminho de estudo, no seu tempo.",
       anoBtn:"Começar o M’Cheyne", anoBtn2:"Montar meu caminho" },
     cm:{ titulo:"Seu caminho de estudo", chapeu1:"Seu caminho de estudo", q1:"O que você quer <em>aprender</em>?",
+      rapido:"Não sei por onde começar: monte para mim ›", rapidoSub:"Bíblia e fé cristã, 15 minutos por dia, com pequenas lições. Dá para mudar depois.", ou:"ou escolha você",
+      ajustar:"Ajustar tempo e dias", q2curta:"Quanto tempo por dia?", todosDias:"todos os dias", diasSemana:"dias por semana", n1Curto:"começando", n2Curto:"mais a fundo",
       s1:"Marque quantos quiser. Montamos um estudo diário com o que já existe no Sola, e você pode mudar quando quiser.",
       cont:"Continuar ›", chapeu2:"Seu ritmo", q2:"Quanto tempo você tem <em>por dia</em>?", s2:"É melhor pouco todo dia do que muito de vez em quando.",
       quaisDias:"Em quais dias?", nivel:"Você já lê a Bíblia?", n1:"Estou começando", n1s:"Explicamos cada ferramenta na primeira vez",
@@ -286,6 +288,8 @@ const UI = {
       anoRot:"New year", anoTit:"Start <em>{ano}</em> reading the Bible", anoTxt:"M’Cheyne’s plan reads the whole Bible in a year, the New Testament and Psalms twice: four readings a day, for personal study and for the family. Or build your own study path, at your pace.",
       anoBtn:"Start M’Cheyne", anoBtn2:"Build my path" },
     cm:{ titulo:"Your study path", chapeu1:"Your study path", q1:"What do you want to <em>learn</em>?",
+      rapido:"I don't know where to start: build it for me ›", rapidoSub:"The Bible and the Christian faith, 15 minutes a day, with short lessons. You can change it later.", ou:"or choose yourself",
+      ajustar:"Adjust time and days", q2curta:"How much time a day?", todosDias:"every day", diasSemana:"days a week", n1Curto:"starting", n2Curto:"going deeper",
       s1:"Check as many as you like. We build a daily study from what is already in Sola, and you can change it any time.",
       cont:"Continue ›", chapeu2:"Your pace", q2:"How much time do you have <em>each day</em>?", s2:"A little every day beats a lot once in a while.",
       quaisDias:"On which days?", nivel:"Do you already read the Bible?", n1:"I'm just starting", n1s:"We explain each tool the first time",
@@ -447,6 +451,8 @@ const UI = {
       anoRot:"Año nuevo", anoTit:"Empieza <em>{ano}</em> leyendo la Biblia", anoTxt:"El plan de M’Cheyne lee toda la Biblia en un año, el Nuevo Testamento y los Salmos dos veces: cuatro lecturas al día, para el estudio personal y para la familia. O arma tu propio camino de estudio, a tu ritmo.",
       anoBtn:"Empezar M’Cheyne", anoBtn2:"Armar mi camino" },
     cm:{ titulo:"Tu camino de estudio", chapeu1:"Tu camino de estudio", q1:"¿Qué quieres <em>aprender</em>?",
+      rapido:"No sé por dónde empezar: ármalo por mí ›", rapidoSub:"La Biblia y la fe cristiana, 15 minutos al día, con lecciones cortas. Puedes cambiarlo después.", ou:"o elige tú",
+      ajustar:"Ajustar tiempo y días", q2curta:"¿Cuánto tiempo por día?", todosDias:"todos los días", diasSemana:"días por semana", n1Curto:"empezando", n2Curto:"más a fondo",
       s1:"Marca cuantos quieras. Armamos un estudio diario con lo que ya existe en Sola, y puedes cambiarlo cuando quieras.",
       cont:"Continuar ›", chapeu2:"Tu ritmo", q2:"¿Cuánto tiempo tienes <em>por día</em>?", s2:"Es mejor poco cada día que mucho de vez en cuando.",
       quaisDias:"¿Qué días?", nivel:"¿Ya lees la Biblia?", n1:"Estoy empezando", n1s:"Explicamos cada herramienta la primera vez",
@@ -4988,54 +4994,64 @@ function montarCaminho(T){
   const x = t().cm, alvo = $("conteudoCaminho"), c = est.caminho;
   const rascunho = est.rascunhoCaminho = est.rascunhoCaminho || (c ? { ...c, obj: c.obj.slice(), dias: c.dias.slice() }
     : { obj: [], min: 15, dias: [0,1,2,3,4,5,6], nivel: 1, licoes: true });
-  const passos = (n)=>`<div class="cmh-passos">${[1,2].map(i=>`<i${i <= n ? ' class="on"' : ""}></i>`).join("")}</div>`;
   const aviso = emPT() ? "" : `<p class="cmh-aviso">${x.soPT}</p>`;
   const opcao = (on, ic, tit, sub, attr)=>`<button type="button" class="cmh-op${on ? " on" : ""}" ${attr} aria-pressed="${on}">
     <span class="cmh-ic">${esc(ic)}</span><span class="cmh-op-t"><b>${esc(tit)}</b><small>${esc(sub)}</small></span><span class="cmh-ck"></span></button>`;
-  if(est.passoCaminho === 1){
-    alvo.innerHTML = `${passos(1)}<p class="cmh-chapeu">${x.chapeu1}</p><h3 class="cmh-h">${x.q1}</h3><p class="cmh-sub">${x.s1}</p>${aviso}
-      <div class="cmh-ops">${T.objetivos.map(o=>opcao(rascunho.obj.includes(o.id), o.ic, o.nome, o.desc, `data-obj="${o.id}"`)).join("")}</div>
-      <p class="cmh-erro oculto" id="cmhErro">${x.vazio}</p>
-      <button type="button" class="cmh-btn" id="cmhSeguir">${x.cont}</button>
-      ${c ? `<button type="button" class="cmh-btn linha" id="cmhCancelar">${x.voltar}</button>` : ""}`;
-    alvo.querySelectorAll("[data-obj]").forEach(b=>b.addEventListener("click", ()=>{
-      const o = b.dataset.obj, i = rascunho.obj.indexOf(o);
-      if(i >= 0) rascunho.obj.splice(i, 1); else rascunho.obj.push(o);
-      b.classList.toggle("on", i < 0); b.setAttribute("aria-pressed", i < 0);
-    }));
-    $("cmhSeguir").addEventListener("click", ()=>{
-      if(!rascunho.obj.length) return $("cmhErro").classList.remove("oculto");
-      est.passoCaminho = 2; montarCaminho(T); alvo.scrollTop = 0;
-    });
-    if($("cmhCancelar")) $("cmhCancelar").addEventListener("click", ()=>{ est.rascunhoCaminho = null; est.passoCaminho = "hoje"; montarCaminho(T); });
-    return;
-  }
-  if(est.passoCaminho === 2){
+  /* uma tela só: o botão "Monte para mim" (quem ainda não tem estudo) monta Bíblia e fé cristã, 15 min, todos os dias,
+     iniciante e com lições; quem quer escolher marca os objetivos, e o tempo, os dias e o nível ficam em "Ajustar"
+     (fechado, já preenchido). Antes eram duas telas e umas dez escolhas, e quase ninguém chegava ao fim (os números
+     de dez/2026). cam:rapido e cam:escolhido contam qual das duas portas foi usada. */
+  if(est.passoCaminho === 1 || est.passoCaminho === 2){
     const pil = (on, rot, attr)=>`<button type="button" class="cmh-pil${on ? " on" : ""}" ${attr} aria-pressed="${on}">${esc(rot)}</button>`;
-    alvo.innerHTML = `${passos(2)}<p class="cmh-chapeu">${x.chapeu2}</p><h3 class="cmh-h">${x.q2}</h3><p class="cmh-sub">${x.s2}</p>
+    const resumo = `${rascunho.min < 60 ? `${rascunho.min} ${x.minAbrev}` : "1 h"} · ${rascunho.dias.length === 7 ? x.todosDias : rascunho.dias.length + " " + x.diasSemana} · ${rascunho.nivel === 2 ? x.n2Curto : x.n1Curto}`;
+    alvo.innerHTML = `<p class="cmh-chapeu">${x.chapeu1}</p>
+      ${c ? "" : `<button type="button" class="cmh-rapido" id="cmhRapido"><b>${x.rapido}</b><small>${x.rapidoSub}</small></button>
+      <p class="cmh-ou"><span>${x.ou}</span></p>`}
+      <h3 class="cmh-h">${x.q1}</h3><p class="cmh-sub">${x.s1}</p>${aviso}
+      <div class="cmh-ops">${T.objetivos.map(o=>opcao(rascunho.obj.includes(o.id), o.ic, o.nome, o.desc, `data-obj="${o.id}"`)).join("")}</div>
+      <details class="cmh-ajustes" id="cmhAjustes"${est.ajustesCaminho ? " open" : ""}><summary><span>${x.ajustar}</span><small>${esc(resumo)}</small></summary>
+      <p class="cmh-rot">${x.q2curta}</p>
       <div class="cmh-pils">${TEMPOS_CAMINHO.map(m=>pil(rascunho.min === m, m < 60 ? `${m} ${x.minAbrev}` : "1 h", `data-min="${m}"`)).join("")}</div>
       <p class="cmh-rot">${x.quaisDias}</p>
       <div class="cmh-pils">${[1,2,3,4,5,6,0].map(d=>pil(rascunho.dias.includes(d), x.dias[d], `data-dia="${d}"`)).join("")}</div>
       <p class="cmh-rot">${x.nivel}</p>
       <div class="cmh-ops">${opcao(rascunho.nivel === 1, "1", x.n1, x.n1s, 'data-nivel="1"')}${opcao(rascunho.nivel === 2, "2", x.n2, x.n2s, 'data-nivel="2"')}</div>
       <p class="cmh-rot">${x.ensinar}</p>
-      <div class="cmh-ops">${opcao(rascunho.licoes, "?", x.lic, x.lics, "data-licoes")}</div>
+      <div class="cmh-ops">${opcao(rascunho.licoes, "?", x.lic, x.lics, "data-licoes")}</div></details>
+      <p class="cmh-erro oculto" id="cmhErro">${x.vazio}</p>
       <button type="button" class="cmh-btn" id="cmhMontar">${x.montar}</button>
-      <button type="button" class="cmh-btn linha" id="cmhVoltar">${x.voltar}</button>`;
-    alvo.querySelectorAll("[data-min]").forEach(b=>b.addEventListener("click", ()=>{ rascunho.min = +b.dataset.min; montarCaminho(T); }));
+      ${c ? `<button type="button" class="cmh-btn linha" id="cmhCancelar">${x.voltar}</button>` : ""}`;
+    const redesenhar = ()=>{ const y = alvo.scrollTop; montarCaminho(T); alvo.scrollTop = y; };
+    const concluir = (dados)=>{
+      salvarCaminho({ ...dados, ini: (c && c.ini) || diaLocal(Date.now()) });
+      est.rascunhoCaminho = null; est.ajustesCaminho = false; est.passoCaminho = "hoje"; montarCaminho(T); alvo.scrollTop = 0;
+      if(est.vista === "inicio") preencherCaminhoInicio(T);
+    };
+    $("cmhAjustes").addEventListener("toggle", ()=>{ est.ajustesCaminho = $("cmhAjustes").open; });
+    alvo.querySelectorAll("[data-obj]").forEach(b=>b.addEventListener("click", ()=>{
+      const o = b.dataset.obj, i = rascunho.obj.indexOf(o);
+      if(i >= 0) rascunho.obj.splice(i, 1); else rascunho.obj.push(o);
+      b.classList.toggle("on", i < 0); b.setAttribute("aria-pressed", i < 0);
+      if(rascunho.obj.length) $("cmhErro").classList.add("oculto");
+    }));
+    alvo.querySelectorAll("[data-min]").forEach(b=>b.addEventListener("click", ()=>{ rascunho.min = +b.dataset.min; redesenhar(); }));
     alvo.querySelectorAll("[data-dia]").forEach(b=>b.addEventListener("click", ()=>{
       const d = +b.dataset.dia, i = rascunho.dias.indexOf(d);
       if(i >= 0){ if(rascunho.dias.length > 1) rascunho.dias.splice(i, 1); } else rascunho.dias.push(d);
-      montarCaminho(T);
+      redesenhar();
     }));
-    alvo.querySelectorAll("[data-nivel]").forEach(b=>b.addEventListener("click", ()=>{ rascunho.nivel = +b.dataset.nivel; montarCaminho(T); }));
-    alvo.querySelector("[data-licoes]").addEventListener("click", ()=>{ rascunho.licoes = !rascunho.licoes; montarCaminho(T); });
-    $("cmhVoltar").addEventListener("click", ()=>{ est.passoCaminho = 1; montarCaminho(T); });
-    $("cmhMontar").addEventListener("click", ()=>{
-      salvarCaminho({ ...rascunho, ini: (c && c.ini) || diaLocal(Date.now()) });
-      est.rascunhoCaminho = null; est.passoCaminho = "hoje"; montarCaminho(T); alvo.scrollTop = 0;
-      if(est.vista === "inicio") preencherCaminhoInicio(T);
+    alvo.querySelectorAll("[data-nivel]").forEach(b=>b.addEventListener("click", ()=>{ rascunho.nivel = +b.dataset.nivel; redesenhar(); }));
+    alvo.querySelector("[data-licoes]").addEventListener("click", ()=>{ rascunho.licoes = !rascunho.licoes; redesenhar(); });
+    if($("cmhRapido")) $("cmhRapido").addEventListener("click", ()=>{
+      contarNaVisita("cam:rapido");
+      concluir({ obj: ["biblia", "fe"], min: 15, dias: [0,1,2,3,4,5,6], nivel: 1, licoes: true });
     });
+    $("cmhMontar").addEventListener("click", ()=>{
+      if(!rascunho.obj.length){ $("cmhErro").classList.remove("oculto"); $("cmhErro").scrollIntoView({ block: "center", behavior: "smooth" }); return; }
+      if(!c) contarNaVisita("cam:escolhido");
+      concluir(rascunho);
+    });
+    if($("cmhCancelar")) $("cmhCancelar").addEventListener("click", ()=>{ est.rascunhoCaminho = null; est.ajustesCaminho = false; est.passoCaminho = "hoje"; montarCaminho(T); });
     return;
   }
   // o estudo de hoje e o acompanhamento

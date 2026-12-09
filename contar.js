@@ -41,6 +41,7 @@
     c("entrada:" + secao);
   }
   c("avulsa:" + secao);
+  window.SolaContar = c;     // para o ouvir.js contar o "Ouvir" das páginas de leitura (ferr:ouvirpag)
   function enviar(){
     if(!Object.keys(ev).length) return;
     var corpo = JSON.stringify({ eventos: ev }); ev = {};

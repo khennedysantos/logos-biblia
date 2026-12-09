@@ -669,7 +669,12 @@
     var depois = h1.nextElementSibling && h1.nextElementSibling.matches(".lex-translit") ? h1.nextElementSibling : h1;
     depois.parentNode.insertBefore(linha, depois.nextSibling);
     e.botao = linha.querySelector("button");
-    e.botao.addEventListener("click", function(){ if(e.barra) parar(); else tocar(pag.itens(), pag.opcoes(false)); });
+    e.botao.addEventListener("click", function(){
+      if(e.barra) return parar();
+      // os números do Sola (contar.js, que só existe nas páginas avulsas e respeita quem desligou a contagem)
+      if(window.SolaContar) window.SolaContar("ferr:ouvirpag");
+      tocar(pag.itens(), pag.opcoes(false));
+    });
     // o áudio gravado é procurado já ao abrir a página: no toque, o Safari só deixa tocar o que já está à mão
     paginaGravada(pg, achados.itens).then(function(au){
       if(!au) return;
