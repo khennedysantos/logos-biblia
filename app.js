@@ -52,18 +52,22 @@ const UI = {
     escala:["Criação","Êxodo","Davi","Exílio","Cristo","Igreja"],
     erroCarregar:"Não foi possível carregar este texto. Verifique a conexão.", tentar:"Tentar de novo",
     erroIniciar:"Não foi possível carregar o Sola. Verifique a conexão.", recarregar:"Recarregar",
-    heroiSobre:"Sola Scriptura", heroiTitulo:"A Escritura, <em>em profundidade</em>",
+    heroiSobre:"Sola Scriptura", heroiTitulo:"A Escritura, em profundidade",
     heroiTexto:"A Bíblia completa com o grego e o hebraico palavra por palavra, léxico de Strong, comentários de Calvino e Matthew Henry, doutrinas reformadas, referências cruzadas e atlas. Gratuito, sem anúncios, em português.",
     heroiCampo:"João 3:16, Sl 23, G3056 ou uma palavra…", continuar:"Continuar em", comecar:"Começar por João",
-    heroiCurto:"Bíblia, grego e hebraico, Calvino e as confissões da Reforma num só lugar. Gratuito e sem anúncios.",
     comecarJo1:"Começar por João 1", seuCaminho:"Seu caminho de estudo", bemVindo:"Bem-vindo de volta",
     voltaTit:"Continue <em>de onde parou</em>", continuarLeitura:"Continuar a leitura", metaSemanaCurta:"meta da semana",
-    destaques:[["No original","Toque na palavra","Grego e hebraico com Strong, sentido e onde aparece."],
-      ["Comentário","Calvino em cada versículo","47 livros, e Matthew Henry nos outros."],
-      ["Confissões","A fé da Reforma","Westminster, Heidelberg, 1689 e os credos."]],
-    paraHoje:"Para hoje", paraHojeSub:"Muda todo dia: versículo, palavra no original, Confissão, catecismo e leitura em família.",
+    previa:{ rotulo:"Abrir João 1:1 com o original", livro:"João 1", trad:"Bíblia Livre", marca:"Palavra",
+      versos:["No princípio era a Palavra, e a Palavra estava junto de Deus, e a Palavra era Deus.", "Esta estava no princípio junto de Deus.",
+        "Por esta foram feitas todas as coisas, e sem ela não se fez coisa nenhuma do que foi feito."],
+      abas:["Original","Comentário","Refs"], glosa:"Algo dito, incluindo o pensamento. Em João, com o artigo, a Expressão Divina, isto é, Cristo.",
+      abrir:"Abrir com o original" },
+    paraHoje:"Para hoje", paraHojeSub:"Muda todo dia.", tambemHoje:"Também hoje",
     livrosBiblia:"Livros da Bíblia", verIndice:"Ver o índice com os nomes e os capítulos", maisEstudar:"Mais para estudar", novidades:"Novidades no Sola",
     maisItens:["Original e Strong","Comentários","Referências","Temas e dicionário","Atlas bíblico","Planos de leitura","Pais da Igreja","Em família","Linha do tempo"],
+    maisDesc:["Grego e hebraico palavra por palavra","Calvino em 47 livros, Matthew Henry em outros 18","As passagens paralelas de cada versículo",
+      "5.000 temas de Nave, 3.900 verbetes de Easton","1.300 lugares, com as viagens de Paulo","M’Cheyne, NT em 90 dias, Heidelberg em 52 domingos",
+      "Agostinho, Atanásio e os primeiros séculos","A promessa do dia de Spurgeon e o Luz diária","A Bíblia e a história da Igreja, dos Pais a 1900"],
     comoUsarSola:"Como usar o Sola",
     versoDia:"Versículo do dia",
     grupos:{pentateuco:"Pentateuco", historicos:"Históricos", poeticos:"Poéticos e sapienciais", maiores:"Profetas maiores",
@@ -215,18 +219,22 @@ const UI = {
     escala:["Creation","Exodus","David","Exile","Christ","Church"],
     erroCarregar:"Could not load this text. Check your connection.", tentar:"Try again",
     erroIniciar:"Could not load Sola. Check your connection.", recarregar:"Reload",
-    heroiSobre:"Sola Scriptura", heroiTitulo:"Scripture, <em>in depth</em>",
+    heroiSobre:"Sola Scriptura", heroiTitulo:"Scripture, in depth",
     heroiTexto:"The whole Bible with Greek and Hebrew word by word, Strong's lexicon, commentaries by Calvin and Matthew Henry, cross-references and an atlas. Free, with no ads.",
     heroiCampo:"John 3:16, Ps 23, G3056 or a word…", continuar:"Continue in", comecar:"Start with John",
-    heroiCurto:"The Bible, Greek and Hebrew, Calvin and the Reformation confessions in one place. Free, with no ads.",
     comecarJo1:"Start with John 1", seuCaminho:"Your study path", bemVindo:"Welcome back",
     voltaTit:"Pick up <em>where you left off</em>", continuarLeitura:"Continue reading", metaSemanaCurta:"weekly goal",
-    destaques:[["In the original","Tap a word","Greek and Hebrew with Strong's, meaning and where it occurs."],
-      ["Commentary","Calvin on every verse","47 books, and Matthew Henry on the rest."],
-      ["Confessions","The faith of the Reformation","Westminster, Heidelberg, 1689 and the creeds."]],
-    paraHoje:"For today", paraHojeSub:"Changes every day: verse, word in the original, Confession, catechism and family reading.",
+    previa:{ rotulo:"Open John 1:1 with the original", livro:"John 1", trad:"King James", marca:"Word",
+      versos:["In the beginning was the Word, and the Word was with God, and the Word was God.", "The same was in the beginning with God.",
+        "All things were made by him; and without him was not any thing made that was made."],
+      abas:["Original","Commentary","Refs"], glosa:"Something said, including the thought. In John, with the article, the Divine Expression, that is, Christ.",
+      abrir:"Open with the original" },
+    paraHoje:"For today", paraHojeSub:"Changes every day.", tambemHoje:"Also today",
     livrosBiblia:"Books of the Bible", verIndice:"See the index with names and chapters", maisEstudar:"More to study", novidades:"New on Sola",
     maisItens:["Original and Strong's","Commentaries","Cross-references","Topics and dictionary","Bible atlas","Reading plans","Church Fathers","Family","Timeline"],
+    maisDesc:["Greek and Hebrew word by word","Calvin on 47 books, Matthew Henry on 18 more","The parallel passages of every verse",
+      "5,000 Nave's topics, 3,900 Easton's entries","1,300 places, with Paul's journeys","M’Cheyne, NT in 90 days, Heidelberg in 52 Lord's Days",
+      "Augustine, Athanasius and the early centuries","Spurgeon's promise of the day and Daily Light","The Bible and Church history, from the Fathers to 1900"],
     comoUsarSola:"How to use Sola",
     versoDia:"Verse of the day",
     grupos:{pentateuco:"Pentateuch", historicos:"History", poeticos:"Poetry and wisdom", maiores:"Major prophets",
@@ -378,18 +386,22 @@ const UI = {
     escala:["Creación","Éxodo","David","Exilio","Cristo","Iglesia"],
     erroCarregar:"No se pudo cargar este texto. Revisa la conexión.", tentar:"Reintentar",
     erroIniciar:"No se pudo cargar Sola. Revisa la conexión.", recarregar:"Recargar",
-    heroiSobre:"Sola Scriptura", heroiTitulo:"La Escritura, <em>en profundidad</em>",
+    heroiSobre:"Sola Scriptura", heroiTitulo:"La Escritura, en profundidad",
     heroiTexto:"La Biblia completa con el griego y el hebreo palabra por palabra, léxico de Strong, comentarios de Calvino y Matthew Henry, referencias cruzadas y atlas. Gratis y sin anuncios.",
     heroiCampo:"Juan 3:16, Sal 23, G3056 o una palabra…", continuar:"Continuar en", comecar:"Empezar por Juan",
-    heroiCurto:"La Biblia, el griego y el hebreo, Calvino y las confesiones de la Reforma en un solo lugar. Gratis y sin anuncios.",
     comecarJo1:"Empezar por Juan 1", seuCaminho:"Tu camino de estudio", bemVindo:"Bienvenido de nuevo",
     voltaTit:"Sigue <em>donde lo dejaste</em>", continuarLeitura:"Seguir leyendo", metaSemanaCurta:"meta de la semana",
-    destaques:[["En el original","Toca la palabra","Griego y hebreo con Strong, sentido y dónde aparece."],
-      ["Comentario","Calvino en cada versículo","47 libros, y Matthew Henry en los demás."],
-      ["Confesiones","La fe de la Reforma","Westminster, Heidelberg, 1689 y los credos."]],
-    paraHoje:"Para hoy", paraHojeSub:"Cambia cada día: versículo, palabra en el original, Confesión, catecismo y lectura en familia.",
+    previa:{ rotulo:"Abrir Juan 1:1 con el original", livro:"Juan 1", trad:"Reina-Valera", marca:"Verbo",
+      versos:["En el principio era el Verbo, y el Verbo era con Dios, y el Verbo era Dios.", "Este era en el principio con Dios.",
+        "Todas las cosas por él fueron hechas; y sin él nada de lo que es hecho, fué hecho."],
+      abas:["Original","Comentario","Refs"], glosa:"Algo dicho, incluido el pensamiento. En Juan, con el artículo, la Expresión Divina, es decir, Cristo.",
+      abrir:"Abrir con el original" },
+    paraHoje:"Para hoy", paraHojeSub:"Cambia cada día.", tambemHoje:"También hoy",
     livrosBiblia:"Libros de la Biblia", verIndice:"Ver el índice con los nombres y los capítulos", maisEstudar:"Más para estudiar", novidades:"Novedades en Sola",
     maisItens:["Original y Strong","Comentarios","Referencias","Temas y diccionario","Atlas bíblico","Planes de lectura","Padres de la Iglesia","En familia","Línea de tiempo"],
+    maisDesc:["Griego y hebreo palabra por palabra","Calvino en 47 libros, Matthew Henry en otros 18","Los pasajes paralelos de cada versículo",
+      "5.000 temas de Nave, 3.900 artículos de Easton","1.300 lugares, con los viajes de Pablo","M’Cheyne, NT en 90 días, Heidelberg en 52 domingos",
+      "Agustín, Atanasio y los primeros siglos","La promesa del día de Spurgeon y Luz diaria","La Biblia y la historia de la Iglesia, de los Padres a 1900"],
     comoUsarSola:"Cómo usar Sola",
     versoDia:"Versículo del día",
     grupos:{pentateuco:"Pentateuco", historicos:"Históricos", poeticos:"Poéticos y sapienciales", maiores:"Profetas mayores",
@@ -1066,18 +1078,26 @@ function renderizarInicio(){
   const domingo = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate() - hoje.getDay()).getTime();
   const naSemana = Object.values(est.lidos).filter(em=>+em >= domingo).length;
   const topoNovo = `
-          <p class="mesa-sobre">${x.heroiSobre}</p>
           <h1>${x.heroiTitulo}</h1>
-          <p class="mesa-texto">${x.heroiCurto}</p>`;
+          <p class="mesa-texto">${x.heroiTexto}</p>`;
   const topoVolta = temUlt ? `
           <p class="mesa-sobre">${x.bemVindo}</p>
           <h1>${x.voltaTit}</h1>
           <a class="volta-cartao" href="${urlCapitulo(ult.livro, ult.cap)}"><span><small>${x.continuarLeitura}</small><b>${esc(nomeLivro(ult.livro))} ${ult.cap}</b></span>${ico("seta")}</a>
           ${nLidos ? `<p class="volta-linha"><b>${nLidos} ${nLidos === 1 ? x.capLido1 : x.capsLidos}</b>${resumo.seq > 1 ? ` · <b>${resumo.seq} ${x.diasSeguidos}</b>` : ""}${est.metaSemana ? ` · ${x.metaSemanaCurta} ${naSemana} ${x.cm.de} ${est.metaSemana}` : ""}</p>` : ""}` : "";
-  const destaques = temUlt ? "" : `<div class="inicio-destaques">` + x.destaques.map((d, i)=>
-    `<a class="destaque" href="${["/biblia/joao/1/1/", "/biblia/romanos/8/28/", "/confissoes/"][i]}" data-destaque="${i}">
-      <span class="destaque-demo">${i === 0 ? `<span lang="grc">λόγος</span>` : ico(i === 1 ? "comentario" : "ancora")}</span>
-      <span><span class="destaque-k">${d[0]}</span><span class="destaque-t">${d[1]}</span><span class="destaque-x">${d[2]}</span></span></a>`).join("") + `</div>`;
+  /* Quem chega pela primeira vez vê o próprio leitor (dez/2026): João 1 com "Palavra" marcada e a Estante aberta no
+     λόγος, em vez de três cartões que descreviam o que o site faz. Um toque abre Jo 1:1 com o original. */
+  const pr = x.previa;
+  const previa = temUlt ? "" : `<a class="inicio-previa" href="/biblia/joao/1/1/" id="previaInicio" aria-label="${pr.rotulo}">
+      <span class="pv-texto"><span class="pv-cab"><b>${pr.livro}</b><small>${pr.trad}</small></span>` +
+      pr.versos.map((txt, i)=>`<span class="pv-verso"><sup>${i + 1}</sup>${i ? txt : txt.replace(pr.marca, `<mark>${pr.marca}</mark>`)}</span>`).join("") + `</span>
+      <span class="pv-estante" aria-hidden="true"><span class="pv-abas"><span class="atual">${pr.abas[0]}</span><span>${pr.abas[1]}</span><span>${pr.abas[2]}</span></span>
+        <span class="pv-corpo"><span class="pv-lema" lang="grc">λόγος</span><span class="pv-translit">lógos · G3056</span>
+        <span class="pv-glosa">${pr.glosa}</span><span class="pv-abrir">${pr.abrir}</span></span></span></a>`;
+  const buscaInicio = `<form class="mesa-busca" id="formInicio" role="search">
+            <input id="campoInicio" type="search" placeholder="${x.heroiCampo}" aria-label="${x.buscar}" autocomplete="off">
+            <button type="submit">${x.buscar}</button>
+          </form>`;
   // livros em blocos; os lidos inteiros em verde, os começados em verde claro
   const lidosPor = {};
   for(const k of Object.keys(est.lidos)){ const id = k.split(".")[0]; lidosPor[id] = (lidosPor[id] || 0) + 1; }
@@ -1088,28 +1108,25 @@ function renderizarInicio(){
   const acoesMais = ["original","comentario","refs","temas","atlas","planos","pomba","coracao","tempo"];
   $("leitor").innerHTML = `<div class="inicio${temUlt ? " volta" : ""}">
     <section class="mesa-cabeca">
-      <div class="mesa-topo">
-        <div>${temUlt ? topoVolta : topoNovo}
-        </div>
-        <div class="mesa-acao-col">
-          <form class="mesa-busca" id="formInicio" role="search">
-            <input id="campoInicio" type="search" placeholder="${x.heroiCampo}" aria-label="${x.buscar}" autocomplete="off">
-            <button type="submit">${x.buscar}</button>
-          </form>
-          ${temUlt ? "" : `<div class="mesa-acoes">
-            <a class="btn-ouro" href="${urlCapitulo("JHN", 1)}">${x.comecarJo1} ${ico("seta")}</a>
-            <a class="btn-linha" href="/comece/" id="btnCaminhoTopo">${x.seuCaminho}</a>
+      <div class="mesa-topo${temUlt ? "" : " mesa-novo"}">
+        <div>${temUlt ? topoVolta : topoNovo + `
+          <div class="mesa-acao-col">${buscaInicio}
+            <div class="mesa-acoes">
+              <a class="btn-ouro" href="${urlCapitulo("JHN", 1)}">${x.comecarJo1}</a>
+              <button type="button" class="inicio-mais" id="btnAjudaTopo">${x.comoUsarSola}</button>
+            </div>
           </div>`}
         </div>
+        ${temUlt ? `<div class="mesa-acao-col">${buscaInicio}</div>` : previa}
       </div>
-      ${destaques}
     </section>
+    ${temUlt ? "" : `<section class="inicio-comece"><article class="cartao-mesa cm-caminho oculto" id="caminhoInicio"></article></section>`}
     <section class="inicio-sec">
       <h2>${x.paraHoje}</h2><p class="inicio-sub">${x.paraHojeSub}</p>
     <div class="hoje-faixa" id="hojeFaixa">
-      <article class="cartao-mesa cm-caminho comece cm-epoca oculto" id="epocaInicio"></article>
+      <article class="cartao-mesa cm-caminho cm-epoca oculto" id="epocaInicio"></article>
       ${temUlt ? `<article class="cartao-mesa cm-caminho oculto" id="caminhoInicio"></article>` : ""}
-      <article class="cartao-mesa">
+      <article class="cartao-mesa cm-verso">
         <div>
           <p class="cm-rotulo">${x.versoDia}</p>
           <blockquote id="versoDia"></blockquote>
@@ -1122,7 +1139,7 @@ function renderizarInicio(){
       </article>
       <article class="cartao-mesa">
         <div>
-          <p class="cm-rotulo">${x.palavraDia} <span>${pStrong[0] === "H" ? "HEBRAICO" : "GREGO"}</span></p>
+          <p class="cm-rotulo">${x.palavraDia}</p>
           <div class="cm-palavra-topo">
             <span class="cm-lemma" ${pDir}>${esc(pLema)}</span>
             <span class="cm-translit">${esc(pTranslit)}</span>
@@ -1136,41 +1153,17 @@ function renderizarInicio(){
           <button type="button" class="cm-acao" id="btnPalavraDia">${x.examinarVerso} ${ico("seta")}</button>
         </div>
       </article>
-      <article class="cartao-mesa">
-        <div>
-          <p class="cm-rotulo">${x.doutSelo} <span id="doutDiaFonte">CFW 1</span></p>
-          <h2 class="cm-titulo" id="doutDiaTit">Somente a Escritura (Sola Scriptura)</h2>
-          <p class="cm-nota" id="doutDiaRes">A Bíblia é a Palavra de Deus escrita e a única regra infalível de fé e de vida; tudo o que é necessário para a salvação e para agradar a Deus está nela.</p>
-        </div>
-        <div class="cm-rodape">
-          <span id="doutDiaRef">${esc(refStr("2TI", 3, 16))}</span>
-          <button type="button" class="cm-acao" id="btnDoutDia">${x.verDoutrina} ${ico("seta")}</button>
-        </div>
-      </article>
-      <article class="cartao-mesa">
-        <div>
-          <p class="cm-rotulo">${x.perguntaDia} <span id="catDiaN"></span></p>
-          <h2 class="cm-titulo" id="catDiaP"></h2>
-          <p class="cm-nota" id="catDiaR"></p>
-        </div>
-        <div class="cm-rodape">
-          <span>${x.breveCat}</span>
-          <a class="cm-acao" id="catDiaLink" href="/confissoes/breve-catecismo/">${x.lerCatecismo} ${ico("seta")}</a>
-        </div>
-      </article>
-      <article class="cartao-mesa cm-familia oculto" id="familiaDia">
-        <div>
-          <p class="cm-rotulo">${x.familiaDia} <span id="famFonte"></span></p>
-          <h2 class="cm-titulo" id="famTit"></h2>
-          <p class="cm-nota" id="famVerso"></p>
-        </div>
-        <div class="cm-rodape">
-          <span id="famRef"></span>
-          <a class="cm-acao" id="famLink" href="/familia/">${x.lerFamilia} ${ico("seta")}</a>
-        </div>
-      </article>
     </div>
     <div class="hoje-pontos" id="hojePontos" aria-hidden="true"></div>
+    <!-- o capítulo da Confissão, a pergunta do catecismo e a leitura em família: uma linha cada, sem cartão (dez/2026) -->
+    <div class="hoje-mais"><p class="hoje-mais-tit">${x.tambemHoje}</p><ul>
+      <li><button type="button" id="btnDoutDia"><span class="hm-k">${x.doutSelo} · <span id="doutDiaFonte">CFW 1</span></span>
+        <span class="hm-t" id="doutDiaTit">Somente a Escritura (Sola Scriptura)</span></button></li>
+      <li><a id="catDiaLink" href="/confissoes/breve-catecismo/"><span class="hm-k">${x.breveCat} · <span id="catDiaN"></span></span>
+        <span class="hm-t" id="catDiaP"></span></a></li>
+      <li class="oculto" id="familiaDia"><a id="famLink" href="/familia/"><span class="hm-k">${x.familiaDia} · <span id="famFonte"></span></span>
+        <span class="hm-t" id="famTit"></span></a></li>
+    </ul></div>
     </section>
     <section class="inicio-sec novidades oculto" id="novidadesInicio"><h2>${x.novidades}</h2><div class="novidades-lista"></div></section>
     <section class="inicio-sec inicio-livros">
@@ -1182,7 +1175,7 @@ function renderizarInicio(){
     ${htmlConfInicio(x)}
     <section class="inicio-sec">
       <div class="inicio-sec-cabeca"><h2>${x.maisEstudar}</h2><button type="button" class="inicio-mais" id="btnAjudaInicio">${ico("ajuda")} ${x.comoUsarSola}</button></div>
-      <div class="mais-estudar">` + x.maisItens.map((r, i)=>`<button type="button" data-mais="${i}">${ico(acoesMais[i])}<span>${r}</span></button>`).join("") + `</div>
+      <div class="mais-estudar">` + x.maisItens.map((r, i)=>`<button type="button" data-mais="${i}">${ico(acoesMais[i])}<span>${r}</span><small>${x.maisDesc[i]}</small></button>`).join("") + `</div>
     </section></div>`;
   preencherNovidades();
   const dicaInicio = document.createElement("div");
@@ -1200,11 +1193,8 @@ function renderizarInicio(){
   });
   $("btnAjudaInicio").addEventListener("click", abrirAjuda);
   $("btnIndiceInicio").addEventListener("click", ()=>$("btnLivros").click());
-  if($("btnCaminhoTopo")) $("btnCaminhoTopo").addEventListener("click", (e)=>{ e.preventDefault(); abrirCaminho(); });
-  document.querySelectorAll(".destaque[data-destaque]").forEach(a=>a.addEventListener("click", (e)=>{
-    const i = +a.dataset.destaque; if(i === 2) return;          // Confissões: página avulsa
-    e.preventDefault(); i === 0 ? irPara("JHN", 1, 1, "original") : irPara("ROM", 8, 28, "comentario");
-  }));
+  if($("btnAjudaTopo")) $("btnAjudaTopo").addEventListener("click", abrirAjuda);
+  if($("previaInicio")) $("previaInicio").addEventListener("click", (e)=>{ e.preventDefault(); irPara("JHN", 1, 1, "original"); });
   $("btnPlanoInicio").addEventListener("click", ()=>{ montarPlanos(null); alternarPainel("painelPlanos", true); });
   $("btnPalavraDia").addEventListener("click", ()=>irPara(pl, pc, pv, "original"));
   let doutDia = null;
@@ -1218,6 +1208,7 @@ function renderizarInicio(){
   const atualizarPontos = ()=>{
     const cards = [...faixa.children].filter(c=>!c.classList.contains("oculto"));
     faixa.dataset.n = cards.filter(c=>!c.classList.contains("cm-caminho")).length;
+    faixa.dataset.epoca = cards.some(c=>c.id === "epocaInicio") ? "1" : "0";   // com o cartão da época: 3 colunas
     const larg = cards[0] ? cards[0].offsetWidth : 1, i = Math.round(faixa.scrollLeft / (larg + 12));
     pontos.innerHTML = cards.map((_, j)=>`<i${j === Math.min(i, cards.length - 1) ? ` class="atual"` : ""}></i>`).join("");
   };
@@ -1240,7 +1231,6 @@ function renderizarInicio(){
     const q = doc.itens[dia % doc.itens.length], en = est.idioma === "en";
     $("catDiaN").textContent = `${x.pergAbrev} ${q.n}`;
     $("catDiaP").textContent = en ? q.p_en : q.p;
-    $("catDiaR").textContent = encurtar((en ? q.r_en : q.r).replace(/\s*\[\d+\]/g, ""), 280);
     $("catDiaLink").href = `/confissoes/breve-catecismo/${q.n}/`;
   }).catch(()=>{});
   trilhasDados().then(T=>{
@@ -1256,8 +1246,6 @@ function renderizarInicio(){
     const [tit, ref, verso, refLuz, versoLuz] = f, sp = !!tit;
     $("famFonte").textContent = sp ? "Spurgeon" : x.luzDiaria;
     $("famTit").textContent = sp ? tit : refLuz;
-    $("famVerso").textContent = `“${sp ? verso : versoLuz}”`;
-    $("famRef").textContent = sp ? ref : x.luzDiaria;
     $("famLink").href = `/familia/${MESES_URL[hoje.getMonth()]}/${hoje.getDate()}/`;
     $("familiaDia").classList.remove("oculto");
     if(est.atualizarPontosHoje) est.atualizarPontosHoje();
@@ -1267,9 +1255,6 @@ function renderizarInicio(){
     const d = doutDia = douts[dia % douts.length];
     $("doutDiaFonte").textContent = d.f.split(";")[0].trim();
     $("doutDiaTit").textContent = doutTitulo(d);
-    $("doutDiaRes").textContent = encurtarFrase(doutResumo(d), 400);
-    const v0 = d.sec && d.sec[0] && d.sec[0].v && d.sec[0].v[0];
-    if(v0) $("doutDiaRef").textContent = refStr(v0[0], v0[1], v0[2]);
   });
 }
 
@@ -5143,7 +5128,9 @@ async function preencherEpoca(x){
       caixa.innerHTML = `<div><p class="cm-rotulo">${y.advRot} <span>${y.advDia.replace("{a}", i + 1).replace("{b}", adv.dias.length)}</span></p>
         <h2 class="cm-titulo">${esc(ts ? ts[i] : nomeLivro(adv.dias[i][0][0]))}</h2><p class="cm-nota">${esc(leit)}</p>
         <p class="cm-nota cm-epoca-verso" id="epocaVerso"></p></div>
-        <div class="cm-rodape"><span>${y.advNota}</span><button type="button" class="cm-acao" id="btnEpoca">${y.advBtn}</button></div>`;
+        <div class="cm-rodape"><button type="button" class="cm-acao" id="btnEpoca">${y.advBtn}</button>
+        <span class="cm-progresso" role="progressbar" aria-label="${y.advRot}" aria-valuemin="1" aria-valuemax="${adv.dias.length}" aria-valuenow="${i + 1}"><i style="width:${Math.round((i + 1) / adv.dias.length * 100)}%"></i></span>
+        <span>${y.advNota}</span></div>`;
       caixa.classList.remove("oculto");
       $("btnEpoca").addEventListener("click", ()=>abrirPlano("advento"));
       const k = adv.calvino && adv.calvino[i];          // o versículo-chave do dia, o que Calvino comenta
