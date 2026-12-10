@@ -983,7 +983,22 @@ body[data-vista="inicio"] .leitor,body[data-vista="livro"] .leitor{max-width:non
 .pv-tit{font:600 1.15rem/1.2 var(--titulo);margin-top:.2rem}
 .pv-abrir{font:600 .82rem var(--ui);color:var(--rubrica);margin-top:.4rem}
 @media (max-width:560px){.pv-estante{border-left:0;border-top:1px solid var(--borda)}.pv-verso+.pv-verso,.pv-abas,.pv-glosa{display:none}
-  .pv-corpo{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:.2rem .7rem;padding:.8rem 1.2rem}.pv-lema{font-size:1.7rem}.pv-abrir{margin:0 0 0 auto}}
+  .pv-corpo{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;gap:.15rem .8rem;padding:.8rem 1.2rem .9rem}
+  .pv-lema{font-size:1.7rem;align-self:baseline}.pv-translit{justify-self:end}.pv-tit{margin:0}.pv-abrir{margin:0;justify-self:end}}
+/* Quem volta, numa coluna só (dez/2026, pedido do mantenedor): primeiro a prévia da última leitura, logo abaixo o
+   "Continuar a leitura", depois o progresso e a busca. O <div> da esquerda vira "contents" para os filhos entrarem
+   na mesma grade que a prévia e poderem ser reordenados; no celular o título grande sai (a caixa e o botão já dizem). */
+@media (max-width:900px){
+  .inicio.volta .mesa-topo.mesa-novo{gap:0}
+  .inicio.volta .mesa-topo.mesa-novo>div:first-child{display:contents}
+  .inicio.volta .mesa-novo .mesa-sobre{order:1;margin-bottom:.7rem}
+  .inicio.volta .mesa-novo h1{order:2;margin-bottom:1rem}
+  .inicio.volta .mesa-novo .inicio-previa{order:3}
+  .inicio.volta .mesa-novo .volta-cartao{order:4;margin-top:.7rem;max-width:none}
+  .inicio.volta .mesa-novo .volta-linha{order:5}
+  .inicio.volta .mesa-novo .mesa-acao-col{order:6;margin-top:1.1rem}
+}
+@media (max-width:560px){.inicio.volta .mesa-novo h1{display:none}}
 .inicio-comece{margin-top:.2rem}
 .inicio-comece .cartao-mesa.cm-caminho{flex-direction:row;flex-wrap:wrap;align-items:center;gap:1rem 2.5rem;border-left-width:1px;
   padding:1.5rem clamp(1.2rem,3vw,2.2rem);box-shadow:none}
