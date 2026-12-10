@@ -1121,6 +1121,10 @@ body.com-painel{overflow:hidden}
 .conta-caixa h3 .ico{color:var(--rubrica);font-size:1.1rem}
 .conta-caixa p{margin:0;font-size:.84rem;line-height:1.6;color:var(--suave)}
 .conta-acoes{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+/* Sair (dez/2026): a escolha entre só sair e sair apagando os dados deste aparelho */
+.sair-escolha{border:1px solid var(--borda);border-radius:var(--raio);background:var(--estante);padding:.9rem 1rem;display:flex;flex-direction:column;gap:.7rem}
+.sair-escolha p{margin:0;font-size:.86rem;line-height:1.55;color:var(--tinta-2)}
+.sair-escolha strong{color:var(--tinta)}
 .conta-acoes form{display:flex;flex-wrap:wrap;gap:.5rem;flex:1}
 .conta-acoes input{flex:1;min-width:11rem;border:1px solid var(--borda);border-radius:var(--raio-curto);background:var(--papel);padding:.52rem .9rem;font-size:.86rem}
 .conta-quem{display:flex;align-items:center;gap:.8rem}
