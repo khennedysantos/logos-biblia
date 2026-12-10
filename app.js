@@ -161,6 +161,9 @@ const UI = {
     sincErro:"Sem conexão com a conta: o que você fizer fica neste aparelho e sobe depois", entrou:"Você entrou como", erroConta:"Não foi possível conectar à conta agora. Tente de novo.",
     contaOutra:"Este aparelho tem o estudo de outra conta. Trocar pelo estudo da conta em que você entrou agora? O que ainda não tinha sido sincronizado da outra conta será perdido.",
     excluirConta:"Excluir minha conta", excluirConfirma:"Excluir a sua conta e tudo o que está guardado nela no servidor? Isso não pode ser desfeito. O que está neste aparelho continua aqui.",
+    sairTit:"Sair também deste aparelho?", sairTexto:"Só sair encerra a sessão, mas o seu perfil, as anotações, as marcações e o progresso continuam guardados neste navegador, e quem abrir o Sola aqui vai vê-los. A sua conta só sai deste aparelho de verdade se você apagar também os dados daqui. O que já foi sincronizado continua na conta e volta quando você entrar de novo.",
+    sairApagar:"Sair e apagar os dados deste aparelho", sairManter:"Só sair", sairCancelar:"Cancelar", sairPendente:"Não deu para enviar tudo para a sua conta agora (sem internet?). Nada foi apagado: tente de novo daqui a pouco.",
+    apagarLocal:"Apagar os dados deste aparelho", apagarLocalConfirma:"Apagar deste aparelho o perfil, as anotações, as marcações, os capítulos lidos e os planos? Sem conta, eles só existem aqui: isso não pode ser desfeito (se quiser guardar, baixe o backup antes). O tema, o idioma e a tradução continuam.",
     contaExcluida:"Conta excluída. O que estava neste aparelho continua aqui.",
     abaEstudo:"Estudo", abaPerfil:"Perfil", visitante:"Visitante", visitanteTexto:"Sem conta: seu estudo fica só neste aparelho.",
     desde:"No Sola desde", preferencias:"Preferências", temaRot:"Aparência", claro:"Claro", escuro:"Escuro",
@@ -328,6 +331,9 @@ const UI = {
     sincErro:"Cannot reach your account: changes stay on this device and upload later", entrou:"Signed in as", erroConta:"Could not reach the account right now. Try again.",
     contaOutra:"This device holds another account's study. Replace it with the study from the account you just signed in to? Anything not yet synced from the other account will be lost.",
     excluirConta:"Delete my account", excluirConfirma:"Delete your account and everything stored in it on the server? This cannot be undone. What is on this device stays here.",
+    sairTit:"Sign out of this device too?", sairTexto:"Signing out only ends the session: your profile, notes, highlights and progress stay saved in this browser, and anyone who opens Sola here will see them. Your account only really leaves this device if you also erase the data here. What has been synced stays in your account and comes back when you sign in again.",
+    sairApagar:"Sign out and erase this device's data", sairManter:"Just sign out", sairCancelar:"Cancel", sairPendente:"Could not send everything to your account right now (no internet?). Nothing was erased: try again in a moment.",
+    apagarLocal:"Erase this device's data", apagarLocalConfirma:"Erase your profile, notes, highlights, chapters read and plans from this device? Without an account they only exist here: this cannot be undone (download the backup first if you want to keep them). Theme, language and translation stay.",
     contaExcluida:"Account deleted. What was on this device is still here.",
     abaEstudo:"Study", abaPerfil:"Profile", visitante:"Guest", visitanteTexto:"No account: your study stays on this device only.",
     desde:"On Sola since", preferencias:"Preferences", temaRot:"Appearance", claro:"Light", escuro:"Dark",
@@ -495,6 +501,9 @@ const UI = {
     sincErro:"Sin conexión con la cuenta: los cambios quedan en este dispositivo y se suben después", entrou:"Entraste como", erroConta:"No se pudo conectar con la cuenta ahora. Inténtalo de nuevo.",
     contaOutra:"Este dispositivo tiene el estudio de otra cuenta. ¿Cambiarlo por el de la cuenta con la que acabas de entrar? Lo que no se había sincronizado de la otra cuenta se perderá.",
     excluirConta:"Eliminar mi cuenta", excluirConfirma:"¿Eliminar tu cuenta y todo lo guardado en ella en el servidor? No se puede deshacer. Lo que está en este dispositivo sigue aquí.",
+    sairTit:"¿Salir también de este dispositivo?", sairTexto:"Salir solo cierra la sesión: tu perfil, notas, marcas y progreso siguen guardados en este navegador, y quien abra Sola aquí los verá. Tu cuenta solo sale de este dispositivo de verdad si también borras los datos de aquí. Lo que ya se sincronizó sigue en tu cuenta y vuelve cuando entres de nuevo.",
+    sairApagar:"Salir y borrar los datos de este dispositivo", sairManter:"Solo salir", sairCancelar:"Cancelar", sairPendente:"No se pudo enviar todo a tu cuenta ahora (¿sin internet?). No se borró nada: inténtalo de nuevo en un momento.",
+    apagarLocal:"Borrar los datos de este dispositivo", apagarLocalConfirma:"¿Borrar de este dispositivo el perfil, las notas, las marcas, los capítulos leídos y los planes? Sin cuenta solo existen aquí: no se puede deshacer (si quieres guardarlos, descarga la copia antes). El tema, el idioma y la traducción se mantienen.",
     contaExcluida:"Cuenta eliminada. Lo que estaba en este dispositivo sigue aquí.",
     abaEstudo:"Estudio", abaPerfil:"Perfil", visitante:"Invitado", visitanteTexto:"Sin cuenta: tu estudio queda solo en este dispositivo.",
     desde:"En Sola desde", preferencias:"Preferencias", temaRot:"Apariencia", claro:"Claro", escuro:"Oscuro",
@@ -4621,7 +4630,11 @@ function perfilHTML(){
         ${CONTA.email ? `<form id="formEmail"><input type="email" required autocomplete="email" placeholder="${x.seuEmail}" aria-label="${x.seuEmail}"><button class="btn-linha">${x.entrarEmail}</button></form>` : ""}
       </div>
       <p class="fonte" id="contaAviso" role="status"></p></div>`;
-  else conta = `<div class="conta-acoes"><button class="btn-linha" id="btnSincAgora">${x.sincAgora}</button><button class="btn-linha" id="btnSair">${x.sair}</button></div>
+  else conta = `<div class="conta-acoes" id="contaBotoes"><button class="btn-linha" id="btnSincAgora">${x.sincAgora}</button><button class="btn-linha" id="btnSair">${x.sair}</button></div>
+      <div class="sair-escolha oculto" id="sairEscolha" role="group" aria-labelledby="sairTit">
+        <p><strong id="sairTit">${x.sairTit}</strong> ${x.sairTexto}</p>
+        <div class="conta-acoes"><button class="btn-ouro" id="btnSairApagar">${x.sairApagar}</button>
+          <button class="btn-linha" id="btnSairManter">${x.sairManter}</button><button class="btn-linha" id="btnSairCancelar">${x.sairCancelar}</button></div></div>
       <p class="fonte" id="contaAviso" role="status"></p>`;
   return htmlCartaoPerfil(x, `<span class="perfil-conta">${u ? `${esc(u.email || "")}${desde ? ` · ${x.desde} ${esc(desde)}` : ""}</span><span class="perfil-conta" id="sincEstado" role="status">${textoSinc()}`
             : x.visitanteTexto}</span>`) + `
@@ -4648,6 +4661,7 @@ function perfilHTML(){
       <label class="btn-linha" for="perfilArq" tabindex="0">⬆ ${x.restaurar}</label>
       <input type="file" id="perfilArq" accept=".json,application/json" style="display:none">
       <button class="btn-linha" id="perfilOffline">${ico("baixar")} ${x.lerOffline}</button>
+      ${!u && temDadosAparelho() ? `<button class="btn-linha" id="perfilApagarLocal">${x.apagarLocal}</button>` : ""}
     </div>
     <p class="fonte" id="perfilAviso" role="status"></p>
     <p class="estudo-rodape"><a href="/privacidade/">${x.privacidade}</a>${u ? ` · <button class="link-discreto" id="btnExcluirConta">${x.excluirConta}</button>` : ""}</p>`;
@@ -4670,6 +4684,7 @@ function ligarPerfil(){
       if(est.vista === "cap") renderizar({ manter:true });
     }));
   $("perfilBackup").addEventListener("click", exportarBackup);
+  if($("perfilApagarLocal")) $("perfilApagarLocal").addEventListener("click", ()=>{ if(confirm(t().apagarLocalConfirma)) apagarDadosAparelho(); });
   document.querySelector('label[for="perfilArq"]').addEventListener("keydown", (e)=>{ if(e.key==="Enter") $("perfilArq").click(); });
   $("perfilArq").addEventListener("change", (e)=>{
     const f = e.target.files[0]; if(!f) return;
@@ -4736,9 +4751,18 @@ function ligarConta(){
     avisoConta(ok ? `${x.linkEnviado} ${email}.` : x.erroConta);
   });
   em("btnSincAgora", ()=>sincronizar());
-  em("btnSair", async ()=>{
+  // Sair (dez/2026): só encerrar a sessão deixa o estudo neste navegador; a pessoa escolhe se apaga também
+  const escolha = (ver)=>{ $("sairEscolha").classList.toggle("oculto", !ver); $("contaBotoes").classList.toggle("oculto", ver); };
+  em("btnSair", ()=>{ escolha(true); $("btnSairApagar").focus(); });
+  em("btnSairCancelar", ()=>{ escolha(false); $("btnSair").focus(); });
+  em("btnSairManter", async ()=>{
     await sincronizar();                       // sobe o que faltava antes de sair
     try{ await est.sb.auth.signOut(); }catch(e){}
+  });
+  em("btnSairApagar", async ()=>{
+    if(!await sincronizarTudo()) return avisoConta(x.sairPendente);   // nada se perde: só apaga o que já está na conta
+    try{ await est.sb.auth.signOut(); }catch(e){}
+    apagarDadosAparelho();
   });
   em("btnExcluirConta", async ()=>{
     if(!confirm(x.excluirConfirma)) return;
@@ -4750,6 +4774,27 @@ function ligarConta(){
       est.sessao = null; await montarMeuEstudo(); avisar(x.contaExcluida, null, null, 7000);
     }catch(e){ console.warn("conta", e); avisoConta(x.erroConta); }
   });
+}
+/* Dados pessoais guardados no navegador (dez/2026): sair da conta não os apaga, porque o Sola funciona sem conta.
+   A conta só sai do aparelho de verdade com "Sair e apagar os dados deste aparelho" (ou, sem conta, "Apagar os dados
+   deste aparelho"), que tira estas chaves; as preferências (tema, idioma, tradução, voz, leitura contínua…) ficam.
+   Ao guardar um dado pessoal novo no localStorage, acrescente a chave aqui. */
+const DADOS_APARELHO = ["logos_ultimo", "logos_planos", "logos_sinc", "logos_notas", "logos_marcas", "logos_lidos", "logos_perfil",
+  "logos_meta_semana", "logos_caminho", "logos_caminho_hoje", "logos_caminho_dias", "logos_trechos", "logos_prateleira",
+  "logos_pub_enviado"];
+function temDadosAparelho(){
+  try{ return DADOS_APARELHO.some(k=>localStorage.getItem(k) !== null); }catch(e){ return false; }
+}
+function apagarDadosAparelho(){
+  try{ DADOS_APARELHO.forEach(k=>localStorage.removeItem(k)); localStorage.removeItem("sola-conta"); }catch(e){}
+  try{ sessionStorage.clear(); }catch(e){}
+  location.replace("/");                       // recomeça do zero, sem nada do estudo na memória
+}
+/* Sobe tudo o que falta e diz se ficou alguma pendência (sem internet, por exemplo). */
+async function sincronizarTudo(){
+  for(let i = 0; i < 40 && est.sincronizando; i++) await new Promise(r=>setTimeout(r, 250));
+  await sincronizar();
+  return !Object.keys(est.sinc.pend).length;
 }
 function temDadosLocais(){ return Object.keys(DADOS).some(tp=>tp !== "estado" && DADOS[tp].chaves().length); }
 async function aoMudarSessao(sessao){
