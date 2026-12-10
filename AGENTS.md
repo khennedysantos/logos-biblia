@@ -239,7 +239,7 @@ Qualquer agente que atue neste repositório **deve** cumprir rigorosamente estas
 └── .github/workflows/
     ├── verificar.yml           # CI em push/PR: node --check, validar_dados.py, gerar_paginas.py e os testes de navegação (Chromium e WebKit)
     ├── traduzir.yml            # Execução manual (workflow_dispatch) da tradução em matriz NLLB/Argos
-    └── traduzir-gemini.yml     # Manual desde dez/2026, antes diário (secret GEMINI_API_KEY): 1º o Spurgeon das leituras em família (branch traducao-gemini-familia), depois os Pais da Igreja (traducao-gemini-pais) e o Calvino provisório (traducao-gemini-calvino)
+    └── traduzir-gemini.yml     # Diário (secret GEMINI_API_KEY): 1º o Spurgeon das leituras em família (branch traducao-gemini-familia), depois os Pais e as leituras, como as Institutas (traducao-gemini-obras); a etapa do Calvino provisório saiu em 10/12/2026 (estava completo e o branch antigo retraduzia à toa)
 ```
 
 ### Detalhes importantes da arquitetura
