@@ -977,9 +977,10 @@ body[data-vista="inicio"] .leitor,body[data-vista="livro"] .leitor{max-width:non
 .pv-abas span{flex:1;text-align:center;padding:.7rem .4rem;font:500 .76rem var(--ui);color:var(--suave);border-bottom:2px solid transparent}
 .pv-abas .atual{color:var(--tinta);font-weight:600;border-bottom-color:var(--rubrica)}
 .pv-corpo{display:flex;flex-direction:column;gap:.3rem;padding:1.1rem 1.2rem 1.3rem}
-.pv-lema{font:400 2.1rem/1.15 var(--escritura)}
+.pv-lema{font:400 2.1rem/1.15 var(--escritura);align-self:flex-start}
 .pv-translit{font:400 .82rem var(--ui);color:var(--suave)}
 .pv-glosa{font:400 .84rem/1.55 var(--ui);color:var(--tinta-2);margin-top:.3rem}
+.pv-tit{font:600 1.15rem/1.2 var(--titulo);margin-top:.2rem}
 .pv-abrir{font:600 .82rem var(--ui);color:var(--rubrica);margin-top:.4rem}
 @media (max-width:560px){.pv-estante{border-left:0;border-top:1px solid var(--borda)}.pv-verso+.pv-verso,.pv-abas,.pv-glosa{display:none}
   .pv-corpo{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:.2rem .7rem;padding:.8rem 1.2rem}.pv-lema{font-size:1.7rem}.pv-abrir{margin:0 0 0 auto}}

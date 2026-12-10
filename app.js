@@ -61,7 +61,7 @@ const UI = {
       versos:["No princípio era a Palavra, e a Palavra estava junto de Deus, e a Palavra era Deus.", "Esta estava no princípio junto de Deus.",
         "Por esta foram feitas todas as coisas, e sem ela não se fez coisa nenhuma do que foi feito."],
       abas:["Original","Comentário","Refs"], glosa:"Algo dito, incluindo o pensamento. Em João, com o artigo, a Expressão Divina, isto é, Cristo.",
-      abrir:"Abrir com o original" },
+      abrir:"Abrir com o original", rotuloVolta:"Abrir {ref} com o original" },
     paraHoje:"Para hoje", paraHojeSub:"Muda todo dia.", tambemHoje:"Também hoje",
     livrosBiblia:"Livros da Bíblia", verIndice:"Ver o índice com os nomes e os capítulos", maisEstudar:"Mais para estudar", novidades:"Novidades no Sola",
     maisItens:["Original e Strong","Comentários","Referências","Temas e dicionário","Atlas bíblico","Planos de leitura","Pais da Igreja","Em família","Linha do tempo"],
@@ -231,7 +231,7 @@ const UI = {
       versos:["In the beginning was the Word, and the Word was with God, and the Word was God.", "The same was in the beginning with God.",
         "All things were made by him; and without him was not any thing made that was made."],
       abas:["Original","Commentary","Refs"], glosa:"Something said, including the thought. In John, with the article, the Divine Expression, that is, Christ.",
-      abrir:"Open with the original" },
+      abrir:"Open with the original", rotuloVolta:"Open {ref} with the original" },
     paraHoje:"For today", paraHojeSub:"Changes every day.", tambemHoje:"Also today",
     livrosBiblia:"Books of the Bible", verIndice:"See the index with names and chapters", maisEstudar:"More to study", novidades:"New on Sola",
     maisItens:["Original and Strong's","Commentaries","Cross-references","Topics and dictionary","Bible atlas","Reading plans","Church Fathers","Family","Timeline"],
@@ -401,7 +401,7 @@ const UI = {
       versos:["En el principio era el Verbo, y el Verbo era con Dios, y el Verbo era Dios.", "Este era en el principio con Dios.",
         "Todas las cosas por él fueron hechas; y sin él nada de lo que es hecho, fué hecho."],
       abas:["Original","Comentario","Refs"], glosa:"Algo dicho, incluido el pensamiento. En Juan, con el artículo, la Expresión Divina, es decir, Cristo.",
-      abrir:"Abrir con el original" },
+      abrir:"Abrir con el original", rotuloVolta:"Abrir {ref} con el original" },
     paraHoje:"Para hoy", paraHojeSub:"Cambia cada día.", tambemHoje:"También hoy",
     livrosBiblia:"Libros de la Biblia", verIndice:"Ver el índice con los nombres y los capítulos", maisEstudar:"Más para estudiar", novidades:"Novedades en Sola",
     maisItens:["Original y Strong","Comentarios","Referencias","Temas y diccionario","Atlas bíblico","Planes de lectura","Padres de la Iglesia","En familia","Línea de tiempo"],
@@ -1075,6 +1075,74 @@ async function preencherNovidades(){
     <span class="novidade-t">${esc(n.titulo)}</span><span class="novidade-x">${esc(n.texto)}</span></a>`).join("");
   sec.classList.remove("oculto");
 }
+/* Quem volta (dez/2026, pedido do mantenedor): a mesma prévia do leitor de quem chega, mas com o capítulo que a pessoa
+   estava lendo e uma palavra dele aberta na Estante, para despertar a vontade de continuar. Na Bíblia Livre a palavra
+   vem das sublinhadas (data/palavras): primeiro uma palavra-chave com nota, depois uma sem nota, depois um termo do
+   vocabulário; sem nenhuma (ou em inglês e espanhol), a palavra mais longa do 1º versículo no interlinear, sem marcar
+   o texto. Enquanto carrega, fica a prévia de João 1; um toque abre o versículo com o original. */
+async function preencherPreviaVolta(ult){
+  const caixa = $("previaInicio"), x = t(), vez = est.vez, { livro, cap } = ult;
+  if(!caixa) return;
+  const trad = ["blivre", "kjv", "rva"].includes(est.traducao) ? est.traducao : ({ en:"kjv", es:"rva" }[est.idioma] || "blivre");
+  const textoLivro = await carregarLivro(trad, livro), versos = textoLivro && textoLivro[cap - 1];
+  if(!versos || !versos.length || vez !== est.vez) return;
+  let esc_ = null;
+  if(trad === "blivre"){
+    const idx = await comCache(est.cachePalavras, "indice", "data/palavras/indice.json").catch(()=>null);
+    const pal = idx && idx.livros.includes(livro) ? await comCache(est.cachePalavras, livro, `data/palavras/${livro}.json`).catch(()=>null) : null;
+    let semNota = null, voc = null;
+    for(const v of Object.keys((pal && pal[cap]) || {}).map(Number).sort((a, b)=>a - b)){
+      for(const m of pal[cap][v]){
+        if(!versos[v - 1] || m[1] > versos[v - 1].length) continue;
+        if(!ehVoc(m)){
+          const lm = idx.lemas[m[2]] || {}, or = lm.o ? [lm.o, lm.t] : (idx.orig[m[2]] || []);
+          const c = { v, ini: m[0], fim: m[1], o: or[0], tr: or[1], cod: m[2], tit: lm.pt || "", nota: (typeof m[3] === "string" && m[3]) || lm.nota || "" };
+          if(!c.o) continue;
+          if(c.nota){ esc_ = c; break; }
+          semNota = semNota || c;
+        } else if(!voc){
+          const tm = idx.termos[m[2]] || {}, or = (m[3] && idx.orig[m[3]]) || [];
+          if(tm.p) voc = { v, ini: m[0], fim: m[1], o: or[0] || tm.p, tr: or[1] || "", cod: m[3] || "", tit: or[0] ? tm.p : "", nota: tm.s || "" };
+        }
+      }
+      if(esc_) break;
+    }
+    esc_ = esc_ || semNota || voc;
+  }
+  if(!esc_){
+    const inter = await carregarInterlinear(livro, cap).catch(()=>null), pal1 = (inter && inter[0]) || [];
+    const melhor = pal1.filter(w=>w[2] && w[1] && w[1].length > 3).sort((a, b)=>(b[3] || "").length - (a[3] || "").length)[0];
+    if(!melhor) return;
+    esc_ = { v: 1, o: melhor[0], tr: melhor[1], cod: melhor[2], tit: est.idioma === "pt" ? (melhor[3] || "") : "", nota: "" };
+  }
+  if(vez !== est.vez || !$("previaInicio")) return;
+  // o versículo da palavra e os seguintes, até uns 260 caracteres
+  const mostrar = [];
+  for(let v = esc_.v, soma = 0; v <= versos.length && mostrar.length < 3; v++){
+    if(!versos[v - 1]) continue;
+    if(mostrar.length && soma + versos[v - 1].length > 260) break;
+    mostrar.push(v); soma += versos[v - 1].length;
+  }
+  const htmlVerso = (v)=>{
+    const tx = versos[v - 1];
+    const corpo = v === esc_.v && esc_.ini !== undefined
+      ? esc(tx.slice(0, esc_.ini)) + `<mark>${esc(tx.slice(esc_.ini, esc_.fim))}</mark>` + esc(tx.slice(esc_.fim)) : esc(tx);
+    return `<span class="pv-verso"><sup>${v}</sup>${corpo}</span>`;
+  };
+  const hebr = String(esc_.cod).startsWith("H"), ref = `${nomeLivro(livro)} ${cap}:${esc_.v}`;
+  caixa.href = urlCapitulo(livro, cap, esc_.v);
+  Object.assign(caixa.dataset, { livro, cap, v: esc_.v });
+  caixa.setAttribute("aria-label", x.previa.rotuloVolta.replace("{ref}", ref));
+  caixa.classList.add("pv-volta");
+  caixa.innerHTML = `<span class="pv-texto"><span class="pv-cab"><b>${esc(nomeLivro(livro))} ${cap}</b><small>${esc(nomeTraducao(trad))}</small></span>` +
+    mostrar.map(htmlVerso).join("") + `</span>
+    <span class="pv-estante" aria-hidden="true"><span class="pv-abas"><span class="atual">${x.previa.abas[0]}</span><span>${x.previa.abas[1]}</span><span>${x.previa.abas[2]}</span></span>
+      <span class="pv-corpo"><span class="pv-lema" ${hebr ? 'lang="he" dir="rtl"' : 'lang="grc"'}>${esc(esc_.o)}</span>
+      <span class="pv-translit">${esc([esc_.tr, esc_.cod].filter(Boolean).join(" · "))}</span>
+      ${esc_.tit ? `<span class="pv-tit">${esc(esc_.tit)}</span>` : ""}
+      ${esc_.nota ? `<span class="pv-glosa">${esc(encurtarFrase(esc_.nota, 170))}</span>` : ""}
+      <span class="pv-abrir">${x.previa.abrir}</span></span></span>`;
+}
 function renderizarInicio(){
   const x = t(), ult = lerLS("logos_ultimo", null);
   const temUlt = ult && infoLivro(ult.livro) && ult.cap >= 1 && ult.cap <= infoLivro(ult.livro).ch;
@@ -1097,7 +1165,7 @@ function renderizarInicio(){
   /* Quem chega pela primeira vez vê o próprio leitor (dez/2026): João 1 com "Palavra" marcada e a Estante aberta no
      λόγος, em vez de três cartões que descreviam o que o site faz. Um toque abre Jo 1:1 com o original. */
   const pr = x.previa;
-  const previa = temUlt ? "" : `<a class="inicio-previa" href="/biblia/joao/1/1/" id="previaInicio" aria-label="${pr.rotulo}">
+  const previa = `<a class="inicio-previa" href="/biblia/joao/1/1/" id="previaInicio" aria-label="${pr.rotulo}">
       <span class="pv-texto"><span class="pv-cab"><b>${pr.livro}</b><small>${pr.trad}</small></span>` +
       pr.versos.map((txt, i)=>`<span class="pv-verso"><sup>${i + 1}</sup>${i ? txt : txt.replace(pr.marca, `<mark>${pr.marca}</mark>`)}</span>`).join("") + `</span>
       <span class="pv-estante" aria-hidden="true"><span class="pv-abas"><span class="atual">${pr.abas[0]}</span><span>${pr.abas[1]}</span><span>${pr.abas[2]}</span></span>
@@ -1117,8 +1185,9 @@ function renderizarInicio(){
   const acoesMais = ["original","comentario","refs","temas","atlas","planos","pomba","coracao","tempo"];
   $("leitor").innerHTML = `<div class="inicio${temUlt ? " volta" : ""}">
     <section class="mesa-cabeca">
-      <div class="mesa-topo${temUlt ? "" : " mesa-novo"}">
-        <div>${temUlt ? topoVolta : topoNovo + `
+      <div class="mesa-topo mesa-novo">
+        <div>${temUlt ? topoVolta + `
+          <div class="mesa-acao-col">${buscaInicio}</div>` : topoNovo + `
           <div class="mesa-acao-col">${buscaInicio}
             <div class="mesa-acoes">
               <a class="btn-ouro" href="${urlCapitulo("JHN", 1)}">${x.comecarJo1}</a>
@@ -1126,7 +1195,7 @@ function renderizarInicio(){
             </div>
           </div>`}
         </div>
-        ${temUlt ? `<div class="mesa-acao-col">${buscaInicio}</div>` : previa}
+        ${previa}
       </div>
     </section>
     ${temUlt ? "" : `<section class="inicio-comece"><article class="cartao-mesa cm-caminho oculto" id="caminhoInicio"></article></section>`}
@@ -1203,7 +1272,10 @@ function renderizarInicio(){
   $("btnAjudaInicio").addEventListener("click", abrirAjuda);
   $("btnIndiceInicio").addEventListener("click", ()=>$("btnLivros").click());
   if($("btnAjudaTopo")) $("btnAjudaTopo").addEventListener("click", abrirAjuda);
-  if($("previaInicio")) $("previaInicio").addEventListener("click", (e)=>{ e.preventDefault(); irPara("JHN", 1, 1, "original"); });
+  if($("previaInicio")) $("previaInicio").addEventListener("click", (e)=>{
+    e.preventDefault(); const d = e.currentTarget.dataset;
+    d.livro ? irPara(d.livro, +d.cap, +d.v, "original") : irPara("JHN", 1, 1, "original");
+  });
   $("btnPlanoInicio").addEventListener("click", ()=>{ montarPlanos(null); alternarPainel("painelPlanos", true); });
   $("btnPalavraDia").addEventListener("click", ()=>irPara(pl, pc, pv, "original"));
   let doutDia = null;
@@ -1227,6 +1299,7 @@ function renderizarInicio(){
   preencherEpoca(x).then(()=>atualizarPontos()).catch(()=>{});
   // versículo e doutrina do dia: os mesmos para todos, mudam à meia-noite
   const vez = ++est.vez;
+  if(temUlt) preencherPreviaVolta(ult).catch(()=>{});   // quem volta: a prévia passa a ser a última leitura (depois do ++est.vez)
   carregarLivro(est.traducao, l).then(livro=>{
     if(vez !== est.vez || !$("versoDia")) return;
     const texto = livro && livro[c-1] && livro[c-1][v-1];
