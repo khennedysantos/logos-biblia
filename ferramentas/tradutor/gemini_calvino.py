@@ -21,7 +21,7 @@ direto para data/commentaries/calvin/pt/<LIVRO>/<cap>.json. Quando um livro term
 uso:  GEMINI_API_KEY=... python3 ferramentas/tradutor/gemini_calvino.py [--livros PSA,1TI] [--minutos 330] [--max N]
       python3 ferramentas/tradutor/gemini_calvino.py --situacao        (quanto falta, sem chamar a API)
 Roda sozinho no GitHub Actions: .github/workflows/traduzir-gemini.yml (o secret GEMINI_API_KEY guarda a chave)."""
-import argparse, json, os, re, sys, time, urllib.error, urllib.request
+import argparse, http.client, json, os, re, sys, time, urllib.error, urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -111,7 +111,8 @@ def pedir(texto, modelo, chave, em_json=False):
                 time.sleep(20 * (tentativa + 1))
             else:
                 raise RuntimeError(f"HTTP {e.code}: {msg[:200]}")
-        except (TimeoutError, OSError) as e:
+        except (TimeoutError, OSError, http.client.HTTPException, ValueError) as e:
+            # a conexão caída no meio da resposta (IncompleteRead, dez/2026) ou um JSON cortado: tenta de novo
             print(f"    {type(e).__name__}: tenta de novo")
             time.sleep(15)
     return None
