@@ -279,11 +279,11 @@ CONTEXTO = {
         ("Por quê", "Sobre Miqueias 5:2: de onde vem o Cristo (de Belém), para quem ele vem (para Deus) e desde quando (desde a eternidade)."),
         ("Leitura reformada", "Spurgeon é da própria tradição reformada: batista calvinista, da Confissão de 1689. A diferença com os presbiterianos está no batismo, não no evangelho que ele prega aqui.")]),
     # ---- leituras em família (/familia/)
-    "familia": ("As leituras em família", "Spurgeon (1888) e Bagster (1875) · Londres", [
+    "familia": ("A leitura diária", "Spurgeon (1888) e Bagster (1875) · Londres", [
         ("O que são", "Dois devocionais clássicos para cada dia do ano, em domínio público: uma promessa da Bíblia com um comentário curto de Spurgeon, e o “Luz diária”, só com versículos da Escritura."),
         ("Spurgeon", "O “Talão de cheques do banco da fé” (Faith’s Checkbook) é de 1888, dos últimos anos de Charles H. Spurgeon (1834–1892), pastor do Tabernáculo Metropolitano, em Londres. A ideia do título: as promessas de Deus são como cheques, que o crente apresenta pela fé para receber."),
         ("Luz diária", "O “Daily Light on the Daily Path” foi preparado em Londres pela família de Samuel Bagster, editor de Bíblias, e publicado em 1875: para cada manhã e cada noite, versículos ligados pelo mesmo assunto, sem uma palavra de comentário."),
-        ("Por quê", "Para o culto doméstico: ler em voz alta, conversar sobre o texto e orar juntos.")]),
+        ("Por quê", "Para todo dia, sozinho ou no culto doméstico: ler em voz alta, conversar sobre o texto e orar juntos.")]),
     # ---- acervo (/dicionario/, /temas/, /lexico/, /atlas/)
     "easton": ("O Dicionário Bíblico de Easton", "Matthew G. Easton · Escócia, 1893–1897", [
         ("Quem", "Matthew George Easton (1823–1894), pastor da Igreja Presbiteriana Unida da Escócia."),

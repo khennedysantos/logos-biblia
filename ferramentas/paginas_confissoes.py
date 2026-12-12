@@ -131,7 +131,7 @@ def cartoes_luteranos(raiz):
 # celular (< 760px): uma faixa só no alto, com o ⋯ (outro <details>), e as abas fixas embaixo, como no app
 ESTUDAR = [  # (endereço, ícone, rótulo): o menu "Estudar" (no celular, o ⋯ leva os mesmos, menos "Meu estudo", que é aba)
     ("/comece/", "lampada", "Seu caminho"), ("/?abrir=meu", "progresso", "Meu estudo"),
-    ("/familia/", "coracao", "Em família"),
+    ("/familia/", "coracao", "Leitura diária"),
     ("/pais/", "pomba", "Pais da Igreja"),
     ("/leituras/", "estante", "Leituras"), ("/?abrir=temas", "temas", "Temas"),
     ("/?abrir=dicionario", "dicionario", "Dicionário"), ("/lexico/", "original", "Léxico"), ("/?abrir=atlas", "atlas", "Atlas"),

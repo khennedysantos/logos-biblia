@@ -1,0 +1,1026 @@
+{
+ "duracao": 207.96,
+ "blocos": [
+  {
+   "ini": 0.0,
+   "fim": 8.86,
+   "texto": "Você termina as suas orações com amém. Jesus começava as frases dele com amém. E essa diferença diz muito sobre quem ele é."
+  },
+  {
+   "ini": 9.61,
+   "fim": 25.61,
+   "texto": "Amém é uma das poucas palavras que atravessaram as línguas sem ser traduzidas. Ela nasceu no hebraico, entrou no grego do Novo Testamento, passou pelo latim e chegou ao português do jeito que era. Quando você diz amém, está falando hebraico."
+  },
+  {
+   "ini": 26.12,
+   "fim": 38.92,
+   "texto": "Ela vem da raiz aman, que quer dizer estar firme, ser seguro, como a coluna que sustenta a casa. Amém é o que não balança. É dizer: isto é firme, isto é verdade."
+  },
+  {
+   "ini": 39.55,
+   "fim": 52.91,
+   "texto": "E dessa mesma raiz vem o verbo crer. Quando Gênesis diz que Abrão creu ao Senhor, e contou-lhe por justiça, o verbo é da família do amém. Crer, em hebraico, é apoiar o peso em algo firme."
+  },
+  {
+   "ini": 53.58,
+   "fim": 66.31,
+   "texto": "Isaías brinca com isso. Ele diz ao rei Acaz: Se não crerdes, não ficareis firmes. No hebraico é o mesmo verbo duas vezes. Quem não se apoia em Deus não tem onde ficar de pé."
+  },
+  {
+   "ini": 67.05,
+   "fim": 82.01,
+   "texto": "Em Israel, amém era resposta. Quando a Lei era lida, o povo respondia. Em Neemias, Esdras louvou ao Senhor, o grande Deus. E todo o povo respondeu: Amém! Amém! levantando suas mãos."
+  },
+  {
+   "ini": 82.62,
+   "fim": 93.64,
+   "texto": "Dizer amém era assinar embaixo do que Deus tinha dito. Por isso Paulo pergunta aos coríntios como alguém vai dizer amém a uma oração que não entendeu. Ninguém assina o que não leu."
+  },
+  {
+   "ini": 94.37,
+   "fim": 113.99,
+   "texto": "Agora volte para Jesus. Mais de 100 vezes nos Evangelhos ele abre a frase com amém. Nossas Bíblias traduzem: Em verdade vos digo. E no Evangelho de João ele dobra a palavra: Em verdade, em verdade te digo, que aquele que não voltar a nascer, não pode ver o Reino de Deus."
+  },
+  {
+   "ini": 114.63,
+   "fim": 133.38,
+   "texto": "Ninguém falava assim. As pessoas diziam amém depois, para concordar com o que outro tinha dito. Jesus diz amém antes. A palavra dele não precisa de ninguém para confirmá-la. Calvino observa que ele repete a palavra duas vezes para despertar Nicodemos para uma atenção mais séria."
+  },
+  {
+   "ini": 133.92,
+   "fim": 143.41,
+   "texto": "E o Apocalipse vai além: Jesus não só diz amém. Ele é o Amém. Isto diz o Amém, a testemunha fiel e verdadeira."
+  },
+  {
+   "ini": 144.1,
+   "fim": 158.93,
+   "texto": "Paulo explica o que isso quer dizer: Todas as promessas nele são sim, e nele se diga Amém, para glória de Deus por meio de nós. Deus promete. Cristo é o sim de Deus. E nós respondemos amém."
+  },
+  {
+   "ini": 159.58,
+   "fim": 181.16,
+   "texto": "O Catecismo de Heidelberg termina com essa palavra. A última pergunta é: Que significa a palavra Amém? E a resposta: Amém quer dizer: assim será, verdadeira e certamente. Porque a minha oração é muito mais certamente ouvida por Deus do que eu sinto no meu coração que desejo dele estas coisas."
+  },
+  {
+   "ini": 181.9,
+   "fim": 190.2,
+   "texto": "Então, da próxima vez que você disser amém, lembre: você não está só encerrando a oração. Você está pisando em chão firme."
+  },
+  {
+   "ini": 190.69,
+   "fim": 200.69,
+   "texto": "No Sola, toque em Em verdade, em João 3, para ver o amém no grego, com todos os versículos. E leia a última pergunta do Catecismo de Heidelberg."
+  },
+  {
+   "ini": 201.08,
+   "fim": 207.96,
+   "texto": "Acesse solabiblia.com.br. É gratuito, e sem anúncios. Sola Scriptura."
+  }
+ ],
+ "frases": [
+  {
+   "ini": 0.0,
+   "fim": 2.39,
+   "texto": "Você termina as suas orações com amém.",
+   "bloco": 0
+  },
+  {
+   "ini": 2.93,
+   "fim": 5.71,
+   "texto": "Jesus começava as frases dele com amém.",
+   "bloco": 0
+  },
+  {
+   "ini": 6.27,
+   "fim": 8.86,
+   "texto": "E essa diferença diz muito sobre quem ele é.",
+   "bloco": 0
+  },
+  {
+   "ini": 9.61,
+   "fim": 14.41,
+   "texto": "Amém é uma das poucas palavras que atravessaram as línguas sem ser traduzidas.",
+   "bloco": 1
+  },
+  {
+   "ini": 14.94,
+   "fim": 16.11,
+   "texto": "Ela nasceu no hebraico,",
+   "bloco": 1
+  },
+  {
+   "ini": 16.44,
+   "fim": 18.36,
+   "texto": "entrou no grego do Novo Testamento,",
+   "bloco": 1
+  },
+  {
+   "ini": 18.68,
+   "fim": 22.11,
+   "texto": "passou pelo latim e chegou ao português do jeito que era.",
+   "bloco": 1
+  },
+  {
+   "ini": 22.73,
+   "fim": 24.14,
+   "texto": "Quando você diz amém,",
+   "bloco": 1
+  },
+  {
+   "ini": 24.14,
+   "fim": 25.61,
+   "texto": "está falando hebraico.",
+   "bloco": 1
+  },
+  {
+   "ini": 26.12,
+   "fim": 27.59,
+   "texto": "Ela vem da raiz aman,",
+   "bloco": 2
+  },
+  {
+   "ini": 27.92,
+   "fim": 29.89,
+   "texto": "que quer dizer estar firme,",
+   "bloco": 2
+  },
+  {
+   "ini": 29.89,
+   "fim": 30.7,
+   "texto": "ser seguro,",
+   "bloco": 2
+  },
+  {
+   "ini": 31.1,
+   "fim": 32.89,
+   "texto": "como a coluna que sustenta a casa.",
+   "bloco": 2
+  },
+  {
+   "ini": 33.48,
+   "fim": 35.38,
+   "texto": "Amém é o que não balança.",
+   "bloco": 2
+  },
+  {
+   "ini": 35.78,
+   "fim": 36.32,
+   "texto": "É dizer:",
+   "bloco": 2
+  },
+  {
+   "ini": 36.67,
+   "fim": 37.59,
+   "texto": "isto é firme,",
+   "bloco": 2
+  },
+  {
+   "ini": 37.91,
+   "fim": 38.92,
+   "texto": "isto é verdade.",
+   "bloco": 2
+  },
+  {
+   "ini": 39.55,
+   "fim": 41.8,
+   "texto": "E dessa mesma raiz vem o verbo crer.",
+   "bloco": 3
+  },
+  {
+   "ini": 42.46,
+   "fim": 45.22,
+   "texto": "Quando Gênesis diz que Abrão creu ao Senhor,",
+   "bloco": 3
+  },
+  {
+   "ini": 45.22,
+   "fim": 46.79,
+   "texto": "e contou-lhe por justiça,",
+   "bloco": 3
+  },
+  {
+   "ini": 47.09,
+   "fim": 48.91,
+   "texto": "o verbo é da família do amém.",
+   "bloco": 3
+  },
+  {
+   "ini": 49.51,
+   "fim": 49.87,
+   "texto": "Crer,",
+   "bloco": 3
+  },
+  {
+   "ini": 49.87,
+   "fim": 50.74,
+   "texto": "em hebraico,",
+   "bloco": 3
+  },
+  {
+   "ini": 50.74,
+   "fim": 52.91,
+   "texto": "é apoiar o peso em algo firme.",
+   "bloco": 3
+  },
+  {
+   "ini": 53.58,
+   "fim": 55.01,
+   "texto": "Isaías brinca com isso.",
+   "bloco": 4
+  },
+  {
+   "ini": 55.39,
+   "fim": 56.62,
+   "texto": "Ele diz ao rei Acaz:",
+   "bloco": 4
+  },
+  {
+   "ini": 57.08,
+   "fim": 58.17,
+   "texto": "Se não crerdes,",
+   "bloco": 4
+  },
+  {
+   "ini": 58.17,
+   "fim": 59.62,
+   "texto": "não ficareis firmes.",
+   "bloco": 4
+  },
+  {
+   "ini": 60.15,
+   "fim": 62.82,
+   "texto": "No hebraico é o mesmo verbo duas vezes.",
+   "bloco": 4
+  },
+  {
+   "ini": 63.34,
+   "fim": 66.31,
+   "texto": "Quem não se apoia em Deus não tem onde ficar de pé.",
+   "bloco": 4
+  },
+  {
+   "ini": 67.05,
+   "fim": 67.88,
+   "texto": "Em Israel,",
+   "bloco": 5
+  },
+  {
+   "ini": 67.88,
+   "fim": 69.38,
+   "texto": "amém era resposta.",
+   "bloco": 5
+  },
+  {
+   "ini": 69.89,
+   "fim": 71.22,
+   "texto": "Quando a Lei era lida,",
+   "bloco": 5
+  },
+  {
+   "ini": 71.22,
+   "fim": 72.25,
+   "texto": "o povo respondia.",
+   "bloco": 5
+  },
+  {
+   "ini": 72.77,
+   "fim": 73.65,
+   "texto": "Em Neemias,",
+   "bloco": 5
+  },
+  {
+   "ini": 73.65,
+   "fim": 75.56,
+   "texto": "Esdras louvou ao Senhor,",
+   "bloco": 5
+  },
+  {
+   "ini": 75.56,
+   "fim": 76.68,
+   "texto": "o grande Deus.",
+   "bloco": 5
+  },
+  {
+   "ini": 77.09,
+   "fim": 78.59,
+   "texto": "E todo o povo respondeu:",
+   "bloco": 5
+  },
+  {
+   "ini": 78.93,
+   "fim": 79.64,
+   "texto": "Amém!",
+   "bloco": 5
+  },
+  {
+   "ini": 79.64,
+   "fim": 80.35,
+   "texto": "Amém!",
+   "bloco": 5
+  },
+  {
+   "ini": 80.71,
+   "fim": 82.01,
+   "texto": "levantando suas mãos.",
+   "bloco": 5
+  },
+  {
+   "ini": 82.62,
+   "fim": 85.93,
+   "texto": "Dizer amém era assinar embaixo do que Deus tinha dito.",
+   "bloco": 6
+  },
+  {
+   "ini": 86.46,
+   "fim": 91.53,
+   "texto": "Por isso Paulo pergunta aos coríntios como alguém vai dizer amém a uma oração que não entendeu.",
+   "bloco": 6
+  },
+  {
+   "ini": 92.06,
+   "fim": 93.64,
+   "texto": "Ninguém assina o que não leu.",
+   "bloco": 6
+  },
+  {
+   "ini": 94.37,
+   "fim": 95.73,
+   "texto": "Agora volte para Jesus.",
+   "bloco": 7
+  },
+  {
+   "ini": 96.24,
+   "fim": 100.41,
+   "texto": "Mais de 100 vezes nos Evangelhos ele abre a frase com amém.",
+   "bloco": 7
+  },
+  {
+   "ini": 100.94,
+   "fim": 102.27,
+   "texto": "Nossas Bíblias traduzem:",
+   "bloco": 7
+  },
+  {
+   "ini": 102.63,
+   "fim": 104.01,
+   "texto": "Em verdade vos digo.",
+   "bloco": 7
+  },
+  {
+   "ini": 104.6,
+   "fim": 107.1,
+   "texto": "E no Evangelho de João ele dobra a palavra:",
+   "bloco": 7
+  },
+  {
+   "ini": 107.56,
+   "fim": 108.38,
+   "texto": "Em verdade,",
+   "bloco": 7
+  },
+  {
+   "ini": 108.38,
+   "fim": 109.81,
+   "texto": "em verdade te digo,",
+   "bloco": 7
+  },
+  {
+   "ini": 110.16,
+   "fim": 112.25,
+   "texto": "que aquele que não voltar a nascer,",
+   "bloco": 7
+  },
+  {
+   "ini": 112.25,
+   "fim": 113.99,
+   "texto": "não pode ver o Reino de Deus.",
+   "bloco": 7
+  },
+  {
+   "ini": 114.63,
+   "fim": 115.85,
+   "texto": "Ninguém falava assim.",
+   "bloco": 8
+  },
+  {
+   "ini": 116.33,
+   "fim": 118.16,
+   "texto": "As pessoas diziam amém depois,",
+   "bloco": 8
+  },
+  {
+   "ini": 118.16,
+   "fim": 120.73,
+   "texto": "para concordar com o que outro tinha dito.",
+   "bloco": 8
+  },
+  {
+   "ini": 121.23,
+   "fim": 123.12,
+   "texto": "Jesus diz amém antes.",
+   "bloco": 8
+  },
+  {
+   "ini": 123.56,
+   "fim": 126.47,
+   "texto": "A palavra dele não precisa de ninguém para confirmá-la.",
+   "bloco": 8
+  },
+  {
+   "ini": 127.08,
+   "fim": 133.38,
+   "texto": "Calvino observa que ele repete a palavra duas vezes para despertar Nicodemos para uma atenção mais séria.",
+   "bloco": 8
+  },
+  {
+   "ini": 133.92,
+   "fim": 135.3,
+   "texto": "E o Apocalipse vai além:",
+   "bloco": 9
+  },
+  {
+   "ini": 135.74,
+   "fim": 137.66,
+   "texto": "Jesus não só diz amém.",
+   "bloco": 9
+  },
+  {
+   "ini": 138.06,
+   "fim": 139.4,
+   "texto": "Ele é o Amém.",
+   "bloco": 9
+  },
+  {
+   "ini": 139.87,
+   "fim": 141.07,
+   "texto": "Isto diz o Amém,",
+   "bloco": 9
+  },
+  {
+   "ini": 141.07,
+   "fim": 143.41,
+   "texto": "a testemunha fiel e verdadeira.",
+   "bloco": 9
+  },
+  {
+   "ini": 144.1,
+   "fim": 145.74,
+   "texto": "Paulo explica o que isso quer dizer:",
+   "bloco": 10
+  },
+  {
+   "ini": 146.4,
+   "fim": 148.52,
+   "texto": "Todas as promessas nele são sim,",
+   "bloco": 10
+  },
+  {
+   "ini": 148.85,
+   "fim": 150.3,
+   "texto": "e nele se diga Amém,",
+   "bloco": 10
+  },
+  {
+   "ini": 150.3,
+   "fim": 152.91,
+   "texto": "para glória de Deus por meio de nós.",
+   "bloco": 10
+  },
+  {
+   "ini": 153.52,
+   "fim": 154.57,
+   "texto": "Deus promete.",
+   "bloco": 10
+  },
+  {
+   "ini": 154.98,
+   "fim": 156.74,
+   "texto": "Cristo é o sim de Deus.",
+   "bloco": 10
+  },
+  {
+   "ini": 157.1,
+   "fim": 158.93,
+   "texto": "E nós respondemos amém.",
+   "bloco": 10
+  },
+  {
+   "ini": 159.58,
+   "fim": 162.45,
+   "texto": "O Catecismo de Heidelberg termina com essa palavra.",
+   "bloco": 11
+  },
+  {
+   "ini": 162.98,
+   "fim": 164.15,
+   "texto": "A última pergunta é:",
+   "bloco": 11
+  },
+  {
+   "ini": 164.62,
+   "fim": 166.58,
+   "texto": "Que significa a palavra Amém?",
+   "bloco": 11
+  },
+  {
+   "ini": 167.08,
+   "fim": 167.89,
+   "texto": "E a resposta:",
+   "bloco": 11
+  },
+  {
+   "ini": 168.38,
+   "fim": 169.44,
+   "texto": "Amém quer dizer:",
+   "bloco": 11
+  },
+  {
+   "ini": 169.89,
+   "fim": 170.89,
+   "texto": "assim será,",
+   "bloco": 11
+  },
+  {
+   "ini": 170.89,
+   "fim": 173.08,
+   "texto": "verdadeira e certamente.",
+   "bloco": 11
+  },
+  {
+   "ini": 173.63,
+   "fim": 181.16,
+   "texto": "Porque a minha oração é muito mais certamente ouvida por Deus do que eu sinto no meu coração que desejo dele estas coisas.",
+   "bloco": 11
+  },
+  {
+   "ini": 181.9,
+   "fim": 182.32,
+   "texto": "Então,",
+   "bloco": 12
+  },
+  {
+   "ini": 182.32,
+   "fim": 184.86,
+   "texto": "da próxima vez que você disser amém,",
+   "bloco": 12
+  },
+  {
+   "ini": 184.86,
+   "fim": 185.35,
+   "texto": "lembre:",
+   "bloco": 12
+  },
+  {
+   "ini": 185.79,
+   "fim": 188.15,
+   "texto": "você não está só encerrando a oração.",
+   "bloco": 12
+  },
+  {
+   "ini": 188.15,
+   "fim": 190.2,
+   "texto": "Você está pisando em chão firme.",
+   "bloco": 12
+  },
+  {
+   "ini": 190.69,
+   "fim": 191.29,
+   "texto": "No Sola,",
+   "bloco": 13
+  },
+  {
+   "ini": 191.29,
+   "fim": 192.79,
+   "texto": "toque em Em verdade,",
+   "bloco": 13
+  },
+  {
+   "ini": 192.79,
+   "fim": 193.77,
+   "texto": "em João 3,",
+   "bloco": 13
+  },
+  {
+   "ini": 193.77,
+   "fim": 195.65,
+   "texto": "para ver o amém no grego,",
+   "bloco": 13
+  },
+  {
+   "ini": 195.65,
+   "fim": 197.45,
+   "texto": "com todos os versículos.",
+   "bloco": 13
+  },
+  {
+   "ini": 197.88,
+   "fim": 200.69,
+   "texto": "E leia a última pergunta do Catecismo de Heidelberg.",
+   "bloco": 13
+  },
+  {
+   "ini": 201.08,
+   "fim": 203.9,
+   "texto": "Acesse solabiblia.com.br.",
+   "bloco": 14
+  },
+  {
+   "ini": 204.27,
+   "fim": 205.08,
+   "texto": "É gratuito,",
+   "bloco": 14
+  },
+  {
+   "ini": 205.08,
+   "fim": 206.17,
+   "texto": "e sem anúncios.",
+   "bloco": 14
+  },
+  {
+   "ini": 206.53,
+   "fim": 207.96,
+   "texto": "Sola Scriptura.",
+   "bloco": 14
+  }
+ ],
+ "legendas": [
+  {
+   "ini": 0.0,
+   "fim": 2.39,
+   "texto": "Você termina as suas orações com amém.",
+   "bloco": 0
+  },
+  {
+   "ini": 2.93,
+   "fim": 5.71,
+   "texto": "Jesus começava as frases dele com amém.",
+   "bloco": 0
+  },
+  {
+   "ini": 6.27,
+   "fim": 8.86,
+   "texto": "E essa diferença diz muito sobre quem ele é.",
+   "bloco": 0
+  },
+  {
+   "ini": 9.61,
+   "fim": 14.41,
+   "texto": "Amém é uma das poucas palavras que atravessaram as línguas sem ser traduzidas.",
+   "bloco": 1
+  },
+  {
+   "ini": 14.94,
+   "fim": 18.36,
+   "texto": "Ela nasceu no hebraico, entrou no grego do Novo Testamento,",
+   "bloco": 1
+  },
+  {
+   "ini": 18.68,
+   "fim": 22.11,
+   "texto": "passou pelo latim e chegou ao português do jeito que era.",
+   "bloco": 1
+  },
+  {
+   "ini": 22.73,
+   "fim": 25.61,
+   "texto": "Quando você diz amém, está falando hebraico.",
+   "bloco": 1
+  },
+  {
+   "ini": 26.12,
+   "fim": 30.7,
+   "texto": "Ela vem da raiz aman, que quer dizer estar firme, ser seguro,",
+   "bloco": 2
+  },
+  {
+   "ini": 31.1,
+   "fim": 32.89,
+   "texto": "como a coluna que sustenta a casa.",
+   "bloco": 2
+  },
+  {
+   "ini": 33.48,
+   "fim": 35.38,
+   "texto": "Amém é o que não balança.",
+   "bloco": 2
+  },
+  {
+   "ini": 35.78,
+   "fim": 38.92,
+   "texto": "É dizer: isto é firme, isto é verdade.",
+   "bloco": 2
+  },
+  {
+   "ini": 39.55,
+   "fim": 41.8,
+   "texto": "E dessa mesma raiz vem o verbo crer.",
+   "bloco": 3
+  },
+  {
+   "ini": 42.46,
+   "fim": 45.22,
+   "texto": "Quando Gênesis diz que Abrão creu ao Senhor,",
+   "bloco": 3
+  },
+  {
+   "ini": 45.22,
+   "fim": 48.91,
+   "texto": "e contou-lhe por justiça, o verbo é da família do amém.",
+   "bloco": 3
+  },
+  {
+   "ini": 49.51,
+   "fim": 52.91,
+   "texto": "Crer, em hebraico, é apoiar o peso em algo firme.",
+   "bloco": 3
+  },
+  {
+   "ini": 53.58,
+   "fim": 55.01,
+   "texto": "Isaías brinca com isso.",
+   "bloco": 4
+  },
+  {
+   "ini": 55.39,
+   "fim": 59.62,
+   "texto": "Ele diz ao rei Acaz: Se não crerdes, não ficareis firmes.",
+   "bloco": 4
+  },
+  {
+   "ini": 60.15,
+   "fim": 62.82,
+   "texto": "No hebraico é o mesmo verbo duas vezes.",
+   "bloco": 4
+  },
+  {
+   "ini": 63.34,
+   "fim": 66.31,
+   "texto": "Quem não se apoia em Deus não tem onde ficar de pé.",
+   "bloco": 4
+  },
+  {
+   "ini": 67.05,
+   "fim": 69.38,
+   "texto": "Em Israel, amém era resposta.",
+   "bloco": 5
+  },
+  {
+   "ini": 69.89,
+   "fim": 72.25,
+   "texto": "Quando a Lei era lida, o povo respondia.",
+   "bloco": 5
+  },
+  {
+   "ini": 72.77,
+   "fim": 76.68,
+   "texto": "Em Neemias, Esdras louvou ao Senhor, o grande Deus.",
+   "bloco": 5
+  },
+  {
+   "ini": 77.09,
+   "fim": 79.64,
+   "texto": "E todo o povo respondeu: Amém!",
+   "bloco": 5
+  },
+  {
+   "ini": 79.64,
+   "fim": 80.35,
+   "texto": "Amém!",
+   "bloco": 5
+  },
+  {
+   "ini": 80.71,
+   "fim": 82.01,
+   "texto": "levantando suas mãos.",
+   "bloco": 5
+  },
+  {
+   "ini": 82.62,
+   "fim": 85.93,
+   "texto": "Dizer amém era assinar embaixo do que Deus tinha dito.",
+   "bloco": 6
+  },
+  {
+   "ini": 86.46,
+   "fim": 91.53,
+   "texto": "Por isso Paulo pergunta aos coríntios como alguém vai dizer amém a uma oração que não entendeu.",
+   "bloco": 6
+  },
+  {
+   "ini": 92.06,
+   "fim": 93.64,
+   "texto": "Ninguém assina o que não leu.",
+   "bloco": 6
+  },
+  {
+   "ini": 94.37,
+   "fim": 95.73,
+   "texto": "Agora volte para Jesus.",
+   "bloco": 7
+  },
+  {
+   "ini": 96.24,
+   "fim": 100.41,
+   "texto": "Mais de 100 vezes nos Evangelhos ele abre a frase com amém.",
+   "bloco": 7
+  },
+  {
+   "ini": 100.94,
+   "fim": 104.01,
+   "texto": "Nossas Bíblias traduzem: Em verdade vos digo.",
+   "bloco": 7
+  },
+  {
+   "ini": 104.6,
+   "fim": 108.38,
+   "texto": "E no Evangelho de João ele dobra a palavra: Em verdade,",
+   "bloco": 7
+  },
+  {
+   "ini": 108.38,
+   "fim": 112.25,
+   "texto": "em verdade te digo, que aquele que não voltar a nascer,",
+   "bloco": 7
+  },
+  {
+   "ini": 112.25,
+   "fim": 113.99,
+   "texto": "não pode ver o Reino de Deus.",
+   "bloco": 7
+  },
+  {
+   "ini": 114.63,
+   "fim": 115.85,
+   "texto": "Ninguém falava assim.",
+   "bloco": 8
+  },
+  {
+   "ini": 116.33,
+   "fim": 118.16,
+   "texto": "As pessoas diziam amém depois,",
+   "bloco": 8
+  },
+  {
+   "ini": 118.16,
+   "fim": 120.73,
+   "texto": "para concordar com o que outro tinha dito.",
+   "bloco": 8
+  },
+  {
+   "ini": 121.23,
+   "fim": 123.12,
+   "texto": "Jesus diz amém antes.",
+   "bloco": 8
+  },
+  {
+   "ini": 123.56,
+   "fim": 126.47,
+   "texto": "A palavra dele não precisa de ninguém para confirmá-la.",
+   "bloco": 8
+  },
+  {
+   "ini": 127.08,
+   "fim": 133.38,
+   "texto": "Calvino observa que ele repete a palavra duas vezes para despertar Nicodemos para uma atenção mais séria.",
+   "bloco": 8
+  },
+  {
+   "ini": 133.92,
+   "fim": 137.66,
+   "texto": "E o Apocalipse vai além: Jesus não só diz amém.",
+   "bloco": 9
+  },
+  {
+   "ini": 138.06,
+   "fim": 139.4,
+   "texto": "Ele é o Amém.",
+   "bloco": 9
+  },
+  {
+   "ini": 139.87,
+   "fim": 143.41,
+   "texto": "Isto diz o Amém, a testemunha fiel e verdadeira.",
+   "bloco": 9
+  },
+  {
+   "ini": 144.1,
+   "fim": 145.74,
+   "texto": "Paulo explica o que isso quer dizer:",
+   "bloco": 10
+  },
+  {
+   "ini": 146.4,
+   "fim": 150.3,
+   "texto": "Todas as promessas nele são sim, e nele se diga Amém,",
+   "bloco": 10
+  },
+  {
+   "ini": 150.3,
+   "fim": 152.91,
+   "texto": "para glória de Deus por meio de nós.",
+   "bloco": 10
+  },
+  {
+   "ini": 153.52,
+   "fim": 154.57,
+   "texto": "Deus promete.",
+   "bloco": 10
+  },
+  {
+   "ini": 154.98,
+   "fim": 156.74,
+   "texto": "Cristo é o sim de Deus.",
+   "bloco": 10
+  },
+  {
+   "ini": 157.1,
+   "fim": 158.93,
+   "texto": "E nós respondemos amém.",
+   "bloco": 10
+  },
+  {
+   "ini": 159.58,
+   "fim": 162.45,
+   "texto": "O Catecismo de Heidelberg termina com essa palavra.",
+   "bloco": 11
+  },
+  {
+   "ini": 162.98,
+   "fim": 166.58,
+   "texto": "A última pergunta é: Que significa a palavra Amém?",
+   "bloco": 11
+  },
+  {
+   "ini": 167.08,
+   "fim": 170.89,
+   "texto": "E a resposta: Amém quer dizer: assim será,",
+   "bloco": 11
+  },
+  {
+   "ini": 170.89,
+   "fim": 173.08,
+   "texto": "verdadeira e certamente.",
+   "bloco": 11
+  },
+  {
+   "ini": 173.63,
+   "fim": 181.16,
+   "texto": "Porque a minha oração é muito mais certamente ouvida por Deus do que eu sinto no meu coração que desejo dele estas coisas.",
+   "bloco": 11
+  },
+  {
+   "ini": 181.9,
+   "fim": 185.35,
+   "texto": "Então, da próxima vez que você disser amém, lembre:",
+   "bloco": 12
+  },
+  {
+   "ini": 185.79,
+   "fim": 188.15,
+   "texto": "você não está só encerrando a oração.",
+   "bloco": 12
+  },
+  {
+   "ini": 188.15,
+   "fim": 190.2,
+   "texto": "Você está pisando em chão firme.",
+   "bloco": 12
+  },
+  {
+   "ini": 190.69,
+   "fim": 193.77,
+   "texto": "No Sola, toque em Em verdade, em João 3,",
+   "bloco": 13
+  },
+  {
+   "ini": 193.77,
+   "fim": 197.45,
+   "texto": "para ver o amém no grego, com todos os versículos.",
+   "bloco": 13
+  },
+  {
+   "ini": 197.88,
+   "fim": 200.69,
+   "texto": "E leia a última pergunta do Catecismo de Heidelberg.",
+   "bloco": 13
+  },
+  {
+   "ini": 201.08,
+   "fim": 203.9,
+   "texto": "Acesse solabiblia.com.br.",
+   "bloco": 14
+  },
+  {
+   "ini": 204.27,
+   "fim": 206.17,
+   "texto": "É gratuito, e sem anúncios.",
+   "bloco": 14
+  },
+  {
+   "ini": 206.53,
+   "fim": 207.96,
+   "texto": "Sola Scriptura.",
+   "bloco": 14
+  }
+ ]
+}
