@@ -946,6 +946,112 @@ body[data-vista="inicio"] .leitor,body[data-vista="livro"] .leitor{max-width:non
   font-family:var(--titulo);font-size:1.08rem;font-weight:600;color:var(--tinta);text-decoration:none}
 .conf-grupo a:hover{color:var(--rubrica)}
 .conf-grupo a span{font-family:var(--ui);font-size:.72rem;font-weight:500;color:var(--suave);align-self:center;white-space:nowrap}
+/* Página inicial, dez/2026 (proposta aprovada pelo mantenedor depois de comparar a inicial atual com a de antes de 01/12):
+   menos cara de modelo pronto. Sem caixa em volta do topo; quem chega pela primeira vez vê o próprio leitor (João 1 com a
+   Estante no λόgos) em vez dos três cartões; rótulos em letra normal em vez de caixa-alta espaçada; o "Comece aqui" volta
+   como faixa; "Para hoje" com a época, o versículo e a palavra, e o resto numa linha; Novidades, Confissões e "Mais para
+   estudar" em lista, sem cartão nem borda lateral. Tudo escopado em .inicio: nenhuma outra página muda. */
+.inicio .mesa-cabeca{background:none;border:0;border-radius:0;box-shadow:none;padding:clamp(.6rem,2vw,1.4rem) 0 clamp(1.4rem,3vw,2.2rem)}
+.inicio .mesa-cabeca h1 em{font-style:normal;font-weight:inherit;color:inherit}
+.inicio .mesa-sobre{letter-spacing:0;text-transform:none;font-size:.9rem;font-weight:500;color:var(--suave)}
+.inicio .mesa-sobre::before{display:none}
+.mesa-topo.mesa-novo{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:1.8rem 3rem}
+@media (max-width:900px){.mesa-topo.mesa-novo{grid-template-columns:minmax(0,1fr)}}
+.mesa-novo h1{font-size:clamp(2.3rem,4.6vw,3.6rem)}
+.mesa-novo .mesa-texto{font-size:1.02rem;max-width:34rem}
+.mesa-novo .mesa-acao-col{margin-top:1.4rem}
+.mesa-novo .mesa-acoes{gap:.6rem 1.4rem}
+.mesa-novo .mesa-acoes .inicio-mais{margin-top:0}
+.inicio-previa{display:flex;flex-wrap:wrap;background:var(--painel);border:1px solid var(--borda);border-radius:.6rem;overflow:hidden;
+  box-shadow:var(--sombra);color:var(--tinta);text-decoration:none;transition:border-color .15s}
+.inicio-previa:hover{border-color:var(--fio)}
+.pv-texto{flex:1 1 17rem;min-width:0;display:flex;flex-direction:column;gap:.4rem;padding:1.3rem 1.5rem 1.5rem}
+.pv-cab{display:flex;justify-content:space-between;align-items:baseline;gap:.8rem;margin-bottom:.25rem}
+.pv-cab b{font:600 1.5rem var(--titulo)}
+.pv-cab small{font:400 .78rem var(--ui);color:var(--suave)}
+.pv-verso{display:block;font:400 1.12rem/1.65 var(--escritura)}
+.pv-verso sup{font:600 .66rem var(--ui);color:var(--rubrica);margin-right:.3rem}
+.pv-verso mark{background:var(--m-ouro);color:inherit;padding:0 .2rem;border-radius:.2rem;box-shadow:inset 0 -2px 0 var(--ouro-vivo)}
+.pv-estante{flex:1 1 13rem;min-width:0;display:flex;flex-direction:column;background:var(--estante);border-left:1px solid var(--borda)}
+.pv-abas{display:flex;border-bottom:1px solid var(--borda)}
+.pv-abas span{flex:1;text-align:center;padding:.7rem .4rem;font:500 .76rem var(--ui);color:var(--suave);border-bottom:2px solid transparent}
+.pv-abas .atual{color:var(--tinta);font-weight:600;border-bottom-color:var(--rubrica)}
+.pv-corpo{display:flex;flex-direction:column;gap:.3rem;padding:1.1rem 1.2rem 1.3rem}
+.pv-lema{font:400 2.1rem/1.15 var(--escritura);align-self:flex-start}
+.pv-translit{font:400 .82rem var(--ui);color:var(--suave)}
+.pv-glosa{font:400 .84rem/1.55 var(--ui);color:var(--tinta-2);margin-top:.3rem}
+.pv-tit{font:600 1.15rem/1.2 var(--titulo);margin-top:.2rem}
+.pv-abrir{font:600 .82rem var(--ui);color:var(--rubrica);margin-top:.4rem}
+@media (max-width:560px){.pv-estante{border-left:0;border-top:1px solid var(--borda)}.pv-verso+.pv-verso,.pv-abas,.pv-glosa{display:none}
+  .pv-corpo{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;gap:.15rem .8rem;padding:.8rem 1.2rem .9rem}
+  .pv-lema{font-size:1.7rem;align-self:baseline}.pv-translit{justify-self:end}.pv-tit{margin:0}.pv-abrir{margin:0;justify-self:end}}
+/* Quem volta, numa coluna só (dez/2026, pedido do mantenedor): primeiro a prévia da última leitura, logo abaixo o
+   "Continuar a leitura", depois o progresso e a busca. O <div> da esquerda vira "contents" para os filhos entrarem
+   na mesma grade que a prévia e poderem ser reordenados; no celular o título grande sai (a caixa e o botão já dizem). */
+@media (max-width:900px){
+  .inicio.volta .mesa-topo.mesa-novo{gap:0}
+  .inicio.volta .mesa-topo.mesa-novo>div:first-child{display:contents}
+  .inicio.volta .mesa-novo .mesa-sobre{order:1;margin-bottom:.7rem}
+  .inicio.volta .mesa-novo h1{order:2;margin-bottom:1rem}
+  .inicio.volta .mesa-novo .inicio-previa{order:3}
+  .inicio.volta .mesa-novo .volta-cartao{order:4;margin-top:.7rem;max-width:none}
+  .inicio.volta .mesa-novo .volta-linha{order:5}
+  .inicio.volta .mesa-novo .mesa-acao-col{order:6;margin-top:1.1rem}
+}
+@media (max-width:560px){.inicio.volta .mesa-novo h1{display:none}}
+.inicio-comece{margin-top:.2rem}
+.inicio-comece .cartao-mesa.cm-caminho{flex-direction:row;flex-wrap:wrap;align-items:center;gap:1rem 2.5rem;border-left-width:1px;
+  padding:1.5rem clamp(1.2rem,3vw,2.2rem);box-shadow:none}
+.inicio-comece .cartao-mesa>div:first-child{flex:1 1 26rem;min-width:0}
+.inicio-comece .cm-rotulo{display:none}
+.inicio .cartao-mesa.cm-caminho.comece .cm-titulo em{font-style:normal;font-weight:inherit;color:inherit}
+.inicio-comece .cm-rodape{flex:0 1 auto;flex-direction:column-reverse;align-items:flex-start;border-top:0;padding-top:0;gap:.5rem}
+.inicio .cm-rotulo{font-size:.82rem;font-weight:500;letter-spacing:0;text-transform:none;color:var(--suave)}
+.inicio .cm-rotulo span{letter-spacing:0;color:var(--suave)}
+.inicio .cartao-mesa.cm-caminho:not(.comece){border-left-width:1px}
+.inicio .cartao-mesa.cm-epoca{background:var(--estante);border:1px solid var(--borda);box-shadow:none}
+.inicio .cm-epoca .cm-rodape{border-top:0;padding-top:.2rem;gap:.6rem 1rem}
+.inicio .cm-epoca .cm-acao{background:var(--rubrica-cheia);color:#FAF7F0;padding:.55rem 1rem;border-radius:var(--raio-curto);font-size:.82rem}
+.inicio .cm-epoca .cm-acao.cm-acao-2{background:none;color:var(--rubrica);border:1px solid var(--fio)}
+.cm-progresso{flex:1 1 6rem;max-width:12rem;height:.32rem;border-radius:1rem;background:var(--borda);overflow:hidden}
+.cm-progresso i{display:block;height:100%;background:var(--rubrica)}
+@media (min-width:760px){
+  .hoje-faixa{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hoje-faixa[data-epoca="1"]{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr)}
+  .hoje-faixa>.cartao-mesa{grid-column:auto}
+  .hoje-faixa>.cartao-mesa.cm-caminho{grid-column:1/-1}
+  .hoje-faixa>.cartao-mesa.cm-epoca{grid-column:auto}
+  .hoje-faixa>#caminhoInicio{order:-1}
+  .inicio .cartao-mesa.cm-verso{background:none;border:0;box-shadow:none;padding-left:.2rem;padding-right:.2rem}
+  .inicio .cm-verso blockquote{font-size:1.32rem}
+  .inicio .cm-verso .cm-rodape{border-top:0}
+}
+.hoje-mais{margin-top:1.1rem;padding-top:.9rem;border-top:1px solid var(--borda);display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.2rem}
+.hoje-mais-tit{margin:0;font:500 .85rem var(--ui);color:var(--suave)}
+.hoje-mais ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.6rem 1.8rem;flex:1 1 30rem}
+.hoje-mais a,.hoje-mais button{display:flex;flex-direction:column;align-items:flex-start;gap:.1rem;border:0;background:none;padding:.2rem 0;
+  text-align:left;cursor:pointer;color:var(--tinta);text-decoration:none;font:inherit;max-width:24rem}
+.hm-k{font:500 .76rem var(--ui);color:var(--suave)}
+.hm-t{font:600 1.04rem/1.3 var(--titulo);color:var(--rubrica)}
+.hoje-mais a:hover .hm-t,.hoje-mais button:hover .hm-t{text-decoration:underline}
+.inicio .novidades-lista{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2.4rem}
+@media (max-width:760px){.inicio .novidades-lista{grid-template-columns:1fr}}
+.inicio .novidade{display:grid;grid-template-columns:4.6rem minmax(0,1fr);gap:.1rem 1rem;padding:.8rem 0;border:0;border-top:1px solid var(--borda);
+  border-radius:0;background:none}
+.inicio .novidade:hover{border-color:var(--borda)}
+.inicio .novidade:hover .novidade-t{color:var(--rubrica)}
+.inicio .novidade-data{grid-row:1/3;letter-spacing:0;text-transform:none;font-weight:500;font-size:.8rem;color:var(--suave);padding-top:.2rem}
+.inicio .novidade-t{font-size:1.1rem}
+.inicio .inicio-livros h3{font:500 .88rem var(--ui);letter-spacing:0;text-transform:none;color:var(--suave)}
+.inicio .conf-inicio{background:none;border:0;border-top:1px solid var(--borda);border-radius:0;box-shadow:none;padding:2rem 0 0}
+.inicio .conf-cabeca{border-bottom:0;padding-bottom:0}
+.inicio .conf-grupo h3{font-size:.82rem;letter-spacing:0;text-transform:none;font-weight:600}
+.inicio .mais-estudar{gap:0 2rem}
+.inicio .mais-estudar button{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.1rem .6rem;align-items:center;border:0;
+  border-top:1px solid var(--borda);border-radius:0;background:none;padding:.75rem 0}
+.inicio .mais-estudar button .ico{grid-row:1/3}
+.inicio .mais-estudar small{grid-column:2;font:400 .8rem/1.4 var(--ui);color:var(--suave)}
+.inicio .mais-estudar button:hover span{color:var(--rubrica)}
 
 /* índice canônico dos 66 livros */
 .canone{margin-top:2.2rem;background:var(--papel);border:1px solid var(--borda);border-radius:var(--raio);
@@ -1031,6 +1137,10 @@ body.com-painel{overflow:hidden}
 .conta-caixa h3 .ico{color:var(--rubrica);font-size:1.1rem}
 .conta-caixa p{margin:0;font-size:.84rem;line-height:1.6;color:var(--suave)}
 .conta-acoes{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+/* Sair (dez/2026): a escolha entre só sair e sair apagando os dados deste aparelho */
+.sair-escolha{border:1px solid var(--borda);border-radius:var(--raio);background:var(--estante);padding:.9rem 1rem;display:flex;flex-direction:column;gap:.7rem}
+.sair-escolha p{margin:0;font-size:.86rem;line-height:1.55;color:var(--tinta-2)}
+.sair-escolha strong{color:var(--tinta)}
 .conta-acoes form{display:flex;flex-wrap:wrap;gap:.5rem;flex:1}
 .conta-acoes input{flex:1;min-width:11rem;border:1px solid var(--borda);border-radius:var(--raio-curto);background:var(--papel);padding:.52rem .9rem;font-size:.86rem}
 .conta-quem{display:flex;align-items:center;gap:.8rem}

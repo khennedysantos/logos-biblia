@@ -144,26 +144,26 @@ def novidades_html():
 
 
 def pagina_inicial(livros):
-    """a página inicial como a vê quem chega pela primeira vez (o app a refaz ao carregar, com o "Para hoje")"""
+    """a página inicial como a vê quem chega pela primeira vez (o app a refaz ao carregar, com o "Para hoje").
+    Dez/2026: o topo mostra o próprio leitor (João 1 na Bíblia Livre, com a Estante no λόγος), como o renderizarInicio do app."""
     ab = abrev_curta()
-    destaques = [("/biblia/joao/1/1/", '<span lang="grc">λόγος</span>', "No original", "Toque na palavra",
-                  "Grego e hebraico com Strong, sentido e onde aparece."),
-                 ("/biblia/romanos/8/28/", '<svg class="ico" aria-hidden="true"><use href="#i-comentario"></use></svg>', "Comentário", "Calvino em cada versículo", "47 livros, e Matthew Henry nos outros."),
-                 ("/confissoes/", '<svg class="ico" aria-hidden="true"><use href="#i-ancora"></use></svg>', "Confissões", "A fé da Reforma", "Westminster, Heidelberg, 1689 e os credos.")]
+    jo = json.loads((RAIZ / "data" / "bibles" / "blivre" / "JHN.json").read_text(encoding="utf-8"))[0][:3]
+    versos = "".join(f'<span class="pv-verso"><sup>{i + 1}</sup>{e(v).replace("Palavra", "<mark>Palavra</mark>", 1) if i == 0 else e(v)}</span>'
+                     for i, v in enumerate(jo))
     blocos = lambda t: "".join(
         f'<a href="/biblia/{slug(b["pt"])}/" title="{e(b["pt"])}"><span aria-hidden="true">{e(ab.get(b["id"], b["id"]))}</span>'
         f'<span class="vh">{e(b["pt"])}</span></a>' for b in livros if b["t"] == t)
     return f"""<div class="inicio">
-<section class="mesa-cabeca"><div class="mesa-topo"><div>
-<p class="mesa-sobre">Sola Scriptura</p>
-<h1>A Escritura, <em>em profundidade</em></h1>
-<p class="mesa-texto">Bíblia, grego e hebraico, Calvino e as confissões da Reforma num só lugar. Gratuito e sem anúncios.</p>
-</div><div class="mesa-acao-col">
-<div class="mesa-acoes"><a class="btn-ouro" href="/biblia/joao/1/">Começar por João 1</a><a class="btn-linha" href="/comece/">Seu caminho de estudo</a></div>
-</div></div>
-<div class="inicio-destaques">""" + "".join(
-        f'<a class="destaque" href="{h}"><span class="destaque-demo">{d}</span><span><span class="destaque-k">{k}</span>'
-        f'<span class="destaque-t">{t}</span><span class="destaque-x">{x}</span></span></a>' for h, d, k, t, x in destaques) + f"""</div></section>
+<section class="mesa-cabeca"><div class="mesa-topo mesa-novo"><div>
+<h1>A Escritura, em profundidade</h1>
+<p class="mesa-texto">A Bíblia completa com o grego e o hebraico palavra por palavra, léxico de Strong, comentários de Calvino e Matthew Henry, doutrinas reformadas, referências cruzadas e atlas. Gratuito, sem anúncios, em português.</p>
+<div class="mesa-acao-col"><div class="mesa-acoes"><a class="btn-ouro" href="/biblia/joao/1/">Começar por João 1</a></div></div>
+</div><a class="inicio-previa" href="/biblia/joao/1/1/" aria-label="Abrir João 1:1 com o original"><span class="pv-texto"><span class="pv-cab"><b>João 1</b><small>Bíblia Livre</small></span>{versos}</span>
+<span class="pv-estante" aria-hidden="true"><span class="pv-abas"><span class="atual">Original</span><span>Comentário</span><span>Refs</span></span><span class="pv-corpo"><span class="pv-lema" lang="grc">λόγος</span><span class="pv-translit">lógos · G3056</span><span class="pv-glosa">Algo dito, incluindo o pensamento. Em João, com o artigo, a Expressão Divina, isto é, Cristo.</span><span class="pv-abrir">Abrir com o original</span></span></span></a>
+</div></section>
+<section class="inicio-comece"><article class="cartao-mesa cm-caminho comece"><div><h2 class="cm-titulo">Quer estudar a Bíblia e não sabe por onde começar?</h2>
+<p class="cm-nota">Diga o que quer aprender e quanto tempo tem. O Sola monta um estudo diário e ensina pelo caminho. Leva 1 minuto.</p></div>
+<div class="cm-rodape"><span>Gratuito · sem cadastro · fica no seu aparelho</span><a class="cm-acao" href="/comece/">Montar meu caminho ›</a></div></article></section>
 """ + novidades_html() + f"""<section class="inicio-sec inicio-livros"><h2>Livros da Bíblia</h2>
 <h3>Antigo Testamento · 39</h3><nav class="livros-blocos" aria-label="Antigo Testamento">{blocos("AT")}</nav>
 <h3>Novo Testamento · 27</h3><nav class="livros-blocos" aria-label="Novo Testamento">{blocos("NT")}</nav>
