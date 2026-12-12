@@ -2,7 +2,7 @@
 página por dia do ano (/familia/novembro/28/) com a promessa do dia de Spurgeon ("Talão de cheques do banco da fé",
 1888) e o "Luz diária" (Bagster, 1875: só versículos, no texto da Bíblia Livre). Chamado pelo gerar_paginas.py; o visual
 e o topo são os de /confissoes/ (ESTILO_PAIS do paginas_pais.py). Também grava data/familia/dias.json, o resumo de cada
-dia que o cartão "Para ler em família" da página inicial do app usa."""
+dia que o cartão "Leitura diária" da página inicial do app usa."""
 import datetime, json, shutil
 from html import escape as e
 
@@ -17,7 +17,7 @@ MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "a
          "dezembro"]
 SLUG_MES = ["janeiro", "fevereiro", "marco", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro",
             "novembro", "dezembro"]
-DESC = ("Para ler em família, todo dia: uma promessa da Bíblia com um comentário curto de Spurgeon e o “Luz diária”, só "
+DESC = ("Para ler todo dia, sozinho ou em família: uma promessa da Bíblia com um comentário curto de Spurgeon e o “Luz diária”, só "
         "versículos da Escritura juntos por assunto. Clássicos em domínio público, gratuitos e sem anúncios.")
 ESTILO_FAMILIA = ESTILO_PAIS + """<style>
 .fa-bloco{margin:1.4rem 0 1.8rem}
@@ -119,15 +119,15 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
         fonte = ('<p class="fonte">C. H. Spurgeon, <i>Faith’s Checkbook</i> (1888), e <i>Daily Light on the Daily Path</i> '
                  '(Samuel Bagster, 1875), em domínio público. Versículos da Bíblia Livre; tradução do comentário de Spurgeon '
                  'feita pelo Sola com IA (pode conter imprecisões).</p>')
-        dica = ('<p class="fa-dica">Em família: leiam a promessa e os versículos em voz alta, conversem sobre uma frase que '
+        dica = ('<p class="fa-dica">Com a família: leiam a promessa e os versículos em voz alta, conversem sobre uma frase que '
                 'chamou a atenção de cada um e terminem orando juntos.</p>')
-        corpo = (f'<p class="lex-sobre"><a href="/familia/">Para ler em família</a></p><h1>{data}</h1>'
-                 f'<p class="lex-translit">Leitura do dia em família</p>' + linha("familia", "/familia/") + "".join(blocos) + dica + nav + fonte)
+        corpo = (f'<p class="lex-sobre"><a href="/familia/">Leitura diária</a></p><h1>{data}</h1>'
+                 f'<p class="lex-translit">Leitura diária</p>' + linha("familia", "/familia/") + "".join(blocos) + dica + nav + fonte)
         tit = f"{s['titulo']} — " if s and s.get("titulo") and s.get("pt") else ""
         desc = cortar(f"{data}: " + (f"{s['titulo']}. “{s['verso']}”" if s and s.get("pt") else
-                                      (f"“{s['verso']}”" if s else "Leitura do dia em família.")), 158)
-        gravar(caminho(dt), f"{tit}{data} — leitura em família | Sola", desc, corpo,
-               [("Sola", "/"), ("Para ler em família", "/familia/"), (data, caminho(dt))])
+                                      (f"“{s['verso']}”" if s else "Leitura diária.")), 158)
+        gravar(caminho(dt), f"{tit}{data} — leitura diária | Sola", desc, corpo,
+               [("Sola", "/"), ("Leitura diária", "/familia/"), (data, caminho(dt))])
         lema = lz["grupos"][0][0] if lz else None
         resumo[d] = [s.get("titulo", "") if s and s.get("pt") else "", " · ".join(rotulo(r) for r in s["refs"]) if s else "",
                      cortar(s["verso"], 260) if s else "", rotulo(lema) if lema else "",
@@ -140,7 +140,7 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
                       f'>{dt.day}</a>' for dt in dd)
         meses.append(f'<section class="fa-mes"><h3>{MESES[m]}</h3><div>{cel}</div></section>')
     feitos = sum(1 for x in sp.values() if x.get("pt"))
-    corpo = ('<header class="cf-heroi"><p class="lex-sobre">Culto doméstico</p><h1>Para ler em <em>família</em></h1>'
+    corpo = ('<header class="cf-heroi"><p class="lex-sobre">Devocional</p><h1>Leitura <em>diária</em></h1>'
              f'<p class="cf-sub">{e(DESC)}</p><a class="fa-hoje" id="faHoje" href="/familia/">Leitura de hoje ›</a></header>' + caixa("familia") +
              '<div class="cf-cartoes"><div class="cf-cartao"><div class="cf-cab"><h3>Promessa do dia</h3><span class="cf-ano">1888</span>'
              '</div><p>C. H. Spurgeon, “Talão de cheques do banco da fé”: para cada dia, uma promessa da Bíblia e um comentário '
@@ -152,7 +152,7 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
              f'<h2 class="cf-n">O ano inteiro</h2><div class="fa-meses">{"".join(meses)}</div>'
              '<p class="fonte">Os dias mais claros ainda esperam a tradução do comentário de Spurgeon; o “Luz diária” está '
              'completo.</p>' + HOJE_JS)
-    gravar("/familia/", "Para ler em família — devocional diário | Sola", DESC, corpo,
-           [("Sola", "/"), ("Para ler em família", "/familia/")])
+    gravar("/familia/", "Leitura diária — devocional | Sola", DESC, corpo,
+           [("Sola", "/"), ("Leitura diária", "/familia/")])
     (pasta / "dias.json").write_text(json.dumps(resumo, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     return urls
