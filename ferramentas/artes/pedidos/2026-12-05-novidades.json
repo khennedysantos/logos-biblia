@@ -1,0 +1,15 @@
+{
+ "tipo": "anuncio",
+ "selo": "Novo",
+ "chapeu": "Novidades no Sola",
+ "titulo": "Lutero e *Calvino*\nem português",
+ "texto": "Chegaram o **Catecismo Maior de Lutero** e o **Livro IV das Institutas de Calvino**, completo, com o capítulo 18 que faltava.",
+ "itens": [
+  {"icone": "livro", "texto": "Catecismo Maior, texto completo"},
+  {"icone": "check", "texto": "Institutas, Livro IV completo"},
+  {"icone": "som", "texto": "Botão \"Ouvir\" em cada página"}
+ ],
+ "caixa": {"titulo": "E vídeos nesta semana.", "texto": "Messias/Cristo (09/12), Advento 3 (12/12) e Heidelberg, Domingo 4 (13/12)."},
+ "tela": "/leituras/lutero/catecismo-maior/",
+ "tema": "escuro"
+}
