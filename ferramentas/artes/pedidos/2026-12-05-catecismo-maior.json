@@ -1,0 +1,15 @@
+{
+ "tipo": "anuncio",
+ "selo": "Novo",
+ "chapeu": "Leituras clássicas",
+ "titulo": "Catecismo *Maior*\nem português",
+ "texto": "A explicação longa de Lutero aos Dez Mandamentos, ao Credo, ao Pai Nosso e aos sacramentos, traduzida a partir do texto em **domínio público**.",
+ "itens": [
+  {"icone": "livro", "texto": "O texto completo, de graça"},
+  {"icone": "pergunta", "texto": "\"Para entender\": onde, quando e por quê"},
+  {"icone": "som", "texto": "Botão \"Ouvir\" em cada página"}
+ ],
+ "caixa": {"titulo": "Companheiro do Menor.", "texto": "O Catecismo Menor também está no Sola, junto da Confissão de Augsburgo e de Gálatas."},
+ "tela": "/leituras/lutero/catecismo-maior/",
+ "tema": "escuro"
+}
