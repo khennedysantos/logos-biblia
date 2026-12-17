@@ -104,9 +104,16 @@ Veja abaixo <a href="#como">como contamos</a>.</p>
   }
   function lerBanco(dias){
     if(/[?&]exemplo\b/.test(location.search) || !CHAVE) return Promise.resolve({ linhas: exemplo(dias), exemplo: true });
-    return fetch(URL_SUPA + "/rest/v1/rpc/estatisticas_resumo", { method: "POST",
-      headers: { apikey: CHAVE, Authorization: "Bearer " + CHAVE, "Content-Type": "application/json" }, body: JSON.stringify({ dias: dias }) })
-      .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).then(function(l){ return l && l.length ? { linhas: l, exemplo: false } : { linhas: exemplo(dias), exemplo: true }; });
+    // o Supabase devolve no máximo 1.000 linhas por pedido (desde 16/12/2026 os 30 dias já passam disso e os dias mais
+    // novos sumiam do gráfico): pede em páginas de 1.000, em ordem fixa, até vir uma página incompleta
+    var todas = [], POR = 1000;
+    function pagina(desde){
+      return fetch(URL_SUPA + "/rest/v1/rpc/estatisticas_resumo?order=dia.asc,evento.asc&limit=" + POR + "&offset=" + desde, { method: "POST",
+        headers: { apikey: CHAVE, Authorization: "Bearer " + CHAVE, "Content-Type": "application/json" }, body: JSON.stringify({ dias: dias }) })
+        .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function(l){ todas = todas.concat(l || []); return l && l.length === POR && desde < 50 * POR ? pagina(desde + POR) : todas; });
+    }
+    return pagina(0).then(function(l){ return l.length ? { linhas: l, exemplo: false } : { linhas: exemplo(dias), exemplo: true }; });
   }
   function barras(itens, total, cls){
     var max = Math.max.apply(null, itens.map(function(i){ return i[1]; }).concat([1]));
