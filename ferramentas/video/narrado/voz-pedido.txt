@@ -1,2 +1,3 @@
 # episódios para o workflow voz.yml (um por linha; os de voz-feitos.txt são pulados); "historico" só lista; "amostra <ep>" gera só o 1º parágrafo; "refazer <eps>" gera de novo
-palavra-amem
+advento-04
+heidelberg-05
