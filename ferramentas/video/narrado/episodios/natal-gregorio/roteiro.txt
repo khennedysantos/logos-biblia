@@ -1,0 +1,23 @@
+# Sexta, 25/12/2026 (Natal): o Sermão 38 de Gregório de Nazianzo (Natal de 380), em português de hoje.
+# Base: data/pais/gregorio-nazianzeno-natal.json (§ 1, 4, 5, 13 e 17); paráfrase mais simples, sem mudar o sentido.
+# Um bloco por cena.
+
+Natal do ano {380|trezentos e oitenta}, em Constantinopla. Num tempo em que muita gente negava que Jesus fosse Deus, um pastor chamado Gregório sobe ao púlpito. E começa assim:
+
+"Cristo nasceu: deem glória a ele. Cristo desceu do céu: saiam ao encontro dele. Cristo está na terra: ergam-se."
+
+"Alegrem-se, mas com tremor. Tremor, por causa dos nossos pecados. Alegria, por causa da nossa esperança."
+
+E o que estamos celebrando? Ele responde: "Deus veio até o homem, para que o homem voltasse para Deus."
+
+Então Gregório olha para a festa da cidade. "Não façamos do Natal uma disputa de quem come mais e gasta mais, enquanto outros, feitos do mesmo barro que nós, passam fome."
+
+E chega ao mistério. "Aquele que sempre existiu começa a existir como homem. Aquele que nada pode conter se deixa conter. O rico se faz pobre: toma a pobreza da minha carne, para que eu receba a riqueza da sua divindade."
+
+"Eu recebi a imagem de Deus e não a guardei. Ele toma a minha carne para salvar a imagem."
+
+E termina chamando todos à manjedoura. "Honrem a pequena Belém, que nos levou de volta ao Paraíso. Corram com a estrela e levem os seus presentes com os magos. Com os pastores, deem glória. Com os anjos, cantem."
+
+Já se passaram {1.646|mil seiscentos e quarenta e seis} anos. E a Igreja ainda diz o mesmo: Cristo nasceu. Deem glória a ele.
+
+O sermão inteiro está traduzido no Sola. Feliz Natal. {solabiblia.com.br|sola bíblia ponto com ponto bê erre}
