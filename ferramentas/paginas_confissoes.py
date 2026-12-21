@@ -135,6 +135,7 @@ ESTUDAR = [  # (endereço, ícone, rótulo): o menu "Estudar" (no celular, o ⋯
     ("/pais/", "pomba", "Pais da Igreja"),
     ("/leituras/", "estante", "Leituras"), ("/?abrir=temas", "temas", "Temas"),
     ("/?abrir=dicionario", "dicionario", "Dicionário"), ("/lexico/", "original", "Léxico"), ("/?abrir=atlas", "atlas", "Atlas"),
+    ("/3d/", "cubo", "Em 3D"),
     ("/linha-do-tempo/", "tempo", "Linha do tempo"), ("/?abrir=notas", "anotacoes", "Anotações"), ("/?abrir=ajuda", "ajuda", "Como usar")]
 BARRA = [("/confissoes/", "ancora", "Confissões"), ("/planos/", "planos", "Planos")]
 # o botão "Ouvir" das páginas de leitura (confissões, catecismos, Pais, leituras, família): /ouvir.js, com a versão no

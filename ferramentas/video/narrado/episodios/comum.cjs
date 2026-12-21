@@ -16,7 +16,13 @@
      <span class="conta" data-t0 data-t1 data-n>         conta de 0 até n
      <svg class="estrela" id data-t0>                    estrela com raios girando (estrela(id, estilo, t0))
      <canvas class="po" data-cor="r,g,b">                poeira de luz subindo
-     <canvas class="gotas">                              gotas caindo */
+     <canvas class="gotas">                              gotas caindo
+     <canvas class="des" data-des="nome" data-p='{json}'> desenho à mão (motor da Animation Studio): window.DES[nome](g, t, p)
+
+   Desenho à mão (dez/2026): motorDesenho() devolve os scripts do motor de desenho da skill Animation Studio (util.js e
+   video/gfx.js: traço que "ferve" como animação feita à mão, aquarela, papel), para o "scripts" do montar. O motor NÃO vai
+   para o repositório (a skill não traz licença): ele é procurado na máquina (~/.claude/plugins/…/skills/animation-studio,
+   ou a pasta em ANIM_STUDIO). Os desenhos de cada episódio ficam num desenhos.js dele, que define window.DES. */
 const verso = (ref, html, t, st = "") => `<div class="verso e" data-t="${t}" style="${st}"><p>${html}</p><span>${ref} · Bíblia Livre</span></div>`;
 const calv = (txt, fonte, t, st = "") => `<div class="calv e" data-t="${t}" style="${st}"><p>“${txt}”</p><span>${fonte}</span></div>`;
 const topo = (px) => `style="justify-content:flex-start;padding-top:${px}px"`;
@@ -32,7 +38,7 @@ const estrela = (id, st, t0) => `<svg id="${id}" class="estrela" data-t0="${t0}"
     <g><path d="M0-62 7-7 62 0 7 7 0 62-7 7-62 0-7-7z" fill="url(#${id}g)"/><path d="M0-30 4-4 30 0 4 4 0 30-4 4-30 0-4-4z" fill="url(#${id}g)" transform="rotate(45)"/></g></svg>`;
 
 const CSS = `
-canvas.po,canvas.gotas,canvas.tela{position:absolute;inset:0;width:1080px;height:1920px}
+canvas.po,canvas.gotas,canvas.tela,canvas.des{position:absolute;inset:0;width:1080px;height:1920px}
 .abre{font:600 104px/1.1 "Cormorant Garamond";color:#F4EFE4}
 .abre em{font-style:italic;font-weight:500;color:#D4AE6A}
 .heb{font:400 150px/1.2 Cardo;direction:rtl;unicode-bidi:isolate;color:#F2D9A6}
@@ -115,8 +121,29 @@ document.querySelectorAll("mark[data-t]").forEach((m) => { m.style.backgroundSiz
 document.querySelectorAll(".risca[data-t]").forEach((x) => { x.style.setProperty("--k", suave((t - +x.dataset.t) / .5)); });
 document.querySelectorAll(".apaga[data-t]").forEach((x) => { const k = suave((t - +(x.dataset.ta || x.dataset.t)) / .8); x.style.filter = "grayscale(" + k + ")"; x.style.opacity = (x.classList.contains("e") ? +x.style.opacity : 1) * (1 - .62 * k); });
 document.querySelectorAll(".acende[data-t]").forEach((x) => { const k = suave((t - +x.dataset.t) / .8); x.style.filter = "drop-shadow(0 0 " + 26 * k + "px rgba(242,217,166," + .9 * k + "))"; if (x.dataset.cor) x.style.color = k > .3 ? x.dataset.cor : ""; });
+if (window.G && window.DES) document.querySelectorAll("canvas.des").forEach((c) => {
+  if (!visivel(c)) return;
+  const g = c.getContext("2d"); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height);
+  G.setTime(t); window.DES[c.dataset.des](g, t, c._p || (c._p = JSON.parse(c.dataset.p || "{}")));
+});
 document.querySelectorAll(".conta[data-t0]").forEach((x) => { const k = Math.max(0, Math.min(1, (t - +x.dataset.t0) / (+x.dataset.t1 - +x.dataset.t0))); x.textContent = Math.round(+x.dataset.n * suave(k)).toLocaleString("pt-BR"); });
 `;
 const atualizar = (codigo) => new Function("t", "d", CODIGO + codigo);
 
-module.exports = { CSS, CODIGO, atualizar, verso, calv, topo, po, gotas, tr, estrela };
+// o motor de desenho da Animation Studio, achado na máquina (não vai para o repositório)
+function motorDesenho(estilo = "paper") {
+  const fs = require("fs"), path = require("path"), os = require("os");
+  const achar = (dir, nivel) => {
+    if (nivel < 0 || !fs.existsSync(dir)) return null;
+    if (fs.existsSync(path.join(dir, "skills", "animation-studio", "engine", "video", "gfx.js"))) return path.join(dir, "skills", "animation-studio", "engine");
+    for (const d of fs.readdirSync(dir, { withFileTypes: true })) if (d.isDirectory()) { const r = achar(path.join(dir, d.name), nivel - 1); if (r) return r; }
+    return null;
+  };
+  const motor = process.env.ANIM_STUDIO || achar(path.join(os.homedir(), ".claude", "plugins"), 5);
+  if (!motor) throw new Error("motor de desenho não encontrado: instale a skill Animation Studio ou aponte ANIM_STUDIO para a pasta engine dela");
+  return [{ content: `globalThis.SCORE = { FORMAT: "9:16", STYLE: ${JSON.stringify(estilo)} };` },
+    { path: path.join(motor, "util.js") }, { path: path.join(motor, "video", "gfx.js") }, { content: "G.initTextures();" }];
+}
+const des = (nome, p = {}, st = "") => `<canvas class="des" width="1080" height="1920" data-des="${nome}" data-p='${JSON.stringify(p)}' style="${st}"></canvas>`;
+
+module.exports = { CSS, CODIGO, atualizar, verso, calv, topo, po, gotas, tr, estrela, motorDesenho, des };

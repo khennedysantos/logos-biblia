@@ -1,0 +1,953 @@
+{
+ "duracao": 180.69,
+ "blocos": [
+  {
+   "ini": 0.0,
+   "fim": 5.4,
+   "texto": "Antes de nascer, Jesus já tinha nome. E esse nome era uma promessa inteira."
+  },
+  {
+   "ini": 6.02,
+   "fim": 20.66,
+   "texto": "Maria estava prometida em casamento a José. E, antes que vivessem juntos, ela apareceu grávida. Mateus conta: José, seu marido, sendo justo, e não querendo a expor à infâmia, pensou em deixá-la secretamente."
+  },
+  {
+   "ini": 21.24,
+   "fim": 32.36,
+   "texto": "Calvino observa que José não aprovava o pecado que imaginava, mas que a brandura de sua disposição o impediu de recorrer ao rigor extremo da lei. Ele ia embora em silêncio."
+  },
+  {
+   "ini": 33.0,
+   "fim": 44.54,
+   "texto": "Foi então que um anjo do Senhor lhe apareceu em sonho, dizendo: José, filho de Davi, não temas receber Maria, tua mulher, porque o que nela está concebido é do Espírito Santo."
+  },
+  {
+   "ini": 45.14,
+   "fim": 53.87,
+   "texto": "E o anjo diz mais: E ela dará à luz um filho, e tu chamarás seu nome Jesus; porque ele salvará seu povo de seus pecados."
+  },
+  {
+   "ini": 54.42,
+   "fim": 67.22,
+   "texto": "O nome não foi escolhido pela família. Veio do céu, com a explicação junto. Jesus é a forma grega do hebraico Yehoshua, o mesmo nome de Josué. Quer dizer: o Senhor salva."
+  },
+  {
+   "ini": 67.76,
+   "fim": 77.55,
+   "texto": "Calvino explica que o nome vem do verbo hebraico que significa salvar, e que os tradutores gregos do Antigo Testamento já escreviam o nome de Josué desse mesmo jeito."
+  },
+  {
+   "ini": 78.1,
+   "fim": 94.21,
+   "texto": "Lembra de Josué? Moisés mudou o nome dele, de Oseias para Josué. Foi ele que levou o povo para a terra prometida. Mas a carta aos Hebreus diz: Pois se Josué tivesse lhes dado repouso, ele não teria falado depois a respeito de outro dia."
+  },
+  {
+   "ini": 94.74,
+   "fim": 106.86,
+   "texto": "E no grego, ali, o nome de Josué é exatamente Jesus. O primeiro Jesus levou o povo até uma terra. Não conseguiu dar o descanso. O segundo veio para isso."
+  },
+  {
+   "ini": 107.4,
+   "fim": 115.94,
+   "texto": "Repare também do que ele salva: de seus pecados. Não de Roma, não dos inimigos de fora. O anjo vai direto na raiz."
+  },
+  {
+   "ini": 116.46,
+   "fim": 131.29,
+   "texto": "Calvino diz que aqueles a quem Cristo é enviado para salvar estão, em si mesmos, perdidos. E que ele salva de dois modos: com o perdão gratuito, que nos livra da condenação, e com o Espírito, que nos liberta para viver para a justiça."
+  },
+  {
+   "ini": 131.81,
+   "fim": 148.94,
+   "texto": "Por isso Pedro diz: em nenhum outro há salvação. E o Catecismo de Heidelberg pergunta: Por que o Filho de Deus se chama Jesus, isto é, Salvador? Porque ele nos salva dos nossos pecados, e em nenhum outro se deve buscar nem se pode achar salvação."
+  },
+  {
+   "ini": 149.51,
+   "fim": 156.74,
+   "texto": "José acordou e obedeceu. Recebeu Maria. E, quando o menino nasceu, lhe pôs por nome Jesus."
+  },
+  {
+   "ini": 157.3,
+   "fim": 163.97,
+   "texto": "Neste Natal, cada vez que você ouvir esse nome, ouça a promessa que vem nele: o Senhor salva."
+  },
+  {
+   "ini": 164.59,
+   "fim": 173.46,
+   "texto": "No Sola, leia Mateus 1 com o comentário de Calvino, toque em Jesus para ver o nome no original, e siga o plano do Advento até o Natal."
+  },
+  {
+   "ini": 173.98,
+   "fim": 180.69,
+   "texto": "Acesse solabiblia.com.br. É gratuito, e sem anúncios. Sola Scriptura."
+  }
+ ],
+ "frases": [
+  {
+   "ini": 0.0,
+   "fim": 1.16,
+   "texto": "Antes de nascer,",
+   "bloco": 0
+  },
+  {
+   "ini": 1.16,
+   "fim": 2.6,
+   "texto": "Jesus já tinha nome.",
+   "bloco": 0
+  },
+  {
+   "ini": 3.04,
+   "fim": 5.4,
+   "texto": "E esse nome era uma promessa inteira.",
+   "bloco": 0
+  },
+  {
+   "ini": 6.02,
+   "fim": 8.49,
+   "texto": "Maria estava prometida em casamento a José.",
+   "bloco": 1
+  },
+  {
+   "ini": 8.99,
+   "fim": 9.13,
+   "texto": "E,",
+   "bloco": 1
+  },
+  {
+   "ini": 9.13,
+   "fim": 10.82,
+   "texto": "antes que vivessem juntos,",
+   "bloco": 1
+  },
+  {
+   "ini": 11.18,
+   "fim": 12.28,
+   "texto": "ela apareceu grávida.",
+   "bloco": 1
+  },
+  {
+   "ini": 12.79,
+   "fim": 13.62,
+   "texto": "Mateus conta:",
+   "bloco": 1
+  },
+  {
+   "ini": 14.13,
+   "fim": 14.48,
+   "texto": "José,",
+   "bloco": 1
+  },
+  {
+   "ini": 14.48,
+   "fim": 15.25,
+   "texto": "seu marido,",
+   "bloco": 1
+  },
+  {
+   "ini": 15.25,
+   "fim": 16.09,
+   "texto": "sendo justo,",
+   "bloco": 1
+  },
+  {
+   "ini": 16.09,
+   "fim": 18.41,
+   "texto": "e não querendo a expor à infâmia,",
+   "bloco": 1
+  },
+  {
+   "ini": 18.8,
+   "fim": 20.66,
+   "texto": "pensou em deixá-la secretamente.",
+   "bloco": 1
+  },
+  {
+   "ini": 21.24,
+   "fim": 24.89,
+   "texto": "Calvino observa que José não aprovava o pecado que imaginava,",
+   "bloco": 2
+  },
+  {
+   "ini": 25.31,
+   "fim": 30.22,
+   "texto": "mas que a brandura de sua disposição o impediu de recorrer ao rigor extremo da lei.",
+   "bloco": 2
+  },
+  {
+   "ini": 30.78,
+   "fim": 32.36,
+   "texto": "Ele ia embora em silêncio.",
+   "bloco": 2
+  },
+  {
+   "ini": 33.0,
+   "fim": 35.99,
+   "texto": "Foi então que um anjo do Senhor lhe apareceu em sonho,",
+   "bloco": 3
+  },
+  {
+   "ini": 35.99,
+   "fim": 36.44,
+   "texto": "dizendo:",
+   "bloco": 3
+  },
+  {
+   "ini": 36.93,
+   "fim": 37.35,
+   "texto": "José,",
+   "bloco": 3
+  },
+  {
+   "ini": 37.35,
+   "fim": 38.53,
+   "texto": "filho de Davi,",
+   "bloco": 3
+  },
+  {
+   "ini": 38.93,
+   "fim": 40.42,
+   "texto": "não temas receber Maria,",
+   "bloco": 3
+  },
+  {
+   "ini": 40.42,
+   "fim": 41.11,
+   "texto": "tua mulher,",
+   "bloco": 3
+  },
+  {
+   "ini": 41.52,
+   "fim": 44.54,
+   "texto": "porque o que nela está concebido é do Espírito Santo.",
+   "bloco": 3
+  },
+  {
+   "ini": 45.14,
+   "fim": 46.17,
+   "texto": "E o anjo diz mais:",
+   "bloco": 4
+  },
+  {
+   "ini": 46.69,
+   "fim": 48.33,
+   "texto": "E ela dará à luz um filho,",
+   "bloco": 4
+  },
+  {
+   "ini": 48.68,
+   "fim": 50.75,
+   "texto": "e tu chamarás seu nome Jesus;",
+   "bloco": 4
+  },
+  {
+   "ini": 51.15,
+   "fim": 53.87,
+   "texto": "porque ele salvará seu povo de seus pecados.",
+   "bloco": 4
+  },
+  {
+   "ini": 54.42,
+   "fim": 56.43,
+   "texto": "O nome não foi escolhido pela família.",
+   "bloco": 5
+  },
+  {
+   "ini": 56.75,
+   "fim": 57.52,
+   "texto": "Veio do céu,",
+   "bloco": 5
+  },
+  {
+   "ini": 57.52,
+   "fim": 58.99,
+   "texto": "com a explicação junto.",
+   "bloco": 5
+  },
+  {
+   "ini": 59.57,
+   "fim": 62.77,
+   "texto": "Jesus é a forma grega do hebraico Yehoshua,",
+   "bloco": 5
+  },
+  {
+   "ini": 63.1,
+   "fim": 64.55,
+   "texto": "o mesmo nome de Josué.",
+   "bloco": 5
+  },
+  {
+   "ini": 65.08,
+   "fim": 65.63,
+   "texto": "Quer dizer:",
+   "bloco": 5
+  },
+  {
+   "ini": 66.02,
+   "fim": 67.22,
+   "texto": "o Senhor salva.",
+   "bloco": 5
+  },
+  {
+   "ini": 67.76,
+   "fim": 71.71,
+   "texto": "Calvino explica que o nome vem do verbo hebraico que significa salvar,",
+   "bloco": 6
+  },
+  {
+   "ini": 72.07,
+   "fim": 77.55,
+   "texto": "e que os tradutores gregos do Antigo Testamento já escreviam o nome de Josué desse mesmo jeito.",
+   "bloco": 6
+  },
+  {
+   "ini": 78.1,
+   "fim": 78.94,
+   "texto": "Lembra de Josué?",
+   "bloco": 7
+  },
+  {
+   "ini": 79.46,
+   "fim": 81.26,
+   "texto": "Moisés mudou o nome dele,",
+   "bloco": 7
+  },
+  {
+   "ini": 81.26,
+   "fim": 82.77,
+   "texto": "de Oseias para Josué.",
+   "bloco": 7
+  },
+  {
+   "ini": 83.28,
+   "fim": 85.8,
+   "texto": "Foi ele que levou o povo para a terra prometida.",
+   "bloco": 7
+  },
+  {
+   "ini": 86.33,
+   "fim": 87.86,
+   "texto": "Mas a carta aos Hebreus diz:",
+   "bloco": 7
+  },
+  {
+   "ini": 88.35,
+   "fim": 90.77,
+   "texto": "Pois se Josué tivesse lhes dado repouso,",
+   "bloco": 7
+  },
+  {
+   "ini": 91.08,
+   "fim": 94.21,
+   "texto": "ele não teria falado depois a respeito de outro dia.",
+   "bloco": 7
+  },
+  {
+   "ini": 94.74,
+   "fim": 95.56,
+   "texto": "E no grego,",
+   "bloco": 8
+  },
+  {
+   "ini": 95.56,
+   "fim": 95.86,
+   "texto": "ali,",
+   "bloco": 8
+  },
+  {
+   "ini": 96.2,
+   "fim": 99.21,
+   "texto": "o nome de Josué é exatamente Jesus.",
+   "bloco": 8
+  },
+  {
+   "ini": 99.77,
+   "fim": 102.56,
+   "texto": "O primeiro Jesus levou o povo até uma terra.",
+   "bloco": 8
+  },
+  {
+   "ini": 102.95,
+   "fim": 104.53,
+   "texto": "Não conseguiu dar o descanso.",
+   "bloco": 8
+  },
+  {
+   "ini": 105.06,
+   "fim": 106.86,
+   "texto": "O segundo veio para isso.",
+   "bloco": 8
+  },
+  {
+   "ini": 107.4,
+   "fim": 109.34,
+   "texto": "Repare também do que ele salva:",
+   "bloco": 9
+  },
+  {
+   "ini": 109.7,
+   "fim": 110.89,
+   "texto": "de seus pecados.",
+   "bloco": 9
+  },
+  {
+   "ini": 111.36,
+   "fim": 112.1,
+   "texto": "Não de Roma,",
+   "bloco": 9
+  },
+  {
+   "ini": 112.1,
+   "fim": 113.64,
+   "texto": "não dos inimigos de fora.",
+   "bloco": 9
+  },
+  {
+   "ini": 114.12,
+   "fim": 115.94,
+   "texto": "O anjo vai direto na raiz.",
+   "bloco": 9
+  },
+  {
+   "ini": 116.46,
+   "fim": 120.62,
+   "texto": "Calvino diz que aqueles a quem Cristo é enviado para salvar estão,",
+   "bloco": 10
+  },
+  {
+   "ini": 120.62,
+   "fim": 121.44,
+   "texto": "em si mesmos,",
+   "bloco": 10
+  },
+  {
+   "ini": 121.44,
+   "fim": 122.01,
+   "texto": "perdidos.",
+   "bloco": 10
+  },
+  {
+   "ini": 122.53,
+   "fim": 124.16,
+   "texto": "E que ele salva de dois modos:",
+   "bloco": 10
+  },
+  {
+   "ini": 124.6,
+   "fim": 125.82,
+   "texto": "com o perdão gratuito,",
+   "bloco": 10
+  },
+  {
+   "ini": 125.82,
+   "fim": 127.37,
+   "texto": "que nos livra da condenação,",
+   "bloco": 10
+  },
+  {
+   "ini": 127.72,
+   "fim": 128.75,
+   "texto": "e com o Espírito,",
+   "bloco": 10
+  },
+  {
+   "ini": 128.75,
+   "fim": 131.29,
+   "texto": "que nos liberta para viver para a justiça.",
+   "bloco": 10
+  },
+  {
+   "ini": 131.81,
+   "fim": 132.96,
+   "texto": "Por isso Pedro diz:",
+   "bloco": 11
+  },
+  {
+   "ini": 133.32,
+   "fim": 135.21,
+   "texto": "em nenhum outro há salvação.",
+   "bloco": 11
+  },
+  {
+   "ini": 135.73,
+   "fim": 137.77,
+   "texto": "E o Catecismo de Heidelberg pergunta:",
+   "bloco": 11
+  },
+  {
+   "ini": 138.27,
+   "fim": 140.82,
+   "texto": "Por que o Filho de Deus se chama Jesus,",
+   "bloco": 11
+  },
+  {
+   "ini": 140.82,
+   "fim": 141.28,
+   "texto": "isto é,",
+   "bloco": 11
+  },
+  {
+   "ini": 141.28,
+   "fim": 141.87,
+   "texto": "Salvador?",
+   "bloco": 11
+  },
+  {
+   "ini": 142.45,
+   "fim": 145.04,
+   "texto": "Porque ele nos salva dos nossos pecados,",
+   "bloco": 11
+  },
+  {
+   "ini": 145.04,
+   "fim": 148.94,
+   "texto": "e em nenhum outro se deve buscar nem se pode achar salvação.",
+   "bloco": 11
+  },
+  {
+   "ini": 149.51,
+   "fim": 151.44,
+   "texto": "José acordou e obedeceu.",
+   "bloco": 12
+  },
+  {
+   "ini": 151.86,
+   "fim": 152.78,
+   "texto": "Recebeu Maria.",
+   "bloco": 12
+  },
+  {
+   "ini": 153.24,
+   "fim": 153.38,
+   "texto": "E,",
+   "bloco": 12
+  },
+  {
+   "ini": 153.38,
+   "fim": 155.06,
+   "texto": "quando o menino nasceu,",
+   "bloco": 12
+  },
+  {
+   "ini": 155.06,
+   "fim": 156.74,
+   "texto": "lhe pôs por nome Jesus.",
+   "bloco": 12
+  },
+  {
+   "ini": 157.3,
+   "fim": 158.05,
+   "texto": "Neste Natal,",
+   "bloco": 13
+  },
+  {
+   "ini": 158.05,
+   "fim": 160.17,
+   "texto": "cada vez que você ouvir esse nome,",
+   "bloco": 13
+  },
+  {
+   "ini": 160.53,
+   "fim": 162.2,
+   "texto": "ouça a promessa que vem nele:",
+   "bloco": 13
+  },
+  {
+   "ini": 162.72,
+   "fim": 163.97,
+   "texto": "o Senhor salva.",
+   "bloco": 13
+  },
+  {
+   "ini": 164.59,
+   "fim": 165.11,
+   "texto": "No Sola,",
+   "bloco": 14
+  },
+  {
+   "ini": 165.11,
+   "fim": 167.87,
+   "texto": "leia Mateus 1 com o comentário de Calvino,",
+   "bloco": 14
+  },
+  {
+   "ini": 168.31,
+   "fim": 170.78,
+   "texto": "toque em Jesus para ver o nome no original,",
+   "bloco": 14
+  },
+  {
+   "ini": 171.15,
+   "fim": 173.46,
+   "texto": "e siga o plano do Advento até o Natal.",
+   "bloco": 14
+  },
+  {
+   "ini": 173.98,
+   "fim": 176.75,
+   "texto": "Acesse solabiblia.com.br.",
+   "bloco": 15
+  },
+  {
+   "ini": 177.17,
+   "fim": 177.94,
+   "texto": "É gratuito,",
+   "bloco": 15
+  },
+  {
+   "ini": 177.94,
+   "fim": 178.99,
+   "texto": "e sem anúncios.",
+   "bloco": 15
+  },
+  {
+   "ini": 179.36,
+   "fim": 180.69,
+   "texto": "Sola Scriptura.",
+   "bloco": 15
+  }
+ ],
+ "legendas": [
+  {
+   "ini": 0.0,
+   "fim": 2.6,
+   "texto": "Antes de nascer, Jesus já tinha nome.",
+   "bloco": 0
+  },
+  {
+   "ini": 3.04,
+   "fim": 5.4,
+   "texto": "E esse nome era uma promessa inteira.",
+   "bloco": 0
+  },
+  {
+   "ini": 6.02,
+   "fim": 8.49,
+   "texto": "Maria estava prometida em casamento a José.",
+   "bloco": 1
+  },
+  {
+   "ini": 8.99,
+   "fim": 12.28,
+   "texto": "E, antes que vivessem juntos, ela apareceu grávida.",
+   "bloco": 1
+  },
+  {
+   "ini": 12.79,
+   "fim": 16.09,
+   "texto": "Mateus conta: José, seu marido, sendo justo,",
+   "bloco": 1
+  },
+  {
+   "ini": 16.09,
+   "fim": 18.41,
+   "texto": "e não querendo a expor à infâmia,",
+   "bloco": 1
+  },
+  {
+   "ini": 18.8,
+   "fim": 20.66,
+   "texto": "pensou em deixá-la secretamente.",
+   "bloco": 1
+  },
+  {
+   "ini": 21.24,
+   "fim": 24.89,
+   "texto": "Calvino observa que José não aprovava o pecado que imaginava,",
+   "bloco": 2
+  },
+  {
+   "ini": 25.31,
+   "fim": 30.22,
+   "texto": "mas que a brandura de sua disposição o impediu de recorrer ao rigor extremo da lei.",
+   "bloco": 2
+  },
+  {
+   "ini": 30.78,
+   "fim": 32.36,
+   "texto": "Ele ia embora em silêncio.",
+   "bloco": 2
+  },
+  {
+   "ini": 33.0,
+   "fim": 36.44,
+   "texto": "Foi então que um anjo do Senhor lhe apareceu em sonho, dizendo:",
+   "bloco": 3
+  },
+  {
+   "ini": 36.93,
+   "fim": 41.11,
+   "texto": "José, filho de Davi, não temas receber Maria, tua mulher,",
+   "bloco": 3
+  },
+  {
+   "ini": 41.52,
+   "fim": 44.54,
+   "texto": "porque o que nela está concebido é do Espírito Santo.",
+   "bloco": 3
+  },
+  {
+   "ini": 45.14,
+   "fim": 48.33,
+   "texto": "E o anjo diz mais: E ela dará à luz um filho,",
+   "bloco": 4
+  },
+  {
+   "ini": 48.68,
+   "fim": 50.75,
+   "texto": "e tu chamarás seu nome Jesus;",
+   "bloco": 4
+  },
+  {
+   "ini": 51.15,
+   "fim": 53.87,
+   "texto": "porque ele salvará seu povo de seus pecados.",
+   "bloco": 4
+  },
+  {
+   "ini": 54.42,
+   "fim": 56.43,
+   "texto": "O nome não foi escolhido pela família.",
+   "bloco": 5
+  },
+  {
+   "ini": 56.75,
+   "fim": 58.99,
+   "texto": "Veio do céu, com a explicação junto.",
+   "bloco": 5
+  },
+  {
+   "ini": 59.57,
+   "fim": 62.77,
+   "texto": "Jesus é a forma grega do hebraico Yehoshua,",
+   "bloco": 5
+  },
+  {
+   "ini": 63.1,
+   "fim": 64.55,
+   "texto": "o mesmo nome de Josué.",
+   "bloco": 5
+  },
+  {
+   "ini": 65.08,
+   "fim": 67.22,
+   "texto": "Quer dizer: o Senhor salva.",
+   "bloco": 5
+  },
+  {
+   "ini": 67.76,
+   "fim": 71.71,
+   "texto": "Calvino explica que o nome vem do verbo hebraico que significa salvar,",
+   "bloco": 6
+  },
+  {
+   "ini": 72.07,
+   "fim": 77.55,
+   "texto": "e que os tradutores gregos do Antigo Testamento já escreviam o nome de Josué desse mesmo jeito.",
+   "bloco": 6
+  },
+  {
+   "ini": 78.1,
+   "fim": 78.94,
+   "texto": "Lembra de Josué?",
+   "bloco": 7
+  },
+  {
+   "ini": 79.46,
+   "fim": 82.77,
+   "texto": "Moisés mudou o nome dele, de Oseias para Josué.",
+   "bloco": 7
+  },
+  {
+   "ini": 83.28,
+   "fim": 85.8,
+   "texto": "Foi ele que levou o povo para a terra prometida.",
+   "bloco": 7
+  },
+  {
+   "ini": 86.33,
+   "fim": 87.86,
+   "texto": "Mas a carta aos Hebreus diz:",
+   "bloco": 7
+  },
+  {
+   "ini": 88.35,
+   "fim": 90.77,
+   "texto": "Pois se Josué tivesse lhes dado repouso,",
+   "bloco": 7
+  },
+  {
+   "ini": 91.08,
+   "fim": 94.21,
+   "texto": "ele não teria falado depois a respeito de outro dia.",
+   "bloco": 7
+  },
+  {
+   "ini": 94.74,
+   "fim": 99.21,
+   "texto": "E no grego, ali, o nome de Josué é exatamente Jesus.",
+   "bloco": 8
+  },
+  {
+   "ini": 99.77,
+   "fim": 102.56,
+   "texto": "O primeiro Jesus levou o povo até uma terra.",
+   "bloco": 8
+  },
+  {
+   "ini": 102.95,
+   "fim": 104.53,
+   "texto": "Não conseguiu dar o descanso.",
+   "bloco": 8
+  },
+  {
+   "ini": 105.06,
+   "fim": 106.86,
+   "texto": "O segundo veio para isso.",
+   "bloco": 8
+  },
+  {
+   "ini": 107.4,
+   "fim": 110.89,
+   "texto": "Repare também do que ele salva: de seus pecados.",
+   "bloco": 9
+  },
+  {
+   "ini": 111.36,
+   "fim": 113.64,
+   "texto": "Não de Roma, não dos inimigos de fora.",
+   "bloco": 9
+  },
+  {
+   "ini": 114.12,
+   "fim": 115.94,
+   "texto": "O anjo vai direto na raiz.",
+   "bloco": 9
+  },
+  {
+   "ini": 116.46,
+   "fim": 120.62,
+   "texto": "Calvino diz que aqueles a quem Cristo é enviado para salvar estão,",
+   "bloco": 10
+  },
+  {
+   "ini": 120.62,
+   "fim": 122.01,
+   "texto": "em si mesmos, perdidos.",
+   "bloco": 10
+  },
+  {
+   "ini": 122.53,
+   "fim": 125.82,
+   "texto": "E que ele salva de dois modos: com o perdão gratuito,",
+   "bloco": 10
+  },
+  {
+   "ini": 125.82,
+   "fim": 128.75,
+   "texto": "que nos livra da condenação, e com o Espírito,",
+   "bloco": 10
+  },
+  {
+   "ini": 128.75,
+   "fim": 131.29,
+   "texto": "que nos liberta para viver para a justiça.",
+   "bloco": 10
+  },
+  {
+   "ini": 131.81,
+   "fim": 135.21,
+   "texto": "Por isso Pedro diz: em nenhum outro há salvação.",
+   "bloco": 11
+  },
+  {
+   "ini": 135.73,
+   "fim": 137.77,
+   "texto": "E o Catecismo de Heidelberg pergunta:",
+   "bloco": 11
+  },
+  {
+   "ini": 138.27,
+   "fim": 141.87,
+   "texto": "Por que o Filho de Deus se chama Jesus, isto é, Salvador?",
+   "bloco": 11
+  },
+  {
+   "ini": 142.45,
+   "fim": 145.04,
+   "texto": "Porque ele nos salva dos nossos pecados,",
+   "bloco": 11
+  },
+  {
+   "ini": 145.04,
+   "fim": 148.94,
+   "texto": "e em nenhum outro se deve buscar nem se pode achar salvação.",
+   "bloco": 11
+  },
+  {
+   "ini": 149.51,
+   "fim": 151.44,
+   "texto": "José acordou e obedeceu.",
+   "bloco": 12
+  },
+  {
+   "ini": 151.86,
+   "fim": 152.78,
+   "texto": "Recebeu Maria.",
+   "bloco": 12
+  },
+  {
+   "ini": 153.24,
+   "fim": 156.74,
+   "texto": "E, quando o menino nasceu, lhe pôs por nome Jesus.",
+   "bloco": 12
+  },
+  {
+   "ini": 157.3,
+   "fim": 160.17,
+   "texto": "Neste Natal, cada vez que você ouvir esse nome,",
+   "bloco": 13
+  },
+  {
+   "ini": 160.53,
+   "fim": 163.97,
+   "texto": "ouça a promessa que vem nele: o Senhor salva.",
+   "bloco": 13
+  },
+  {
+   "ini": 164.59,
+   "fim": 167.87,
+   "texto": "No Sola, leia Mateus 1 com o comentário de Calvino,",
+   "bloco": 14
+  },
+  {
+   "ini": 168.31,
+   "fim": 170.78,
+   "texto": "toque em Jesus para ver o nome no original,",
+   "bloco": 14
+  },
+  {
+   "ini": 171.15,
+   "fim": 173.46,
+   "texto": "e siga o plano do Advento até o Natal.",
+   "bloco": 14
+  },
+  {
+   "ini": 173.98,
+   "fim": 176.75,
+   "texto": "Acesse solabiblia.com.br.",
+   "bloco": 15
+  },
+  {
+   "ini": 177.17,
+   "fim": 178.99,
+   "texto": "É gratuito, e sem anúncios.",
+   "bloco": 15
+  },
+  {
+   "ini": 179.36,
+   "fim": 180.69,
+   "texto": "Sola Scriptura.",
+   "bloco": 15
+  }
+ ]
+}

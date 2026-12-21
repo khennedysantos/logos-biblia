@@ -10,7 +10,7 @@ const UI = {
     grego:"Grego — Textus Receptus", hebraico:"Hebraico — Códice de Leningrado",
     sugerir:"Sugerir correção", lexDef:"Definição (Strong)", lexKjv:"Como a KJV traduz", lexPagina:"Página completa, com todos os versículos", lexFonte:"Léxico de Strong (1890), definições em tradução automática (Claude) · Texto marcado: STEPBible/Tyndale House (CC BY)",
     referencias:"Referências", semRefs:"Sem referências para este versículo.", refFonte:"Referências: openbible.info (CC-BY)",
-    leituraCorrida:"Leitura contínua", prefNumeros:"Contar minha visita nos números públicos (anônimo)", soTexto:"Só o texto", ouvir:"Ouvir", ouvirOrig:"O texto original não tem voz: escolha uma tradução para ouvir", capituloFalado:"capítulo", dicaGesto:"Arraste para o lado para trocar de capítulo",
+    leituraCorrida:"Leitura contínua", prefNumeros:"Contar minha visita nos números públicos (anônimo)", soTexto:"Só o texto", ver3d:"Ver em 3D", peca3d:"{n} em 3D", ouvir:"Ouvir", ouvirOrig:"O texto original não tem voz: escolha uma tradução para ouvir", capituloFalado:"capítulo", dicaGesto:"Arraste para o lado para trocar de capítulo",
     prefChave:"Palavras-chave sublinhadas", chaveTrad:"Tradução", chaveAqui:"Neste versículo", chavePalavra:"A palavra",
     chaveVer:"Ver o versículo no original", chaveFonte:"Nota de estudo do Sola", fontesRot:"Fontes", chaveDica:"palavra-chave: ver o original e a explicação",
     prefVoc:"Significado das palavras difíceis", vocSig:"Significado", vocOrig:"No original", vocFonte:"Vocabulário do Sola",
@@ -64,10 +64,10 @@ const UI = {
       abrir:"Abrir com o original", rotuloVolta:"Abrir {ref} com o original" },
     paraHoje:"Para hoje", paraHojeSub:"Muda todo dia.", tambemHoje:"Também hoje",
     livrosBiblia:"Livros da Bíblia", verIndice:"Ver o índice com os nomes e os capítulos", maisEstudar:"Mais para estudar", novidades:"Novidades no Sola",
-    maisItens:["Original e Strong","Comentários","Referências","Temas e dicionário","Atlas bíblico","Planos de leitura","Pais da Igreja","Leitura diária","Linha do tempo"],
+    maisItens:["Original e Strong","Comentários","Referências","Temas e dicionário","Atlas bíblico","Planos de leitura","Pais da Igreja","Leitura diária","Linha do tempo","A Bíblia em 3D"],
     maisDesc:["Grego e hebraico palavra por palavra","Calvino em 47 livros, Matthew Henry em outros 18","As passagens paralelas de cada versículo",
       "5.000 temas de Nave, 3.900 verbetes de Easton","1.300 lugares, com as viagens de Paulo","M’Cheyne, NT em 90 dias, Heidelberg em 52 domingos",
-      "Agostinho, Atanásio e os primeiros séculos","A promessa do dia de Spurgeon e o Luz diária","A Bíblia e a história da Igreja, dos Pais a 1900"],
+      "Agostinho, Atanásio e os primeiros séculos","A promessa do dia de Spurgeon e o Luz diária","A Bíblia e a história da Igreja, dos Pais a 1900","O tabernáculo por dentro, nas medidas de Êxodo"],
     comoUsarSola:"Como usar o Sola",
     versoDia:"Versículo do dia",
     grupos:{pentateuco:"Pentateuco", historicos:"Históricos", poeticos:"Poéticos e sapienciais", maiores:"Profetas maiores",
@@ -180,7 +180,7 @@ const UI = {
     grego:"Greek — Textus Receptus", hebraico:"Hebrew — Leningrad Codex",
     sugerir:"Suggest a correction", lexDef:"Definition (Strong)", lexKjv:"KJV renderings", lexPagina:"Full page with every verse (in Portuguese)", lexFonte:"Strong's Lexicon (1890) · Tagged text: STEPBible/Tyndale House (CC BY)",
     referencias:"Cross-refs", semRefs:"No cross-references for this verse.", refFonte:"Cross-references: openbible.info (CC-BY)",
-    leituraCorrida:"Continuous reading", prefNumeros:"Count my visit in the public numbers (anonymous)", soTexto:"Text only", ouvir:"Listen", ouvirOrig:"The original text has no voice: choose a translation to listen", capituloFalado:"chapter", dicaGesto:"Swipe sideways to change chapter",
+    leituraCorrida:"Continuous reading", prefNumeros:"Count my visit in the public numbers (anonymous)", soTexto:"Text only", ver3d:"See in 3D", peca3d:"See in 3D", ouvir:"Listen", ouvirOrig:"The original text has no voice: choose a translation to listen", capituloFalado:"chapter", dicaGesto:"Swipe sideways to change chapter",
     prefChave:"Underlined key words", chaveTrad:"Translation", chaveAqui:"In this verse", chavePalavra:"The word",
     chaveVer:"See the verse in the original", chaveFonte:"Sola study note", fontesRot:"Sources", chaveDica:"key word: see the original and the explanation",
     prefVoc:"Meaning of hard words", vocSig:"Meaning", vocOrig:"In the original", vocFonte:"Sola glossary",
@@ -350,7 +350,7 @@ const UI = {
     grego:"Griego — Textus Receptus", hebraico:"Hebreo — Códice de Leningrado",
     sugerir:"Sugerir corrección", lexDef:"Definición (Strong)", lexKjv:"Traducciones en la KJV", lexPagina:"Página completa con todos los versículos (en portugués)", lexFonte:"Léxico de Strong (1890) · Texto marcado: STEPBible/Tyndale House (CC BY)",
     referencias:"Referencias", semRefs:"Sin referencias para este versículo.", refFonte:"Referencias: openbible.info (CC-BY)",
-    leituraCorrida:"Lectura continua", prefNumeros:"Contar mi visita en los números públicos (anónimo)", soTexto:"Solo el texto", ouvir:"Escuchar", ouvirOrig:"El texto original no tiene voz: elige una traducción para escuchar", capituloFalado:"capítulo", dicaGesto:"Desliza de lado para cambiar de capítulo",
+    leituraCorrida:"Lectura continua", prefNumeros:"Contar mi visita en los números públicos (anónimo)", soTexto:"Solo el texto", ver3d:"Ver en 3D", peca3d:"Ver en 3D", ouvir:"Escuchar", ouvirOrig:"El texto original no tiene voz: elige una traducción para escuchar", capituloFalado:"capítulo", dicaGesto:"Desliza de lado para cambiar de capítulo",
     prefChave:"Palabras clave subrayadas", chaveTrad:"Traducción", chaveAqui:"En este versículo", chavePalavra:"La palabra",
     chaveVer:"Ver el versículo en el original", chaveFonte:"Nota de estudio de Sola", fontesRot:"Fuentes", chaveDica:"palabra clave: ver el original y la explicación",
     prefVoc:"Significado de palabras difíciles", vocSig:"Significado", vocOrig:"En el original", vocFonte:"Vocabulario de Sola",
@@ -515,9 +515,9 @@ const UI = {
     conviteTexto:"Entra con Google para guardar notas, resaltados y capítulos leídos y continuar en cualquier dispositivo. Es gratis." },
 };
 const NAV = {
-  pt:{caminho:"Seu caminho",familia:"Leitura diária",pais:"Pais da Igreja",leituras:"Leituras",lexico:"Léxico",meu:"Meu estudo",buscar:"Buscar",temas:"Temas",confissoes:"Confissões",dicionario:"Dicionário",planos:"Planos",tempo:"Linha do tempo",atlas:"Atlas",contexto:"Contexto",notas:"Anotações",ajuda:"Como usar",estudo:"Estante",apoiar:"Apoiar",mais:"Mais",prefs:"Tradução e idioma",estudar:"Estudar",inicio:"Início",biblia:"Bíblia",estudoCurto:"Estudo"},
-  en:{caminho:"Your path",familia:"Daily reading",pais:"Church Fathers",leituras:"Readings",lexico:"Lexicon",meu:"My study",buscar:"Search",temas:"Topics",confissoes:"Confessions",dicionario:"Dictionary",planos:"Plans",tempo:"Timeline",atlas:"Atlas",contexto:"Context",notas:"Notes",ajuda:"How to use",apoiar:"Support",estudo:"Study pane",mais:"More",prefs:"Translation and language",estudar:"Study",inicio:"Home",biblia:"Bible",estudoCurto:"Study"},
-  es:{caminho:"Tu camino",familia:"Lectura diaria",pais:"Padres de la Iglesia",leituras:"Lecturas",lexico:"Léxico",meu:"Mi estudio",buscar:"Buscar",temas:"Temas",confissoes:"Confesiones",dicionario:"Diccionario",planos:"Planes",tempo:"Cronología",atlas:"Atlas",contexto:"Contexto",notas:"Notas",ajuda:"Cómo usar",estudo:"Estante",apoiar:"Apoyar",mais:"Más",prefs:"Traducción e idioma",estudar:"Estudiar",inicio:"Inicio",biblia:"Biblia",estudoCurto:"Estudio"}
+  pt:{caminho:"Seu caminho",familia:"Leitura diária",pais:"Pais da Igreja",leituras:"Leituras",lexico:"Léxico",meu:"Meu estudo",buscar:"Buscar",temas:"Temas",confissoes:"Confissões",dicionario:"Dicionário",planos:"Planos",tempo:"Linha do tempo",atlas:"Atlas",tresd:"Em 3D",contexto:"Contexto",notas:"Anotações",ajuda:"Como usar",estudo:"Estante",apoiar:"Apoiar",mais:"Mais",prefs:"Tradução e idioma",estudar:"Estudar",inicio:"Início",biblia:"Bíblia",estudoCurto:"Estudo"},
+  en:{caminho:"Your path",familia:"Daily reading",pais:"Church Fathers",leituras:"Readings",lexico:"Lexicon",meu:"My study",buscar:"Search",temas:"Topics",confissoes:"Confessions",dicionario:"Dictionary",planos:"Plans",tempo:"Timeline",atlas:"Atlas",tresd:"In 3D",contexto:"Context",notas:"Notes",ajuda:"How to use",apoiar:"Support",estudo:"Study pane",mais:"More",prefs:"Translation and language",estudar:"Study",inicio:"Home",biblia:"Bible",estudoCurto:"Study"},
+  es:{caminho:"Tu camino",familia:"Lectura diaria",pais:"Padres de la Iglesia",leituras:"Lecturas",lexico:"Léxico",meu:"Mi estudio",buscar:"Buscar",temas:"Temas",confissoes:"Confesiones",dicionario:"Diccionario",planos:"Planes",tempo:"Cronología",atlas:"Atlas",tresd:"En 3D",contexto:"Contexto",notas:"Notas",ajuda:"Cómo usar",estudo:"Estante",apoiar:"Apoyar",mais:"Más",prefs:"Traducción e idioma",estudar:"Estudiar",inicio:"Inicio",biblia:"Biblia",estudoCurto:"Estudio"}
 };
 /* Guia "Como usar": grupos → [ação, ícone, título, texto]. A ação (mesma nos três idiomas) está em ACOES_AJUDA. */
 const AJUDA = {
@@ -545,7 +545,8 @@ const AJUDA = {
         ["temas","temas","Temas e doutrinas","Mais de 5.000 temas bíblicos (Nave), os 33 capítulos da Confissão de Fé de Westminster (1647), cada um com os textos de prova da própria Assembleia, e os credos antigos (Apostólico, Niceno, Atanásio e Calcedônia). Em “Todas as confissões e catecismos” estão também os Catecismos de Westminster, a Confissão Belga, o Catecismo de Heidelberg, os Cânones de Dort, as Confissões Batistas de Londres de 1644 e de 1689 e o Catecismo Batista."],
         ["dicionario","dicionario","Dicionário","Os verbetes do dicionário bíblico de Easton: pessoas, lugares, objetos e costumes."],
         ["tempo","tempo","Linha do tempo","Os grandes acontecimentos da Bíblia em ordem, da criação à igreja, e a história da Igreja até o século XIX: os Pais, a Reforma, as confissões e o evangelho no Brasil."],
-        ["atlas","atlas","Atlas","Mais de 1.300 lugares bíblicos no mapa e as viagens missionárias de Paulo."]]],
+        ["atlas","atlas","Atlas","Mais de 1.300 lugares bíblicos no mapa e as viagens missionárias de Paulo."],
+        ["tresd","cubo","A Bíblia em 3D","Entre no tabernáculo, gire e toque em cada peça para ver as medidas e os versículos. Nos capítulos que têm cena, como Êxodo 25, o botão “Ver em 3D” leva direto à peça que você está lendo."]]],
       ["Seu estudo", [
         ["marcar","anotacoes","Marcar, anotar e compartilhar","Toque num versículo para marcá-lo com uma das quatro cores de lápis seco, escrever uma anotação, copiar o texto ou compartilhá-lo como imagem. No comentário de Calvino ou de Henry, selecione um trecho para marcá-lo também, ou para levá-lo à anotação do versículo."],
         ["notas","anotacoes","Minhas anotações","Todas as suas anotações e os trechos marcados nos comentários num só lugar, com o versículo de cada um."],
@@ -581,7 +582,8 @@ const AJUDA = {
         ["temas","temas","Topics and doctrines","Over 5,000 Bible topics (Nave), the 33 chapters of the Westminster Confession of Faith (1647), each with the Assembly's own proof texts, and the ancient creeds (Apostles', Nicene, Athanasian and Chalcedon). The confessions page also has the Westminster Catechisms, the Belgic Confession, the Heidelberg Catechism, the Canons of Dort, the 1644 and 1689 London Baptist Confessions and the Baptist Catechism (in Portuguese)."],
         ["dicionario","dicionario","Dictionary","Easton’s Bible Dictionary: people, places, objects and customs."],
         ["tempo","tempo","Timeline","The great events of the Bible in order, from creation to the church, and church history to the 19th century: the Fathers, the Reformation, the confessions."],
-        ["atlas","atlas","Atlas","Over 1,300 Bible places on the map and Paul’s missionary journeys."]]],
+        ["atlas","atlas","Atlas","Over 1,300 Bible places on the map and Paul’s missionary journeys."],
+        ["tresd","cubo","The Bible in 3D","Walk into the tabernacle, turn it around and tap each piece to see its measures and verses (in Portuguese). In chapters that have a scene, like Exodus 25, “See in 3D” takes you straight to the piece you are reading about."]]],
       ["Your study", [
         ["marcar","anotacoes","Highlight, note and share","Tap a verse to highlight it in one of four colors, write a note, copy it or share it as an image. In Calvin's or Henry's commentary, select a passage to highlight it too, or to add it to the verse note."],
         ["notas","anotacoes","My notes","All your notes and highlights in one place, each with its verse."],
@@ -617,7 +619,8 @@ const AJUDA = {
         ["temas","temas","Temas y doctrinas","Más de 5.000 temas bíblicos (Nave), los 33 capítulos de la Confesión de Fe de Westminster (1647), con los textos de prueba de la propia Asamblea, y los credos antiguos (Apostólico, Niceno, Atanasio y Calcedonia), en portugués. En la página de confesiones están también los Catecismos de Westminster, la Confesión Belga, el Catecismo de Heidelberg, los Cánones de Dort, las Confesiones Bautistas de Londres de 1644 y de 1689 y el Catecismo Bautista."],
         ["dicionario","dicionario","Diccionario","El diccionario bíblico de Easton: personas, lugares, objetos y costumbres."],
         ["tempo","tempo","Cronología","Los grandes acontecimientos de la Biblia en orden, de la creación a la iglesia, y la historia de la Iglesia hasta el siglo XIX: los Padres, la Reforma, las confesiones."],
-        ["atlas","atlas","Atlas","Más de 1.300 lugares bíblicos en el mapa y los viajes misioneros de Pablo."]]],
+        ["atlas","atlas","Atlas","Más de 1.300 lugares bíblicos en el mapa y los viajes misioneros de Pablo."],
+        ["tresd","cubo","La Biblia en 3D","Entra en el tabernáculo, gíralo y toca cada pieza para ver sus medidas y versículos (en portugués). En los capítulos que tienen escena, como Éxodo 25, “Ver en 3D” lleva directo a la pieza que estás leyendo."]]],
       ["Tu estudio", [
         ["marcar","anotacoes","Resaltar, anotar y compartir","Toca un versículo para resaltarlo en uno de cuatro colores, anotar, copiarlo o compartirlo como imagen. En el comentario de Calvino o de Henry, selecciona un fragmento para resaltarlo también, o para llevarlo a la nota del versículo."],
         ["notas","anotacoes","Mis notas","Todas tus notas y resaltados en un solo lugar, con su versículo."],
@@ -652,6 +655,7 @@ const ACOES_AJUDA = {
   dicionario: ()=>abrirBusca("dicionario"),
   tempo: ()=>{ montarTempo(); alternarPainel("painelTempo", true); },
   atlas: ()=>abrirAtlas(),
+  tresd: ()=>{ location.href = "/3d/"; },
   marcar: ()=>irPara("JHN", 3, 16),
   notas: ()=>{ montarNotas(); alternarPainel("painelNotas", true); },
   planos: ()=>{ montarPlanos(null); alternarPainel("painelPlanos", true); },
@@ -863,6 +867,15 @@ function htmlCitacoes(cits, x, selo = x.citSelo, fonte = x.citFonte){
     (cits.length > mostrar.length ? `<p class="estudo-vazio">${x.citMais.replace("{n}", cits.length - mostrar.length)}</p>` : "") +
     `<p class="fonte">${fonte}</p></div>`;
 }
+/* Cenas em 3D (/3d/, dez/2026): data/cenas/indice.json (gerado pelo paginas_3d.py) diz que trechos têm cena, em
+   {LIVRO: [[cap, v1, v2, cena, parada, nome]]}. O botão "Ver em 3D" do capítulo, da barra do versículo e o link no
+   começo de cada trecho levam à peça de que o texto fala. */
+async function carregarCenas(){
+  if(!est.cenas){ try{ est.cenas = await json("data/cenas/indice.json"); }catch(e){ return {}; } }
+  return est.cenas;
+}
+const cenasDoCap = ()=>((est.cenas || {})[est.livro] || []).filter(c=>c[0] === est.cap);
+const urlCena = (c)=>`/3d/${c[3]}/#${c[4]}`;
 async function idxDic(){ if(!est.idxDic){ est.idxDic = await json("data/dictionary/index.json"); } return est.idxDic; }
 async function aliasPT(){ if(!est.aliasPT){ try{ est.aliasPT = await json("data/topics/aliases_pt.json"); }catch(e){ est.aliasPT = {}; } } return est.aliasPT; }
 async function secaoPT(cache, pasta, letra){
@@ -1182,7 +1195,7 @@ function renderizarInicio(){
     const n = lidosPor[b.id] || 0, cls = n >= b.ch ? " class=\"lido\"" : n ? " class=\"lendo\"" : "";
     return `<a href="${urlLivro(b.id)}"${cls} title="${esc(nomeLivro(b.id))}"><span aria-hidden="true">${esc(ABREV_CURTA[b.id] || b.id)}</span><span class="vh">${esc(nomeLivro(b.id))}</span></a>`;
   }).join("");
-  const acoesMais = ["original","comentario","refs","temas","atlas","planos","pomba","coracao","tempo"];
+  const acoesMais = ["original","comentario","refs","temas","atlas","planos","pomba","coracao","tempo","cubo"];
   $("leitor").innerHTML = `<div class="inicio${temUlt ? " volta" : ""}">
     <section class="mesa-cabeca">
       <div class="mesa-topo mesa-novo">
@@ -1282,7 +1295,7 @@ function renderizarInicio(){
   $("btnDoutDia").addEventListener("click", ()=>doutDia ? abrirDoutrina(doutDia) : abrirBusca("temas"));
   const acoes = [()=>irPara("JHN",1,1,"original"), ()=>irPara("ROM",8,28,"comentario"), ()=>irPara("JHN",3,16,"referencias"),
     ()=>abrirBusca("temas"), abrirAtlas, ()=>{ montarPlanos(null); alternarPainel("painelPlanos", true); },
-    ()=>{ location.href = "/pais/"; }, ()=>{ location.href = "/familia/"; }, ()=>$("navTempo").click()];
+    ()=>{ location.href = "/pais/"; }, ()=>{ location.href = "/familia/"; }, ()=>$("navTempo").click(), ()=>$("navTresd").click()];
   document.querySelectorAll(".mais-estudar [data-mais]").forEach(b=>b.addEventListener("click", acoes[+b.dataset.mais]));
   // "Para hoje" no celular: carrossel de arrastar, com os pontinhos acompanhando
   const faixa = $("hojeFaixa"), pontos = $("hojePontos");
@@ -1393,17 +1406,18 @@ async function renderizarCapitulo(op){
     est.comparar ? carregarLivro(est.comparar, est.livro) : null,
     carregarPalavras(est.livro, est.cap),
     est.corrida ? null : carregarRefs(est.livro, est.cap),
+    carregarCenas(),
   ]);
   if(vez !== est.vez) return;   // o leitor já pediu outra página enquanto esta carregava
   leitor.classList.remove("carregando");
-  const g = grupoDe(est.livro);
+  const g = grupoDe(est.livro), cenas = cenasDoCap();
   let html = `<header class="cap-cabeca">
       <p class="cap-sobre"><a href="/">${info.t==="AT" ? x.at : x.nt}</a> · <a href="${urlLivro(est.livro)}">${x.grupos[g[1]]}</a></p>
       <h1 class="titulo-cap">${esc(nomeLivro(est.livro))} ${est.cap}</h1>${ornamento}
       <p class="sub-cap"><span>${esc(nomeTraducao(est.traducao))}${est.comparar ? " · " + esc(nomeTraducao(est.comparar)) : ""}</span>
         <button class="btn-contexto" id="btnCtxCap">${x.contexto}</button>
         <a class="btn-contexto" href="${urlLivro(est.livro)}">${x.todosCaps}</a></p>
-      <p class="so-texto-linha">${window.SolaOuvir ? `<button type="button" class="chip-so-texto" id="btnOuvir" aria-pressed="false"${["orig", "byz"].includes(est.traducao) ? ` disabled title="${esc(x.ouvirOrig)}"` : ""}>${ico("som")} ${x.ouvir}</button>` : ""}<button type="button" class="chip-so-texto${est.corrida ? " ativo" : ""}" id="btnSoTexto" aria-pressed="${est.corrida}">${ico("corrida")} ${x.soTexto}</button></p>
+      <p class="so-texto-linha">${window.SolaOuvir ? `<button type="button" class="chip-so-texto" id="btnOuvir" aria-pressed="false"${["orig", "byz"].includes(est.traducao) ? ` disabled title="${esc(x.ouvirOrig)}"` : ""}>${ico("som")} ${x.ouvir}</button>` : ""}<button type="button" class="chip-so-texto${est.corrida ? " ativo" : ""}" id="btnSoTexto" aria-pressed="${est.corrida}">${ico("corrida")} ${x.soTexto}</button>${cenas.length ? `<a class="chip-so-texto chip-3d" href="${urlCena(cenas[0])}">${ico("cubo")} ${x.ver3d}</a>` : ""}</p>
     </header>`;
   if(!livro){
     leitor.innerHTML = html + `<p class="erro-leitura">${x.erroCarregar}<br><br><button class="btn-ouro" id="btnTentar">${x.tentar}</button></p>`;
@@ -1448,9 +1462,11 @@ async function renderizarCapitulo(op){
       } else {
         corpoVerso = `<sup>${v}</sup>${textoVerso(texto, palavras && palavras[v], v, 0)}`;
       }
+      const cena = cenas.find(c=>c[1] === v && v > 1 && c[2] - v >= 3);
       html += `<div class="verso${comMargem}${emEst}${marca}" id="v${v}" data-v="${v}" tabindex="0">
         ${margem}<p class="escritura">${corpoVerso}${temNota}</p>
-        ${versosComp && versosComp[i] ? `<p class="comparado escritura">${esc(versosComp[i])}</p>` : ""}
+        ${versosComp && versosComp[i] ? `<p class="comparado escritura">${esc(versosComp[i])}</p>` : ""}${cena ? `
+        <p class="verso-3d"><a href="${urlCena(cena)}">${ico("cubo")} ${esc(x.peca3d.replace("{n}", cena[5]))}</a></p>` : ""}
         <div class="barra" role="toolbar" aria-label="${esc(refStr(est.livro, est.cap, v))}"></div>
         <div class="gavetas"></div>
       </div>`;
@@ -1685,13 +1701,14 @@ function montarBarra(el){
     `<span class="sep"></span>` +
     ["original","comentario","referencias","anotacao","copiar","compartilhar"].map(a=>
       `<button class="acao" data-acao="${a}">${x[a]}</button>`).join("") +
-    (window.SolaOuvir && !["orig", "byz"].includes(est.traducao) ? `<button class="acao" data-acao="ouvir">${ico("som")} ${x.ouvirDaqui}</button>` : "");
+    (window.SolaOuvir && !["orig", "byz"].includes(est.traducao) ? `<button class="acao" data-acao="ouvir">${ico("som")} ${x.ouvirDaqui}</button>` : "") +
+    cenasDoCap().filter(c=>c[1] <= v && v <= c[2]).map(c=>`<a class="acao" href="${urlCena(c)}">${ico("cubo")} ${x.ver3d}</a>`).join("");
   barra.querySelectorAll(".cor").forEach(b=>{
     b.classList.toggle("sel", est.marcas[chave]===b.dataset.cor);
     b.setAttribute("aria-pressed", est.marcas[chave]===b.dataset.cor);
     b.addEventListener("click", ()=>alternarMarcaVerso(v, b.dataset.cor));
   });
-  barra.querySelectorAll(".acao").forEach(b=>b.addEventListener("click", ()=>acaoVerso(el, v, b.dataset.acao, b)));
+  barra.querySelectorAll("button.acao").forEach(b=>b.addEventListener("click", ()=>acaoVerso(el, v, b.dataset.acao, b)));
 }
 
 async function copiarTexto(texto){
@@ -5756,6 +5773,7 @@ async function iniciar(){
   $("navCaminho").addEventListener("click", ()=>abrirCaminho());
   $("navPais").addEventListener("click", ()=>{ location.href = "/pais/"; });
   $("navLeituras").addEventListener("click", ()=>{ location.href = "/leituras/"; });
+  $("navTresd").addEventListener("click", ()=>{ location.href = "/3d/"; });
   $("navLexico").addEventListener("click", ()=>{ contar("ferr:lexico"); location.href = "/lexico/"; });
   $("navDic").addEventListener("click", ()=>abrirBusca("dicionario"));
   $("navTempo").addEventListener("click", ()=>{ montarTempo(); alternarPainel("painelTempo"); });

@@ -39,10 +39,11 @@ def frases(blocos):
     """[(bloco, texto marcado, forte)]: cortes depois de . ! ? : ; (fortes) e de vírgula (fracos), fora das chaves."""
     saida = []
     for b, bloco in enumerate(blocos):
-        partes = re.findall(r"(?:\{[^}]*\}|[^,.;:!?{])+[,.;:!?]*", bloco)
+        # as aspas que fecham uma citação ficam com a frase (senão viravam uma "frase" só com elas)
+        partes = re.findall(r"(?:\{[^}]*\}|[^,.;:!?{])+[,.;:!?]*[\"”»’]*", bloco)
         partes = [p.strip() for p in partes if p.strip()]
         for i, p in enumerate(partes):
-            forte = i == len(partes) - 1 or p[-1] in ".;:!?"
+            forte = i == len(partes) - 1 or p.rstrip('"”»’')[-1:] in tuple(".;:!?")
             saida.append((b, p, forte))
     return saida
 

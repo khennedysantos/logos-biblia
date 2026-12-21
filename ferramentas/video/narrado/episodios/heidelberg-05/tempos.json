@@ -1,0 +1,1005 @@
+{
+ "duracao": 194.69,
+ "blocos": [
+  {
+   "ini": 0.0,
+   "fim": 4.6,
+   "texto": "Se a justiça de Deus exige que o pecado seja pago, quem é que pode pagar?"
+  },
+  {
+   "ini": 5.57,
+   "fim": 16.77,
+   "texto": "Domingo passado, o Catecismo de Heidelberg mostrou que Deus é misericordioso, mas é igualmente justo. Hoje ele faz a pergunta seguinte, a mais urgente de todas."
+  },
+  {
+   "ini": 17.5,
+   "fim": 29.75,
+   "texto": "Pergunta doze: Uma vez que, pelo justo juízo de Deus, merecemos castigo temporal e eterno, que se requer para que escapemos desse castigo e sejamos outra vez recebidos em graça?"
+  },
+  {
+   "ini": 30.48,
+   "fim": 40.41,
+   "texto": "E a resposta: Deus quer que a sua justiça seja satisfeita; por isso devemos dar-lhe plena satisfação, ou por nós mesmos ou por outro."
+  },
+  {
+   "ini": 40.91,
+   "fim": 52.73,
+   "texto": "Deus não finge que a dívida não existe. O próprio Jesus ensinou a orar assim: perdoa-nos nossas dívidas. O pecado é uma dívida. E dívida, alguém tem que pagar."
+  },
+  {
+   "ini": 53.46,
+   "fim": 62.7,
+   "texto": "Pergunta treze: Podemos nós mesmos dar essa satisfação? De modo nenhum; pelo contrário, cada dia aumentamos a nossa culpa."
+  },
+  {
+   "ini": 63.26,
+   "fim": 75.19,
+   "texto": "Quem tenta pagar a dívida com o próprio esforço, aumenta a dívida no mesmo dia. O salmo diz: Se tu, Senhor, considerares todas as perversidades, quem resistirá, Senhor?"
+  },
+  {
+   "ini": 75.92,
+   "fim": 80.77,
+   "texto": "Pergunta catorze: Pode alguma simples criatura dar satisfação por nós?"
+  },
+  {
+   "ini": 81.35,
+   "fim": 96.97,
+   "texto": "Nenhuma; porque, em primeiro lugar, Deus não quer castigar em outra criatura aquilo de que o homem se fez culpado; e, além disso, nenhuma simples criatura pode suportar o peso da ira eterna de Deus contra o pecado e livrar dela os outros."
+  },
+  {
+   "ini": 97.34,
+   "fim": 114.55,
+   "texto": "Nem anjo, nem animal, nem outro homem. O salmo diz: ninguém pode livrar o seu irmão, nem pagar a Deus o seu resgate, porque a redenção da sua alma é caríssima. E Hebreus: é impossível que o sangue de touros e de bodes tire pecados."
+  },
+  {
+   "ini": 115.24,
+   "fim": 120.38,
+   "texto": "Então vem a última pergunta: Que mediador e redentor, então, devemos buscar?"
+  },
+  {
+   "ini": 121.05,
+   "fim": 131.28,
+   "texto": "Um que seja verdadeiro homem e sem pecado, e contudo mais poderoso que todas as criaturas; isto é, que seja ao mesmo tempo verdadeiro Deus."
+  },
+  {
+   "ini": 131.77,
+   "fim": 142.33,
+   "texto": "Homem, porque foi o homem que pecou. Sem pecado, porque quem deve não paga a dívida dos outros. E Deus, porque só Deus aguenta o peso da ira eterna."
+  },
+  {
+   "ini": 143.0,
+   "fim": 158.28,
+   "texto": "Calvino, comentando Hebreus, diz que o Filho de Deus assumiu a nossa natureza para tornar-se capaz de morrer, pois, como Deus, não podia sofrer a morte. Ele se fez homem para que tivéssemos em nossa própria carne o preço de nossa redenção."
+  },
+  {
+   "ini": 158.94,
+   "fim": 173.22,
+   "texto": "O catecismo ainda não diz o nome. Mas, a cinco dias do Natal, a gente já sabe quem é. Paulo escreve: há um só Deus, e um só Mediador entre Deus e os seres humanos: o humano Cristo Jesus."
+  },
+  {
+   "ini": 173.77,
+   "fim": 180.27,
+   "texto": "O único que podia pagar a dívida é o único que não devia nada. E foi para isso que ele nasceu."
+  },
+  {
+   "ini": 180.27,
+   "fim": 187.7,
+   "texto": "No Sola, leia o Domingo 5 do Catecismo de Heidelberg com os textos de prova, e o comentário de Calvino em Hebreus 2."
+  },
+  {
+   "ini": 188.02,
+   "fim": 194.69,
+   "texto": "Acesse solabiblia.com.br. É gratuito, e sem anúncios. Sola Scriptura."
+  }
+ ],
+ "frases": [
+  {
+   "ini": 0.0,
+   "fim": 3.09,
+   "texto": "Se a justiça de Deus exige que o pecado seja pago,",
+   "bloco": 0
+  },
+  {
+   "ini": 3.5,
+   "fim": 4.6,
+   "texto": "quem é que pode pagar?",
+   "bloco": 0
+  },
+  {
+   "ini": 5.57,
+   "fim": 6.55,
+   "texto": "Domingo passado,",
+   "bloco": 1
+  },
+  {
+   "ini": 6.55,
+   "fim": 10.2,
+   "texto": "o Catecismo de Heidelberg mostrou que Deus é misericordioso,",
+   "bloco": 1
+  },
+  {
+   "ini": 10.5,
+   "fim": 12.01,
+   "texto": "mas é igualmente justo.",
+   "bloco": 1
+  },
+  {
+   "ini": 12.68,
+   "fim": 14.68,
+   "texto": "Hoje ele faz a pergunta seguinte,",
+   "bloco": 1
+  },
+  {
+   "ini": 15.0,
+   "fim": 16.77,
+   "texto": "a mais urgente de todas.",
+   "bloco": 1
+  },
+  {
+   "ini": 17.5,
+   "fim": 18.41,
+   "texto": "Pergunta doze:",
+   "bloco": 2
+  },
+  {
+   "ini": 19.09,
+   "fim": 19.94,
+   "texto": "Uma vez que,",
+   "bloco": 2
+  },
+  {
+   "ini": 19.94,
+   "fim": 21.7,
+   "texto": "pelo justo juízo de Deus,",
+   "bloco": 2
+  },
+  {
+   "ini": 21.7,
+   "fim": 24.23,
+   "texto": "merecemos castigo temporal e eterno,",
+   "bloco": 2
+  },
+  {
+   "ini": 24.7,
+   "fim": 29.75,
+   "texto": "que se requer para que escapemos desse castigo e sejamos outra vez recebidos em graça?",
+   "bloco": 2
+  },
+  {
+   "ini": 30.48,
+   "fim": 31.25,
+   "texto": "E a resposta:",
+   "bloco": 3
+  },
+  {
+   "ini": 31.89,
+   "fim": 34.85,
+   "texto": "Deus quer que a sua justiça seja satisfeita;",
+   "bloco": 3
+  },
+  {
+   "ini": 35.38,
+   "fim": 38.28,
+   "texto": "por isso devemos dar-lhe plena satisfação,",
+   "bloco": 3
+  },
+  {
+   "ini": 38.28,
+   "fim": 40.41,
+   "texto": "ou por nós mesmos ou por outro.",
+   "bloco": 3
+  },
+  {
+   "ini": 40.91,
+   "fim": 43.21,
+   "texto": "Deus não finge que a dívida não existe.",
+   "bloco": 4
+  },
+  {
+   "ini": 43.7,
+   "fim": 45.96,
+   "texto": "O próprio Jesus ensinou a orar assim:",
+   "bloco": 4
+  },
+  {
+   "ini": 46.45,
+   "fim": 48.21,
+   "texto": "perdoa-nos nossas dívidas.",
+   "bloco": 4
+  },
+  {
+   "ini": 48.71,
+   "fim": 50.37,
+   "texto": "O pecado é uma dívida.",
+   "bloco": 4
+  },
+  {
+   "ini": 50.78,
+   "fim": 51.36,
+   "texto": "E dívida,",
+   "bloco": 4
+  },
+  {
+   "ini": 51.36,
+   "fim": 52.73,
+   "texto": "alguém tem que pagar.",
+   "bloco": 4
+  },
+  {
+   "ini": 53.46,
+   "fim": 54.41,
+   "texto": "Pergunta treze:",
+   "bloco": 5
+  },
+  {
+   "ini": 54.98,
+   "fim": 57.46,
+   "texto": "Podemos nós mesmos dar essa satisfação?",
+   "bloco": 5
+  },
+  {
+   "ini": 58.05,
+   "fim": 59.08,
+   "texto": "De modo nenhum;",
+   "bloco": 5
+  },
+  {
+   "ini": 59.5,
+   "fim": 60.21,
+   "texto": "pelo contrário,",
+   "bloco": 5
+  },
+  {
+   "ini": 60.6,
+   "fim": 62.7,
+   "texto": "cada dia aumentamos a nossa culpa.",
+   "bloco": 5
+  },
+  {
+   "ini": 63.26,
+   "fim": 66.15,
+   "texto": "Quem tenta pagar a dívida com o próprio esforço,",
+   "bloco": 6
+  },
+  {
+   "ini": 66.15,
+   "fim": 67.97,
+   "texto": "aumenta a dívida no mesmo dia.",
+   "bloco": 6
+  },
+  {
+   "ini": 68.46,
+   "fim": 69.39,
+   "texto": "O salmo diz:",
+   "bloco": 6
+  },
+  {
+   "ini": 69.8,
+   "fim": 70.24,
+   "texto": "Se tu,",
+   "bloco": 6
+  },
+  {
+   "ini": 70.24,
+   "fim": 70.76,
+   "texto": "Senhor,",
+   "bloco": 6
+  },
+  {
+   "ini": 70.76,
+   "fim": 73.41,
+   "texto": "considerares todas as perversidades,",
+   "bloco": 6
+  },
+  {
+   "ini": 73.81,
+   "fim": 74.75,
+   "texto": "quem resistirá,",
+   "bloco": 6
+  },
+  {
+   "ini": 74.75,
+   "fim": 75.19,
+   "texto": "Senhor?",
+   "bloco": 6
+  },
+  {
+   "ini": 75.92,
+   "fim": 76.96,
+   "texto": "Pergunta catorze:",
+   "bloco": 7
+  },
+  {
+   "ini": 77.58,
+   "fim": 80.77,
+   "texto": "Pode alguma simples criatura dar satisfação por nós?",
+   "bloco": 7
+  },
+  {
+   "ini": 81.35,
+   "fim": 82.05,
+   "texto": "Nenhuma;",
+   "bloco": 8
+  },
+  {
+   "ini": 82.45,
+   "fim": 82.83,
+   "texto": "porque,",
+   "bloco": 8
+  },
+  {
+   "ini": 82.83,
+   "fim": 83.79,
+   "texto": "em primeiro lugar,",
+   "bloco": 8
+  },
+  {
+   "ini": 84.11,
+   "fim": 88.58,
+   "texto": "Deus não quer castigar em outra criatura aquilo de que o homem se fez culpado;",
+   "bloco": 8
+  },
+  {
+   "ini": 89.0,
+   "fim": 89.13,
+   "texto": "e,",
+   "bloco": 8
+  },
+  {
+   "ini": 89.13,
+   "fim": 89.86,
+   "texto": "além disso,",
+   "bloco": 8
+  },
+  {
+   "ini": 89.86,
+   "fim": 96.97,
+   "texto": "nenhuma simples criatura pode suportar o peso da ira eterna de Deus contra o pecado e livrar dela os outros.",
+   "bloco": 8
+  },
+  {
+   "ini": 97.34,
+   "fim": 98.06,
+   "texto": "Nem anjo,",
+   "bloco": 9
+  },
+  {
+   "ini": 98.06,
+   "fim": 98.94,
+   "texto": "nem animal,",
+   "bloco": 9
+  },
+  {
+   "ini": 98.94,
+   "fim": 100.21,
+   "texto": "nem outro homem.",
+   "bloco": 9
+  },
+  {
+   "ini": 100.74,
+   "fim": 101.7,
+   "texto": "O salmo diz:",
+   "bloco": 9
+  },
+  {
+   "ini": 102.11,
+   "fim": 104.26,
+   "texto": "ninguém pode livrar o seu irmão,",
+   "bloco": 9
+  },
+  {
+   "ini": 104.26,
+   "fim": 106.34,
+   "texto": "nem pagar a Deus o seu resgate,",
+   "bloco": 9
+  },
+  {
+   "ini": 106.34,
+   "fim": 109.17,
+   "texto": "porque a redenção da sua alma é caríssima.",
+   "bloco": 9
+  },
+  {
+   "ini": 109.63,
+   "fim": 110.27,
+   "texto": "E Hebreus:",
+   "bloco": 9
+  },
+  {
+   "ini": 110.69,
+   "fim": 114.55,
+   "texto": "é impossível que o sangue de touros e de bodes tire pecados.",
+   "bloco": 9
+  },
+  {
+   "ini": 115.24,
+   "fim": 116.93,
+   "texto": "Então vem a última pergunta:",
+   "bloco": 10
+  },
+  {
+   "ini": 117.52,
+   "fim": 119.05,
+   "texto": "Que mediador e redentor,",
+   "bloco": 10
+  },
+  {
+   "ini": 119.05,
+   "fim": 119.43,
+   "texto": "então,",
+   "bloco": 10
+  },
+  {
+   "ini": 119.43,
+   "fim": 120.38,
+   "texto": "devemos buscar?",
+   "bloco": 10
+  },
+  {
+   "ini": 121.05,
+   "fim": 124.04,
+   "texto": "Um que seja verdadeiro homem e sem pecado,",
+   "bloco": 11
+  },
+  {
+   "ini": 124.04,
+   "fim": 127.38,
+   "texto": "e contudo mais poderoso que todas as criaturas;",
+   "bloco": 11
+  },
+  {
+   "ini": 127.71,
+   "fim": 128.14,
+   "texto": "isto é,",
+   "bloco": 11
+  },
+  {
+   "ini": 128.52,
+   "fim": 131.28,
+   "texto": "que seja ao mesmo tempo verdadeiro Deus.",
+   "bloco": 11
+  },
+  {
+   "ini": 131.77,
+   "fim": 132.11,
+   "texto": "Homem,",
+   "bloco": 12
+  },
+  {
+   "ini": 132.11,
+   "fim": 133.73,
+   "texto": "porque foi o homem que pecou.",
+   "bloco": 12
+  },
+  {
+   "ini": 134.13,
+   "fim": 134.89,
+   "texto": "Sem pecado,",
+   "bloco": 12
+  },
+  {
+   "ini": 134.89,
+   "fim": 138.09,
+   "texto": "porque quem deve não paga a dívida dos outros.",
+   "bloco": 12
+  },
+  {
+   "ini": 138.53,
+   "fim": 139.15,
+   "texto": "E Deus,",
+   "bloco": 12
+  },
+  {
+   "ini": 139.46,
+   "fim": 142.33,
+   "texto": "porque só Deus aguenta o peso da ira eterna.",
+   "bloco": 12
+  },
+  {
+   "ini": 143.0,
+   "fim": 143.47,
+   "texto": "Calvino,",
+   "bloco": 13
+  },
+  {
+   "ini": 143.47,
+   "fim": 144.6,
+   "texto": "comentando Hebreus,",
+   "bloco": 13
+  },
+  {
+   "ini": 144.6,
+   "fim": 149.37,
+   "texto": "diz que o Filho de Deus assumiu a nossa natureza para tornar-se capaz de morrer,",
+   "bloco": 13
+  },
+  {
+   "ini": 149.76,
+   "fim": 150.12,
+   "texto": "pois,",
+   "bloco": 13
+  },
+  {
+   "ini": 150.12,
+   "fim": 150.83,
+   "texto": "como Deus,",
+   "bloco": 13
+  },
+  {
+   "ini": 150.83,
+   "fim": 152.61,
+   "texto": "não podia sofrer a morte.",
+   "bloco": 13
+  },
+  {
+   "ini": 153.1,
+   "fim": 158.28,
+   "texto": "Ele se fez homem para que tivéssemos em nossa própria carne o preço de nossa redenção.",
+   "bloco": 13
+  },
+  {
+   "ini": 158.94,
+   "fim": 160.91,
+   "texto": "O catecismo ainda não diz o nome.",
+   "bloco": 14
+  },
+  {
+   "ini": 161.33,
+   "fim": 161.61,
+   "texto": "Mas,",
+   "bloco": 14
+  },
+  {
+   "ini": 161.61,
+   "fim": 163.17,
+   "texto": "a cinco dias do Natal,",
+   "bloco": 14
+  },
+  {
+   "ini": 163.17,
+   "fim": 164.8,
+   "texto": "a gente já sabe quem é.",
+   "bloco": 14
+  },
+  {
+   "ini": 165.37,
+   "fim": 166.21,
+   "texto": "Paulo escreve:",
+   "bloco": 14
+  },
+  {
+   "ini": 166.72,
+   "fim": 167.71,
+   "texto": "há um só Deus,",
+   "bloco": 14
+  },
+  {
+   "ini": 167.71,
+   "fim": 171.05,
+   "texto": "e um só Mediador entre Deus e os seres humanos:",
+   "bloco": 14
+  },
+  {
+   "ini": 171.43,
+   "fim": 173.22,
+   "texto": "o humano Cristo Jesus.",
+   "bloco": 14
+  },
+  {
+   "ini": 173.77,
+   "fim": 177.94,
+   "texto": "O único que podia pagar a dívida é o único que não devia nada.",
+   "bloco": 15
+  },
+  {
+   "ini": 178.36,
+   "fim": 180.27,
+   "texto": "E foi para isso que ele nasceu.",
+   "bloco": 15
+  },
+  {
+   "ini": 180.27,
+   "fim": 180.76,
+   "texto": "No Sola,",
+   "bloco": 16
+  },
+  {
+   "ini": 180.76,
+   "fim": 185.12,
+   "texto": "leia o Domingo 5 do Catecismo de Heidelberg com os textos de prova,",
+   "bloco": 16
+  },
+  {
+   "ini": 185.12,
+   "fim": 187.7,
+   "texto": "e o comentário de Calvino em Hebreus 2.",
+   "bloco": 16
+  },
+  {
+   "ini": 188.02,
+   "fim": 190.76,
+   "texto": "Acesse solabiblia.com.br.",
+   "bloco": 17
+  },
+  {
+   "ini": 191.08,
+   "fim": 192.05,
+   "texto": "É gratuito,",
+   "bloco": 17
+  },
+  {
+   "ini": 192.05,
+   "fim": 193.37,
+   "texto": "e sem anúncios.",
+   "bloco": 17
+  },
+  {
+   "ini": 193.37,
+   "fim": 194.69,
+   "texto": "Sola Scriptura.",
+   "bloco": 17
+  }
+ ],
+ "legendas": [
+  {
+   "ini": 0.0,
+   "fim": 3.09,
+   "texto": "Se a justiça de Deus exige que o pecado seja pago,",
+   "bloco": 0
+  },
+  {
+   "ini": 3.5,
+   "fim": 4.6,
+   "texto": "quem é que pode pagar?",
+   "bloco": 0
+  },
+  {
+   "ini": 5.57,
+   "fim": 6.55,
+   "texto": "Domingo passado,",
+   "bloco": 1
+  },
+  {
+   "ini": 6.55,
+   "fim": 10.2,
+   "texto": "o Catecismo de Heidelberg mostrou que Deus é misericordioso,",
+   "bloco": 1
+  },
+  {
+   "ini": 10.5,
+   "fim": 12.01,
+   "texto": "mas é igualmente justo.",
+   "bloco": 1
+  },
+  {
+   "ini": 12.68,
+   "fim": 16.77,
+   "texto": "Hoje ele faz a pergunta seguinte, a mais urgente de todas.",
+   "bloco": 1
+  },
+  {
+   "ini": 17.5,
+   "fim": 21.7,
+   "texto": "Pergunta doze: Uma vez que, pelo justo juízo de Deus,",
+   "bloco": 2
+  },
+  {
+   "ini": 21.7,
+   "fim": 24.23,
+   "texto": "merecemos castigo temporal e eterno,",
+   "bloco": 2
+  },
+  {
+   "ini": 24.7,
+   "fim": 29.75,
+   "texto": "que se requer para que escapemos desse castigo e sejamos outra vez recebidos em graça?",
+   "bloco": 2
+  },
+  {
+   "ini": 30.48,
+   "fim": 34.85,
+   "texto": "E a resposta: Deus quer que a sua justiça seja satisfeita;",
+   "bloco": 3
+  },
+  {
+   "ini": 35.38,
+   "fim": 38.28,
+   "texto": "por isso devemos dar-lhe plena satisfação,",
+   "bloco": 3
+  },
+  {
+   "ini": 38.28,
+   "fim": 40.41,
+   "texto": "ou por nós mesmos ou por outro.",
+   "bloco": 3
+  },
+  {
+   "ini": 40.91,
+   "fim": 43.21,
+   "texto": "Deus não finge que a dívida não existe.",
+   "bloco": 4
+  },
+  {
+   "ini": 43.7,
+   "fim": 48.21,
+   "texto": "O próprio Jesus ensinou a orar assim: perdoa-nos nossas dívidas.",
+   "bloco": 4
+  },
+  {
+   "ini": 48.71,
+   "fim": 50.37,
+   "texto": "O pecado é uma dívida.",
+   "bloco": 4
+  },
+  {
+   "ini": 50.78,
+   "fim": 52.73,
+   "texto": "E dívida, alguém tem que pagar.",
+   "bloco": 4
+  },
+  {
+   "ini": 53.46,
+   "fim": 57.46,
+   "texto": "Pergunta treze: Podemos nós mesmos dar essa satisfação?",
+   "bloco": 5
+  },
+  {
+   "ini": 58.05,
+   "fim": 60.21,
+   "texto": "De modo nenhum; pelo contrário,",
+   "bloco": 5
+  },
+  {
+   "ini": 60.6,
+   "fim": 62.7,
+   "texto": "cada dia aumentamos a nossa culpa.",
+   "bloco": 5
+  },
+  {
+   "ini": 63.26,
+   "fim": 66.15,
+   "texto": "Quem tenta pagar a dívida com o próprio esforço,",
+   "bloco": 6
+  },
+  {
+   "ini": 66.15,
+   "fim": 67.97,
+   "texto": "aumenta a dívida no mesmo dia.",
+   "bloco": 6
+  },
+  {
+   "ini": 68.46,
+   "fim": 73.41,
+   "texto": "O salmo diz: Se tu, Senhor, considerares todas as perversidades,",
+   "bloco": 6
+  },
+  {
+   "ini": 73.81,
+   "fim": 75.19,
+   "texto": "quem resistirá, Senhor?",
+   "bloco": 6
+  },
+  {
+   "ini": 75.92,
+   "fim": 76.96,
+   "texto": "Pergunta catorze:",
+   "bloco": 7
+  },
+  {
+   "ini": 77.58,
+   "fim": 80.77,
+   "texto": "Pode alguma simples criatura dar satisfação por nós?",
+   "bloco": 7
+  },
+  {
+   "ini": 81.35,
+   "fim": 83.79,
+   "texto": "Nenhuma; porque, em primeiro lugar,",
+   "bloco": 8
+  },
+  {
+   "ini": 84.11,
+   "fim": 88.58,
+   "texto": "Deus não quer castigar em outra criatura aquilo de que o homem se fez culpado;",
+   "bloco": 8
+  },
+  {
+   "ini": 89.0,
+   "fim": 89.86,
+   "texto": "e, além disso,",
+   "bloco": 8
+  },
+  {
+   "ini": 89.86,
+   "fim": 96.97,
+   "texto": "nenhuma simples criatura pode suportar o peso da ira eterna de Deus contra o pecado e livrar dela os outros.",
+   "bloco": 8
+  },
+  {
+   "ini": 97.34,
+   "fim": 100.21,
+   "texto": "Nem anjo, nem animal, nem outro homem.",
+   "bloco": 9
+  },
+  {
+   "ini": 100.74,
+   "fim": 104.26,
+   "texto": "O salmo diz: ninguém pode livrar o seu irmão,",
+   "bloco": 9
+  },
+  {
+   "ini": 104.26,
+   "fim": 106.34,
+   "texto": "nem pagar a Deus o seu resgate,",
+   "bloco": 9
+  },
+  {
+   "ini": 106.34,
+   "fim": 109.17,
+   "texto": "porque a redenção da sua alma é caríssima.",
+   "bloco": 9
+  },
+  {
+   "ini": 109.63,
+   "fim": 110.27,
+   "texto": "E Hebreus:",
+   "bloco": 9
+  },
+  {
+   "ini": 110.69,
+   "fim": 114.55,
+   "texto": "é impossível que o sangue de touros e de bodes tire pecados.",
+   "bloco": 9
+  },
+  {
+   "ini": 115.24,
+   "fim": 119.43,
+   "texto": "Então vem a última pergunta: Que mediador e redentor, então,",
+   "bloco": 10
+  },
+  {
+   "ini": 119.43,
+   "fim": 120.38,
+   "texto": "devemos buscar?",
+   "bloco": 10
+  },
+  {
+   "ini": 121.05,
+   "fim": 124.04,
+   "texto": "Um que seja verdadeiro homem e sem pecado,",
+   "bloco": 11
+  },
+  {
+   "ini": 124.04,
+   "fim": 128.14,
+   "texto": "e contudo mais poderoso que todas as criaturas; isto é,",
+   "bloco": 11
+  },
+  {
+   "ini": 128.52,
+   "fim": 131.28,
+   "texto": "que seja ao mesmo tempo verdadeiro Deus.",
+   "bloco": 11
+  },
+  {
+   "ini": 131.77,
+   "fim": 133.73,
+   "texto": "Homem, porque foi o homem que pecou.",
+   "bloco": 12
+  },
+  {
+   "ini": 134.13,
+   "fim": 138.09,
+   "texto": "Sem pecado, porque quem deve não paga a dívida dos outros.",
+   "bloco": 12
+  },
+  {
+   "ini": 138.53,
+   "fim": 142.33,
+   "texto": "E Deus, porque só Deus aguenta o peso da ira eterna.",
+   "bloco": 12
+  },
+  {
+   "ini": 143.0,
+   "fim": 144.6,
+   "texto": "Calvino, comentando Hebreus,",
+   "bloco": 13
+  },
+  {
+   "ini": 144.6,
+   "fim": 149.37,
+   "texto": "diz que o Filho de Deus assumiu a nossa natureza para tornar-se capaz de morrer,",
+   "bloco": 13
+  },
+  {
+   "ini": 149.76,
+   "fim": 152.61,
+   "texto": "pois, como Deus, não podia sofrer a morte.",
+   "bloco": 13
+  },
+  {
+   "ini": 153.1,
+   "fim": 158.28,
+   "texto": "Ele se fez homem para que tivéssemos em nossa própria carne o preço de nossa redenção.",
+   "bloco": 13
+  },
+  {
+   "ini": 158.94,
+   "fim": 160.91,
+   "texto": "O catecismo ainda não diz o nome.",
+   "bloco": 14
+  },
+  {
+   "ini": 161.33,
+   "fim": 164.8,
+   "texto": "Mas, a cinco dias do Natal, a gente já sabe quem é.",
+   "bloco": 14
+  },
+  {
+   "ini": 165.37,
+   "fim": 167.71,
+   "texto": "Paulo escreve: há um só Deus,",
+   "bloco": 14
+  },
+  {
+   "ini": 167.71,
+   "fim": 171.05,
+   "texto": "e um só Mediador entre Deus e os seres humanos:",
+   "bloco": 14
+  },
+  {
+   "ini": 171.43,
+   "fim": 173.22,
+   "texto": "o humano Cristo Jesus.",
+   "bloco": 14
+  },
+  {
+   "ini": 173.77,
+   "fim": 177.94,
+   "texto": "O único que podia pagar a dívida é o único que não devia nada.",
+   "bloco": 15
+  },
+  {
+   "ini": 178.36,
+   "fim": 180.27,
+   "texto": "E foi para isso que ele nasceu.",
+   "bloco": 15
+  },
+  {
+   "ini": 180.27,
+   "fim": 180.76,
+   "texto": "No Sola,",
+   "bloco": 16
+  },
+  {
+   "ini": 180.76,
+   "fim": 185.12,
+   "texto": "leia o Domingo 5 do Catecismo de Heidelberg com os textos de prova,",
+   "bloco": 16
+  },
+  {
+   "ini": 185.12,
+   "fim": 187.7,
+   "texto": "e o comentário de Calvino em Hebreus 2.",
+   "bloco": 16
+  },
+  {
+   "ini": 188.02,
+   "fim": 190.76,
+   "texto": "Acesse solabiblia.com.br.",
+   "bloco": 17
+  },
+  {
+   "ini": 191.08,
+   "fim": 193.37,
+   "texto": "É gratuito, e sem anúncios.",
+   "bloco": 17
+  },
+  {
+   "ini": 193.37,
+   "fim": 194.69,
+   "texto": "Sola Scriptura.",
+   "bloco": 17
+  }
+ ]
+}

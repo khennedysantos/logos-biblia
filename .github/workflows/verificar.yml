@@ -23,7 +23,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: "22" }
       - name: JavaScript válido
-        run: node --check app.js && node --check sw.js
+        run: node --check app.js && node --check sw.js && node --check cenas/motor.js && node --check cenas/tabernaculo.js
       - name: Dados íntegros
         run: python3 ferramentas/validar_dados.py
       - name: Páginas geradas em dia

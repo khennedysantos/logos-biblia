@@ -58,6 +58,9 @@ def gerar(raiz, site, livros, slug, cortar, css, citacoes=None, pais=None):
     no_lexico = {k for letra in "GH" for k in ler(raiz / "data" / "strongs" / f"{letra}.json")}
     urls = []
     textos_bl = {}
+    # trechos com cena em 3D (/3d/): o versículo leva à peça de que o texto fala
+    arq_cenas = raiz / "data" / "cenas" / "indice.json"
+    cenas = ler(arq_cenas) if arq_cenas.exists() else {}
 
     def bl(l, c, v):
         if l not in textos_bl:
@@ -113,6 +116,9 @@ def gerar(raiz, site, livros, slug, cortar, css, citacoes=None, pais=None):
                         outras.append(f"<p><b>{sigla}</b> {e(t)}</p>")
                 if outras:
                     corpo.append('<div class="vs-trad">' + "".join(outras) + "</div>")
+                for cc, a, z, cena, parada, peca in cenas.get(l, []):
+                    if cc == c and a <= v <= z:
+                        corpo.append(f'<p class="lex-mais"><a href="/3d/{cena}/#{parada}">{e(peca)} em 3D ›</a></p>')
                 palavras = inter[v - 1] if v - 1 < len(inter) else []
                 if palavras:
                     itens = []

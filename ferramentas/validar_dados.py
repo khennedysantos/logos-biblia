@@ -33,7 +33,8 @@ def conferir_apelidos():
 def conferir_safari():
     """Regex com lookbehind ((?<= e (?<!) só funciona no Safari do iOS 16.4 em diante: nos iPhones mais antigos o
     arquivo inteiro deixa de carregar e o site fica sem nenhum botão (dez/2026, num iPhone 11). Fora do JS do site."""
-    for nome in ("app.js", "sw.js"):
+    nomes = ["app.js", "sw.js", "ouvir.js", "contar.js"] + [f"cenas/{a.name}" for a in sorted((DATA.parent / "cenas").glob("*.js"))]
+    for nome in nomes + ["vendor/three/three.min.js"]:
         for n, linha in enumerate((DATA.parent / nome).read_text(encoding="utf-8").splitlines(), 1):
             if re.search(r"\(\?<[=!]", linha):
                 erros.append(f"{nome}:{n}: regex com lookbehind ((?<= ou (?<!) quebra o site inteiro no Safari antes do iOS 16.4")
