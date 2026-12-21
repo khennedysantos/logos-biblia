@@ -3,7 +3,7 @@
    modelos e diz onde ficam as paradas. O texto vem pronto da página (seções #t-<parada>), então sem WebGL a página continua
    inteira para ler. */
 
-export function abrir(T, cena) {
+export function abrir(T, cena, extra) {
   const $ = (id) => document.getElementById(id);
   const palco = $("palco3d"), tela = $("tela3d"), marcas = $("marcas3d"), painel = $("painel3d");
   const dados = JSON.parse($("dados3d").textContent);
@@ -22,7 +22,10 @@ export function abrir(T, cena) {
 
   const espaco = new T.Scene();
   const camera = new T.PerspectiveCamera(50, 1, 0.12, 1100);
-  const mundo = cena.montar({ T, espaco, M, desenhista, calmo, toque, ...oficina(T) });
+  const pecas = { T, espaco, M, desenhista, calmo, toque, ...oficina(T) };
+  const mundo = cena.montar(extra ? { ...pecas, ...extra.cenario(pecas) } : pecas);
+  if (mundo.perto) camera.near = mundo.perto;   // cena grande: enxerga mais longe
+  if (mundo.longe) camera.far = mundo.longe;
   desenhista.shadowMap.needsUpdate = true;
 
   // ---------- câmera ----------

@@ -18,7 +18,7 @@ from paginas_confissoes import TOPO_CONF
 from paginas_pais import ESTILO_PAIS
 from paginas_versiculos import pagina_versiculo
 
-CENAS = ["tabernaculo"]          # a ordem em /3d/
+CENAS = ["tabernaculo", "arca-de-noe", "golias"]          # a ordem em /3d/
 DESC = "Os lugares e objetos da Bíblia em 3D, nas medidas que o texto dá, com o versículo de cada uma."
 # o topo é o das confissões, mas aqui a aba delas não está aberta
 TOPO_3D = re.sub(r'\bativa\b', "", TOPO_CONF).replace(' aria-current="page"', "")
@@ -62,6 +62,7 @@ ESTILO_3D = ESTILO_PAIS + """<style>
 .p3-anda small{display:block;color:#d8c9a6;font-size:.72rem;font-weight:500}
 #planta3d{position:absolute;left:.7rem;top:.7rem;width:clamp(7.6rem,19vw,13rem);background:rgba(29,24,17,.76);border-radius:.35rem;padding:.35rem}
 #planta3d svg{display:block;width:100%;height:auto;overflow:visible}
+#planta3d svg.corta{overflow:hidden}
 #planta3d .chao{fill:#d9b27a;fill-opacity:.2;stroke:#fdf6e6;stroke-width:.8}
 #planta3d .porta{stroke:#d3564a;stroke-width:1.8}
 #planta3d .tenda{fill:#e6b553;fill-opacity:.35;stroke:#f3cd7c;stroke-width:.8}
@@ -161,6 +162,9 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
         def valor(m):
             if m.get("un") == "":
                 return num(m["valor"])
+            if m.get("un") == "siclos":   # peso: 1 siclo = d["siclo"] gramas
+                kg = m["valor"] * d["siclo"] / 1000
+                return f'{num(m["valor"])} siclos <small>{num(round(kg, 1) if kg < 10 else round(kg))} kg</small>'
             metros = m["valor"] * d["covado"]
             metros = round(metros + 1e-9, 2 if metros < 10 else 1)
             return f'{num(m["valor"])} {"côvado" if m["valor"] == 1 else "côvados"} <small>{num(int(metros) if metros == int(metros) else metros)} m</small>'
@@ -168,12 +172,16 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
         def versos(refs):
             return '<ul class="p3-versos">' + "".join(f"<li>{link(r)} {e(verso(r))}</li>" for r in refs) + "</ul>"
 
-        secoes = []
+        secoes, autores = [], []
         for p in d["paradas"]:
-            ref, frase = p["calvino"]
+            quem = "calvino" if "calvino" in p else "henry"   # Calvino não comentou Samuel nem Reis: ali entra Matthew Henry
+            autor = {"calvino": "Calvino", "henry": "Matthew Henry"}[quem]
+            autores.append({"calvino": "João Calvino", "henry": "Matthew Henry"}[quem])
+            ref, frase = p[quem]
             l, c, v = ref.split(".")
-            com = calvino.setdefault((l, c), json.loads((raiz / "data" / "commentaries" / "calvin" / "pt" / l / f"{c}.json").read_text(encoding="utf-8")))
-            assert frase in com[v], f'{cid}: a citação de Calvino em {p["id"]} não está em {ref}'
+            pasta = {"calvino": "calvin", "henry": "henry"}[quem]
+            com = calvino.setdefault((quem, l, c), json.loads((raiz / "data" / "commentaries" / pasta / "pt" / l / f"{c}.json").read_text(encoding="utf-8")))
+            assert frase in com[v], f'{cid}: a citação de {autor} em {p["id"]} não está em {ref}'
             frase = frase[0].upper() + frase[1:]
             medidas = "".join(f'<dt>{e(med[i]["nome"])}</dt><dd>{valor(med[i])}</dd>' for i in p["medidas"])
             secoes.append(
@@ -181,7 +189,7 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
                 + (f'<h3>As medidas</h3><dl class="p3-med">{medidas}</dl>' if medidas else "")
                 + f'<h3>O que o texto diz</h3>{versos(p["versos"])}'
                 + f'<h3>O que o texto não diz</h3><p class="p3-nosso">{e(p["escolhas"])}</p>'
-                + f'<h3>Calvino</h3><blockquote class="p3-calvino">“{e(frase)}.”<footer>Comentário a {link(ref)}</footer></blockquote>'
+                + f'<h3>{autor}</h3><blockquote class="p3-calvino">“{e(frase)}.”<footer>Comentário a {link(ref)}</footer></blockquote>'
                 + f'<h3>Na mesma Bíblia</h3>{versos(p["tambem"])}</section>')
             assert p["id"] != "", cid
         for l, faixas in d["versiculos"].items():
@@ -195,7 +203,7 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
         titulo = f'{d["nome"]} em 3D'
         url = f"/3d/{cid}/"
         capa = f"/cenas/img/{cid}.jpg"
-        scripts = json.dumps([versao("vendor/three/three.min.js"), versao("cenas/motor.js"), versao(f"cenas/{cid}.js")])
+        scripts = json.dumps([versao("vendor/three/three.min.js"), versao("cenas/motor.js"), versao(f"cenas/{cid}.js")] + ([versao("cenas/cenario.js")] if cid != "tabernaculo" else []))
         html = (
             f'<div class="p3-linha"><h1>{e(titulo)}</h1><a href="/3d/">Todas as cenas</a><a class="p3-ir" href="#texto">Ler tudo em texto</a></div>'
             f'<div class="p3-cena"><div id="palco3d"><img src="{capa}" alt="" width="1600" height="900">'
@@ -211,10 +219,10 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
             f'<table class="p3-tabela"><thead><tr><th>Peça</th><th>Medida</th><th>No texto</th></tr></thead><tbody>{tabela}</tbody></table>'
             f'<h2>As contas que fecham</h2><ul class="p3-contas">{"".join(f"<li>{e(x)}</li>" for x in d["contas"])}</ul>'
             f'<h2>Quanto é um côvado</h2><p>{e(d["covado_nota"])}</p>'
-            '<p class="fonte">Cena, modelos e textos do Sola. Texto bíblico: Bíblia Livre. Comentário: João Calvino, em tradução automática. '
+            f'<p class="fonte">Cena, modelos e textos do Sola. Texto bíblico: Bíblia Livre. Comentário: {" e ".join(dict.fromkeys(autores))}, em tradução automática. '
             'Desenho em 3D com three.js (MIT).</p></div>'
             f'<script type="application/json" id="dados3d">{json.dumps(leve, ensure_ascii=False, separators=(",", ":"))}</script>'
-            f'<script type="module">const F=document.getElementById("falta3d");try{{const [T,m,c]=await Promise.all({scripts}.map(u=>import(u)));m.abrir(T,c);window.SolaContar&&SolaContar("ferr:tresd")}}'
+            f'<script type="module">const F=document.getElementById("falta3d");try{{const [T,m,c,k]=await Promise.all({scripts}.map(u=>import(u)));m.abrir(T,c,k);window.SolaContar&&SolaContar("ferr:tresd")}}'
             'catch(x){console.warn(x);F.textContent="Seu navegador não abriu a cena em 3D. A explicação de cada peça está logo abaixo, em texto."}</script>')
         seo = cabeca_seo(site + url, titulo, d["desc"], "article", [("Sola", "/"), ("Sola em 3D", "/3d/"), (d["nome"], url)]).replace("/og.png", f"/cenas/img/{cid}-og.jpg")
         arq = raiz / "3d" / cid / "index.html"
@@ -245,4 +253,18 @@ def planta_tabernaculo():
             + "</svg></div>")
 
 
-PLANTAS = {"tabernaculo": planta_tabernaculo}
+def planta(rotulo, vb, desenho, pontos, r, olho):
+    """a planta pequena no canto da cena: vb = viewBox, pontos = (parada, nome, x, z), r = raio do ponto, olho = tamanho da seta da câmera"""
+    return (f'<div id="planta3d"><svg class="corta" viewBox="{vb}" role="group" aria-label="Planta: {rotulo}">{desenho}'
+            f'<g class="olho"><path d="M0 0L{olho}-{olho * .55:g}V{olho * .55:g}Z"/></g>'
+            + "".join(f'<a href="#{i}" data-ir="{i}" aria-label="{n}"><circle class="toca" cx="{x}" cy="{y}" r="{r * 2.6:g}"/><circle class="ponto" cx="{x}" cy="{y}" r="{r}"/></a>' for i, n, x, y in pontos)
+            + "</svg></div>")
+
+
+PLANTAS = {
+    "tabernaculo": planta_tabernaculo,
+    "golias": lambda: planta("o vale de Elá", "-26 -20 52 58", '<path class="tenda" d="M-26-20H26V-13Q13-9 0-12T-26-11Z"/><path class="tenda" d="M-26 38H26V32Q12 29 0 31T-26 30Z"/><path class="veu" style="stroke-width:1.6;fill:none" d="M-26 26Q-13 21 0 25.500T26 27"/>',
+                             [("altura", "Golias", 0, 0), ("escudeiro", "Escudeiro", 4.6, 5), ("davi", "Davi", -0.6, 17)], 1.5, 11),
+    "arca-de-noe": lambda: planta("a arca de Noé", "-168 -64 336 150", '<rect class="tenda" style="stroke-width:2" x="-150" y="-25" width="300" height="50"/><path class="porta" style="stroke-width:5" d="M-5 25H5"/><path class="veu" style="stroke-width:1.6" d="M-3 27V61M3 27V61"/>',
+                                  [("madeira", "Madeira e betume", -131, 44), ("porta", "Porta", 0, 46), ("aposentos", "Aposentos", -20, 0), ("janela", "Janela", -46, 32), ("tamanho", "O tamanho", -150, 0), ("pisos", "Os três pisos", 84, 0)], 4.6, 34),
+}
