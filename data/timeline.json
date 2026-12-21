@@ -13,7 +13,7 @@
 {"nome":"Êxodo e deserto (c. 1446–1406 a.C.)","nome_en":"Exodus and wilderness (c. 1446–1406 BC)","nome_es":"Éxodo y desierto (c. 1446–1406 a.C.)","eventos":[
 {"d":"c. 1446 a.C.","t":"As dez pragas e a Páscoa; saída do Egito","r":[["EXO",12],["EXO",14]],"t_en":"The ten plagues and the Passover; leaving Egypt","t_es":"Las diez plagas y la Pascua; salida de Egipto"},
 {"d":"—","t":"A Lei entregue no Sinai","r":[["EXO",20]],"t_en":"The Law given at Sinai","t_es":"La Ley entregada en el Sinaí"},
-{"d":"—","t":"O tabernáculo é erguido","r":[["EXO",40]],"t_en":"The tabernacle is set up","t_es":"Se levanta el tabernáculo"},
+{"d":"—","t":"O tabernáculo é erguido","u":"/3d/tabernaculo/","r":[["EXO",40]],"t_en":"The tabernacle is set up","t_es":"Se levanta el tabernáculo"},
 {"d":"—","t":"40 anos de peregrinação no deserto","r":[["NUM",14]],"t_en":"40 years of wandering in the wilderness","t_es":"40 años de peregrinación en el desierto"}]},
 {"nome":"Conquista e juízes (c. 1406–1050 a.C.)","nome_en":"Conquest and judges (c. 1406–1050 BC)","nome_es":"Conquista y jueces (c. 1406–1050 a.C.)","eventos":[
 {"d":"c. 1406 a.C.","t":"Travessia do Jordão; queda de Jericó","r":[["JOS",3],["JOS",6]],"t_en":"Crossing the Jordan; the fall of Jericho","t_es":"El cruce del Jordán; la caída de Jericó"},

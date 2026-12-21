@@ -12,7 +12,7 @@ if(t!=="claro"&&t!=="escuro")t=matchMedia("(prefers-color-scheme: dark)").matche
 document.documentElement.dataset.tema=t;</script>
 <link rel="preload" href="/fontes/cardo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fontes/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=6c836eb89b">
+<link rel="stylesheet" href="/style.css?v=fab402ff62">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/icone-192.png" sizes="192x192" type="image/png">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
@@ -55,6 +55,7 @@ document.documentElement.dataset.tema=t;</script>
 <symbol id="i-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></symbol>
 <symbol id="i-casa" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></symbol>
 <symbol id="i-seta" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-cubo" viewBox="0 0 24 24"><path d="M12 3l8 4.500v9L12 21l-8-4.500v-9z"/><path d="M4 7.500l8 4.500 8-4.500M12 12v9"/></symbol>
 <symbol id="i-original" viewBox="0 0 24 24"><path d="M4 20l5-14 5 14M6 15h6"/><path d="M16 9c3 0 4 2 4 5v6M20 13c-3 0-5 1-5 3.500s3 3.500 5 1"/></symbol>
 <symbol id="i-comentario" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></symbol>
 <symbol id="i-refs" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700l-1 1"/><path d="M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1"/></symbol>
@@ -98,6 +99,7 @@ document.documentElement.dataset.tema=t;</script>
     <button id="navDic" data-nav="dicionario" class="em-estudar"><svg class="ico"><use href="#i-dicionario"/></svg><span data-label>Dicionário</span></button>
     <button id="navLexico" data-nav="lexico" class="em-estudar"><svg class="ico"><use href="#i-original"/></svg><span data-label>Léxico</span></button>
     <button id="navAtlas" data-nav="atlas" class="em-estudar"><svg class="ico"><use href="#i-atlas"/></svg><span data-label>Atlas</span></button>
+    <button id="navTresd" data-nav="tresd" class="em-estudar"><svg class="ico"><use href="#i-cubo"/></svg><span data-label>Em 3D</span></button>
     <button id="navTempo" data-nav="tempo" class="em-estudar"><svg class="ico"><use href="#i-tempo"/></svg><span data-label>Linha do tempo</span></button>
     <button id="navContexto" data-nav="contexto" class="em-estudar"><svg class="ico"><use href="#i-contexto"/></svg><span data-label>Contexto</span></button>
     <button id="btnNotas" data-nav="notas" class="em-estudar"><svg class="ico"><use href="#i-anotacoes"/></svg><span data-label>Anotações</span></button>
@@ -334,6 +336,7 @@ document.documentElement.dataset.tema=t;</script>
     <p class="painel-texto">Voz gravada do “Ouvir” (Bíblia Livre): gerada com o Piper (Open Home Foundation) e a voz brasileira “faber”, de dados em domínio público (CC0), servida pelo repositório sola-audio no GitHub Pages.</p>
     <p class="painel-texto">Tipografia: Cardo, Cormorant Garamond e Inter (SIL Open Font License).
     Mapa: Leaflet (BSD) com terra, litoral, lagos e rios do Natural Earth (domínio público) e relevo calculado da elevação do Terrain Tiles (AWS Open Data: SRTM e GMTED da NASA/USGS, ETOPO1 da NOAA e EU-DEM do Copernicus).</p>
+    <p class="painel-texto">Cenas em 3D: modelos do próprio Sola, feitos com as medidas do texto bíblico e desenhados com o three.js (MIT).</p>
   </div>
 </div>
 
@@ -378,6 +381,6 @@ document.documentElement.dataset.tema=t;</script>
 </footer>
 
 <script defer src="/ouvir.js?v=8edb8f5c48"></script>
-<script defer src="/app.js?v=32f766d2c2"></script>
+<script defer src="/app.js?v=81089a0db9"></script>
 </body>
 </html>

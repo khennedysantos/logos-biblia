@@ -39,10 +39,11 @@ const AVULSAS = ["/biblia/joao/", "/biblia/joao/3/", "/biblia/joao/3/16/", "/lex
   "/dicionario/", "/dicionario/belem/", "/temas/", "/temas/fe/", "/confissoes/", "/confissoes/canones-de-dort/",
   "/confissoes/heidelberg/1/", "/confissoes/westminster/1/", "/confissoes/credos/niceno/", "/confissoes/confissao-escocesa/18/", "/confissoes/segunda-helvetica/15/", "/linha-do-tempo/", "/pais/", "/pais/agostinho/confissoes/1/1/", "/pais/atanasio/encarnacao/", "/pais/atanasio/encarnacao/8/", "/pais/diogneto/carta/", "/pais/inacio-de-antioquia/cartas/4/", "/pais/leao-magno/tomo-a-flaviano/", "/leituras/", "/leituras/jonathan-edwards/pecadores-nas-maos-de-um-deus-irado/",
   "/leituras/spurgeon/encarnacao-e-nascimento-de-cristo/", "/familia/", "/familia/marco/1/", "/atlas/", "/atlas/belem/",
-  "/atlas/jerusalem/", "/natal/", "/planos/", "/comece/", "/transparencia/", "/apoiar/", "/privacidade/"];
+  "/atlas/jerusalem/", "/natal/", "/3d/", "/planos/", "/comece/", "/transparencia/", "/apoiar/", "/privacidade/"];
 
 async function testar(motor, nomeMotor, rapido) {
-  const nav = await motor.launch();
+  // o WebGL das cenas em 3D (/3d/) no Chromium sem placa de vídeo: desenho por software
+  const nav = await motor.launch(nomeMotor === "chromium" ? { args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] } : {});
   const falhas = [], feitos = [];
   // um contexto novo por teste: localStorage limpo, sem convites, sem service worker, sem rede de fora
   async function pagina(largura) {
@@ -162,6 +163,40 @@ async function testar(motor, nomeMotor, rapido) {
     await esperar(p, () => document.getElementById("cmhRapido"));
     await p.click("#cmhRapido");
     await esperar(p, () => document.querySelectorAll("#conteudoCaminho .cmh-tarefa").length > 0 && /biblia/.test(localStorage.getItem("logos_caminho") || ""));
+  });
+  // Cenas em 3D: o capítulo leva à peça, e os modelos prontos têm as medidas e as quantidades que o texto dá (em côvados)
+  await teste("Êxodo 25 leva à arca em 3D, nas medidas do texto", 1280, async (p) => {
+    p.setDefaultTimeout(90000);
+    await p.goto(BASE + "/biblia/exodo/25/");
+    await esperar(p, () => document.querySelector(".cap-cabeca .chip-3d") && document.querySelector('#v10 .verso-3d a'));
+    await p.click("#v10 .verso-3d a");
+    await esperar(p, () => location.pathname === "/3d/tabernaculo/" && document.getElementById("falta3d"));
+    await esperar(p, () => document.documentElement.classList.contains("pronto3d") || /não abriu/.test(document.getElementById("falta3d").textContent), null, 90000);
+    if (!(await p.evaluate(() => !!window.Sola3D))) {
+      if (nomeMotor === "chromium") throw new Error("a cena não abriu");
+      return;   // navegador sem WebGL: fica o texto
+    }
+    const erradas = await p.evaluate(async () => {
+      if (Sola3D.estado().atual !== "arca") return ["abriu em " + Sola3D.estado().atual];
+      const med = Object.fromEntries((await (await fetch("/data/cenas/tabernaculo.json")).json()).medidas.map((m) => [m.id, m.valor]));
+      const { corpos, contas } = Sola3D.mundo, falta = [];
+      const conferir = (nome, achado, texto, folga = 0.01) => { if (!(Math.abs(achado - texto) <= folga)) falta.push(`${nome}: ${achado} (o texto diz ${texto})`); };
+      // [peça, eixo do comprimento, eixo da largura]: a tenda fica ao longo de x; a arca, atravessada
+      for (const [id, c, l, folga] of [["altar", "x", "z"], ["mesa", "x", "z"], ["incenso", "x", "z"], ["arca", "z", "x"], ["atrio", "x", "z", 0.3]]) {
+        const b = corpos[id], tam = (e) => b.max[e] - b.min[e];
+        conferir(id + ", comprimento", tam(c), med[id + ".c"], folga); conferir(id + ", largura", tam(l), med[id + ".l"], folga);
+        conferir(id + ", altura", tam("y"), med[id + ".a"], folga);
+      }
+      conferir("propiciatório, comprimento", corpos.propiciatorio.max.z - corpos.propiciatorio.min.z, med["propiciatorio.c"]);
+      conferir("porta, largura", corpos.porta.max.z - corpos.porta.min.z, med["porta.l"]);
+      const n = { "colunas do átrio": med["atrio.sul"] + med["atrio.norte"] + med["atrio.oeste"] + 2 * med["atrio.leste"] + med["porta.colunas"],
+        "tábuas": med["tabuas.sul"] + med["tabuas.norte"] + med["tabuas.oeste"] + med["tabuas.cantos"], "bases de prata": med["bases.total"],
+        "barras": 3 * med["barras.lado"], "colunas do véu": med["veu.colunas"], "colunas da entrada": med["entrada.colunas"], "pães": med["mesa.paes"],
+        "copos dos braços": med["candelabro.bracos"] * med["candelabro.copos"], "copos da haste": med["candelabro.haste"], "lâmpadas": med["candelabro.lampadas"], "querubins": med.querubins };
+      for (const k in n) conferir(k, contas[k], n[k], 0);
+      return falta;
+    });
+    if (erradas.length) throw new Error(erradas.join("; "));
   });
   await teste("endereço desconhecido abre o app (404.html)", 1280, async (p) => {
     const r = await p.goto(BASE + "/nao-existe/");

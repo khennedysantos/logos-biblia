@@ -381,6 +381,9 @@ def main():
     # linha do tempo da Bíblia e da história da Igreja (ferramentas/paginas_tempo.py): /linha-do-tempo/
     from paginas_tempo import gerar as gerar_tempo
     confissoes += gerar_tempo(RAIZ, SITE, livros, slug, cortar, cabeca_seo, css_leve)
+    # a área 3D (ferramentas/paginas_3d.py): /3d/ e uma página por cena
+    from paginas_3d import gerar as gerar_3d
+    confissoes += gerar_3d(RAIZ, SITE, livros, slug, cortar, cabeca_seo, css_leve)
     versiculos = gerar_versiculos(RAIZ, SITE, livros, slug, cortar, css_leve, citacoes, citacoes_pais)
     urls += versiculos
 
