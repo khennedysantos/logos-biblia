@@ -108,11 +108,14 @@ html:not(.pronto3d) .p3-botoes,html:not(.pronto3d) .p3-anda,html:not(.pronto3d) 
 .p3-contas li{margin:.4rem 0}
 .cheio3d,.cheio3d body{overflow:hidden}
 .cheio3d .p3-cena{position:fixed;inset:0;z-index:60;height:100%;min-height:0;border:0;background:var(--papel)}
-.p3-capa{display:block;margin:1.4rem 0 0;color:inherit;text-decoration:none}
+.p3-lista{display:grid;grid-template-columns:1fr 1fr;gap:1.9rem 1.5rem;margin-top:1.6rem}
+.p3-lista .p3-capa:first-child{grid-column:1/-1}
+.p3-capa{display:block;color:inherit;text-decoration:none}
 .p3-capa img{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;border-radius:.5rem}
 .p3-capa h2{border:0;padding:0;margin:.8rem 0 .2rem;font-size:1.7rem}
 .p3-capa:hover h2{color:var(--rubrica)}
 .p3-capa p{margin:.1rem 0;color:var(--tinta-2)}
+@media (max-width:640px){.p3-lista{grid-template-columns:1fr}}
 @media (max-width:860px){
   .p3-cena{display:block;height:auto;min-height:0}
   #palco3d{height:62vh;height:62svh;min-height:22rem}
@@ -233,7 +236,7 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
                        f'<p>{e(d["resumo"])}</p><p><small>{len(d["paradas"])} paradas{f', {len(d["medidas"])} medidas conferidas' if len(d["medidas"]) > 1 else ""} em {e(d["referencia"])}</small></p></a>')
 
     html = (f'<header class="cf-heroi"><h1>Sola em 3D</h1><p class="cf-sub">Lugares e objetos da Bíblia para ver por dentro. Quando o texto dá a medida, a cena segue. '
-            'Cada medida mostra o versículo, e a página diz o que é do texto e o que é escolha nossa.</p></header>' + "".join(cartoes))
+            'Cada medida mostra o versículo, e a página diz o que é do texto e o que é escolha nossa.</p></header><div class="p3-lista">' + "".join(cartoes) + "</div>")
     seo = cabeca_seo(site + "/3d/", "Sola em 3D", DESC, "website", [("Sola", "/"), ("Sola em 3D", "/3d/")]).replace("/og.png", f"/cenas/img/templo-og.jpg")
     (raiz / "3d" / "index.html").write_text(pagina_versiculo("A Bíblia em 3D: lugares e objetos nas medidas do texto | Sola", DESC, css, html, seo, ESTILO_3D.replace(".p3 main.lex{max-width:none;padding:0}", ""),
                                                              TOPO_3D, "cf-pag"), encoding="utf-8")
