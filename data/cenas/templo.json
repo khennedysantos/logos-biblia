@@ -1,0 +1,730 @@
+{
+ "id": "templo",
+ "nome": "Templo de Salomão",
+ "desc": "O templo de Salomão em 3D, com as medidas de 1 Reis 6 e 7: abra a casa, chegue perto das colunas Jaquim e Boaz e do mar de bronze, entre no Lugar Santo e veja os querubins do Santo dos Santos.",
+ "resumo": "A casa de sessenta côvados por dentro e por fora: Jaquim e Boaz, o mar sobre doze bois, o ouro das paredes e os querubins.",
+ "referencia": "1 Reis 6–8",
+ "covado": 0.45,
+ "covado_nota": "O côvado ia do cotovelo à ponta dos dedos. 2 Crônicas 3:3 fala de uma medida antiga, que podia ser um pouco maior; aqui usamos 45 cm, como nas outras cenas.",
+ "medidas": [
+  {
+   "id": "casa.c",
+   "valor": 60,
+   "nome": "Casa, comprimento por dentro",
+   "ref": "1KI.6.2",
+   "trecho": "teve sessenta côvados de comprimento"
+  },
+  {
+   "id": "casa.l",
+   "valor": 20,
+   "nome": "Casa, largura",
+   "ref": "1KI.6.2",
+   "trecho": "vinte de largura"
+  },
+  {
+   "id": "casa.a",
+   "valor": 30,
+   "nome": "Casa, altura",
+   "ref": "1KI.6.2",
+   "trecho": "trinta côvados de altura"
+  },
+  {
+   "id": "portico.c",
+   "valor": 20,
+   "nome": "Pórtico, de um lado ao outro",
+   "ref": "1KI.6.3",
+   "trecho": "de vinte côvados de comprimento, segundo a largura da casa"
+  },
+  {
+   "id": "portico.l",
+   "valor": 10,
+   "nome": "Pórtico, profundidade",
+   "ref": "1KI.6.3",
+   "trecho": "sua largura era de dez côvados"
+  },
+  {
+   "id": "camara1",
+   "valor": 5,
+   "nome": "Aposentos de baixo, largura",
+   "ref": "1KI.6.6",
+   "trecho": "O aposento de abaixo era de cinco côvados de largura"
+  },
+  {
+   "id": "camara2",
+   "valor": 6,
+   "nome": "Aposentos do meio, largura",
+   "ref": "1KI.6.6",
+   "trecho": "o de em meio de seis côvados de largura"
+  },
+  {
+   "id": "camara3",
+   "valor": 7,
+   "nome": "Aposentos de cima, largura",
+   "ref": "1KI.6.6",
+   "trecho": "o terceiro de sete côvados de largura"
+  },
+  {
+   "id": "camara.a",
+   "valor": 5,
+   "nome": "Aposentos, altura",
+   "ref": "1KI.6.10",
+   "trecho": "de altura de cinco côvados"
+  },
+  {
+   "id": "altar.c",
+   "valor": 20,
+   "nome": "Altar de bronze, comprimento",
+   "ref": "2CH.4.1",
+   "trecho": "de vinte côvados de comprimento"
+  },
+  {
+   "id": "altar.l",
+   "valor": 20,
+   "nome": "Altar de bronze, largura",
+   "ref": "2CH.4.1",
+   "trecho": "vinte côvados de largura"
+  },
+  {
+   "id": "altar.a",
+   "valor": 10,
+   "nome": "Altar de bronze, altura",
+   "ref": "2CH.4.1",
+   "trecho": "dez côvados de altura"
+  },
+  {
+   "id": "mar.d",
+   "valor": 10,
+   "nome": "Mar de bronze, de borda a borda",
+   "ref": "1KI.7.23",
+   "trecho": "de dez côvados do um lado ao outro"
+  },
+  {
+   "id": "mar.a",
+   "valor": 5,
+   "nome": "Mar de bronze, altura",
+   "ref": "1KI.7.23",
+   "trecho": "sua altura era de cinco côvados"
+  },
+  {
+   "id": "mar.v",
+   "valor": 30,
+   "nome": "Mar de bronze, volta",
+   "ref": "1KI.7.23",
+   "trecho": "um cordão de trinta côvados"
+  },
+  {
+   "id": "bois",
+   "valor": 12,
+   "un": "",
+   "nome": "Bois debaixo do mar",
+   "ref": "1KI.7.25",
+   "trecho": "sobre doze bois"
+  },
+  {
+   "id": "bases",
+   "valor": 10,
+   "un": "",
+   "nome": "Bases com rodas",
+   "ref": "1KI.7.27",
+   "trecho": "dez bases de bronze"
+  },
+  {
+   "id": "base.c",
+   "valor": 4,
+   "nome": "Base, comprimento e largura",
+   "ref": "1KI.7.27",
+   "trecho": "o comprimento de cada base de quatro côvados"
+  },
+  {
+   "id": "base.a",
+   "valor": 3,
+   "nome": "Base, altura",
+   "ref": "1KI.7.27",
+   "trecho": "de três côvados a altura"
+  },
+  {
+   "id": "roda",
+   "valor": 1.5,
+   "nome": "Roda, altura",
+   "ref": "1KI.7.32",
+   "trecho": "A altura de cada roda era de um côvado e meio"
+  },
+  {
+   "id": "fonte.d",
+   "valor": 4,
+   "nome": "Pia, de borda a borda",
+   "ref": "1KI.7.38",
+   "trecho": "cada uma era de quatro côvados"
+  },
+  {
+   "id": "coluna.a",
+   "valor": 18,
+   "nome": "Coluna, altura",
+   "ref": "1KI.7.15",
+   "trecho": "a altura de cada qual era de dezoito côvados"
+  },
+  {
+   "id": "coluna.v",
+   "valor": 12,
+   "nome": "Coluna, volta",
+   "ref": "1KI.7.15",
+   "trecho": "um fio de doze côvados"
+  },
+  {
+   "id": "capitel.a",
+   "valor": 5,
+   "nome": "Capitel, altura",
+   "ref": "1KI.7.16",
+   "trecho": "a altura de um capitel era de cinco côvados"
+  },
+  {
+   "id": "romas",
+   "valor": 200,
+   "un": "",
+   "nome": "Romãs em cada capitel",
+   "ref": "1KI.7.20",
+   "trecho": "duzentas romãs em duas ordens ao redor em cada capitel"
+  },
+  {
+   "id": "santo.c",
+   "valor": 40,
+   "nome": "Lugar Santo, comprimento",
+   "ref": "1KI.6.17",
+   "trecho": "tinha quarenta côvados"
+  },
+  {
+   "id": "candelabros",
+   "valor": 10,
+   "un": "",
+   "nome": "Candelabros de ouro",
+   "ref": "2CH.4.7",
+   "trecho": "dez candelabros de ouro"
+  },
+  {
+   "id": "mesas",
+   "valor": 10,
+   "un": "",
+   "nome": "Mesas",
+   "ref": "2CH.4.8",
+   "trecho": "dez mesas"
+  },
+  {
+   "id": "santissimo.c",
+   "valor": 20,
+   "nome": "Santo dos Santos, comprimento",
+   "ref": "1KI.6.20",
+   "trecho": "tinha vinte côvados de comprimento"
+  },
+  {
+   "id": "santissimo.l",
+   "valor": 20,
+   "nome": "Santo dos Santos, largura",
+   "ref": "1KI.6.20",
+   "trecho": "outros vinte de largura"
+  },
+  {
+   "id": "santissimo.a",
+   "valor": 20,
+   "nome": "Santo dos Santos, altura",
+   "ref": "1KI.6.20",
+   "trecho": "outros vinte de altura"
+  },
+  {
+   "id": "querubim.a",
+   "valor": 10,
+   "nome": "Querubim, altura",
+   "ref": "1KI.6.26",
+   "trecho": "A altura do um era de dez côvados"
+  },
+  {
+   "id": "asa",
+   "valor": 5,
+   "nome": "Asa do querubim",
+   "ref": "1KI.6.24",
+   "trecho": "A uma asa do querubim tinha cinco côvados"
+  }
+ ],
+ "contas": [
+  "Um fio de doze côvados em volta da coluna dá uma coluna de 3,8 côvados de grossura: 1,7 metro de bronze.",
+  "Quatro asas de cinco côvados são vinte, a largura exata da sala: por isso as pontas encostam nas paredes e uma na outra.",
+  "Cada andar de aposentos é um côvado mais largo que o de baixo. A parede da casa recua um côvado por andar, e as vigas se apoiam no recuo, sem furar a parede (1 Reis 6:6).",
+  "Um círculo de dez côvados tem 31,4 de volta, e o texto diz trinta. Pode ser número redondo, ou o cordão passado abaixo da borda, que se abre como um lírio.",
+  "Dez candelabros de sete lâmpadas são setenta lâmpadas acesas no Lugar Santo."
+ ],
+ "paradas": [
+  {
+   "id": "visao",
+   "nome": "O templo",
+   "titulo": "Sete anos de obra",
+   "zona": "fora",
+   "versos": [
+    "1KI.6.1",
+    "1KI.6.7",
+    "1KI.6.38"
+   ],
+   "medidas": [
+    "casa.c",
+    "portico.c"
+   ],
+   "texto": "A casa fica no monte Moriá, com a porta para o oriente, como no tabernáculo. As pedras chegavam prontas da pedreira, e no lugar da obra não se ouvia ferramenta de ferro.",
+   "henry": [
+    "1KI.6.1",
+    "tão prontos que não se ouviu martelo nem machado na casa enquanto ela estava sendo edificada"
+   ],
+   "tambem": [
+    "2CH.3.1",
+    "1PE.2.5"
+   ],
+   "escolhas": "O tamanho do átrio, o desenho das pedras, as casas e os montes em volta. 2 Crônicas 3:4 dá 120 côvados de altura ao pórtico; 1 Reis não dá número, e aqui ele tem a altura da casa."
+  },
+  {
+   "id": "casa",
+   "nome": "A casa por dentro",
+   "titulo": "Sessenta por vinte por trinta",
+   "zona": "fora",
+   "versos": [
+    "1KI.6.2",
+    "1KI.6.6",
+    "1KI.6.8",
+    "1KI.6.10"
+   ],
+   "medidas": [
+    "casa.c",
+    "casa.l",
+    "casa.a",
+    "camara1",
+    "camara2",
+    "camara3",
+    "camara.a"
+   ],
+   "texto": "Sem o telhado e a parede do sul, dá para ver tudo: o Lugar Santo, o Santo dos Santos no fundo e os três andares de aposentos encostados na casa.",
+   "henry": [
+    "1KI.6.1",
+    "eram largas por dentro e estreitas por fora"
+   ],
+   "tambem": [
+    "1KI.6.4",
+    "1KI.6.16"
+   ],
+   "escolhas": "A grossura das paredes, as divisões dos aposentos e o número de janelas. A escada em caracol do versículo 8 não foi desenhada."
+  },
+  {
+   "id": "altar",
+   "nome": "Altar de bronze",
+   "titulo": "O altar do átrio",
+   "zona": "fora",
+   "versos": [
+    "2CH.4.1",
+    "1KI.8.64"
+   ],
+   "medidas": [
+    "altar.c",
+    "altar.l",
+    "altar.a"
+   ],
+   "texto": "Tem a mesma largura da casa. O altar do tabernáculo tinha cinco côvados de lado; este tem vinte. E no dia da dedicação ainda foi pequeno para tantas ofertas.",
+   "henry": [
+    "1KI.8.62",
+    "mas milhares irão ao altar de Deus"
+   ],
+   "tambem": [
+    "EXO.27.1",
+    "HEB.10.11",
+    "HEB.10.12"
+   ],
+   "escolhas": "Os degraus do corpo do altar, a rampa e o lugar dele no átrio. A rampa vem de Êxodo 20:26, que proíbe degraus."
+  },
+  {
+   "id": "mar",
+   "nome": "Mar de bronze",
+   "titulo": "Um mar sobre doze bois",
+   "zona": "fora",
+   "versos": [
+    "1KI.7.23",
+    "1KI.7.25",
+    "1KI.7.26",
+    "2CH.4.6"
+   ],
+   "medidas": [
+    "mar.d",
+    "mar.a",
+    "mar.v",
+    "bois"
+   ],
+   "texto": "Três bois olham para cada lado, e a borda se abre como um lírio. Ali os sacerdotes se lavavam antes de servir.",
+   "henry": [
+    "1KI.7.13",
+    "Aquela tinha uma pia, esta tem um mar, uma fonte aberta"
+   ],
+   "tambem": [
+    "ZEC.13.1",
+    "2KI.16.17"
+   ],
+   "escolhas": "A altura e o desenho dos bois. O lugar vem de 1 Reis 7:39: à direita da casa, entre o oriente e o sul."
+  },
+  {
+   "id": "pias",
+   "nome": "As dez pias",
+   "titulo": "Bronze sobre rodas",
+   "zona": "fora",
+   "versos": [
+    "1KI.7.27",
+    "1KI.7.32",
+    "1KI.7.38",
+    "1KI.7.39"
+   ],
+   "medidas": [
+    "bases",
+    "base.c",
+    "base.a",
+    "roda",
+    "fonte.d"
+   ],
+   "texto": "Cinco de cada lado da casa, cada uma com quatro rodas. Nelas se lavava o que ia ser oferecido no altar (2 Crônicas 4:6).",
+   "henry": [
+    "1KI.7.13",
+    "Sacerdotes espirituais e sacrifícios espirituais devem ser lavados no lavatório do sangue de Cristo e da regeneração"
+   ],
+   "tambem": [
+    "2CH.4.6",
+    "TIT.3.5"
+   ],
+   "escolhas": "Os painéis tinham leões, bois e querubins em relevo, que aqui ficaram lisos. O fundo da pia é nosso."
+  },
+  {
+   "id": "colunas",
+   "nome": "Jaquim e Boaz",
+   "titulo": "Duas colunas com nome",
+   "zona": "fora",
+   "versos": [
+    "1KI.7.15",
+    "1KI.7.20",
+    "1KI.7.21",
+    "1KI.7.22"
+   ],
+   "medidas": [
+    "coluna.a",
+    "coluna.v",
+    "capitel.a",
+    "romas"
+   ],
+   "texto": "Com o capitel, cada uma passa de dez metros. Jaquim quer dizer “ele estabelecerá”, e Boaz, “nele há força”. Quem entrava passava entre os dois nomes.",
+   "henry": [
+    "1KI.7.13",
+    "Essas colunas não deviam sustentar portões nem servir de apoio a qualquer edifício, mas eram puramente para ornamento e significação"
+   ],
+   "tambem": [
+    "2CH.3.17",
+    "2KI.25.13",
+    "REV.3.12"
+   ],
+   "escolhas": "A forma dos lírios e da rede. Pusemos as colunas soltas, diante do pórtico; há quem as ponha debaixo dele. 2 Crônicas 3:15 fala em trinta e cinco côvados, talvez a soma das duas."
+  },
+  {
+   "id": "santo",
+   "nome": "Lugar Santo",
+   "titulo": "Todo de cedro, todo de ouro",
+   "zona": "santo",
+   "versos": [
+    "1KI.6.17",
+    "1KI.6.18",
+    "1KI.6.29",
+    "1KI.6.30"
+   ],
+   "medidas": [
+    "santo.c",
+    "casa.l",
+    "casa.a"
+   ],
+   "texto": "Nenhuma pedra aparece. Querubins, palmas e flores abertas cobrem as paredes, como um jardim. No fundo, o véu e as correntes de ouro fecham o caminho.",
+   "henry": [
+    "1KI.6.15",
+    "Ali o ouro estava sob os pés, como deve estar em todos os templos vivos"
+   ],
+   "tambem": [
+    "1CO.3.16",
+    "REV.21.21"
+   ],
+   "escolhas": "O desenho dos entalhes e o tamanho das portas. O querubim aparece sem rosto, porque o texto não o descreve aqui."
+  },
+  {
+   "id": "candelabros",
+   "nome": "Candelabros e mesas",
+   "titulo": "Cinco à direita, cinco à esquerda",
+   "zona": "santo",
+   "versos": [
+    "1KI.7.48",
+    "1KI.7.49",
+    "2CH.4.7",
+    "2CH.4.8"
+   ],
+   "medidas": [
+    "candelabros",
+    "mesas"
+   ],
+   "texto": "No tabernáculo havia um candelabro e uma mesa; aqui são dez de cada. O altar do incenso continua um só, diante do véu.",
+   "henry": [
+    "1KI.7.48",
+    "O altar do incenso continuava sendo um só, pois Cristo e a sua intercessão são assim"
+   ],
+   "tambem": [
+    "EXO.25.31",
+    "HEB.7.25"
+   ],
+   "escolhas": "A altura dos candelabros e o lugar das mesas entre eles. O tamanho do altar do incenso segue o de Êxodo 30."
+  },
+  {
+   "id": "santissimo",
+   "nome": "Santo dos Santos",
+   "titulo": "Debaixo das asas",
+   "zona": "santissimo",
+   "versos": [
+    "1KI.6.20",
+    "1KI.6.23",
+    "1KI.6.27",
+    "1KI.8.6"
+   ],
+   "medidas": [
+    "santissimo.c",
+    "santissimo.l",
+    "santissimo.a",
+    "querubim.a",
+    "asa"
+   ],
+   "texto": "A sala é um cubo de vinte côvados. Os dois querubins são de madeira de oliva coberta de ouro, e as asas vão de uma parede à outra. Embaixo delas está a arca, a mesma de Moisés.",
+   "henry": [
+    "1KI.6.15",
+    "Salomão fez tudo novo, e mais magnífico do que fora antes, exceto a arca, que ainda era a mesma que Moisés fizera"
+   ],
+   "tambem": [
+    "1KI.8.8",
+    "1KI.8.9",
+    "HEB.9.24"
+   ],
+   "escolhas": "A figura dos querubins, que o texto não descreve. As luzes também: 1 Reis 8:12 diz que ali era escuro. A nuvem da glória não é desenhada."
+  },
+  {
+   "id": "maior",
+   "nome": "Maior que o templo",
+   "titulo": "Nem os céus dos céus te podem conter",
+   "zona": "fora",
+   "versos": [
+    "1KI.8.27",
+    "1KI.8.30"
+   ],
+   "medidas": [
+    "casa.c"
+   ],
+   "texto": "Na oração da dedicação, o próprio Salomão diz que a casa é pequena. Ela durou menos de quatrocentos anos. Séculos depois, no mesmo monte, Jesus falou de um templo que ele levantaria em três dias.",
+   "calvino": [
+    "JHN.2.19",
+    "o corpo de Cristo é justa e apropriadamente chamado templo"
+   ],
+   "tambem": [
+    "2KI.25.9",
+    "JHN.2.19",
+    "JHN.2.21",
+    "MAT.12.6"
+   ],
+   "escolhas": "A vista de cima, só para você comparar a casa com o que está em volta."
+  }
+ ],
+ "versiculos": {
+  "1KI": [
+   [
+    6,
+    1,
+    1,
+    "visao"
+   ],
+   [
+    6,
+    2,
+    2,
+    "casa"
+   ],
+   [
+    6,
+    3,
+    3,
+    "colunas"
+   ],
+   [
+    6,
+    4,
+    6,
+    "casa"
+   ],
+   [
+    6,
+    7,
+    7,
+    "visao"
+   ],
+   [
+    6,
+    8,
+    14,
+    "casa"
+   ],
+   [
+    6,
+    15,
+    18,
+    "santo"
+   ],
+   [
+    6,
+    19,
+    20,
+    "santissimo"
+   ],
+   [
+    6,
+    21,
+    22,
+    "santo"
+   ],
+   [
+    6,
+    23,
+    28,
+    "santissimo"
+   ],
+   [
+    6,
+    29,
+    30,
+    "santo"
+   ],
+   [
+    6,
+    31,
+    32,
+    "santissimo"
+   ],
+   [
+    6,
+    33,
+    35,
+    "santo"
+   ],
+   [
+    6,
+    36,
+    38,
+    "visao"
+   ],
+   [
+    7,
+    15,
+    22,
+    "colunas"
+   ],
+   [
+    7,
+    23,
+    26,
+    "mar"
+   ],
+   [
+    7,
+    27,
+    39,
+    "pias"
+   ],
+   [
+    7,
+    41,
+    42,
+    "colunas"
+   ],
+   [
+    7,
+    44,
+    44,
+    "mar"
+   ],
+   [
+    7,
+    48,
+    50,
+    "candelabros"
+   ],
+   [
+    8,
+    6,
+    13,
+    "santissimo"
+   ],
+   [
+    8,
+    22,
+    30,
+    "maior"
+   ],
+   [
+    8,
+    64,
+    64,
+    "altar"
+   ]
+  ],
+  "2CH": [
+   [
+    3,
+    1,
+    2,
+    "visao"
+   ],
+   [
+    3,
+    3,
+    4,
+    "casa"
+   ],
+   [
+    3,
+    5,
+    7,
+    "santo"
+   ],
+   [
+    3,
+    8,
+    14,
+    "santissimo"
+   ],
+   [
+    3,
+    15,
+    17,
+    "colunas"
+   ],
+   [
+    4,
+    1,
+    1,
+    "altar"
+   ],
+   [
+    4,
+    2,
+    5,
+    "mar"
+   ],
+   [
+    4,
+    6,
+    6,
+    "pias"
+   ],
+   [
+    4,
+    7,
+    8,
+    "candelabros"
+   ]
+  ]
+ }
+}

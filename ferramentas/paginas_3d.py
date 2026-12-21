@@ -18,7 +18,7 @@ from paginas_confissoes import TOPO_CONF
 from paginas_pais import ESTILO_PAIS
 from paginas_versiculos import pagina_versiculo
 
-CENAS = ["tabernaculo", "arca-de-noe", "golias"]          # a ordem em /3d/
+CENAS = ["arca-de-noe", "tabernaculo", "golias", "templo", "tumulo-vazio"]          # a ordem em /3d/
 DESC = "Os lugares e objetos da Bíblia em 3D, nas medidas que o texto dá, com o versículo de cada uma."
 # o topo é o das confissões, mas aqui a aba delas não está aberta
 TOPO_3D = re.sub(r'\bativa\b', "", TOPO_CONF).replace(' aria-current="page"', "")
@@ -162,9 +162,9 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
         def valor(m):
             if m.get("un") == "":
                 return num(m["valor"])
-            if m.get("un") == "siclos":   # peso: 1 siclo = d["siclo"] gramas
-                kg = m["valor"] * d["siclo"] / 1000
-                return f'{num(m["valor"])} siclos <small>{num(round(kg, 1) if kg < 10 else round(kg))} kg</small>'
+            if m.get("un") in ("siclos", "arráteis"):   # peso: 1 siclo = d["siclo"] gramas; 1 arrátel (a libra romana) = d["libra"]
+                kg = m["valor"] * d["siclo" if m["un"] == "siclos" else "libra"] / 1000
+                return f'{num(m["valor"])} {m["un"]} <small>{num(round(kg, 1) if kg < 10 else round(kg))} kg</small>'
             metros = m["valor"] * d["covado"]
             metros = round(metros + 1e-9, 2 if metros < 10 else 1)
             return f'{num(m["valor"])} {"côvado" if m["valor"] == 1 else "côvados"} <small>{num(int(metros) if metros == int(metros) else metros)} m</small>'
@@ -230,11 +230,11 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
         arq.write_text(pagina_versiculo(f"{titulo} | Sola", d["desc"], css, html, seo, ESTILO_3D, TOPO_3D, "cf-pag p3"), encoding="utf-8")
         urls.append(site + url)
         cartoes.append(f'<a class="p3-capa" href="{url}"><img src="/cenas/img/{cid}-cartao.jpg" alt="" width="1200" height="630"><h2>{e(d["nome"])}</h2>'
-                       f'<p>{e(d["resumo"])}</p><p><small>{len(d["paradas"])} paradas, {len(d["medidas"])} medidas conferidas em {e(d["referencia"])}</small></p></a>')
+                       f'<p>{e(d["resumo"])}</p><p><small>{len(d["paradas"])} paradas{f', {len(d["medidas"])} medidas conferidas' if len(d["medidas"]) > 1 else ""} em {e(d["referencia"])}</small></p></a>')
 
-    html = (f'<header class="cf-heroi"><h1>Sola em 3D</h1><p class="cf-sub">Lugares e objetos da Bíblia para ver por dentro, do tamanho que o texto dá. '
+    html = (f'<header class="cf-heroi"><h1>Sola em 3D</h1><p class="cf-sub">Lugares e objetos da Bíblia para ver por dentro. Quando o texto dá a medida, a cena segue. '
             'Cada medida mostra o versículo, e a página diz o que é do texto e o que é escolha nossa.</p></header>' + "".join(cartoes))
-    seo = cabeca_seo(site + "/3d/", "Sola em 3D", DESC, "website", [("Sola", "/"), ("Sola em 3D", "/3d/")]).replace("/og.png", f"/cenas/img/{CENAS[0]}-og.jpg")
+    seo = cabeca_seo(site + "/3d/", "Sola em 3D", DESC, "website", [("Sola", "/"), ("Sola em 3D", "/3d/")]).replace("/og.png", f"/cenas/img/templo-og.jpg")
     (raiz / "3d" / "index.html").write_text(pagina_versiculo("A Bíblia em 3D: lugares e objetos nas medidas do texto | Sola", DESC, css, html, seo, ESTILO_3D.replace(".p3 main.lex{max-width:none;padding:0}", ""),
                                                              TOPO_3D, "cf-pag"), encoding="utf-8")
     (raiz / "data" / "cenas" / "indice.json").write_text(json.dumps(indice, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
@@ -263,6 +263,10 @@ def planta(rotulo, vb, desenho, pontos, r, olho):
 
 PLANTAS = {
     "tabernaculo": planta_tabernaculo,
+    "tumulo-vazio": lambda: planta("o jardim e o sepulcro", "-11 -11 34 22", '<path class="tenda" d="M-11-11H-1L0-3.600V-.85H-1.700V-3.100H-7.700V3.100H-1.700V.85H0V6.400L-1 11H-11Z"/><path class="veu" d="M.5-1.850V1.850"/>',
+                                   [("lugar", "Os lençóis", -4.6, -4), ("lenco", "O lenço", -2, -4), ("porta", "A porta", 0, 0), ("pedra", "A pedra", 0.6, 4), ("guarda", "A guarda", 8.6, 3), ("manha", "A manhã", 11.6, -1)], 0.85, 6),
+    "templo": lambda: planta("o templo de Salomão", "-98 -72 208 144", '<rect class="cerca" style="fill:none;stroke:#e9c67a;stroke-width:2" x="-92" y="-66" width="196" height="132"/><rect class="tenda" x="-72" y="-22" width="75" height="44"/><rect class="tenda" x="-60" y="-10" width="73" height="20"/><path class="veu" d="M-40-10V10"/>',
+                             [("santissimo", "Santo dos Santos", -52, 0), ("candelabros", "Candelabros", -20, -6), ("santo", "Lugar Santo", -8, 3), ("colunas", "Jaquim e Boaz", 17, 0), ("altar", "Altar de bronze", 58, 0), ("mar", "Mar de bronze", 38, 25), ("pias", "As dez pias", -2, 34)], 4.6, 34),
     "golias": lambda: planta("o vale de Elá", "-26 -20 52 58", '<path class="tenda" d="M-26-20H26V-13Q13-9 0-12T-26-11Z"/><path class="tenda" d="M-26 38H26V32Q12 29 0 31T-26 30Z"/><path class="veu" style="stroke-width:1.6;fill:none" d="M-26 26Q-13 21 0 25.500T26 27"/>',
                              [("altura", "Golias", 0, 0), ("escudeiro", "Escudeiro", 4.6, 5), ("davi", "Davi", -0.6, 17)], 1.5, 11),
     "arca-de-noe": lambda: planta("a arca de Noé", "-168 -64 336 150", '<rect class="tenda" style="stroke-width:2" x="-150" y="-25" width="300" height="50"/><path class="porta" style="stroke-width:5" d="M-5 25H5"/><path class="veu" style="stroke-width:1.6" d="M-3 27V61M3 27V61"/>',

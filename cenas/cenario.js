@@ -114,7 +114,7 @@ export function cenario({ T, espaco, desenhista, calmo, matriz, acaso, pintar, t
     for (const s of [-1, 1]) { rosto(olhos.branco, esfera, [s * 0.262, 0.045, 0.735], [0, s * 0.35, 0], [0.105, 0.05, 0.05]); rosto(olhos.iris, esfera, [s * 0.255, 0.042, 0.765], [0, s * 0.3, 0], [0.046, 0.046, 0.03]); rosto(mats.barba || mats.cabelo, tubo([[s * 0.11, 0.2, 0.86], [s * 0.25, 0.25, 0.83], [s * 0.4, 0.2, 0.72]], 0.026, 8, 6), [0, 0, 0]); }
     rosto(olhos.boca, tubo([[-0.13, -0.475, 0.775], [0, -0.462, 0.825], [0.13, -0.475, 0.775]], 0.018, 8, 6), [0, 0, 0]);
     for (const s of [-1, 1]) por(mats.pele, esfera, [s * 0.05, y0 - 0.004, 0.006], [0, s * 0.4, 0], [0.007, 0.017, 0.011]);
-    if (mats.cabelo) { por(mats.cabelo, esfera, [0, y0 + 0.012, -0.006], undefined, [0.0555, 0.0605, 0.0625]); por(mats.cabelo, esfera, [0, 0.966, 0.002], undefined, [0.0545, 0.0425, 0.066]); if (o.cabeleira) por(mats.cabelo, loft([[0, -0.018, 0.035, 0.026, 0.05], [0.04, -0.02, 0.054, 0.046, 0.06], [0.09, -0.012, 0.0585, 0.056, 0.05], [0.13, -0.004, 0.03, 0.04, 0.02]], 9, 40), [0, 0.865, 0.0]); }
+    if (mats.cabelo) { por(mats.cabelo, esfera, [0, y0 + 0.007, -0.006], undefined, [0.0555, 0.058, 0.0625]); por(mats.cabelo, esfera, [0, 0.961, 0.002], undefined, [0.0545, 0.039, 0.066]); if (o.cabeleira) por(mats.cabelo, loft([[0, -0.018, 0.035, 0.026, 0.05], [0.04, -0.02, 0.054, 0.046, 0.06], [0.09, -0.012, 0.0585, 0.056, 0.05], [0.13, -0.004, 0.03, 0.04, 0.02]], 9, 40), [0, 0.865, 0.0]); }
     if (mats.barba) { por(mats.barba, esfera, [0, 0.894, 0.042], undefined, [0.039, 0.033, 0.034]); por(mats.barba, esfera, [0, 0.876, 0.046], undefined, [0.026, 0.032, 0.024]); for (const s of [-1, 1]) por(mats.barba, esfera, [s * 0.0335, 0.915, 0.026], undefined, [0.0145, 0.027, 0.022]); por(mats.barba, tubo([[-0.018, 0.9135, 0.063], [0, 0.918, 0.0685], [0.018, 0.9135, 0.063]], 0.0052, 8, 6), [0, 0, 0]); }
     por(mats.pele, braco([[0, 0.815, -0.012], [0, 0.86, 0], [0, 0.905, 0.008]], [0.046 * w, 0.034 * w, 0.033 * w], 8, 14), [0, 0, 0]);
     // tronco e túnica
@@ -153,7 +153,7 @@ export function cenario({ T, espaco, desenhista, calmo, matriz, acaso, pintar, t
       cipreste: () => torno([[0.02, 1], [0.5, 1.4], [1.35, 3], [1.5, 4.6], [1.2, 7.4], [0.6, 10], [0.02, 11.4]], 8),
       copa: () => { const k = cesto(); for (const [x, y, z, s] of [[0, 6.6, 0, 3], [1.9, 5.7, 0.8, 2.2], [-1.6, 5.8, -0.8, 2.3], [0.2, 5.6, 1.9, 1.9]]) k.por(folha, new T.SphereGeometry(1, 9, 7), [x, y, z], [r() * 3, r() * 3, 0], [s, s * 0.8, s]); return k.fechar().children[0].geometry; },
       oliveira: () => { const k = cesto(); for (let i = 0; i < 9; i++) { const a = i * 2.4, d = i ? 1.6 + r() * 0.8 : 0, s = 1.1 + r() * 0.6; k.por(folha, new T.SphereGeometry(1, 8, 6), [Math.cos(a) * d, 4 + r() * 1.7, Math.sin(a) * d], [r() * 3, r() * 3, 0], [s, s * 0.7, s]); } return k.fechar().children[0].geometry; },
-    }, cor = { cipreste: [0.22, 0.34, 0.12], copa: [0.21, 0.36, 0.17], oliveira: [0.2, 0.16, 0.3] };
+    }, cor = { cipreste: [0.22, 0.34, 0.12], copa: [0.21, 0.36, 0.17], oliveira: [0.21, 0.24, 0.21] };
     for (const t in geo) {
       const eles = lugares.filter((l) => l[4] === t); if (!eles.length) continue;
       const giro = eles.map(() => r() * 6), im = repetir(geo[t](), folha, eles, ([x, y, z, s], i) => matriz([x, y, z], [0, giro[i], 0], [s, s, s]), onde);

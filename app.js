@@ -67,7 +67,7 @@ const UI = {
     maisItens:["Original e Strong","Comentários","Referências","Temas e dicionário","Atlas bíblico","Planos de leitura","Pais da Igreja","Leitura diária","Linha do tempo","A Bíblia em 3D"],
     maisDesc:["Grego e hebraico palavra por palavra","Calvino em 47 livros, Matthew Henry em outros 18","As passagens paralelas de cada versículo",
       "5.000 temas de Nave, 3.900 verbetes de Easton","1.300 lugares, com as viagens de Paulo","M’Cheyne, NT em 90 dias, Heidelberg em 52 domingos",
-      "Agostinho, Atanásio e os primeiros séculos","A promessa do dia de Spurgeon e o Luz diária","A Bíblia e a história da Igreja, dos Pais a 1900","O tabernáculo por dentro, nas medidas de Êxodo"],
+      "Agostinho, Atanásio e os primeiros séculos","A promessa do dia de Spurgeon e o Luz diária","A Bíblia e a história da Igreja, dos Pais a 1900","A arca de Noé, o tabernáculo, Golias, o templo e o túmulo vazio"],
     comoUsarSola:"Como usar o Sola",
     versoDia:"Versículo do dia",
     grupos:{pentateuco:"Pentateuco", historicos:"Históricos", poeticos:"Poéticos e sapienciais", maiores:"Profetas maiores",
@@ -546,7 +546,7 @@ const AJUDA = {
         ["dicionario","dicionario","Dicionário","Os verbetes do dicionário bíblico de Easton: pessoas, lugares, objetos e costumes."],
         ["tempo","tempo","Linha do tempo","Os grandes acontecimentos da Bíblia em ordem, da criação à igreja, e a história da Igreja até o século XIX: os Pais, a Reforma, as confissões e o evangelho no Brasil."],
         ["atlas","atlas","Atlas","Mais de 1.300 lugares bíblicos no mapa e as viagens missionárias de Paulo."],
-        ["tresd","cubo","A Bíblia em 3D","Entre no tabernáculo, gire e toque em cada peça para ver as medidas e os versículos. Nos capítulos que têm cena, como Êxodo 25, o botão “Ver em 3D” leva direto à peça que você está lendo."]]],
+        ["tresd","cubo","A Bíblia em 3D","Entre na arca de Noé, no tabernáculo e no templo de Salomão, fique ao lado de Golias e veja o túmulo vazio. Gire e toque em cada peça para ver as medidas e os versículos. Nos capítulos que têm cena, como Êxodo 25, o botão “Ver em 3D” leva direto à peça que você está lendo."]]],
       ["Seu estudo", [
         ["marcar","anotacoes","Marcar, anotar e compartilhar","Toque num versículo para marcá-lo com uma das quatro cores de lápis seco, escrever uma anotação, copiar o texto ou compartilhá-lo como imagem. No comentário de Calvino ou de Henry, selecione um trecho para marcá-lo também, ou para levá-lo à anotação do versículo."],
         ["notas","anotacoes","Minhas anotações","Todas as suas anotações e os trechos marcados nos comentários num só lugar, com o versículo de cada um."],
@@ -583,7 +583,7 @@ const AJUDA = {
         ["dicionario","dicionario","Dictionary","Easton’s Bible Dictionary: people, places, objects and customs."],
         ["tempo","tempo","Timeline","The great events of the Bible in order, from creation to the church, and church history to the 19th century: the Fathers, the Reformation, the confessions."],
         ["atlas","atlas","Atlas","Over 1,300 Bible places on the map and Paul’s missionary journeys."],
-        ["tresd","cubo","The Bible in 3D","Walk into the tabernacle, turn it around and tap each piece to see its measures and verses (in Portuguese). In chapters that have a scene, like Exodus 25, “See in 3D” takes you straight to the piece you are reading about."]]],
+        ["tresd","cubo","The Bible in 3D","Walk into Noah’s ark, the tabernacle and Solomon’s temple, stand next to Goliath and see the empty tomb. Turn the scene around and tap each piece to see its measures and verses (in Portuguese). In chapters that have a scene, like Exodus 25, “See in 3D” takes you straight to the piece you are reading about."]]],
       ["Your study", [
         ["marcar","anotacoes","Highlight, note and share","Tap a verse to highlight it in one of four colors, write a note, copy it or share it as an image. In Calvin's or Henry's commentary, select a passage to highlight it too, or to add it to the verse note."],
         ["notas","anotacoes","My notes","All your notes and highlights in one place, each with its verse."],
@@ -620,7 +620,7 @@ const AJUDA = {
         ["dicionario","dicionario","Diccionario","El diccionario bíblico de Easton: personas, lugares, objetos y costumbres."],
         ["tempo","tempo","Cronología","Los grandes acontecimientos de la Biblia en orden, de la creación a la iglesia, y la historia de la Iglesia hasta el siglo XIX: los Padres, la Reforma, las confesiones."],
         ["atlas","atlas","Atlas","Más de 1.300 lugares bíblicos en el mapa y los viajes misioneros de Pablo."],
-        ["tresd","cubo","La Biblia en 3D","Entra en el tabernáculo, gíralo y toca cada pieza para ver sus medidas y versículos (en portugués). En los capítulos que tienen escena, como Éxodo 25, “Ver en 3D” lleva directo a la pieza que estás leyendo."]]],
+        ["tresd","cubo","La Biblia en 3D","Entra en el arca de Noé, en el tabernáculo y en el templo de Salomón, ponte al lado de Goliat y mira la tumba vacía. Gira la escena y toca cada pieza para ver sus medidas y versículos (en portugués). En los capítulos que tienen escena, como Éxodo 25, “Ver en 3D” lleva directo a la pieza que estás leyendo."]]],
       ["Tu estudio", [
         ["marcar","anotacoes","Resaltar, anotar y compartir","Toca un versículo para resaltarlo en uno de cuatro colores, anotar, copiarlo o compartirlo como imagen. En el comentario de Calvino o de Henry, selecciona un fragmento para resaltarlo también, o para llevarlo a la nota del versículo."],
         ["notas","anotacoes","Mis notas","Todas tus notas y resaltados en un solo lugar, con su versículo."],
