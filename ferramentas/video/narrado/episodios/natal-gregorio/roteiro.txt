@@ -1,23 +1,35 @@
-# Sexta, 25/12/2026 (Natal): o Sermão 38 de Gregório de Nazianzo (Natal de 380), em português de hoje.
-# Base: data/pais/gregorio-nazianzeno-natal.json (§ 1, 4, 5, 13 e 17); paráfrase mais simples, sem mudar o sentido.
-# Um bloco por cena.
+# Sexta, 25/12/2026 (Natal): o Sermão 38 de Gregório de Nazianzo (Natal de 380), fiel ao texto, em português de hoje.
+# Base: data/pais/gregorio-nazianzeno-natal.json (§ 1, 2, 3, 4, 5, 6, 13, 14, 17 e 18); "vós" passa a "vocês" e a frase fica mais simples, sem mudar o sentido.
+# Um bloco por cena; ~3 min.
 
-Natal do ano {380|trezentos e oitenta}, em Constantinopla. Num tempo em que muita gente negava que Jesus fosse Deus, um pastor chamado Gregório sobe ao púlpito. E começa assim:
+Constantinopla, Natal do ano {380|trezentos e oitenta}. Por décadas, as igrejas da cidade tinham ensinado que o Filho era uma criatura, e não Deus como o Pai. Agora, um pastor chamado Gregório sobe ao púlpito. E começa assim:
 
-"Cristo nasceu: deem glória a ele. Cristo desceu do céu: saiam ao encontro dele. Cristo está na terra: ergam-se."
+"Cristo nasce: glorifiquem-no. Cristo vem do céu: saiam ao seu encontro. Cristo está na terra: elevem-se."
 
-"Alegrem-se, mas com tremor. Tremor, por causa dos nossos pecados. Alegria, por causa da nossa esperança."
+"Cristo na carne: alegrem-se com tremor e com alegria. Com tremor, por causa dos seus pecados. Com alegria, por causa da sua esperança."
 
-E o que estamos celebrando? Ele responde: "Deus veio até o homem, para que o homem voltasse para Deus."
+"De novo as trevas passam; de novo se faz a luz. O povo que estava nas trevas vê uma grande luz. Um menino nos nasceu, um filho nos foi dado. Aquele que não tem carne se faz carne. O Filho de Deus se faz Filho do Homem."
 
-Então Gregório olha para a festa da cidade. "Não façamos do Natal uma disputa de quem come mais e gasta mais, enquanto outros, feitos do mesmo barro que nós, passam fome."
+A festa, diz Gregório, tem dois nomes: Teofania, porque Deus se manifestou, e Natal, porque ele nasceu.
 
-E chega ao mistério. "Aquele que sempre existiu começa a existir como homem. Aquele que nada pode conter se deixa conter. O rico se faz pobre: toma a pobreza da minha carne, para que eu receba a riqueza da sua divindade."
+"É isto que celebramos hoje: Deus vem ao homem, para que o homem volte para Deus. Assim como morremos em Adão, vivamos em Cristo. Onde abundou o pecado, superabundou a graça. Se um bocado de fruto nos condenou, quanto mais a paixão de Cristo nos justifica!"
 
-"Eu recebi a imagem de Deus e não a guardei. Ele toma a minha carne para salvar a imagem."
+Depois, ele ensina como guardar a festa. "Não como o mundo, mas acima do mundo. Não enfeitemos as portas, nem enchamos as ruas de danças. Não disputemos quem come mais e gasta mais, enquanto outros, feitos do mesmo barro que nós, passam fome."
 
-E termina chamando todos à manjedoura. "Honrem a pequena Belém, que nos levou de volta ao Paraíso. Corram com a estrela e levem os seus presentes com os magos. Com os pastores, deem glória. Com os anjos, cantem."
+"Nós adoramos o Verbo, a Palavra. Se queremos alegria, busquemos na Palavra: nas histórias de Deus, e sobretudo na história que deu origem a esta festa."
 
-Já se passaram {1.646|mil seiscentos e quarenta e seis} anos. E a Igreja ainda diz o mesmo: Cristo nasceu. Deem glória a ele.
+E conta essa história. Deus tinha corrigido o homem de muitos modos: pela lei, pelos profetas, por bênçãos e por castigos. Mas a doença só piorava. Então veio o remédio maior: o próprio Verbo de Deus, Luz da Luz, a imagem do Pai, veio à sua própria imagem e se fez homem, em tudo, menos no pecado.
 
-O sermão inteiro está traduzido no Sola. Feliz Natal. {solabiblia.com.br|sola bíblia ponto com ponto bê erre}
+"Que mistura nova! Que união estranha! Aquele que sempre é começa a ser homem. Aquele que nada pode conter se deixa conter. Aquele que dá riquezas se faz pobre: toma a pobreza da minha carne, para que eu receba a riqueza da sua divindade."
+
+"Eu recebi a imagem de Deus e não a guardei. Ele toma a minha carne, para salvar a imagem e tornar a carne imortal."
+
+"Ele é o bom pastor, que foi buscar a ovelha perdida e a pôs nos ombros, os mesmos ombros que levaram a cruz."
+
+E termina chamando todos à manjedoura. "Honrem a pequena Belém, que nos levou de volta ao Paraíso. Corram com a estrela e levem os seus presentes com os magos: ouro, incenso e mirra, como a um Rei, a Deus, e àquele que morreu por vocês. Com os pastores, glorifiquem. Com os anjos, cantem."
+
+"Sigam Cristo em cada passo. Sejam crucificados com ele, para ressuscitar com ele, ser glorificados com ele e reinar com ele."
+
+Já se passaram {1.646|mil seiscentos e quarenta e seis} anos. E a Igreja ainda diz o mesmo: Cristo nasce. Glorifiquem-no.
+
+O sermão inteiro, traduzido, está no Sola. Feliz Natal. {solabiblia.com.br|sola bíblia ponto com ponto bê erre}
