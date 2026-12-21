@@ -12,7 +12,8 @@
    Cada episódio é uma pasta em episodios/ com roteiro.txt, tempos.json (do alinhar.py) e cenas.cjs, que exporta
    { telas, montar }. telas: fotos do site a tirar antes (nome → { url, preparar(page) }), num celular 390×1150 a 3x.
    montar({ tempos, LIVRO, tela }) devolve { css, cenas: [{ classe, ini, fim, html }], semLegenda: [blocos],
-   dados, atualizar(t, dados) }. Elementos com class="e" e data-t="<segundos>" entram com um leve deslize nesse
+   dados, atualizar(t, dados), scripts }. scripts (opcional): [{path} | {content}] postos na página antes do atualizar
+   (veja motorDesenho() no comum.cjs). Elementos com class="e" e data-t="<segundos>" entram com um leve deslize nesse
    instante; o tempo é o do áudio original (antes de acelerar). As legendas vêm de tempos.legendas. */
 const fs = require("fs"), path = require("path"), { spawn, spawnSync } = require("child_process");
 const { chromium } = require("playwright");
@@ -61,7 +62,7 @@ body{width:1080px;height:1920px;overflow:hidden;background:#171613;font-variant-
 .lema{font:500 italic 56px "Cormorant Garamond";color:#FAF7F0;margin-top:40px}
 .credito{position:absolute;bottom:250px;left:0;right:0;text-align:center;font:400 22px Inter;color:rgba(250,247,240,.55)}
 /* legenda: acima da faixa que o Instagram cobre embaixo */
-#leg{position:absolute;left:80px;right:80px;top:1440px;z-index:20;text-align:center;opacity:0}
+#leg{position:absolute;left:80px;right:80px;top:1440px;z-index:999;text-align:center;opacity:0}
 #leg span{display:inline;font:600 44px/1.5 Inter;color:#FAF7F0;background:rgba(23,22,19,.86);padding:6px 18px;border-radius:10px;
   -webkit-box-decoration-break:clone;box-decoration-break:clone}`;
 
@@ -126,6 +127,8 @@ function definir(t, cfg) {
   await pg.goto(SITE + "/robots.txt");
   await pg.evaluate(([css, html]) => { document.open(); document.write(`<!doctype html><meta charset="utf-8"><style>${css}</style><body>${html}</body>`); document.close(); }, [BASE + (m.css || ""), html]);
   await pg.evaluate(() => document.fonts.ready); await pg.evaluate(() => Promise.all([...document.images].map((i) => i.decode())));
+  // scripts que o episódio pede, antes do atualizar (o motor de desenho da Animation Studio, dados do mapa…): [{path} | {content}]
+  for (const s of m.scripts || []) await pg.addScriptTag(s);
   // atualizar pode vir como método ("atualizar(t, d) {…}"): vira function para valer como expressão
   const fn = m.atualizar ? m.atualizar.toString() : "()=>{}", expr = /^(function|\(|\w+\s*=>)/.test(fn) ? fn : "function " + fn;
   await pg.addScriptTag({ content: `window.definir = ${definir.toString()};\nwindow.atualizar = ${expr};` });

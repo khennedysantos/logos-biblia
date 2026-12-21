@@ -5,3 +5,4 @@ heidelberg-04 2026-12-08 2364 eleven_v4
 palavra-amem 2026-12-10 2772 eleven_v4
 advento-04 2026-12-18 2503 eleven_v4
 heidelberg-05 2026-12-18 2657 eleven_v4
+natal-gregorio 2026-12-21 2848 eleven_v4
