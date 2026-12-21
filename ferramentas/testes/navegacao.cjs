@@ -39,7 +39,7 @@ const AVULSAS = ["/biblia/joao/", "/biblia/joao/3/", "/biblia/joao/3/16/", "/lex
   "/dicionario/", "/dicionario/belem/", "/temas/", "/temas/fe/", "/confissoes/", "/confissoes/canones-de-dort/",
   "/confissoes/heidelberg/1/", "/confissoes/westminster/1/", "/confissoes/credos/niceno/", "/confissoes/confissao-escocesa/18/", "/confissoes/segunda-helvetica/15/", "/linha-do-tempo/", "/pais/", "/pais/agostinho/confissoes/1/1/", "/pais/atanasio/encarnacao/", "/pais/atanasio/encarnacao/8/", "/pais/diogneto/carta/", "/pais/inacio-de-antioquia/cartas/4/", "/pais/leao-magno/tomo-a-flaviano/", "/leituras/", "/leituras/jonathan-edwards/pecadores-nas-maos-de-um-deus-irado/",
   "/leituras/spurgeon/encarnacao-e-nascimento-de-cristo/", "/familia/", "/familia/marco/1/", "/atlas/", "/atlas/belem/",
-  "/atlas/jerusalem/", "/natal/", "/3d/", "/planos/", "/comece/", "/transparencia/", "/apoiar/", "/privacidade/"];
+  "/atlas/jerusalem/", "/natal/", "/3d/", "/3d/arca-de-noe/", "/3d/golias/", "/3d/templo/", "/3d/tumulo-vazio/", "/planos/", "/comece/", "/transparencia/", "/apoiar/", "/privacidade/"];
 
 async function testar(motor, nomeMotor, rapido) {
   // o WebGL das cenas em 3D (/3d/) no Chromium sem placa de vídeo: desenho por software
@@ -197,6 +197,34 @@ async function testar(motor, nomeMotor, rapido) {
       return falta;
     });
     if (erradas.length) throw new Error(erradas.join("; "));
+  });
+  // As outras cenas: cada medida é [nome, o que o modelo tem, o id no texto ou o número esperado, folga]
+  const CENAS_3D = {
+    "arca-de-noe": (c, n) => [["comprimento", c.arca[0], "arca.c"], ["largura", c.arca[2], "arca.l"], ["altura", c.arca[1], "arca.a"], ["pisos", n.pisos, "pisos"], ["pessoas", n.pessoas, "pessoas"]],
+    golias: (c, n) => [["altura de Golias", c.golias[1], "golias.a", 0.03], ["ponta da lança, em siclos", n.ponta, "ponta", 1], ["pedras", n.pedras, "pedras"]],
+    templo: (c, n, b) => [["comprimento", b.frente.min.x - b.fundo.max.x, "casa.c"], ["largura", b.paredeS.min.z - b.paredeN.max.z, "casa.l"], ["altura", b.teto.min.y - b.piso.max.y, "casa.a"],
+      ["pórtico, de lado a lado", b.porticoS.min.z - b.porticoN.max.z, "portico.c"], ["pórtico, profundidade", c.porticoN[0], "portico.l"], ["Santo dos Santos, comprimento", c.tetoS[0], "santissimo.c"], ["Santo dos Santos, altura", b.tetoS.min.y - b.piso.max.y, "santissimo.a"],
+      ["aposentos de baixo", n.camara1, "camara1"], ["aposentos do meio", n.camara2, "camara2"], ["aposentos de cima", n.camara3, "camara3"], ["coluna", c.jaquim[1], "coluna.a"], ["volta da coluna", n.volta, "coluna.v"], ["capitel", c.capitelboaz[1], "capitel.a"], ["romãs", n.romas, "romas"],
+      ["mar", c.mar[0], "mar.d", 0.03], ["mar, altura", c.mar[1], "mar.a"], ["bois", n.bois, "bois"], ["altar", c.altar[0], "altar.c"], ["altar, largura", c.altar[2], "altar.l"], ["altar, altura", c.altar[1], "altar.a"],
+      ["bases", n.bases, "bases"], ["base", c.base[0], "base.c"], ["roda", c.roda[1], "roda"], ["pia", c.fonte[0], "fonte.d", 0.03], ["querubim, altura", c.querubimN[1], "querubim.a", 0.03], ["querubim, as duas asas", c.querubimS[2] / 2, "asa", 0.03],
+      ["candelabros", n.candelabros, "candelabros"], ["lâmpadas", n.lampadas, 70], ["mesas", n.mesas, "mesas"]],
+    "tumulo-vazio": (c) => [["o lenço está lá", c.lenco ? 1 : 0, 1]],
+  };
+  for (const [cena, medir] of Object.entries(CENAS_3D)) await teste("a cena " + cena + " abre e segue as medidas do texto", 1280, async (p) => {
+    p.setDefaultTimeout(90000);
+    await p.goto(BASE + "/3d/" + cena + "/");
+    await esperar(p, () => document.documentElement.classList.contains("pronto3d") || /não abriu/.test(document.getElementById("falta3d").textContent), null, 90000);
+    if (!(await p.evaluate(() => !!window.Sola3D))) {
+      if (nomeMotor === "chromium") throw new Error("a cena não abriu");
+      return;   // navegador sem WebGL: fica o texto
+    }
+    const { med, tam, contas, caixas } = await p.evaluate(async (cena) => {
+      const { corpos, contas } = Sola3D.mundo, v = (x) => ({ x: x.x, y: x.y, z: x.z });
+      return { contas, med: Object.fromEntries((await (await fetch(`/data/cenas/${cena}.json`)).json()).medidas.map((m) => [m.id, m.valor])),
+        tam: Object.fromEntries(Object.entries(corpos).map(([k, b]) => [k, [b.max.x - b.min.x, b.max.y - b.min.y, b.max.z - b.min.z]])), caixas: Object.fromEntries(Object.entries(corpos).map(([k, b]) => [k, { min: v(b.min), max: v(b.max) }])) };
+    }, cena);
+    const erradas = medir(tam, contas, caixas).map(([nome, tem, id, folga = 0.01]) => [nome, tem, typeof id === "number" ? id : med[id], folga]).filter(([, tem, texto, folga]) => !(Math.abs(tem - texto) <= folga));
+    if (erradas.length) throw new Error(erradas.map(([nome, tem, texto]) => `${nome}: ${tem} (o texto diz ${texto})`).join("; "));
   });
   await teste("endereço desconhecido abre o app (404.html)", 1280, async (p) => {
     const r = await p.goto(BASE + "/nao-existe/");

@@ -1,0 +1,394 @@
+{
+ "id": "arca-de-noe",
+ "nome": "A arca de Noé",
+ "desc": "A arca de Noé em 3D, nas medidas de Gênesis 6: ande em volta, suba a rampa, veja os três pisos por dentro e acompanhe o dilúvio até o arco nas nuvens, com o que o texto diz de cada parte.",
+ "resumo": "Trezentos côvados de comprimento, três pisos, uma porta e uma janela. Veja por dentro e acompanhe as águas subirem.",
+ "referencia": "Gênesis 6 a 9",
+ "covado": 0.45,
+ "covado_nota": "O côvado ia do cotovelo à ponta dos dedos. A Bíblia não diz quanto isso dá em metros; aqui usamos 45 cm, perto do que se calcula pela inscrição do túnel de Siloé, em Jerusalém. Se o côvado de Noé era um pouco maior ou menor, a arca muda na mesma proporção.",
+ "medidas": [
+  {
+   "id": "arca.c",
+   "valor": 300,
+   "nome": "Arca, comprimento",
+   "ref": "GEN.6.15",
+   "trecho": "de trezentos côvados o comprimento da arca"
+  },
+  {
+   "id": "arca.l",
+   "valor": 50,
+   "nome": "Arca, largura",
+   "ref": "GEN.6.15",
+   "trecho": "de cinquenta côvados sua largura"
+  },
+  {
+   "id": "arca.a",
+   "valor": 30,
+   "nome": "Arca, altura",
+   "ref": "GEN.6.15",
+   "trecho": "de trinta côvados sua altura"
+  },
+  {
+   "id": "janela.a",
+   "valor": 1,
+   "nome": "Janela",
+   "ref": "GEN.6.16",
+   "trecho": "a acabarás a um côvado de elevação pela parte de cima"
+  },
+  {
+   "id": "pisos",
+   "valor": 3,
+   "un": "",
+   "nome": "Pisos",
+   "ref": "GEN.6.16",
+   "trecho": "lhe farás piso abaixo, segundo e terceiro"
+  },
+  {
+   "id": "pessoas",
+   "valor": 8,
+   "un": "",
+   "nome": "Pessoas na arca",
+   "ref": "1PE.3.20",
+   "trecho": "poucas almas (isto é, oito)"
+  },
+  {
+   "id": "aguas.a",
+   "valor": 15,
+   "nome": "Águas acima dos montes",
+   "ref": "GEN.7.20",
+   "trecho": "Quinze côvados em altura prevaleceram as águas"
+  }
+ ],
+ "contas": [
+  "O átrio do tabernáculo tinha 100 côvados por 50 (Êxodo 27:18). Três átrios enfileirados dão os 300 por 50 da arca, sem sobrar nem faltar.",
+  "O comprimento é seis vezes a largura e dez vezes a altura.",
+  "Três pisos de 300 por 50 somam 45.000 côvados quadrados, uns 9.100 metros quadrados de chão.",
+  "Por fora, a arca ocupa 450.000 côvados cúbicos, perto de 41.000 metros cúbicos.",
+  "Noé, a mulher, três filhos e três noras (Gênesis 7:13) são as oito pessoas de 1 Pedro 3:20."
+ ],
+ "paradas": [
+  {
+   "id": "visao",
+   "nome": "A arca",
+   "titulo": "Uma arca, não um navio",
+   "zona": "fora",
+   "versos": [
+    "GEN.6.14",
+    "GEN.6.18"
+   ],
+   "medidas": [
+    "arca.c",
+    "arca.l",
+    "arca.a"
+   ],
+   "texto": "Deus manda Noé fazer uma arca e diz o tamanho dela. O texto não fala em proa, vela, remo nem leme: ninguém ia pilotar. A palavra hebraica, tevah, só volta a aparecer na Bíblia para o cestinho em que a mãe de Moisés o põe no rio.",
+   "calvino": [
+    "GEN.6.14",
+    "Deus provou maravilhosamente a fé e a obediência de seu servo"
+   ],
+   "tambem": [
+    "HEB.11.7",
+    "EXO.2.3"
+   ],
+   "escolhas": "A forma. Com três medidas e nenhum casco descrito, desenhamos uma caixa reta, com o teto subindo um côvado dos lados ao meio. O campo, as árvores e as cores também são nossos."
+  },
+  {
+   "id": "tamanho",
+   "nome": "O tamanho",
+   "titulo": "Trezentos por cinquenta por trinta",
+   "zona": "fora",
+   "versos": [
+    "GEN.6.15"
+   ],
+   "medidas": [
+    "arca.c",
+    "arca.l",
+    "arca.a"
+   ],
+   "texto": "São uns 135 metros de comprimento: mais que um campo de futebol. A altura é a de um prédio de quatro ou cinco andares. Toque em Medidas para ver uma pessoa ao lado.",
+   "calvino": [
+    "GEN.6.22",
+    "o tamanho prodigioso da arca poderia ter sobrecarregado todos os seus sentidos, de modo a impedi-lo de levantar um dedo para começar a obra"
+   ],
+   "tambem": [
+    "EXO.27.18"
+   ],
+   "escolhas": "O texto não diz se as medidas são por dentro ou por fora. Aqui são por fora, com tudo incluído: tábuas, vigas e teto."
+  },
+  {
+   "id": "madeira",
+   "nome": "Madeira e betume",
+   "titulo": "Madeira de gôfer e betume",
+   "zona": "fora",
+   "versos": [
+    "GEN.6.14",
+    "GEN.6.22"
+   ],
+   "medidas": [],
+   "texto": "O betume veda a madeira por dentro e por fora. No hebraico, o verbo de “selarás” é o mesmo que a Lei depois usa para fazer expiação: cobrir.",
+   "calvino": [
+    "GEN.6.22",
+    "Que o leitor reflita sobre a multidão de árvores a serem derrubadas, sobre o grande labor de transportá-las e sobre a dificuldade de uni-las"
+   ],
+   "tambem": [
+    "LEV.17.11"
+   ],
+   "escolhas": "Ninguém sabe que árvore era o gôfer: a palavra só aparece aqui. Uns dizem cedro, outros cipreste ou pinheiro. As toras, o andaime, a panela de betume e os trabalhadores são imaginação nossa."
+  },
+  {
+   "id": "porta",
+   "nome": "Porta",
+   "titulo": "Uma porta só",
+   "zona": "fora",
+   "versos": [
+    "GEN.6.16",
+    "GEN.7.13",
+    "GEN.7.15",
+    "GEN.7.16"
+   ],
+   "medidas": [
+    "pessoas"
+   ],
+   "texto": "A arca tem uma porta, no lado. Os animais vêm a Noé, dois a dois. Depois que todos entram, quem fecha a porta não é Noé: é o SENHOR.",
+   "calvino": [
+    "GEN.7.16",
+    "as águas não foram contidas de irromper sobre a arca apenas pelo betume ou pela pez, mas antes pelo poder secreto de Deus e pela intervenção de sua mão"
+   ],
+   "tambem": [
+    "JHN.10.9",
+    "MAT.24.38"
+   ],
+   "escolhas": "O tamanho da porta, o ponto do lado em que ela fica, o andar em que abre e a rampa. Calvino lembra que ela tinha de ser grande, porque passava um elefante. Os animais são figuras lisas, só para dar o tamanho; o texto não dá a lista das espécies."
+  },
+  {
+   "id": "pisos",
+   "nome": "Os três pisos",
+   "titulo": "Piso de baixo, segundo e terceiro",
+   "zona": "fora",
+   "versos": [
+    "GEN.6.16"
+   ],
+   "medidas": [
+    "pisos",
+    "arca.a"
+   ],
+   "texto": "Aqui a parede da porta sai de cena para mostrar por dentro. Os três pisos juntos dão mais de nove mil metros quadrados.",
+   "calvino": [
+    "GEN.6.14",
+    "havia um andar triplo e compartimentos separados de um modo que nos é desconhecido"
+   ],
+   "tambem": [
+    "GEN.6.19",
+    "GEN.6.20"
+   ],
+   "escolhas": "A altura de cada piso, igual nos três, o corredor no meio e quem fica em qual andar. Pusemos os animais grandes embaixo, os menores no segundo e a comida no terceiro."
+  },
+  {
+   "id": "aposentos",
+   "nome": "Aposentos",
+   "titulo": "Os aposentos",
+   "zona": "dentro",
+   "versos": [
+    "GEN.6.14",
+    "GEN.6.19",
+    "GEN.6.21"
+   ],
+   "medidas": [],
+   "texto": "A palavra traduzida por aposentos é, no hebraico, a mesma de ninhos. Noé leva comida para todos, e a família e os animais ficam ali dentro mais de um ano (Gênesis 7:11 e 8:14).",
+   "calvino": [
+    "GEN.7.8",
+    "leões, lobos e tigres entraram mansamente na arca, junto com bois e cordeiros"
+   ],
+   "tambem": [
+    "ISA.11.6",
+    "GEN.8.1"
+   ],
+   "escolhas": "O número e o tamanho dos aposentos, as divisórias, as lamparinas e o casal em cada um. O texto diz que havia aposentos, e não quantos."
+  },
+  {
+   "id": "aguas",
+   "nome": "As águas",
+   "titulo": "Sobre a face das águas",
+   "zona": "fora",
+   "versos": [
+    "GEN.7.11",
+    "GEN.7.17",
+    "GEN.7.18",
+    "GEN.7.20",
+    "GEN.7.23"
+   ],
+   "medidas": [
+    "aguas.a"
+   ],
+   "texto": "O dilúvio é juízo: morre tudo o que tinha fôlego, e só escapam os que estão na arca. A mesma água que destrói o mundo levanta a arca.",
+   "calvino": [
+    "GEN.8.3",
+    "a libertação de Noé foi uma magnífica obra da sua graça, digna de memória eterna"
+   ],
+   "tambem": [
+    "1PE.3.20",
+    "2PE.2.5"
+   ],
+   "escolhas": "Quanto a arca afundava na água. Desenhamos metade da altura, 15 côvados, o mesmo número que o texto dá para as águas acima dos montes. A cor do mar e o tamanho das ondas são nossos."
+  },
+  {
+   "id": "janela",
+   "nome": "Janela",
+   "titulo": "A janela e a pomba",
+   "zona": "fora",
+   "versos": [
+    "GEN.6.16",
+    "GEN.8.6",
+    "GEN.8.9",
+    "GEN.8.11"
+   ],
+   "medidas": [
+    "janela.a"
+   ],
+   "texto": "Quando as águas baixam, Noé abre a janela e solta um corvo e depois uma pomba. Na primeira vez ela volta sem ter onde pousar. Na segunda, traz no bico uma folha de oliveira.",
+   "calvino": [
+    "GEN.6.14",
+    "houve apenas uma, não cortada para dar luz, mas para permanecer fechada, salvo quando a ocasião exigisse que fosse aberta"
+   ],
+   "tambem": [
+    "GEN.8.1"
+   ],
+   "escolhas": "A frase do côvado é difícil. Uns entendem uma abertura de um côvado rente ao teto; outros, o próprio teto subindo um côvado. A cena mostra as duas coisas. O lugar da janela no comprimento e a tampa são nossos."
+  },
+  {
+   "id": "arco",
+   "nome": "O arco nas nuvens",
+   "titulo": "O altar e o arco",
+   "zona": "fora",
+   "versos": [
+    "GEN.8.4",
+    "GEN.8.20",
+    "GEN.9.13",
+    "GEN.9.15"
+   ],
+   "medidas": [
+    "pessoas"
+   ],
+   "texto": "A arca repousa nos montes de Ararate. A primeira coisa que Noé constrói na terra seca é um altar. E Deus põe o arco nas nuvens como sinal do pacto com toda alma vivente.",
+   "calvino": [
+    "GEN.9.13",
+    "as palavras de Moisés não significam que um arco foi então formado, o qual não existia antes, mas que uma marca foi gravada nele, a qual deveria dar sinal do favor divino para com os homens"
+   ],
+   "tambem": [
+    "ISA.54.9",
+    "REV.4.3"
+   ],
+   "escolhas": "O texto fala em montes, no plural, e não diz em qual a arca parou. O lugar plano, a forma do altar e o rebanho solto são nossos. O arco está onde a luz o poria: do lado oposto ao sol."
+  }
+ ],
+ "versiculos": {
+  "GEN": [
+   [
+    6,
+    13,
+    13,
+    "visao"
+   ],
+   [
+    6,
+    14,
+    14,
+    "madeira"
+   ],
+   [
+    6,
+    15,
+    15,
+    "tamanho"
+   ],
+   [
+    6,
+    16,
+    16,
+    "pisos"
+   ],
+   [
+    6,
+    17,
+    18,
+    "visao"
+   ],
+   [
+    6,
+    19,
+    21,
+    "aposentos"
+   ],
+   [
+    6,
+    22,
+    22,
+    "madeira"
+   ],
+   [
+    7,
+    1,
+    10,
+    "porta"
+   ],
+   [
+    7,
+    11,
+    12,
+    "aguas"
+   ],
+   [
+    7,
+    13,
+    16,
+    "porta"
+   ],
+   [
+    7,
+    17,
+    24,
+    "aguas"
+   ],
+   [
+    8,
+    1,
+    5,
+    "aguas"
+   ],
+   [
+    8,
+    6,
+    12,
+    "janela"
+   ],
+   [
+    8,
+    13,
+    22,
+    "arco"
+   ],
+   [
+    9,
+    8,
+    17,
+    "arco"
+   ]
+  ],
+  "HEB": [
+   [
+    11,
+    7,
+    7,
+    "visao"
+   ]
+  ],
+  "1PE": [
+   [
+    3,
+    20,
+    20,
+    "aguas"
+   ]
+  ]
+ }
+}

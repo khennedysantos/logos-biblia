@@ -7,6 +7,10 @@ const SITE = process.env.SITE || "http://localhost:8000", SAIDA = path.resolve(_
 // a imagem de compartilhar: posição da câmera, para onde olha e o título
 const CENAS = {
   tabernaculo: { og: { pos: [41, 9.5, 13.5], alvo: [8, 2.6, -1.2], fov: 46 }, titulo: "O tabernáculo em 3D", sub: "Nas medidas de Êxodo" },
+  "arca-de-noe": { og: { pos: [212, 34, 158], alvo: [6, 12, 0], fov: 44 }, titulo: "A arca de Noé em 3D", sub: "Nas medidas de Gênesis 6" },
+  golias: { og: { pos: [4.4, 3.2, 21], alvo: [0.5, 2.3, 3], fov: 38 }, titulo: "Davi e Golias em 3D", sub: "Seis côvados e um palmo" },
+  templo: { og: { pos: [104, 36, 66], alvo: [6, 7, 1], fov: 40 }, titulo: "O templo de Salomão em 3D", sub: "Nas medidas de 1 Reis 6 e 7" },
+  "tumulo-vazio": { og: { pos: [16.5, 3.9, -1], alvo: [0.4, 1.1, 0.9], fov: 44 }, titulo: "O túmulo vazio em 3D", sub: "João 19 e 20" },
 };
 (async () => {
   fs.mkdirSync(SAIDA, { recursive: true });

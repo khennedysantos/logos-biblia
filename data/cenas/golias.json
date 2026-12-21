@@ -1,0 +1,317 @@
+{
+ "id": "golias",
+ "nome": "Davi e Golias",
+ "desc": "Golias em 3D, com os seis côvados e um palmo de 1 Samuel 17: fique ao lado dele, veja a couraça, a lança e o escudeiro de perto, e acompanhe a pedra de Davi no vale de Elá.",
+ "resumo": "Seis côvados e um palmo, ao lado de uma pessoa comum. A couraça, a lança, o escudeiro e as cinco pedras de Davi.",
+ "referencia": "1 Samuel 17",
+ "covado": 0.45,
+ "siclo": 11.4,
+ "covado_nota": "O côvado ia do cotovelo à ponta dos dedos, e o palmo era meio côvado. A Bíblia não diz quanto isso dá em metros; aqui usamos 45 cm. O siclo pesava perto de 11,4 gramas, pelos pesos de pedra achados em Judá.",
+ "medidas": [
+  {
+   "id": "golias.a",
+   "valor": 6.5,
+   "nome": "Golias, altura (seis côvados e um palmo)",
+   "ref": "1SA.17.4",
+   "trecho": "tinha de altura seis côvados e um palmo"
+  },
+  {
+   "id": "couraca",
+   "valor": 5000,
+   "un": "siclos",
+   "nome": "Couraça de bronze, peso",
+   "ref": "1SA.17.5",
+   "trecho": "era o peso da couraça cinco mil siclos de bronze"
+  },
+  {
+   "id": "ponta",
+   "valor": 600,
+   "un": "siclos",
+   "nome": "Ponta da lança, peso",
+   "ref": "1SA.17.7",
+   "trecho": "tinha o ferro de sua lança seiscentos siclos de ferro"
+  },
+  {
+   "id": "pedras",
+   "valor": 5,
+   "un": "",
+   "nome": "Pedras lisas do ribeiro",
+   "ref": "1SA.17.40",
+   "trecho": "escolheu para si cinco pedras lisas do ribeiro"
+  },
+  {
+   "id": "dias",
+   "valor": 40,
+   "un": "",
+   "nome": "Dias de desafio",
+   "ref": "1SA.17.16",
+   "trecho": "apresentou-se por quarenta dias"
+  }
+ ],
+ "contas": [
+  "Seis côvados e um palmo são seis côvados e meio: 2,93 m com o côvado de 45 cm.",
+  "Cinco mil siclos de 11,4 gramas dão 57 quilos só de couraça.",
+  "Seiscentos siclos são 6,8 quilos de ferro. A ponta da lança foi desenhada com o volume que esse ferro ocupa.",
+  "O desafio vinha de manhã e à tarde, por quarenta dias: oitenta vezes, se nenhuma faltou."
+ ],
+ "paradas": [
+  {
+   "id": "visao",
+   "nome": "O vale de Elá",
+   "titulo": "O vale entre dois montes",
+   "zona": "fora",
+   "versos": [
+    "1SA.17.2",
+    "1SA.17.3",
+    "1SA.17.16"
+   ],
+   "medidas": [
+    "golias.a",
+    "dias"
+   ],
+   "texto": "Os filisteus estão num monte, Israel no outro, e o vale fica entre eles. Por quarenta dias Golias desce e desafia. No lugar dos dois exércitos, um homem contra um homem.",
+   "henry": [
+    "1SA.17.1",
+    "O solo de Israel jamais teria servido de pouso a exércitos filisteus se Israel tivesse sido fiel ao seu Deus"
+   ],
+   "tambem": [
+    "1SA.16.7"
+   ],
+   "escolhas": "A distância entre os dois, o desenho dos montes, o número de tendas e de soldados. O vale de verdade é bem mais largo que o da cena."
+  },
+  {
+   "id": "altura",
+   "nome": "A altura",
+   "titulo": "Seis côvados e um palmo",
+   "zona": "fora",
+   "versos": [
+    "1SA.17.4",
+    "1SA.17.11"
+   ],
+   "medidas": [
+    "golias.a"
+   ],
+   "texto": "A figura cinza ao lado tem 1,70 m, e cada faixa da régua vale um côvado. A tradução grega antiga e um manuscrito achado em Qumran trazem outro número: quatro côvados e um palmo, uns dois metros. O botão no alto mostra Golias dessa altura.",
+   "henry": [
+    "1SA.17.1",
+    "Era dos filhos de Analeque, digo, de Anaque, os quais em Gate se mantiveram firmes no tempo de Josué"
+   ],
+   "tambem": [
+    "JOS.11.22",
+    "DEU.3.11",
+    "1SA.9.2"
+   ],
+   "escolhas": "Seguimos o texto hebraico tradicional, o mesmo da Bíblia Livre. O rosto, o cabelo e o jeito do corpo são nossos."
+  },
+  {
+   "id": "couraca",
+   "nome": "Capacete e couraça",
+   "titulo": "Coberto de bronze",
+   "zona": "fora",
+   "versos": [
+    "1SA.17.5"
+   ],
+   "medidas": [
+    "couraca"
+   ],
+   "texto": "A couraça de placas pesa 57 quilos, quase o peso de um adulto magro. No hebraico, a palavra das placas é a mesma das escamas dos peixes.",
+   "henry": [
+    "1SA.17.1",
+    "feita de placas de bronze sobrepostas umas às outras, como as escamas de um peixe"
+   ],
+   "tambem": [
+    "LEV.11.9",
+    "EPH.6.14"
+   ],
+   "escolhas": "O capacete aberto no rosto, a crista e o corte da couraça. O texto diz o material e o peso, e não a forma."
+  },
+  {
+   "id": "pernas",
+   "nome": "Caneleiras e dardo",
+   "titulo": "Nas pernas e entre os ombros",
+   "zona": "fora",
+   "versos": [
+    "1SA.17.6",
+    "1SA.17.51"
+   ],
+   "medidas": [],
+   "texto": "Golias está protegido da cabeça aos pés. Nas costas leva mais uma arma, e na cintura a espada que Davi ainda vai usar.",
+   "henry": [
+    "1SA.17.1",
+    "porque as pernas ficariam mais ao alcance de um homem comum, usava grevas de bronze"
+   ],
+   "tambem": [
+    "1SA.21.9"
+   ],
+   "escolhas": "Aqui a cena segue o hebraico. A Bíblia Livre traz caneleiras de ferro e um escudo nos ombros; o hebraico diz bronze nas pernas, e a peça entre os ombros costuma ser entendida como um dardo. A forma do dardo e da espada é nossa."
+  },
+  {
+   "id": "lanca",
+   "nome": "Lança",
+   "titulo": "Como um lançador de tear",
+   "zona": "fora",
+   "versos": [
+    "1SA.17.7"
+   ],
+   "medidas": [
+    "ponta"
+   ],
+   "texto": "O texto compara a haste com uma peça de madeira do tear, de tão grossa. Só a ponta tem quase sete quilos de ferro, num tempo em que Israel nem ferreiro tinha (1 Samuel 13:19).",
+   "henry": [
+    "1SA.17.1",
+    "O seu braço manejava o que um homem comum mal poderia levantar"
+   ],
+   "tambem": [
+    "1SA.13.19",
+    "2SA.21.19"
+   ],
+   "escolhas": "O comprimento da lança, que o texto não dá. A ponta tem o volume de 600 siclos de ferro; o formato de folha é nosso."
+  },
+  {
+   "id": "escudeiro",
+   "nome": "Escudeiro",
+   "titulo": "Um homem só para o escudo",
+   "zona": "fora",
+   "versos": [
+    "1SA.17.7",
+    "1SA.17.41"
+   ],
+   "medidas": [],
+   "texto": "Na frente de Golias vai um homem carregando o escudo. A palavra hebraica é a do escudo grande, que cobre o corpo inteiro.",
+   "henry": [
+    "1SA.17.40",
+    "um homem ia adiante dele, levando-lhe o escudo, pois as suas próprias mãos estavam ocupadas com a espada e a lança"
+   ],
+   "tambem": [
+    "PSA.5.12",
+    "PSA.20.7"
+   ],
+   "escolhas": "O tamanho e a forma do escudo, e a altura do escudeiro, que é a de um homem comum."
+  },
+  {
+   "id": "davi",
+   "nome": "Davi",
+   "titulo": "Um cajado, uma funda e cinco pedras",
+   "zona": "fora",
+   "versos": [
+    "1SA.17.39",
+    "1SA.17.40",
+    "1SA.17.42"
+   ],
+   "medidas": [
+    "pedras"
+   ],
+   "texto": "Davi experimenta a armadura de Saul e a tira. Vai como pastor. Ele já enfrentou leão e urso, e diz a Saul quem o livrou: o SENHOR.",
+   "henry": [
+    "1SA.17.40",
+    "nenhuma flecha, mas, em lugar delas, cinco pedras lisas colhidas do ribeiro"
+   ],
+   "tambem": [
+    "1SA.17.37",
+    "2CO.10.4"
+   ],
+   "escolhas": "A altura de Davi e a roupa. O cabelo ruivo é do texto. As cinco pedras estavam no saco; aqui estão fora só para você ver."
+  },
+  {
+   "id": "pedra",
+   "nome": "A pedra",
+   "titulo": "Do SENHOR é a guerra",
+   "zona": "fora",
+   "versos": [
+    "1SA.17.45",
+    "1SA.17.47",
+    "1SA.17.49",
+    "1SA.17.50"
+   ],
+   "medidas": [
+    "golias.a"
+   ],
+   "texto": "A cena para antes do fim: a pedra no ar, a caminho da testa. O centro da história não é a pontaria de Davi, e ele mesmo diz isso antes de correr.",
+   "henry": [
+    "1SA.17.48",
+    "não tanto a arte de Davi, mas a providência de Deus dirigiu a pedra"
+   ],
+   "tambem": [
+    "COL.2.15",
+    "PSA.33.16"
+   ],
+   "escolhas": "O caminho da pedra, a distância e a posição de Davi. O texto diz que ele correu ao encontro do filisteu e o feriu na testa."
+  }
+ ],
+ "versiculos": {
+  "1SA": [
+   [
+    17,
+    1,
+    3,
+    "visao"
+   ],
+   [
+    17,
+    4,
+    4,
+    "altura"
+   ],
+   [
+    17,
+    5,
+    5,
+    "couraca"
+   ],
+   [
+    17,
+    6,
+    6,
+    "pernas"
+   ],
+   [
+    17,
+    7,
+    7,
+    "lanca"
+   ],
+   [
+    17,
+    8,
+    11,
+    "altura"
+   ],
+   [
+    17,
+    16,
+    16,
+    "visao"
+   ],
+   [
+    17,
+    32,
+    40,
+    "davi"
+   ],
+   [
+    17,
+    41,
+    41,
+    "escudeiro"
+   ],
+   [
+    17,
+    42,
+    44,
+    "davi"
+   ],
+   [
+    17,
+    45,
+    50,
+    "pedra"
+   ],
+   [
+    17,
+    51,
+    51,
+    "pernas"
+   ]
+  ]
+ }
+}

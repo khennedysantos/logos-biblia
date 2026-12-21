@@ -1,0 +1,336 @@
+{
+ "id": "tumulo-vazio",
+ "nome": "O túmulo vazio",
+ "desc": "O sepulcro novo de José de Arimateia em 3D: o jardim, a grande pedra que rola, a guarda na noite, a manhã do primeiro dia e, lá dentro, os lençóis e o lenço dobrado de João 20.",
+ "resumo": "O jardim, a pedra que rola, a guarda, a manhã do primeiro dia, os lençóis e o lenço dobrado à parte.",
+ "referencia": "João 19–20",
+ "covado": 0.45,
+ "libra": 327,
+ "covado_nota": "Os evangelhos não dão nenhuma medida do sepulcro. Aqui ele tem o tamanho dos sepulcros da época achados em volta de Jerusalém: porta de um metro de altura e uma câmara de menos de três metros de lado. O peso dos aromas é do texto.",
+ "medidas": [
+  {
+   "id": "aromas",
+   "valor": 100,
+   "un": "arráteis",
+   "nome": "Mirra e aloés trazidos por Nicodemos",
+   "ref": "JHN.19.39",
+   "trecho": "de quase cem arráteis"
+  }
+ ],
+ "contas": [
+  "O arrátel era a libra romana, de uns 327 gramas. Cem dão perto de 33 quilos de aromas, medida de enterro de rei.",
+  "Da tarde de sexta à manhã do domingo são três dias, contados como os judeus contavam: a parte de um dia vale o dia.",
+  "João 20:5 diz que o discípulo se abaixou para olhar. Por isso a porta é baixa, e a câmera também se abaixa para entrar."
+ ],
+ "paradas": [
+  {
+   "id": "visao",
+   "nome": "O jardim",
+   "titulo": "Um jardim perto da cruz",
+   "zona": "fora",
+   "versos": [
+    "JHN.19.41",
+    "JHN.19.42",
+    "ISA.53.9"
+   ],
+   "medidas": [
+    "aromas"
+   ],
+   "texto": "Fim da tarde de sexta. O sábado está chegando, e o sepulcro mais perto é o de José de Arimateia, um homem rico. É novo: ninguém foi posto ali.",
+   "calvino": [
+    "MAT.27.59",
+    "apontar, pelo próprio sepulcro, a novidade de vida dele"
+   ],
+   "tambem": [
+    "MAT.27.57",
+    "JHN.19.39"
+   ],
+   "escolhas": "O jardim, as árvores e a distância até o lugar da cruz, que aparece ao longe com as cruzes já vazias. O corpo do Senhor não é desenhado."
+  },
+  {
+   "id": "pedra",
+   "nome": "A pedra",
+   "titulo": "Uma grande pedra",
+   "zona": "fora",
+   "versos": [
+    "MAT.27.60",
+    "MRK.15.46",
+    "LUK.23.53"
+   ],
+   "medidas": [],
+   "texto": "José rola a pedra e vai embora. As duas Marias ficam sentadas de frente, vendo onde ele foi posto. O botão no alto move a pedra.",
+   "calvino": [
+    "JHN.19.41",
+    "Deus providenciou para o seu próprio Filho um sepulcro que ainda não tinha sido usado"
+   ],
+   "tambem": [
+    "MAT.27.61",
+    "ISA.22.16"
+   ],
+   "escolhas": "A forma da pedra. Os evangelhos dizem que ela foi rolada e que era muito grande. As redondas, que correm numa calha, são raras entre os sepulcros achados; a maioria era fechada com uma pedra de encaixe."
+  },
+  {
+   "id": "guarda",
+   "nome": "A guarda",
+   "titulo": "Selada e vigiada",
+   "zona": "fora",
+   "versos": [
+    "MAT.27.64",
+    "MAT.27.65",
+    "MAT.27.66"
+   ],
+   "medidas": [],
+   "texto": "Os principais sacerdotes pedem a guarda para ninguém poder dizer que ele ressuscitou. O selo e os soldados acabam servindo de prova. Era Páscoa, e por isso a noite é de lua cheia.",
+   "calvino": [
+    "MAT.27.62",
+    "se não tivessem se esmerado em postar testemunhas junto ao sepulcro"
+   ],
+   "tambem": [
+    "MAT.28.4",
+    "MAT.28.13",
+    "PSA.2.4"
+   ],
+   "escolhas": "O número de soldados, a fogueira e o jeito do selo: uma corda presa com barro ou cera."
+  },
+  {
+   "id": "manha",
+   "nome": "A manhã",
+   "titulo": "A pedra já tinha sido rolada",
+   "zona": "fora",
+   "versos": [
+    "MRK.16.2",
+    "MRK.16.3",
+    "MRK.16.4",
+    "MAT.28.2"
+   ],
+   "medidas": [],
+   "texto": "As mulheres vêm com os aromas e uma pergunta: quem vai rolar a pedra? Quando olham, ela já está fora do lugar. Mateus conta que foi um anjo do Senhor.",
+   "calvino": [
+    "MAT.28.1",
+    "Ele saiu do sepulcro sem testemunha, para que a vacuidade do lugar fosse o primeiro indício"
+   ],
+   "tambem": [
+    "LUK.24.1",
+    "JHN.20.1"
+   ],
+   "escolhas": "Quantas mulheres aparecem: Marcos dá três nomes. Os anjos não são desenhados."
+  },
+  {
+   "id": "porta",
+   "nome": "A porta",
+   "titulo": "E abaixando-se, viu",
+   "zona": "fora",
+   "versos": [
+    "JHN.20.4",
+    "JHN.20.5",
+    "JHN.20.11"
+   ],
+   "medidas": [],
+   "texto": "João chega primeiro, se abaixa, olha e não entra. Pedro chega depois e entra direto. Maria também vai se abaixar aqui para ver.",
+   "calvino": [
+    "JHN.20.3",
+    "aprendamos com isso que muitas pessoas recebem mais no fim do que parece no começo"
+   ],
+   "tambem": [
+    "LUK.24.12"
+   ],
+   "escolhas": "O tamanho da porta. O texto só mostra que ela era baixa."
+  },
+  {
+   "id": "lugar",
+   "nome": "Os lençóis",
+   "titulo": "O lugar onde ele jazia",
+   "zona": "dentro",
+   "versos": [
+    "JHN.20.6",
+    "MAT.28.6",
+    "MRK.16.5"
+   ],
+   "medidas": [],
+   "texto": "O leito está vazio e os lençóis continuam ali. Quem levasse um corpo às pressas não pararia para tirar os panos. À direita de quem entra, foi onde as mulheres viram o mensageiro vestido de branco.",
+   "calvino": [
+    "JHN.20.5",
+    "Os lençóis de linho podem ser considerados como os despojos, destinados a conduzir à crença na ressurreição de Cristo"
+   ],
+   "tambem": [
+    "JHN.20.12",
+    "JHN.19.40"
+   ],
+   "escolhas": "A câmara, os bancos e o leito debaixo de um arco, como nos sepulcros de famílias ricas daquele tempo."
+  },
+  {
+   "id": "lenco",
+   "nome": "O lenço",
+   "titulo": "Dobrado, num lugar à parte",
+   "zona": "dentro",
+   "versos": [
+    "JHN.20.7",
+    "JHN.20.8"
+   ],
+   "medidas": [],
+   "texto": "João repara num detalhe: o lenço da cabeça não estava com os lençóis. Lázaro tinha saído do sepulcro ainda amarrado e com o rosto coberto. Aqui os panos ficaram para trás.",
+   "calvino": [
+    "JHN.20.8",
+    "Pedro se admirou ao ver o sepulcro em tão boa ordem"
+   ],
+   "tambem": [
+    "JHN.11.44"
+   ],
+   "escolhas": "O lugar exato do lenço e o jeito da dobra. A palavra grega também pode ser traduzida por “enrolado”."
+  },
+  {
+   "id": "fim",
+   "nome": "A saída",
+   "titulo": "Ele não está aqui",
+   "zona": "dentro",
+   "versos": [
+    "LUK.24.5",
+    "LUK.24.6",
+    "1CO.15.3",
+    "1CO.15.4"
+   ],
+   "medidas": [],
+   "texto": "De dentro do sepulcro, o que se vê é a manhã. A cena acaba aqui porque a história continua do lado de fora: no jardim, na estrada de Emaús, na Galileia.",
+   "calvino": [
+    "JHN.20.1",
+    "Como a ressurreição de Cristo é o artigo mais importante de nossa fé, e sem ela a esperança da vida eterna se extingue"
+   ],
+   "tambem": [
+    "PSA.16.10",
+    "ROM.6.4",
+    "1CO.15.20"
+   ],
+   "escolhas": "A porta voltada para o nascer do sol, para a luz da manhã entrar."
+  }
+ ],
+ "versiculos": {
+  "MAT": [
+   [
+    27,
+    57,
+    59,
+    "visao"
+   ],
+   [
+    27,
+    60,
+    61,
+    "pedra"
+   ],
+   [
+    27,
+    62,
+    66,
+    "guarda"
+   ],
+   [
+    28,
+    1,
+    4,
+    "manha"
+   ],
+   [
+    28,
+    5,
+    8,
+    "lugar"
+   ]
+  ],
+  "MRK": [
+   [
+    15,
+    43,
+    45,
+    "visao"
+   ],
+   [
+    15,
+    46,
+    47,
+    "pedra"
+   ],
+   [
+    16,
+    1,
+    4,
+    "manha"
+   ],
+   [
+    16,
+    5,
+    8,
+    "lugar"
+   ]
+  ],
+  "LUK": [
+   [
+    23,
+    50,
+    52,
+    "visao"
+   ],
+   [
+    23,
+    53,
+    56,
+    "pedra"
+   ],
+   [
+    24,
+    1,
+    4,
+    "manha"
+   ],
+   [
+    24,
+    5,
+    8,
+    "fim"
+   ],
+   [
+    24,
+    12,
+    12,
+    "porta"
+   ]
+  ],
+  "JHN": [
+   [
+    19,
+    38,
+    42,
+    "visao"
+   ],
+   [
+    20,
+    1,
+    2,
+    "manha"
+   ],
+   [
+    20,
+    3,
+    5,
+    "porta"
+   ],
+   [
+    20,
+    6,
+    6,
+    "lugar"
+   ],
+   [
+    20,
+    7,
+    9,
+    "lenco"
+   ],
+   [
+    20,
+    11,
+    13,
+    "porta"
+   ]
+  ]
+ }
+}

@@ -2,7 +2,7 @@
 {"nome":"Primórdios","nome_en":"Beginnings","nome_es":"Los orígenes","secao":"Na Bíblia","secao_en":"In the Bible","secao_es":"En la Biblia","eventos":[
 {"d":"No princípio","t":"Criação dos céus e da terra","r":[["GEN",1]],"t_en":"Creation of the heavens and the earth","t_es":"Creación de los cielos y la tierra"},
 {"d":"—","t":"Queda do homem no Éden","r":[["GEN",3]],"t_en":"The fall of man in Eden","t_es":"La caída del hombre en el Edén"},
-{"d":"—","t":"Dilúvio e a aliança com Noé","r":[["GEN",7],["GEN",9]],"t_en":"The flood and the covenant with Noah","t_es":"El diluvio y el pacto con Noé"},
+{"d":"—","t":"Dilúvio e a aliança com Noé","u":"/3d/arca-de-noe/","r":[["GEN",7],["GEN",9]],"t_en":"The flood and the covenant with Noah","t_es":"El diluvio y el pacto con Noé"},
 {"d":"—","t":"Torre de Babel e dispersão dos povos","r":[["GEN",11]],"t_en":"The tower of Babel and the scattering of the nations","t_es":"La torre de Babel y la dispersión de los pueblos"}]},
 {"nome":"Patriarcas (c. 2100–1800 a.C.)","nome_en":"Patriarchs (c. 2100–1800 BC)","nome_es":"Patriarcas (c. 2100–1800 a.C.)","eventos":[
 {"d":"c. 2091 a.C.","t":"Chamado de Abraão; partida de Harã","r":[["GEN",12]],"t_en":"Call of Abraham; departure from Haran","t_es":"Llamado de Abraham; salida de Harán"},
@@ -22,9 +22,10 @@
 {"d":"—","t":"História de Rute, bisavó de Davi","r":[["RUT",1]],"t_en":"The story of Ruth, David's great-grandmother","t_es":"La historia de Rut, bisabuela de David"}]},
 {"nome":"Reino unido (c. 1050–930 a.C.)","nome_en":"United kingdom (c. 1050–930 BC)","nome_es":"Reino unido (c. 1050–930 a.C.)","eventos":[
 {"d":"c. 1050 a.C.","t":"Saul, primeiro rei de Israel","r":[["1SA",10]],"t_en":"Saul, the first king of Israel","t_es":"Saúl, primer rey de Israel"},
+{"d":"—","t":"Davi vence Golias no vale de Elá","u":"/3d/golias/","r":[["1SA",17]],"t_en":"David defeats Goliath in the valley of Elah","t_es":"David vence a Goliat en el valle de Ela"},
 {"d":"c. 1010 a.C.","t":"Davi reina; Jerusalém vira capital","r":[["2SA",5]],"t_en":"David reigns; Jerusalem becomes the capital","t_es":"David reina; Jerusalén se convierte en la capital"},
 {"d":"—","t":"A aliança davídica","r":[["2SA",7]],"t_en":"The Davidic covenant","t_es":"El pacto davídico"},
-{"d":"c. 970 a.C.","t":"Salomão; construção do templo","r":[["1KI",6],["1KI",8]],"t_en":"Solomon; building the temple","t_es":"Salomón; construcción del templo"}]},
+{"d":"c. 970 a.C.","t":"Salomão; construção do templo","u":"/3d/templo/","r":[["1KI",6],["1KI",8]],"t_en":"Solomon; building the temple","t_es":"Salomón; construcción del templo"}]},
 {"nome":"Reino dividido (930–586 a.C.)","nome_en":"Divided kingdom (930–586 BC)","nome_es":"Reino dividido (930–586 a.C.)","eventos":[
 {"d":"930 a.C.","t":"Divisão: Israel (norte) e Judá (sul)","r":[["1KI",12]],"t_en":"Division: Israel (north) and Judah (south)","t_es":"División: Israel (norte) y Judá (sur)"},
 {"d":"—","t":"Elias no Carmelo contra os profetas de Baal","r":[["1KI",18]],"t_en":"Elijah on Carmel against the prophets of Baal","t_es":"Elías en el Carmelo contra los profetas de Baal"},
@@ -47,7 +48,7 @@
 {"d":"—","t":"Milagres e parábolas do Reino","r":[["MRK",4],["JHN",11]],"t_en":"Miracles and parables of the Kingdom","t_es":"Milagros y parábolas del Reino"},
 {"d":"—","t":"Transfiguração","r":[["MAT",17]],"t_en":"The Transfiguration","t_es":"La Transfiguración"},
 {"d":"c. 30 d.C.","t":"Última ceia, cruz e sepultamento","r":[["JHN",13],["JHN",19]],"t_en":"The Last Supper, the cross and the burial","t_es":"La última cena, la cruz y la sepultura"},
-{"d":"c. 30 d.C.","t":"Ressurreição e grande comissão","r":[["MAT",28],["JHN",20]],"t_en":"The resurrection and the Great Commission","t_es":"La resurrección y la gran comisión"}]},
+{"d":"c. 30 d.C.","t":"Ressurreição e grande comissão","u":"/3d/tumulo-vazio/","r":[["MAT",28],["JHN",20]],"t_en":"The resurrection and the Great Commission","t_es":"La resurrección y la gran comisión"}]},
 {"nome":"Igreja primitiva (30–95 d.C.)","nome_en":"Early church (AD 30–95)","nome_es":"Iglesia primitiva (30–95 d.C.)","eventos":[
 {"d":"30 d.C.","t":"Pentecostes: o Espírito é derramado","r":[["ACT",2]],"t_en":"Pentecost: the Spirit is poured out","t_es":"Pentecostés: el Espíritu es derramado"},
 {"d":"—","t":"Conversão de Paulo","r":[["ACT",9]],"t_en":"Conversion of Paul","t_es":"La conversión de Pablo"},
