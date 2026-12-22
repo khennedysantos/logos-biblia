@@ -14,14 +14,14 @@ Chamado pelo gerar_paginas.py (não rode sozinho). As imagens de capa saem do fe
 import hashlib, json, re
 from html import escape as e
 
-from paginas_confissoes import TOPO_CONF
+from paginas_confissoes import TOPO_NEUTRO
 from paginas_pais import ESTILO_PAIS
 from paginas_versiculos import pagina_versiculo
 
 CENAS = ["arca-de-noe", "tabernaculo", "golias", "templo", "tumulo-vazio"]          # a ordem em /3d/
 DESC = "Os lugares e objetos da Bíblia em 3D, nas medidas que o texto dá, com o versículo de cada uma."
 # o topo é o das confissões, mas aqui a aba delas não está aberta
-TOPO_3D = re.sub(r'\bativa\b', "", TOPO_CONF).replace(' aria-current="page"', "")
+TOPO_3D = TOPO_NEUTRO
 ESTILO_3D = ESTILO_PAIS + """<style>
 .p3 main.lex{max-width:none;padding:0}
 .p3-corpo{max-width:46rem;margin:0 auto;padding:1.4rem clamp(1rem,3.5vw,2.4rem) 3rem}

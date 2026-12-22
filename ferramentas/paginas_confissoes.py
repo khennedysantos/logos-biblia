@@ -217,6 +217,8 @@ def _regras_cabem():
 
 
 TOPO_CONF = _topo()
+# o mesmo topo para as páginas que não são de /confissoes/ (Pais, leituras, família, Atlas, 3D…): nenhum botão marcado como o atual
+TOPO_NEUTRO = re.sub(r' class="([^"]*?) ?\bativa"', lambda m: f' class="{m.group(1)}"' if m.group(1) else "", TOPO_CONF).replace(' aria-current="page"', "")
 # modo memorizar nas perguntas dos catecismos (a mesma chave logos_memorizar do plano no app)
 MEMO_BOTAO = ('<button type="button" class="cf-memo" aria-pressed="false" title="Esconder a resposta para tentar lembrar">'
               + _ico("lampada") + '<span>Memorizar</span></button>')

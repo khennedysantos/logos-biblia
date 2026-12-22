@@ -42,6 +42,7 @@ const UI = {
     fonte:"Fonte", salvar:"Salvar", cancelar:"Cancelar", excluir:"Excluir", fechar:"Fechar", outrosLugares:"Outros lugares achados",
     escrevaNota:"Escreva sua reflexão sobre este versículo…",
     semNotas:"Você ainda não tem anotações. Toque em um versículo e escolha “Anotação”.",
+    notasTit:"Marcações e anotações", todasCores:"Todas", anotacoesTit:"Anotações",
     bibliaToda:"Buscar na Bíblia toda", carregando:"Carregando…",
     buscando:"Buscando…", resultados:"resultado(s)", nadaEncontrado:"Nada encontrado.", mostrando:"mostrando os primeiros",
     digiteBusca:"Digite ao menos 3 letras, ou uma referência como “João 3:16”.", digiteStrong:"Digite um código (ex.: G3056, H2617) ou ao menos 2 letras.",
@@ -54,7 +55,7 @@ const UI = {
     erroIniciar:"Não foi possível carregar o Sola. Verifique a conexão.", recarregar:"Recarregar",
     heroiSobre:"Sola Scriptura", heroiTitulo:"A Escritura, em profundidade",
     heroiTexto:"A Bíblia completa com o grego e o hebraico palavra por palavra, léxico de Strong, comentários de Calvino e Matthew Henry, doutrinas reformadas, referências cruzadas e atlas. Gratuito, sem anúncios, em português.",
-    heroiCampo:"João 3:16, Sl 23, G3056 ou uma palavra…", continuar:"Continuar em", comecar:"Começar por João",
+    heroiCampo:"João 3:16, graça, G3056…", continuar:"Continuar em", comecar:"Começar por João",
     comecarJo1:"Começar por João 1", seuCaminho:"Seu caminho de estudo", bemVindo:"Bem-vindo de volta",
     voltaTit:"Continue <em>de onde parou</em>", continuarLeitura:"Continuar a leitura", metaSemanaCurta:"meta da semana",
     previa:{ rotulo:"Abrir João 1:1 com o original", livro:"João 1", trad:"Bíblia Livre", marca:"Palavra",
@@ -123,7 +124,7 @@ const UI = {
     metaRot:"Meta semanal", metaSem:"Sem meta", metaCaps:"capítulos", metaFeita:"Meta da semana cumprida!", metaFalta:"faltam {n} para a meta",
     diasSem:["D","S","T","Q","Q","S","S"], historicoTit:"Últimas 12 semanas", menos:"menos", mais:"mais",
     recentesTit:"Leituras recentes", hoje:"hoje", ontem:"ontem", haDias:"há {n} dias", capsNoDia:"{n} capítulo(s) em {d}",
-    diasSeguidos:"dia(s) seguidos", nNotasRot:"anotações", nMarcasRot:"versículos marcados", progLivros:"Progresso por livro",
+    diasSeguidos:"dia(s) seguidos", nNotasRot:"anotações", nMarcasRot:"versículos marcados", rot1:{seq:"dia seguido", notas:"anotação", marcas:"versículo marcado"}, rotSeq:"dias seguidos", progLivros:"Progresso por livro",
     marcacoes:"Versículos marcados", semMarcas:"Nenhum versículo marcado ainda. Toque em um versículo e escolha uma cor.", verTodas:"Ver todas",
     epoca:{ advRot:"Advento com Calvino", advDia:"dia {a} de {b}", advNota:"Do 1º Domingo do Advento ao Natal", advBtn:"Ler o dia de hoje",
       anoRot:"Ano novo", anoTit:"Comece <em>{ano}</em> lendo a Bíblia", anoTxt:"O plano de M’Cheyne lê a Bíblia inteira em um ano, com o Novo Testamento e os Salmos duas vezes: quatro leituras por dia, para o estudo pessoal e para a família. Ou monte o seu próprio caminho de estudo, no seu tempo.",
@@ -154,7 +155,7 @@ const UI = {
     atlasFonte:"Lugares: openbible.info Bible Geocoding (CC-BY) · Mapa: desenhado pelo Sola com dados do Natural Earth (domínio público) e relevo do Terrain Tiles (AWS Open Data)",
     lugarIncerto:"Localização incerta: os estudiosos não concordam onde ficava (openbible.info).", ocorrencias:"ocorrência(s) na Bíblia",
     primeira:"Primeira", ultima:"Última", distancias:"Distâncias aproximadas", verFoto:"Ver foto (Wikimedia Commons)", paginaLugar:"Página do lugar: mapa, lugares próximos e todos os versículos", semLeitura:"Marque os capítulos como lidos ao terminar e acompanhe aqui o seu progresso.",
-    contaLocal:"Seu estudo fica guardado só neste aparelho. Para levar a outro, use Backup e Restaurar em “Minhas anotações”.",
+    contaLocal:"Seu estudo fica guardado só neste aparelho. Para levar a outro, use Backup e Restaurar em “Marcações e anotações”.",
     contaTitulo:"Continue em qualquer aparelho", contaTexto:"Entre para guardar anotações, marcações, capítulos lidos e planos na sua conta. É gratuito e opcional.",
     entrarGoogle:"Entrar com Google", entrarEmail:"Receber link por e-mail", linkEnviado:"Enviamos um link de acesso para", seuEmail:"seu e-mail",
     sair:"Sair", sincAgora:"Sincronizar agora", sincIndo:"Sincronizando…", sincOk:"Tudo guardado na sua conta",
@@ -212,6 +213,7 @@ const UI = {
     fonte:"Source", salvar:"Save", cancelar:"Cancel", excluir:"Delete", fechar:"Close", outrosLugares:"Other places found",
     escrevaNota:"Write your reflection on this verse…",
     semNotas:"No notes yet. Tap a verse and choose “Note”.",
+    notasTit:"Highlights and notes", todasCores:"All", anotacoesTit:"Notes",
     bibliaToda:"Search the whole Bible", carregando:"Loading…",
     buscando:"Searching…", resultados:"result(s)", nadaEncontrado:"Nothing found.", mostrando:"showing the first",
     digiteBusca:"Type at least 3 letters, or a reference such as “John 3:16”.", digiteStrong:"Type a Strong code (e.g. G3056, H2617) or at least 2 letters.",
@@ -224,7 +226,7 @@ const UI = {
     erroIniciar:"Could not load Sola. Check your connection.", recarregar:"Reload",
     heroiSobre:"Sola Scriptura", heroiTitulo:"Scripture, in depth",
     heroiTexto:"The whole Bible with Greek and Hebrew word by word, Strong's lexicon, commentaries by Calvin and Matthew Henry, cross-references and an atlas. Free, with no ads.",
-    heroiCampo:"John 3:16, Ps 23, G3056 or a word…", continuar:"Continue in", comecar:"Start with John",
+    heroiCampo:"John 3:16, grace, G3056…", continuar:"Continue in", comecar:"Start with John",
     comecarJo1:"Start with John 1", seuCaminho:"Your study path", bemVindo:"Welcome back",
     voltaTit:"Pick up <em>where you left off</em>", continuarLeitura:"Continue reading", metaSemanaCurta:"weekly goal",
     previa:{ rotulo:"Open John 1:1 with the original", livro:"John 1", trad:"King James", marca:"Word",
@@ -293,7 +295,7 @@ const UI = {
     metaRot:"Weekly goal", metaSem:"No goal", metaCaps:"chapters", metaFeita:"Weekly goal reached!", metaFalta:"{n} to go",
     diasSem:["S","M","T","W","T","F","S"], historicoTit:"Last 12 weeks", menos:"less", mais:"more",
     recentesTit:"Recent reading", hoje:"today", ontem:"yesterday", haDias:"{n} days ago", capsNoDia:"{n} chapter(s) on {d}",
-    diasSeguidos:"day(s) in a row", nNotasRot:"notes", nMarcasRot:"highlighted verses", progLivros:"Progress by book",
+    diasSeguidos:"day(s) in a row", nNotasRot:"notes", nMarcasRot:"highlighted verses", rot1:{seq:"day in a row", notas:"note", marcas:"highlighted verse"}, rotSeq:"days in a row", progLivros:"Progress by book",
     marcacoes:"Highlighted verses", semMarcas:"No highlighted verses yet. Tap a verse and pick a colour.", verTodas:"See all",
     epoca:{ advRot:"Advent with Calvin", advDia:"day {a} of {b}", advNota:"From the first Sunday of Advent to Christmas", advBtn:"Read today",
       anoRot:"New year", anoTit:"Start <em>{ano}</em> reading the Bible", anoTxt:"M’Cheyne’s plan reads the whole Bible in a year, the New Testament and Psalms twice: four readings a day, for personal study and for the family. Or build your own study path, at your pace.",
@@ -324,7 +326,7 @@ const UI = {
     atlasFonte:"Places: openbible.info Bible Geocoding (CC-BY) · Map: drawn by Sola from Natural Earth data (public domain) with relief from Terrain Tiles (AWS Open Data)",
     lugarIncerto:"Uncertain location: scholars disagree on where it was (openbible.info).", ocorrencias:"occurrence(s) in the Bible",
     primeira:"First", ultima:"Last", distancias:"Approximate distances", verFoto:"See photo (Wikimedia Commons)", paginaLugar:"Place page (in Portuguese): map, nearby places and every verse", semLeitura:"Mark chapters as read when you finish them and follow your progress here.",
-    contaLocal:"Your study is stored on this device only. To move it, use Backup and Restore under “My notes”.",
+    contaLocal:"Your study is stored on this device only. To move it, use Backup and Restore under “Highlights and notes”.",
     contaTitulo:"Pick up on any device", contaTexto:"Sign in to keep your notes, highlights, chapters read and plans in your account. Free and optional.",
     entrarGoogle:"Sign in with Google", entrarEmail:"Email me a link", linkEnviado:"We sent a sign-in link to", seuEmail:"your email",
     sair:"Sign out", sincAgora:"Sync now", sincIndo:"Syncing…", sincOk:"Everything is saved to your account",
@@ -382,6 +384,7 @@ const UI = {
     fonte:"Fuente", salvar:"Guardar", cancelar:"Cancelar", excluir:"Eliminar", fechar:"Cerrar", outrosLugares:"Otros lugares encontrados",
     escrevaNota:"Escribe tu reflexión sobre este versículo…",
     semNotas:"Aún no tienes notas. Toca un versículo y elige “Nota”.",
+    notasTit:"Resaltados y notas", todasCores:"Todos", anotacoesTit:"Notas",
     bibliaToda:"Buscar en toda la Biblia", carregando:"Cargando…",
     buscando:"Buscando…", resultados:"resultado(s)", nadaEncontrado:"No se encontró nada.", mostrando:"mostrando los primeros",
     digiteBusca:"Escribe al menos 3 letras, o una referencia como “Juan 3:16”.", digiteStrong:"Escribe un código (ej.: G3056, H2617) o al menos 2 letras.",
@@ -394,7 +397,7 @@ const UI = {
     erroIniciar:"No se pudo cargar Sola. Revisa la conexión.", recarregar:"Recargar",
     heroiSobre:"Sola Scriptura", heroiTitulo:"La Escritura, en profundidad",
     heroiTexto:"La Biblia completa con el griego y el hebreo palabra por palabra, léxico de Strong, comentarios de Calvino y Matthew Henry, referencias cruzadas y atlas. Gratis y sin anuncios.",
-    heroiCampo:"Juan 3:16, Sal 23, G3056 o una palabra…", continuar:"Continuar en", comecar:"Empezar por Juan",
+    heroiCampo:"Juan 3:16, gracia, G3056…", continuar:"Continuar en", comecar:"Empezar por Juan",
     comecarJo1:"Empezar por Juan 1", seuCaminho:"Tu camino de estudio", bemVindo:"Bienvenido de nuevo",
     voltaTit:"Sigue <em>donde lo dejaste</em>", continuarLeitura:"Seguir leyendo", metaSemanaCurta:"meta de la semana",
     previa:{ rotulo:"Abrir Juan 1:1 con el original", livro:"Juan 1", trad:"Reina-Valera", marca:"Verbo",
@@ -463,7 +466,7 @@ const UI = {
     metaRot:"Meta semanal", metaSem:"Sin meta", metaCaps:"capítulos", metaFeita:"¡Meta de la semana cumplida!", metaFalta:"faltan {n} para la meta",
     diasSem:["D","L","M","X","J","V","S"], historicoTit:"Últimas 12 semanas", menos:"menos", mais:"más",
     recentesTit:"Lecturas recientes", hoje:"hoy", ontem:"ayer", haDias:"hace {n} días", capsNoDia:"{n} capítulo(s) el {d}",
-    diasSeguidos:"día(s) seguidos", nNotasRot:"notas", nMarcasRot:"versículos resaltados", progLivros:"Progreso por libro",
+    diasSeguidos:"día(s) seguidos", nNotasRot:"notas", nMarcasRot:"versículos resaltados", rot1:{seq:"día seguido", notas:"nota", marcas:"versículo resaltado"}, rotSeq:"días seguidos", progLivros:"Progreso por libro",
     marcacoes:"Versículos resaltados", semMarcas:"Aún no hay versículos resaltados. Toca un versículo y elige un color.", verTodas:"Ver todas",
     epoca:{ advRot:"Adviento con Calvino", advDia:"día {a} de {b}", advNota:"Del primer domingo de Adviento a Navidad", advBtn:"Leer el día de hoy",
       anoRot:"Año nuevo", anoTit:"Empieza <em>{ano}</em> leyendo la Biblia", anoTxt:"El plan de M’Cheyne lee toda la Biblia en un año, el Nuevo Testamento y los Salmos dos veces: cuatro lecturas al día, para el estudio personal y para la familia. O arma tu propio camino de estudio, a tu ritmo.",
@@ -494,7 +497,7 @@ const UI = {
     atlasFonte:"Lugares: openbible.info Bible Geocoding (CC-BY) · Mapa: dibujado por Sola con datos de Natural Earth (dominio público) y relieve de Terrain Tiles (AWS Open Data)",
     lugarIncerto:"Ubicación incierta: los estudiosos no concuerdan dónde estaba (openbible.info).", ocorrencias:"aparición(es) en la Biblia",
     primeira:"Primera", ultima:"Última", distancias:"Distancias aproximadas", verFoto:"Ver foto (Wikimedia Commons)", paginaLugar:"Página del lugar (en portugués): mapa, lugares cercanos y todos los versículos", semLeitura:"Marca los capítulos como leídos al terminar y sigue aquí tu progreso.",
-    contaLocal:"Tu estudio se guarda solo en este dispositivo. Para llevarlo a otro, usa Copia y Restaurar en “Mis notas”.",
+    contaLocal:"Tu estudio se guarda solo en este dispositivo. Para llevarlo a otro, usa Copia y Restaurar en “Resaltados y notas”.",
     contaTitulo:"Continúa en cualquier dispositivo", contaTexto:"Entra para guardar notas, resaltados, capítulos leídos y planes en tu cuenta. Gratis y opcional.",
     entrarGoogle:"Entrar con Google", entrarEmail:"Recibir enlace por correo", linkEnviado:"Enviamos un enlace de acceso a", seuEmail:"tu correo",
     sair:"Salir", sincAgora:"Sincronizar ahora", sincIndo:"Sincronizando…", sincOk:"Todo guardado en tu cuenta",
@@ -549,7 +552,7 @@ const AJUDA = {
         ["tresd","cubo","A Bíblia em 3D","Entre na arca de Noé, no tabernáculo e no templo de Salomão, fique ao lado de Golias e veja o túmulo vazio. Gire e toque em cada peça para ver as medidas e os versículos. Nos capítulos que têm cena, como Êxodo 25, o botão “Ver em 3D” leva direto à peça que você está lendo."]]],
       ["Seu estudo", [
         ["marcar","anotacoes","Marcar, anotar e compartilhar","Toque num versículo para marcá-lo com uma das quatro cores de lápis seco, escrever uma anotação, copiar o texto ou compartilhá-lo como imagem. No comentário de Calvino ou de Henry, selecione um trecho para marcá-lo também, ou para levá-lo à anotação do versículo."],
-        ["notas","anotacoes","Minhas anotações","Todas as suas anotações e os trechos marcados nos comentários num só lugar, com o versículo de cada um."],
+        ["notas","anotacoes","Marcações e anotações","Os versículos marcados (com o texto e o filtro por cor), as suas anotações e os trechos marcados nos comentários num só lugar. Em Meu estudo, toque no número de versículos marcados ou de anotações para abrir."],
         ["planos","planos","Planos de leitura","A Bíblia em um ano, o plano de M'Cheyne (4 leituras por dia, com o Novo Testamento e os Salmos duas vezes), o Novo Testamento em 90 dias, Salmos e Provérbios e os catecismos: Heidelberg em 52 Domingos, Breve Catecismo e Catecismo Batista em 52 semanas (as perguntas e respostas abrem no próprio plano; o botão Memorizar esconde as respostas para você tentar lembrar antes de ver). O Sola lembra em que dia você está. Na página inicial, a pergunta do dia percorre o Breve Catecismo."],
         ["caminho","lampada","Seu caminho de estudo","Marque o que quer aprender (ler a Bíblia, a fé cristã, a teologia reformada, o grego e o hebraico, um texto a fundo, a família ou a história da Igreja) e quanto tempo tem por dia: o Sola monta um estudo diário com o acervo e ensina a usar cada ferramenta com lições curtas. Fica em Estudar › Seu caminho e no topo da página inicial."],
         ["familia","coracao","Leitura diária","Todo dia, uma leitura curta, sozinho ou em família: a promessa do dia com o comentário de Spurgeon (1888) e o Luz diária (1875), só versículos juntos por assunto. Fica no menu Estudar › Leitura diária e no cartão da página inicial."],
@@ -586,7 +589,7 @@ const AJUDA = {
         ["tresd","cubo","The Bible in 3D","Walk into Noah’s ark, the tabernacle and Solomon’s temple, stand next to Goliath and see the empty tomb. Turn the scene around and tap each piece to see its measures and verses (in Portuguese). In chapters that have a scene, like Exodus 25, “See in 3D” takes you straight to the piece you are reading about."]]],
       ["Your study", [
         ["marcar","anotacoes","Highlight, note and share","Tap a verse to highlight it in one of four colors, write a note, copy it or share it as an image. In Calvin's or Henry's commentary, select a passage to highlight it too, or to add it to the verse note."],
-        ["notas","anotacoes","My notes","All your notes and highlights in one place, each with its verse."],
+        ["notas","anotacoes","Highlights and notes","Your highlighted verses (with their text and a colour filter), your notes and the passages marked in the commentaries, all in one place. In My study, tap the number of highlighted verses or notes to open it."],
         ["planos","planos","Reading plans","The Bible in a year, M'Cheyne's plan (4 readings a day, with the New Testament and the Psalms twice), the New Testament in 90 days, Psalms and Proverbs, and the catechisms: Heidelberg in 52 Lord's Days, the Shorter Catechism and the Baptist Catechism in 52 weeks (the questions and answers open right in the plan; the Memorize button hides the answers so you can try to recall them first). Sola remembers your day. On the home page, the question of the day goes through the Shorter Catechism."],
         ["caminho","lampada","Your study path","Choose what you want to learn and how much time you have each day: Sola builds a daily study from its library and teaches each tool with short lessons (in Portuguese). In Study › Your path and at the top of the home page."],
         ["familia","coracao","Daily reading","Every day, a short reading, alone or with the family (in Portuguese): the promise of the day with Spurgeon's comment (1888) and Daily Light (1875), only verses grouped by subject. In the Study menu › Daily reading and on the home page."],
@@ -623,7 +626,7 @@ const AJUDA = {
         ["tresd","cubo","La Biblia en 3D","Entra en el arca de Noé, en el tabernáculo y en el templo de Salomón, ponte al lado de Goliat y mira la tumba vacía. Gira la escena y toca cada pieza para ver sus medidas y versículos (en portugués). En los capítulos que tienen escena, como Éxodo 25, “Ver en 3D” lleva directo a la pieza que estás leyendo."]]],
       ["Tu estudio", [
         ["marcar","anotacoes","Resaltar, anotar y compartir","Toca un versículo para resaltarlo en uno de cuatro colores, anotar, copiarlo o compartirlo como imagen. En el comentario de Calvino o de Henry, selecciona un fragmento para resaltarlo también, o para llevarlo a la nota del versículo."],
-        ["notas","anotacoes","Mis notas","Todas tus notas y resaltados en un solo lugar, con su versículo."],
+        ["notas","anotacoes","Resaltados y notas","Los versículos resaltados (con el texto y un filtro por color), tus notas y los pasajes marcados en los comentarios en un solo lugar. En Mi estudio, toca el número de versículos resaltados o de notas para abrirlo."],
         ["planos","planos","Planes de lectura","La Biblia en un año, el plan de M'Cheyne (4 lecturas por día, con el Nuevo Testamento y los Salmos dos veces), el Nuevo Testamento en 90 días, Salmos y Proverbios y los catecismos: Heidelberg en 52 domingos, Catecismo Menor y Catecismo Bautista en 52 semanas (las preguntas y respuestas se abren en el propio plan; el botón Memorizar oculta las respuestas para que intentes recordarlas antes). Sola recuerda tu día. En la página de inicio, la pregunta del día recorre el Catecismo Menor."],
         ["caminho","lampada","Tu camino de estudio","Elige qué quieres aprender y cuánto tiempo tienes por día: Sola arma un estudio diario con su acervo y enseña cada herramienta con lecciones cortas (en portugués). En Estudiar › Tu camino y arriba en la página de inicio."],
         ["familia","coracao","Lectura diaria","Cada día, una lectura corta, solo o en familia (en portugués): la promesa del día con el comentario de Spurgeon (1888) y la Luz diaria (1875), solo versículos agrupados por tema. En el menú Estudiar › Lectura diaria y en la página de inicio."],
@@ -987,7 +990,7 @@ function aplicarTextos(){
   $("lblComparar").textContent = x.comparar;
   $("tituloLivros").textContent = x.livros;
   $("tituloBusca").textContent = x.buscar;
-  $("tituloNotas").textContent = x.notas;
+  $("tituloNotas").textContent = x.notasTit;
   $("lblBibliaToda").textContent = x.bibliaToda;
   $("tituloPlanos").textContent = x.planosTit;
   $("tituloCaminho").textContent = x.cm.titulo;
@@ -1931,12 +1934,12 @@ async function acaoVerso(el, v, acao, botao){
     gavetas.querySelector("#campoNota").focus({ preventScroll:true });
     gavetas.firstElementChild.scrollIntoView({ block:"nearest" });
   }
-  const fechaBtn = gavetas.querySelector(".rotulo button");
+  const fechaBtn = gavetas.querySelector(".gav-rotulo button");
   if(fechaBtn) fechaBtn.addEventListener("click", ()=>fecharGavetas(el));
 }
 function gaveta(rotulo, corpo, destaque){
   return `<div class="gaveta${destaque?" destaque":""}">
-    <div class="rotulo"><span>${rotulo}</span><button>✕ ${t().fechar}</button></div>${corpo}</div>`;
+    <div class="gav-rotulo"><span>${rotulo}</span><button>✕ ${t().fechar}</button></div>${corpo}</div>`;
 }
 
 /* ---------- navegação ---------- */
@@ -3524,7 +3527,7 @@ function compartilharVerso(v){
    tocar num trecho já marcado abre a mesma barra com "Tirar". Fica em est.trechos (logos_trechos:
    {id: {c: cor, t: o texto marcado, v: "GEN.1.2" (o versículo do bloco do comentário), a: "calvin"|"henry"}}) e sobe
    para a conta como item "estado|trecho:<id>" (a tabela só aceita 5 tipos). Guarda o próprio texto: ao desenhar o
-   comentário, procura-o ali; se a tradução mudar e ele não for achado, continua em "Minhas anotações". */
+   comentário, procura-o ali; se a tradução mudar e ele não for achado, continua em "Marcações e anotações". */
 const AUTORES_COM = ["calvin", "henry"];
 function trechoValido(id, v){
   if(!/^[a-z0-9]{4,20}$/.test(id) || !v || typeof v !== "object") return null;
@@ -3750,6 +3753,44 @@ function importarBackup(arquivo, feito){
   };
   r.readAsText(arquivo);
 }
+/* tira a marcação de um versículo pela lista (e da página, se ele estiver à vista) */
+function tirarMarca(k){
+  const [l, c, v] = k.split(".");
+  if(est.vista === "cap" && l === est.livro && +c === est.cap) return alternarMarcaVerso(+v, est.marcas[k]);
+  delete est.marcas[k]; gravarLS("logos_marcas", est.marcas); tocar("marca", k);
+}
+/* os versículos marcados com o texto na tradução aberta, em ordem bíblica, com o filtro por cor */
+function htmlMarcas(x){
+  const todas = Object.keys(est.marcas).filter(k=>chaveValida(k) && CORES.includes(est.marcas[k])).sort(ordemRef);
+  const cores = CORES.filter(c=>todas.some(k=>est.marcas[k] === c));
+  if(!cores.includes(est.filtroMarca)) est.filtroMarca = "";
+  const lista = est.filtroMarca ? todas.filter(k=>est.marcas[k] === est.filtroMarca) : todas;
+  const filtro = cores.length > 1 ? `<div class="marcas-filtro" role="group" aria-label="${x.marcacoes}">
+    <button type="button" data-filtro="" aria-pressed="${!est.filtroMarca}">${x.todasCores} (${todas.length})</button>${cores.map(c=>
+    `<button type="button" data-filtro="${c}" aria-pressed="${est.filtroMarca === c}"><i class="mc-${c}"></i>${x.cores[c]} (${todas.filter(k=>est.marcas[k] === c).length})</button>`).join("")}</div>` : "";
+  return `<h3 id="notasMarcas" tabindex="-1">${x.marcacoes}</h3>${filtro}` + (lista.length ? lista.map(k=>{
+    const [l, c, v] = k.split(".");
+    return `<div class="marca-item" data-k="${k}" data-cor="${est.marcas[k]}"><div class="ref">${linkRef(l, +c, +v, esc(refStr(l, +c, +v)), "")}<button type="button">${x.tirar}</button></div><p></p></div>`;
+  }).join("") : `<p class="vazio">${x.semMarcas}</p>`);
+}
+async function preencherMarcas(alvo){
+  for(const l of new Set([...alvo.querySelectorAll(".marca-item")].map(el=>el.dataset.k.split(".")[0]))){
+    const livro = await carregarLivro(est.traducao, l).catch(()=>null);
+    for(const el of alvo.querySelectorAll(`.marca-item[data-k^="${l}."]`)){
+      const [, c, v] = el.dataset.k.split("."), txt = livro && livro[c - 1] && livro[c - 1][v - 1];
+      if(txt) el.querySelector("p").textContent = est.traducao === "blivre" ? semTituloSalmo(l, +c, +v, txt)
+        : est.traducao === "kjv" || est.traducao === "rva" ? await semTituloSalmoOutra(l, +c, +v, txt) : txt;
+    }
+  }
+}
+/* abre o painel já na parte pedida: "notasMarcas" ou "notasNotas" */
+function abrirNotas(parte){
+  est.filtroMarca = ""; montarNotas(); alternarPainel("painelNotas", true);
+  const el = $(parte), caixa = el && el.closest(".painel-caixa");
+  // os textos entram depois e empurram o que vem abaixo: rola de novo quando chegarem
+  const ir = ()=>{ if(caixa) caixa.scrollTop += el.getBoundingClientRect().top - caixa.getBoundingClientRect().top - 74; };
+  if(parte === "notasNotas") est.marcasProntas.then(()=>{ if(el.isConnected) ir(); });
+}
 function montarNotas(aviso){
   const x = t(), alvo = $("listaNotas");
   let acoes = document.querySelector(".notas-acoes");
@@ -3788,13 +3829,21 @@ function montarNotas(aviso){
     return `<div class="trecho-item" data-id="${id}"><div class="ref"><span>${linkRef(usfm, +cap, +vs, esc(refStr(usfm, +cap, +vs)), "")} · ${esc(autor)}</span><button>${x.excluir}</button></div>
       <p><span class="mc mc-${v.c}">${esc(v.t)}</span></p></div>`;
   }).join("") + `</div>` : "";
-  if(!chaves.length && !tr.length){ alvo.innerHTML = `<p class="vazio">${x.semNotas}</p>`; return; }
-  alvo.innerHTML = (chaves.length ? "" : `<p class="vazio">${x.semNotas}</p>`) + chaves.map(k=>{
+  alvo.innerHTML = htmlMarcas(x) + `<h3 id="notasNotas" tabindex="-1">${x.anotacoesTit}</h3>` + (chaves.length ? "" : `<p class="vazio">${x.semNotas}</p>`) + chaves.map(k=>{
     const [usfm, cap, v] = k.split(".");
     return `<div class="nota" data-k="${k}">
       <div class="ref">${linkRef(usfm, +cap, +v, esc(refStr(usfm,+cap,+v)), "")}<button>${x.excluir}</button></div>
       <p>${esc(est.notas[k])}</p></div>`;
   }).join("") + htmlTrechos;
+  est.marcasProntas = preencherMarcas(alvo);
+  alvo.querySelectorAll("[data-filtro]").forEach(b=>b.addEventListener("click", ()=>{
+    est.filtroMarca = b.dataset.filtro; montarNotas();
+    const novo = alvo.querySelector(`[data-filtro="${est.filtroMarca}"]`); if(novo) novo.focus();
+  }));
+  alvo.querySelectorAll(".marca-item").forEach(el=>{
+    el.querySelector("button").addEventListener("click", (e)=>{ e.stopPropagation(); tirarMarca(el.dataset.k); montarNotas(); });
+    el.addEventListener("click", (e)=>{ if(!e.target.closest("a,button")) el.querySelector("a").click(); });
+  });
   alvo.querySelectorAll(".trecho-item").forEach(el=>{
     el.querySelector("button").addEventListener("click", (e)=>{
       e.stopPropagation(); salvarTrecho(el.dataset.id, null); aplicarTrechos(); montarNotas();
@@ -4669,7 +4718,7 @@ async function montarMeuEstudo(){
     <p class="rotulo-secao pequeno">${x.nt}</p><div class="lvs">${livros("NT")}</div>`,
     planos: ()=>planosHTML ? `<h3 class="estudo-sub">${x.planosTit}</h3>${planosHTML}` : "",
     marcacoes: ()=>`<h3 class="estudo-sub">${x.marcacoes}</h3>
-    ${marcas.length ? `<div class="marcas-lista">` + marcas.slice(0, 120).map(k=>{ const [l, c, v] = k.split("."); return linkRef(l, +c, +v, esc(refStr(l, +c, +v)), "m-chip m-" + est.marcas[k]); }).join("") + `</div>` : `<p class="fonte">${x.semMarcas}</p>`}`,
+    ${marcas.length ? `<div class="marcas-lista">` + marcas.slice(0, 120).map(k=>{ const [l, c, v] = k.split("."); return linkRef(l, +c, +v, esc(refStr(l, +c, +v)), "m-chip m-" + est.marcas[k]); }).join("") + `</div><p><button class="btn-linha" data-abre="notasMarcas">${x.verTodas} (${marcas.length})</button></p>` : `<p class="fonte">${x.semMarcas}</p>`}`,
     notas: ()=>`<h3 class="estudo-sub">${x.notas}</h3>
     ${notas.length ? notas.slice(0, 4).map(k=>{ const [l, c, v] = k.split("."); return `<p class="nota-curta">${linkRef(l, +c, +v, esc(refStr(l, +c, +v)), "")} ${esc(est.notas[k].slice(0, 140))}${est.notas[k].length > 140 ? "…" : ""}</p>`; }).join("") : ""}
     <p><button class="btn-linha" id="btnTodasNotas">${notas.length ? x.verTodas + " (" + notas.length + ")" : x.notas}</button></p>`,
@@ -4679,16 +4728,20 @@ async function montarMeuEstudo(){
     <div class="estudo-numeros">
       <div class="num largo"><b>${r.lidos.toLocaleString(est.idioma)}</b><span>${x.de} ${r.total.toLocaleString(est.idioma)} ${x.capsLidos} · ${pct.toLocaleString(est.idioma)}%</span>
         <div class="plano-barra"><i style="width:${pct}%"></i></div></div>
-      <div class="num">${ico("chama")}<b>${r.seq}</b><span>${x.diasSeguidos}</span></div>
-      <div class="num"><b>${r.notas}</b><span>${x.nNotasRot}</span></div>
-      <div class="num"><b>${r.marcas}</b><span>${x.nMarcasRot}</span></div>
+      <button type="button" class="num" data-abre="semana">${ico("chama")}<b>${r.seq}</b><span>${r.seq === 1 ? x.rot1.seq : x.rotSeq}</span></button>
+      <button type="button" class="num" data-abre="notasNotas"><b>${r.notas}</b><span>${r.notas === 1 ? x.rot1.notas : x.nNotasRot}</span></button>
+      <button type="button" class="num" data-abre="notasMarcas"><b>${r.marcas}</b><span>${r.marcas === 1 ? x.rot1.marcas : x.nMarcasRot}</span></button>
     </div>
     ${ult && infoLivro(ult.livro) ? `<p class="estudo-continuar"><a class="btn-ouro" href="${urlCapitulo(ult.livro, ult.cap)}">${x.continuar} ${esc(nomeLivro(ult.livro))} ${+ult.cap} ${ico("seta")}</a></p>` : ""}
     ` + ordemSecoes().filter(s=>!ocultas.includes(s)).map(s=>secoes[s]()).join("");
   preencherVersiculoVida(alvo); ligarCompartilhar();
   if($("secPrateleira")) ligarPrateleira($("secPrateleira"));
   $("btnEditarPerfil").addEventListener("click", ()=>{ est.abaEstudo = "perfil"; montarMeuEstudo().then(()=>{ const ed = $("perfilEditor"); if(ed) ed.scrollIntoView({ block:"start" }); }); });
-  if($("btnTodasNotas")) $("btnTodasNotas").addEventListener("click", ()=>{ montarNotas(); alternarPainel("painelNotas", true); });
+  if($("btnTodasNotas")) $("btnTodasNotas").addEventListener("click", ()=>abrirNotas("notasNotas"));
+  alvo.querySelectorAll("[data-abre]").forEach(b=>b.addEventListener("click", ()=>{
+    if(b.dataset.abre !== "semana") return abrirNotas(b.dataset.abre);
+    const s = alvo.querySelector(".semana"); if(s) s.previousElementSibling.scrollIntoView({ block:"start", behavior:"smooth" });
+  }));
   if($("selMeta")) $("selMeta").addEventListener("change", (e)=>{
     est.metaSemana = +e.target.value || 0; gravarLS("logos_meta_semana", est.metaSemana); tocar("estado", "meta");
     const rolar = $("conteudoEstudo").scrollTop; montarMeuEstudo().then(()=>{ $("conteudoEstudo").scrollTop = rolar; });
@@ -5321,8 +5374,10 @@ function contagemLigada(){
   if(navigator.globalPrivacyControl === true || navigator.doNotTrack === "1" || window.doNotTrack === "1") return false;
   return lerLS("logos_numeros", true) !== false && !!CONTA.url;
 }
+/* só o site publicado conta: abrir o Sola em localhost (testes, vídeos) não entra nos números */
+const SITE_NO_AR = /(^|\.)solabiblia\.com\.br$/.test(location.hostname);
 function contar(evento){
-  if(!contagemLigada() || !/^[a-z]{2,12}(:[A-Za-z0-9_-]{1,24})?$/.test(evento)) return;
+  if(!SITE_NO_AR || !contagemLigada() || !/^[a-z]{2,12}(:[A-Za-z0-9_-]{1,24})?$/.test(evento)) return;
   est.eventos = est.eventos || {};
   est.eventos[evento] = Math.min(200, (est.eventos[evento] || 0) + 1);
 }

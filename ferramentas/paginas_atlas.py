@@ -13,7 +13,7 @@ from html import escape as e
 
 from contexto import caixa
 from paginas_acervo import slug_url, titulo_de, linkar
-from paginas_confissoes import TOPO_CONF
+from paginas_confissoes import TOPO_NEUTRO
 from paginas_pais import ESTILO_PAIS
 from paginas_versiculos import pagina_versiculo
 
@@ -362,7 +362,7 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css, so=None):
                f'<script type="application/ld+json">{json.dumps(lugar_ld, ensure_ascii=False)}</script>')
         arq = raiz / cam.strip("/") / "index.html"
         arq.parent.mkdir(parents=True, exist_ok=True)
-        arq.write_text(pagina_versiculo(titulo, desc, css, corpo, seo, cabeca, TOPO_CONF, "cf-pag"), encoding="utf-8")
+        arq.write_text(pagina_versiculo(titulo, desc, css, corpo, seo, cabeca, TOPO_NEUTRO, "cf-pag"), encoding="utf-8")
         urls.append(site + cam)
     if so is not None:
         return urls
@@ -388,5 +388,5 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css, so=None):
     desc = (f"Os {mil(len(lugares))} lugares da Bíblia em português: onde ficam, o mapa da região, os lugares próximos e todos os "
             "versículos em que aparecem. Gratuito e sem anúncios.")
     seo = cabeca_seo(site + "/atlas/", titulo.split(" | ")[0], desc, "website", [("Sola", "/"), ("Atlas bíblico", "/atlas/")]).replace("/og.png", "/og-confissoes.png")
-    (destino / "index.html").write_text(pagina_versiculo(titulo, desc, css, corpo, seo, cabeca, TOPO_CONF, "cf-pag"), encoding="utf-8")
+    (destino / "index.html").write_text(pagina_versiculo(titulo, desc, css, corpo, seo, cabeca, TOPO_NEUTRO, "cf-pag"), encoding="utf-8")
     return [site + "/atlas/"] + urls

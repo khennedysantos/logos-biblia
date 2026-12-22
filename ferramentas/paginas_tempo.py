@@ -7,7 +7,7 @@ Chamado pelo gerar_paginas.py (não rode sozinho)."""
 import json, re
 from html import escape as e
 
-from paginas_confissoes import TOPO_CONF
+from paginas_confissoes import TOPO_NEUTRO
 from paginas_pais import ESTILO_PAIS
 from paginas_versiculos import pagina_versiculo
 
@@ -72,5 +72,5 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
     arq = raiz / CAMINHO.strip("/") / "index.html"
     arq.parent.mkdir(parents=True, exist_ok=True)
     arq.write_text(pagina_versiculo("Linha do tempo da Bíblia e da história da Igreja | Sola", DESC, css, html, seo,
-                                    ESTILO_TEMPO, TOPO_CONF, "cf-pag"), encoding="utf-8")
+                                    ESTILO_TEMPO, TOPO_NEUTRO, "cf-pag"), encoding="utf-8")
     return [site + CAMINHO]

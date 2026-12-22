@@ -1,6 +1,6 @@
 """Páginas estáticas dos Pais da Igreja (data/pais/<obra>.json, importadas por ferramentas/pais_ccel.py): /pais/, a obra
 (/pais/agostinho/confissoes/) e um capítulo por página (/pais/agostinho/confissoes/1/1/), com o visual e o topo das
-páginas de /confissoes/ (ESTILO e TOPO_CONF do paginas_confissoes.py).
+páginas de /confissoes/ (ESTILO e TOPO_NEUTRO do paginas_confissoes.py).
 
 Só ganham página os capítulos já traduzidos (todas as seções com "pt"); os outros aparecem no índice da obra como
 "em tradução". Os marcadores [n] das citações bíblicas viram números que levam à lista logo abaixo da seção, com o
@@ -14,7 +14,7 @@ from html import escape as e
 
 from contexto import caixa, linha
 
-from paginas_confissoes import ESTILO, OUVIR, TOPO_CONF
+from paginas_confissoes import ESTILO, OUVIR, TOPO_NEUTRO
 from paginas_versiculos import pagina_versiculo
 
 RE_MARCA = re.compile(r"\s?\[(\d+)\]")
@@ -194,7 +194,7 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
         seo = seo.replace("/og.png", "/og-confissoes.png")
         arq = raiz / caminho.strip("/") / "index.html"
         arq.parent.mkdir(parents=True, exist_ok=True)
-        arq.write_text(pagina_versiculo(titulo, desc, css, corpo, seo, ESTILO_PAIS + OUVIR, TOPO_CONF, "cf-pag"), encoding="utf-8")
+        arq.write_text(pagina_versiculo(titulo, desc, css, corpo, seo, ESTILO_PAIS + OUVIR, TOPO_NEUTRO, "cf-pag"), encoding="utf-8")
         urls.append(site + caminho)
 
     busca, nomes_busca, urls_busca = [], {}, {}   # o texto de todas as obras, para a aba Pais da busca do app

@@ -3,45 +3,14 @@
    ../comum.cjs); os instantes vêm do tempos.json. Os desenhos à mão (mapa, cidade, púlpito, campo, Belém, presentes…)
    estão em desenhos.js, com o motor de desenho da Animation Studio (motorDesenho). O grego das falas de Gregório é o
    do original (PG 36): Χριστὸς γεννᾶται, δοξάσατε… e os dois nomes da festa, Θεοφάνια e Γενέθλια (38.3). */
-const fs = require("fs"), path = require("path");
+const path = require("path");
 const C = require("../comum.cjs");
 const { verso, topo, po, tr, estrela, des } = C;
-const RAIZ = path.join(__dirname, "..", "..", "..", "..", "..");
 
 const telas = { sermao: { url: "/pais/gregorio-nazianzeno/natal/" } };
 
-// o mapa do começo (Natural Earth do Atlas do Sola): do Danúbio ao Egito, com Constantinopla no alto
-function mapa() {
-  const base = JSON.parse(fs.readFileSync(path.join(RAIZ, "data", "mapa", "base.json"), "utf8")).niveis.detalhe;
-  const L0 = 22.5, L1 = 37.5, A1 = 48.5, cl = Math.cos((39 * Math.PI) / 180), esc = 1080 / ((L1 - L0) * cl);
-  const ponto = (lo, la) => [+((lo - L0) * cl * esc).toFixed(1), +((A1 - la) * esc).toFixed(1)];
-  const dentro = ([x, y]) => x > -120 && x < 1200 && y > -120 && y < 2040;
-  // linhas: só os trechos que caem na tela, sem pontos a menos de 2,5 px um do outro
-  const trechos = (plano) => {
-    const out = []; let atual = [];
-    for (let i = 0; i < plano.length; i += 2) {
-      const q = ponto(plano[i], plano[i + 1]);
-      if (!dentro(q)) { if (atual.length > 1) out.push(atual); atual = []; continue; }
-      const u = atual[atual.length - 1];
-      if (!u || Math.hypot(q[0] - u[0], q[1] - u[1]) > 2.5) atual.push(q);
-    }
-    if (atual.length > 1) out.push(atual);
-    return out;
-  };
-  const costa = base.costa.flatMap(trechos), rios = base.rios.flatMap(trechos);
-  const terra = base.terra.map((pol) => {
-    const anel = pol[0], pts = [];
-    for (let i = 0; i < anel.length; i += 2) { const q = ponto(anel[i], anel[i + 1]), u = pts[pts.length - 1]; if (!u || Math.hypot(q[0] - u[0], q[1] - u[1]) > 2.5) pts.push(q); }
-    return pts;
-  }).filter((p) => p.length > 3 && p.some(dentro));
-  const naTerra = ([x, y]) => terra.some((p) => { let d = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if ((p[i][1] > y) !== (p[j][1] > y) && x < ((p[j][0] - p[i][0]) * (y - p[i][1])) / (p[j][1] - p[i][1]) + p[i][0]) d = !d; return d; });
-  const ondas = [];
-  for (let i = 0; ondas.length < 10 && i < 400; i++) {
-    const q = [140 + ((i * 397) % 760), 1020 + ((i * 263) % 620)];
-    if (!naTerra(q) && !naTerra([q[0] + 50, q[1]]) && ondas.every((o) => Math.hypot(o[0] - q[0], o[1] - q[1]) > 150)) ondas.push(q);
-  }
-  return { costa, rios, terra, ondas, pontos: { constantinopla: ponto(28.98, 41.01) } };
-}
+// o mapa do começo: do Danúbio ao Egito, com Constantinopla no alto
+const mapa = () => { const M = C.recorteMapa({ oeste: 22.5, leste: 37.5, norte: 48.5, meio: 39 }); return { costa: M.costa, rios: M.rios, terra: M.terra, ondas: M.ondas, pontos: { constantinopla: M.ponto(28.98, 41.01) } }; };
 
 function montar({ tempos, tela, cartaoFinal }) {
   const B = tempos.blocos, F = (b) => tempos.frases.filter((f) => f.bloco === b);
@@ -297,7 +266,7 @@ function montar({ tempos, tela, cartaoFinal }) {
       { classe: "verm", ini: T(15, 3), fim, html: `<p class="feliz e" data-t="${T(15, 3)}">Feliz <em>Natal</em></p>${cartaoFinal(T(15, 3, 0.4), T(15, 4), T(15, 4, 0.9))}` },
     ],
     dados: {},
-    scripts: [...C.motorDesenho("paper"), { content: "window.MAPA = " + JSON.stringify(mapa()) + ";" }, { path: path.join(__dirname, "desenhos.js") }],
+    scripts: [...C.motorDesenho("paper"), { content: "window.MAPA = " + JSON.stringify(mapa()) + ";" }, { path: path.join(__dirname, "..", "tracos.js") }, { path: path.join(__dirname, "desenhos.js") }],
     atualizar: C.atualizar(`
 document.querySelectorAll(".treme[data-t]").forEach((x) => {
   const on = t >= +x.dataset.t && t < +x.dataset.t + 2.6, i = Math.floor(t * 16);

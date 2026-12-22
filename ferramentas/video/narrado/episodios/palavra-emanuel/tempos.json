@@ -1,0 +1,740 @@
+{
+ "duracao": 136.36,
+ "blocos": [
+  {
+   "ini": 0.0,
+   "fim": 5.24,
+   "texto": "Emanuel não é só um nome. É uma frase inteira, escondida numa palavra só."
+  },
+  {
+   "ini": 5.84,
+   "fim": 15.33,
+   "texto": "Em hebraico, im quer dizer com. nu quer dizer nós. E El quer dizer Deus. Juntando tudo: Deus conosco."
+  },
+  {
+   "ini": 16.0,
+   "fim": 27.15,
+   "texto": "O nome aparece pela primeira vez num momento de medo. Jerusalém está cercada pelos reis da Síria e de Israel, e o coração do rei Acaz se agita como as árvores do bosque com o vento."
+  },
+  {
+   "ini": 27.79,
+   "fim": 31.73,
+   "texto": "Deus oferece um sinal ao rei. E Acaz se recusa a pedir."
+  },
+  {
+   "ini": 32.27,
+   "fim": 44.27,
+   "texto": "Então o profeta Isaías diz: Por isso o Senhor, ele mesmo, vos dará um sinal: eis que a virgem conceberá, e fará nascer um filho, e ela chamará seu nome Emanuel."
+  },
+  {
+   "ini": 44.96,
+   "fim": 58.53,
+   "texto": "No capítulo seguinte, o nome vira um grito de coragem contra os inimigos: falai alguma palavra, porém ela não se confirmará, porque Deus é conosco. No hebraico, está lá a mesma palavra: Emanuel."
+  },
+  {
+   "ini": 59.18,
+   "fim": 67.77,
+   "texto": "Calvino diz que esse nome é ilustre demais para ser dado a um homem qualquer. Por isso, não há dúvida: o profeta falava de Cristo."
+  },
+  {
+   "ini": 68.36,
+   "fim": 81.34,
+   "texto": "Mais de setecentos anos depois, um anjo aparece a José em sonho. E Mateus cita Isaías, e faz questão de traduzir: chamarão seu nome Emanuel, que traduzido é: Deus conosco."
+  },
+  {
+   "ini": 81.93,
+   "fim": 91.16,
+   "texto": "Repare: o nome que José dá ao menino é Jesus. Ninguém o chamava de Emanuel. Emanuel não é como o chamavam. É quem ele é."
+  },
+  {
+   "ini": 91.67,
+   "fim": 104.69,
+   "texto": "Deus já estava com o seu povo antes: na nuvem, no tabernáculo, no templo. Mas, como diz Calvino, era uma presença em sombras. Em Cristo, Deus está conosco de verdade, na nossa carne."
+  },
+  {
+   "ini": 105.19,
+   "fim": 115.05,
+   "texto": "E o Evangelho de Mateus termina como começou. As últimas palavras de Jesus são: Eis que eu estou convosco todos os dias, até o fim dos tempos."
+  },
+  {
+   "ini": 115.6,
+   "fim": 121.6,
+   "texto": "Deus conosco no começo. Eu estou convosco no fim. É isso que o Natal anuncia."
+  },
+  {
+   "ini": 122.23,
+   "fim": 136.36,
+   "texto": "No Sola, abra Isaías 7:14 com o original e toque em Emanuel para ver a palavra em hebraico. Acesse solabiblia.com.br. É gratuito, e sem anúncios. Sola Scriptura."
+  }
+ ],
+ "frases": [
+  {
+   "ini": 0.0,
+   "fim": 1.73,
+   "texto": "Emanuel não é só um nome.",
+   "bloco": 0
+  },
+  {
+   "ini": 2.17,
+   "fim": 3.5,
+   "texto": "É uma frase inteira,",
+   "bloco": 0
+  },
+  {
+   "ini": 3.5,
+   "fim": 5.24,
+   "texto": "escondida numa palavra só.",
+   "bloco": 0
+  },
+  {
+   "ini": 5.84,
+   "fim": 6.81,
+   "texto": "Em hebraico,",
+   "bloco": 1
+  },
+  {
+   "ini": 6.81,
+   "fim": 8.26,
+   "texto": "im quer dizer com.",
+   "bloco": 1
+  },
+  {
+   "ini": 8.67,
+   "fim": 10.28,
+   "texto": "nu quer dizer nós.",
+   "bloco": 1
+  },
+  {
+   "ini": 10.63,
+   "fim": 12.62,
+   "texto": "E El quer dizer Deus.",
+   "bloco": 1
+  },
+  {
+   "ini": 13.03,
+   "fim": 13.87,
+   "texto": "Juntando tudo:",
+   "bloco": 1
+  },
+  {
+   "ini": 14.21,
+   "fim": 15.33,
+   "texto": "Deus conosco.",
+   "bloco": 1
+  },
+  {
+   "ini": 16.0,
+   "fim": 18.9,
+   "texto": "O nome aparece pela primeira vez num momento de medo.",
+   "bloco": 2
+  },
+  {
+   "ini": 19.44,
+   "fim": 22.65,
+   "texto": "Jerusalém está cercada pelos reis da Síria e de Israel,",
+   "bloco": 2
+  },
+  {
+   "ini": 22.99,
+   "fim": 27.15,
+   "texto": "e o coração do rei Acaz se agita como as árvores do bosque com o vento.",
+   "bloco": 2
+  },
+  {
+   "ini": 27.79,
+   "fim": 29.49,
+   "texto": "Deus oferece um sinal ao rei.",
+   "bloco": 3
+  },
+  {
+   "ini": 30.03,
+   "fim": 31.73,
+   "texto": "E Acaz se recusa a pedir.",
+   "bloco": 3
+  },
+  {
+   "ini": 32.27,
+   "fim": 34.07,
+   "texto": "Então o profeta Isaías diz:",
+   "bloco": 4
+  },
+  {
+   "ini": 34.57,
+   "fim": 35.83,
+   "texto": "Por isso o Senhor,",
+   "bloco": 4
+  },
+  {
+   "ini": 35.83,
+   "fim": 36.52,
+   "texto": "ele mesmo,",
+   "bloco": 4
+  },
+  {
+   "ini": 36.52,
+   "fim": 37.78,
+   "texto": "vos dará um sinal:",
+   "bloco": 4
+  },
+  {
+   "ini": 38.31,
+   "fim": 40.06,
+   "texto": "eis que a virgem conceberá,",
+   "bloco": 4
+  },
+  {
+   "ini": 40.06,
+   "fim": 41.54,
+   "texto": "e fará nascer um filho,",
+   "bloco": 4
+  },
+  {
+   "ini": 41.89,
+   "fim": 44.27,
+   "texto": "e ela chamará seu nome Emanuel.",
+   "bloco": 4
+  },
+  {
+   "ini": 44.96,
+   "fim": 46.15,
+   "texto": "No capítulo seguinte,",
+   "bloco": 5
+  },
+  {
+   "ini": 46.15,
+   "fim": 49.07,
+   "texto": "o nome vira um grito de coragem contra os inimigos:",
+   "bloco": 5
+  },
+  {
+   "ini": 49.52,
+   "fim": 51.03,
+   "texto": "falai alguma palavra,",
+   "bloco": 5
+  },
+  {
+   "ini": 51.03,
+   "fim": 53.04,
+   "texto": "porém ela não se confirmará,",
+   "bloco": 5
+  },
+  {
+   "ini": 53.04,
+   "fim": 54.61,
+   "texto": "porque Deus é conosco.",
+   "bloco": 5
+  },
+  {
+   "ini": 55.17,
+   "fim": 55.95,
+   "texto": "No hebraico,",
+   "bloco": 5
+  },
+  {
+   "ini": 55.95,
+   "fim": 57.5,
+   "texto": "está lá a mesma palavra:",
+   "bloco": 5
+  },
+  {
+   "ini": 57.87,
+   "fim": 58.53,
+   "texto": "Emanuel.",
+   "bloco": 5
+  },
+  {
+   "ini": 59.18,
+   "fim": 63.74,
+   "texto": "Calvino diz que esse nome é ilustre demais para ser dado a um homem qualquer.",
+   "bloco": 6
+  },
+  {
+   "ini": 64.27,
+   "fim": 64.78,
+   "texto": "Por isso,",
+   "bloco": 6
+  },
+  {
+   "ini": 64.78,
+   "fim": 65.58,
+   "texto": "não há dúvida:",
+   "bloco": 6
+  },
+  {
+   "ini": 65.95,
+   "fim": 67.77,
+   "texto": "o profeta falava de Cristo.",
+   "bloco": 6
+  },
+  {
+   "ini": 68.36,
+   "fim": 70.46,
+   "texto": "Mais de setecentos anos depois,",
+   "bloco": 7
+  },
+  {
+   "ini": 70.46,
+   "fim": 72.62,
+   "texto": "um anjo aparece a José em sonho.",
+   "bloco": 7
+  },
+  {
+   "ini": 73.0,
+   "fim": 74.42,
+   "texto": "E Mateus cita Isaías,",
+   "bloco": 7
+  },
+  {
+   "ini": 74.42,
+   "fim": 76.17,
+   "texto": "e faz questão de traduzir:",
+   "bloco": 7
+  },
+  {
+   "ini": 76.61,
+   "fim": 78.64,
+   "texto": "chamarão seu nome Emanuel,",
+   "bloco": 7
+  },
+  {
+   "ini": 78.95,
+   "fim": 80.27,
+   "texto": "que traduzido é:",
+   "bloco": 7
+  },
+  {
+   "ini": 80.27,
+   "fim": 81.34,
+   "texto": "Deus conosco.",
+   "bloco": 7
+  },
+  {
+   "ini": 81.93,
+   "fim": 82.39,
+   "texto": "Repare:",
+   "bloco": 8
+  },
+  {
+   "ini": 82.78,
+   "fim": 85.54,
+   "texto": "o nome que José dá ao menino é Jesus.",
+   "bloco": 8
+  },
+  {
+   "ini": 85.95,
+   "fim": 87.58,
+   "texto": "Ninguém o chamava de Emanuel.",
+   "bloco": 8
+  },
+  {
+   "ini": 88.06,
+   "fim": 89.98,
+   "texto": "Emanuel não é como o chamavam.",
+   "bloco": 8
+  },
+  {
+   "ini": 90.33,
+   "fim": 91.16,
+   "texto": "É quem ele é.",
+   "bloco": 8
+  },
+  {
+   "ini": 91.67,
+   "fim": 94.17,
+   "texto": "Deus já estava com o seu povo antes:",
+   "bloco": 9
+  },
+  {
+   "ini": 94.17,
+   "fim": 94.79,
+   "texto": "na nuvem,",
+   "bloco": 9
+  },
+  {
+   "ini": 94.79,
+   "fim": 95.83,
+   "texto": "no tabernáculo,",
+   "bloco": 9
+  },
+  {
+   "ini": 95.83,
+   "fim": 96.52,
+   "texto": "no templo.",
+   "bloco": 9
+  },
+  {
+   "ini": 96.93,
+   "fim": 97.18,
+   "texto": "Mas,",
+   "bloco": 9
+  },
+  {
+   "ini": 97.18,
+   "fim": 98.25,
+   "texto": "como diz Calvino,",
+   "bloco": 9
+  },
+  {
+   "ini": 98.55,
+   "fim": 100.2,
+   "texto": "era uma presença em sombras.",
+   "bloco": 9
+  },
+  {
+   "ini": 100.69,
+   "fim": 101.43,
+   "texto": "Em Cristo,",
+   "bloco": 9
+  },
+  {
+   "ini": 101.43,
+   "fim": 103.58,
+   "texto": "Deus está conosco de verdade,",
+   "bloco": 9
+  },
+  {
+   "ini": 103.58,
+   "fim": 104.69,
+   "texto": "na nossa carne.",
+   "bloco": 9
+  },
+  {
+   "ini": 105.19,
+   "fim": 107.74,
+   "texto": "E o Evangelho de Mateus termina como começou.",
+   "bloco": 10
+  },
+  {
+   "ini": 108.13,
+   "fim": 110.27,
+   "texto": "As últimas palavras de Jesus são:",
+   "bloco": 10
+  },
+  {
+   "ini": 110.72,
+   "fim": 113.56,
+   "texto": "Eis que eu estou convosco todos os dias,",
+   "bloco": 10
+  },
+  {
+   "ini": 113.56,
+   "fim": 115.05,
+   "texto": "até o fim dos tempos.",
+   "bloco": 10
+  },
+  {
+   "ini": 115.6,
+   "fim": 117.28,
+   "texto": "Deus conosco no começo.",
+   "bloco": 11
+  },
+  {
+   "ini": 117.72,
+   "fim": 119.53,
+   "texto": "Eu estou convosco no fim.",
+   "bloco": 11
+  },
+  {
+   "ini": 119.99,
+   "fim": 121.6,
+   "texto": "É isso que o Natal anuncia.",
+   "bloco": 11
+  },
+  {
+   "ini": 122.23,
+   "fim": 122.78,
+   "texto": "No Sola,",
+   "bloco": 12
+  },
+  {
+   "ini": 122.78,
+   "fim": 129.01,
+   "texto": "abra Isaías 7:14 com o original e toque em Emanuel para ver a palavra em hebraico.",
+   "bloco": 12
+  },
+  {
+   "ini": 129.5,
+   "fim": 132.28,
+   "texto": "Acesse solabiblia.com.br.",
+   "bloco": 12
+  },
+  {
+   "ini": 132.61,
+   "fim": 133.39,
+   "texto": "É gratuito,",
+   "bloco": 12
+  },
+  {
+   "ini": 133.39,
+   "fim": 134.45,
+   "texto": "e sem anúncios.",
+   "bloco": 12
+  },
+  {
+   "ini": 134.88,
+   "fim": 136.36,
+   "texto": "Sola Scriptura.",
+   "bloco": 12
+  }
+ ],
+ "legendas": [
+  {
+   "ini": 0.0,
+   "fim": 1.73,
+   "texto": "Emanuel não é só um nome.",
+   "bloco": 0
+  },
+  {
+   "ini": 2.17,
+   "fim": 5.24,
+   "texto": "É uma frase inteira, escondida numa palavra só.",
+   "bloco": 0
+  },
+  {
+   "ini": 5.84,
+   "fim": 8.26,
+   "texto": "Em hebraico, im quer dizer com.",
+   "bloco": 1
+  },
+  {
+   "ini": 8.67,
+   "fim": 10.28,
+   "texto": "nu quer dizer nós.",
+   "bloco": 1
+  },
+  {
+   "ini": 10.63,
+   "fim": 12.62,
+   "texto": "E El quer dizer Deus.",
+   "bloco": 1
+  },
+  {
+   "ini": 13.03,
+   "fim": 15.33,
+   "texto": "Juntando tudo: Deus conosco.",
+   "bloco": 1
+  },
+  {
+   "ini": 16.0,
+   "fim": 18.9,
+   "texto": "O nome aparece pela primeira vez num momento de medo.",
+   "bloco": 2
+  },
+  {
+   "ini": 19.44,
+   "fim": 22.65,
+   "texto": "Jerusalém está cercada pelos reis da Síria e de Israel,",
+   "bloco": 2
+  },
+  {
+   "ini": 22.99,
+   "fim": 27.15,
+   "texto": "e o coração do rei Acaz se agita como as árvores do bosque com o vento.",
+   "bloco": 2
+  },
+  {
+   "ini": 27.79,
+   "fim": 29.49,
+   "texto": "Deus oferece um sinal ao rei.",
+   "bloco": 3
+  },
+  {
+   "ini": 30.03,
+   "fim": 31.73,
+   "texto": "E Acaz se recusa a pedir.",
+   "bloco": 3
+  },
+  {
+   "ini": 32.27,
+   "fim": 36.52,
+   "texto": "Então o profeta Isaías diz: Por isso o Senhor, ele mesmo,",
+   "bloco": 4
+  },
+  {
+   "ini": 36.52,
+   "fim": 40.06,
+   "texto": "vos dará um sinal: eis que a virgem conceberá,",
+   "bloco": 4
+  },
+  {
+   "ini": 40.06,
+   "fim": 44.27,
+   "texto": "e fará nascer um filho, e ela chamará seu nome Emanuel.",
+   "bloco": 4
+  },
+  {
+   "ini": 44.96,
+   "fim": 46.15,
+   "texto": "No capítulo seguinte,",
+   "bloco": 5
+  },
+  {
+   "ini": 46.15,
+   "fim": 49.07,
+   "texto": "o nome vira um grito de coragem contra os inimigos:",
+   "bloco": 5
+  },
+  {
+   "ini": 49.52,
+   "fim": 53.04,
+   "texto": "falai alguma palavra, porém ela não se confirmará,",
+   "bloco": 5
+  },
+  {
+   "ini": 53.04,
+   "fim": 54.61,
+   "texto": "porque Deus é conosco.",
+   "bloco": 5
+  },
+  {
+   "ini": 55.17,
+   "fim": 58.53,
+   "texto": "No hebraico, está lá a mesma palavra: Emanuel.",
+   "bloco": 5
+  },
+  {
+   "ini": 59.18,
+   "fim": 63.74,
+   "texto": "Calvino diz que esse nome é ilustre demais para ser dado a um homem qualquer.",
+   "bloco": 6
+  },
+  {
+   "ini": 64.27,
+   "fim": 67.77,
+   "texto": "Por isso, não há dúvida: o profeta falava de Cristo.",
+   "bloco": 6
+  },
+  {
+   "ini": 68.36,
+   "fim": 72.62,
+   "texto": "Mais de setecentos anos depois, um anjo aparece a José em sonho.",
+   "bloco": 7
+  },
+  {
+   "ini": 73.0,
+   "fim": 76.17,
+   "texto": "E Mateus cita Isaías, e faz questão de traduzir:",
+   "bloco": 7
+  },
+  {
+   "ini": 76.61,
+   "fim": 81.34,
+   "texto": "chamarão seu nome Emanuel, que traduzido é: Deus conosco.",
+   "bloco": 7
+  },
+  {
+   "ini": 81.93,
+   "fim": 85.54,
+   "texto": "Repare: o nome que José dá ao menino é Jesus.",
+   "bloco": 8
+  },
+  {
+   "ini": 85.95,
+   "fim": 87.58,
+   "texto": "Ninguém o chamava de Emanuel.",
+   "bloco": 8
+  },
+  {
+   "ini": 88.06,
+   "fim": 89.98,
+   "texto": "Emanuel não é como o chamavam.",
+   "bloco": 8
+  },
+  {
+   "ini": 90.33,
+   "fim": 91.16,
+   "texto": "É quem ele é.",
+   "bloco": 8
+  },
+  {
+   "ini": 91.67,
+   "fim": 95.83,
+   "texto": "Deus já estava com o seu povo antes: na nuvem, no tabernáculo,",
+   "bloco": 9
+  },
+  {
+   "ini": 95.83,
+   "fim": 96.52,
+   "texto": "no templo.",
+   "bloco": 9
+  },
+  {
+   "ini": 96.93,
+   "fim": 100.2,
+   "texto": "Mas, como diz Calvino, era uma presença em sombras.",
+   "bloco": 9
+  },
+  {
+   "ini": 100.69,
+   "fim": 104.69,
+   "texto": "Em Cristo, Deus está conosco de verdade, na nossa carne.",
+   "bloco": 9
+  },
+  {
+   "ini": 105.19,
+   "fim": 107.74,
+   "texto": "E o Evangelho de Mateus termina como começou.",
+   "bloco": 10
+  },
+  {
+   "ini": 108.13,
+   "fim": 110.27,
+   "texto": "As últimas palavras de Jesus são:",
+   "bloco": 10
+  },
+  {
+   "ini": 110.72,
+   "fim": 115.05,
+   "texto": "Eis que eu estou convosco todos os dias, até o fim dos tempos.",
+   "bloco": 10
+  },
+  {
+   "ini": 115.6,
+   "fim": 117.28,
+   "texto": "Deus conosco no começo.",
+   "bloco": 11
+  },
+  {
+   "ini": 117.72,
+   "fim": 119.53,
+   "texto": "Eu estou convosco no fim.",
+   "bloco": 11
+  },
+  {
+   "ini": 119.99,
+   "fim": 121.6,
+   "texto": "É isso que o Natal anuncia.",
+   "bloco": 11
+  },
+  {
+   "ini": 122.23,
+   "fim": 122.78,
+   "texto": "No Sola,",
+   "bloco": 12
+  },
+  {
+   "ini": 122.78,
+   "fim": 129.01,
+   "texto": "abra Isaías 7:14 com o original e toque em Emanuel para ver a palavra em hebraico.",
+   "bloco": 12
+  },
+  {
+   "ini": 129.5,
+   "fim": 132.28,
+   "texto": "Acesse solabiblia.com.br.",
+   "bloco": 12
+  },
+  {
+   "ini": 132.61,
+   "fim": 134.45,
+   "texto": "É gratuito, e sem anúncios.",
+   "bloco": 12
+  },
+  {
+   "ini": 134.88,
+   "fim": 136.36,
+   "texto": "Sola Scriptura.",
+   "bloco": 12
+  }
+ ]
+}

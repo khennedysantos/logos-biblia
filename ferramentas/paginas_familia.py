@@ -3,12 +3,12 @@ página por dia do ano (/familia/novembro/28/) com a promessa do dia de Spurgeon
 1888) e o "Luz diária" (Bagster, 1875: só versículos, no texto da Bíblia Livre). Chamado pelo gerar_paginas.py; o visual
 e o topo são os de /confissoes/ (ESTILO_PAIS do paginas_pais.py). Também grava data/familia/dias.json, o resumo de cada
 dia que o cartão "Leitura diária" da página inicial do app usa."""
-import datetime, json, shutil
+import datetime, json, re, shutil
 from html import escape as e
 
 from contexto import caixa, linha
 
-from paginas_confissoes import TOPO_CONF
+from paginas_confissoes import TOPO_NEUTRO
 from paginas_pais import ESTILO_PAIS
 from paginas_confissoes import OUVIR
 from paginas_versiculos import pagina_versiculo
@@ -47,12 +47,28 @@ HOJE_JS = """<script>(function(){var d=new Date(),m=["janeiro","fevereiro","marc
 if(a)a.href="/familia/"+m+"/"+d.getDate()+"/";})();</script>"""
 
 
+# o título do salmo vem no começo do v. 1 da Bíblia Livre ("Salmo de Davi, para o regente…: Tem misericórdia…") e o Sl 119 abre cada
+# estrofe com a letra hebraica; na leitura do dia fica só o texto (a mesma regra do semTituloSalmo do app.js)
+TITULO_SALMO = re.compile(r"(salmo|c[âa]ntico|can[çc][ãa]o|ora[çc][ãa]o|instru[çc][ãa]o|masquil|mict|regente|davi|asafe|cor[ée]|salom[ãa]o|mois[ée]s|hem[ãa]|et[ãa]|instrumento|sigai|neginote|gitite|seminite|alamote|degraus|louvor|memorial|s[áa]bado)", re.I)
+
+
+def sem_titulo_salmo(l, c, v, t):
+    if l != "PSA" or not t:
+        return t
+    if c == 119 and v % 8 == 1:
+        return re.sub(r"^[^\s:]{2,12}:\s*", "", t)
+    m = re.match(r"([^:]{3,400}?):\s*(?=\S)", t) if v == 1 else None
+    return t[m.end():] if m and TITULO_SALMO.search(m.group(1)) else t
+
+
 def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
     pasta = raiz / "data" / "familia"
     if not (pasta / "spurgeon.json").exists():
         return []
     sp = {d["d"]: d for d in json.loads((pasta / "spurgeon.json").read_text(encoding="utf-8"))["dias"]}
     luz = {d["d"]: d for d in json.loads((pasta / "luz-diaria.json").read_text(encoding="utf-8"))["dias"]}
+    for s in sp.values():
+        s["verso"] = sem_titulo_salmo(*s["refs"][0][:3], s["verso"]) if s.get("refs") else s["verso"]
     info = {b["id"]: b for b in livros}
     biblia = {}
 
@@ -60,7 +76,7 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
         if l not in biblia:
             biblia[l] = json.loads((raiz / "data" / "bibles" / "blivre" / f"{l}.json").read_text(encoding="utf-8"))
         cap = biblia[l][c - 1]
-        return " ".join(cap[v - 1] for v in range(a, b + 1) if v <= len(cap) and cap[v - 1])
+        return " ".join(sem_titulo_salmo(l, c, v, cap[v - 1]) for v in range(a, b + 1) if v <= len(cap) and cap[v - 1])
 
     def rotulo(r):
         l, c, a, b = r[:4]
@@ -83,7 +99,7 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
         seo = cabeca_seo(site + cam, titulo.split(" | ")[0], desc, "article", migalhas).replace("/og.png", "/og-confissoes.png")
         arq = raiz / cam.strip("/") / "index.html"
         arq.parent.mkdir(parents=True, exist_ok=True)
-        arq.write_text(pagina_versiculo(titulo, desc, css, corpo, seo, ESTILO_FAMILIA + OUVIR, TOPO_CONF, "cf-pag"), encoding="utf-8")
+        arq.write_text(pagina_versiculo(titulo, desc, css, corpo, seo, ESTILO_FAMILIA + OUVIR, TOPO_NEUTRO, "cf-pag"), encoding="utf-8")
         urls.append(site + cam)
 
     for i, dt in enumerate(dias):
@@ -122,7 +138,7 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
         dica = ('<p class="fa-dica">Com a família: leiam a promessa e os versículos em voz alta, conversem sobre uma frase que '
                 'chamou a atenção de cada um e terminem orando juntos.</p>')
         corpo = (f'<p class="lex-sobre"><a href="/familia/">Leitura diária</a></p><h1>{data}</h1>'
-                 f'<p class="lex-translit">Leitura diária</p>' + linha("familia", "/familia/") + "".join(blocos) + dica + nav + fonte)
+                 + linha("familia", "/familia/") + "".join(blocos) + dica + nav + fonte)
         tit = f"{s['titulo']} — " if s and s.get("titulo") and s.get("pt") else ""
         desc = cortar(f"{data}: " + (f"{s['titulo']}. “{s['verso']}”" if s and s.get("pt") else
                                       (f"“{s['verso']}”" if s else "Leitura diária.")), 158)
