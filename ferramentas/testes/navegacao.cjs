@@ -77,11 +77,11 @@ async function testar(motor, nomeMotor, rapido) {
 
   await teste("página inicial carrega o app", 1280, async (p) => {
     await p.goto(BASE + "/");
-    await esperar(p, () => typeof iniciar === "function" && document.querySelector("#hojeFaixa > *"));
+    await esperar(p, () => document.documentElement.dataset.pronto && document.querySelector("#hojeFaixa > *"));
   });
   await teste("índice → João → capítulo 3", 1280, async (p) => {
     await p.goto(BASE + "/");
-    await esperar(p, () => typeof iniciar === "function");
+    await esperar(p, () => document.documentElement.dataset.pronto);
     await p.click("#btnLivros");
     await p.click('#listaLivros [data-livro="JHN"]');
     await p.click('#listaCapitulos [data-cap="3"]');
@@ -120,7 +120,7 @@ async function testar(motor, nomeMotor, rapido) {
   // "Ouvir" (dez/2026): o botão abre a barra de controle; num navegador sem voz (o WebKit de teste), o botão não aparece
   await teste("ouvir o capítulo e o catecismo", 390, async (p) => {
     await p.goto(BASE + "/biblia/salmos/23/");
-    await esperar(p, () => typeof iniciar === "function" && document.querySelectorAll(".verso").length >= 6);
+    await esperar(p, () => document.documentElement.dataset.pronto && document.querySelectorAll(".verso").length >= 6);
     const temVoz = await p.evaluate(() => !!window.SolaOuvir);
     if (!temVoz) {
       await esperar(p, () => !document.getElementById("btnOuvir"));
@@ -137,7 +137,7 @@ async function testar(motor, nomeMotor, rapido) {
   });
   await teste("celular: versículo → original e comentário", 390, async (p) => {
     await p.goto(BASE + "/biblia/joao/3/");
-    await esperar(p, () => typeof iniciar === "function" && document.querySelectorAll(".verso").length >= 36);
+    await esperar(p, () => document.documentElement.dataset.pronto && document.querySelectorAll(".verso").length >= 36);
     await p.click('.verso[data-v="16"] > p');
     await p.click('.verso[data-v="16"] .acao[data-acao="original"]');
     await esperar(p, () => /[Ͱ-Ͽἀ-῿]/.test((document.querySelector('.verso[data-v="16"] .gavetas') || {}).textContent || ""));
@@ -149,7 +149,7 @@ async function testar(motor, nomeMotor, rapido) {
   await teste("Meu estudo: o número de versículos marcados abre a lista", 390, async (p) => {
     await p.addInitScript(() => { if (!localStorage.logos_marcas) localStorage.setItem("logos_marcas", JSON.stringify({ "PSA.51.1": "verde", "JHN.3.16": "ouro" })); });
     await p.goto(BASE + "/biblia/joao/3/");
-    await esperar(p, () => typeof iniciar === "function" && document.querySelectorAll(".verso").length >= 36);
+    await esperar(p, () => document.documentElement.dataset.pronto && document.querySelectorAll(".verso").length >= 36);
     await p.evaluate(() => abrirMeuEstudo());
     await p.click('.estudo-numeros [data-abre="notasMarcas"]');
     await esperar(p, () => { const i = [...document.querySelectorAll(".marca-item")].map((e) => e.innerText); return i.length === 2 && /misericórdia/.test(i[0]) && !/regente/.test(i[0]) && /amou ao mundo/.test(i[1]); });
@@ -160,7 +160,7 @@ async function testar(motor, nomeMotor, rapido) {
   });
   await teste("celular: aba Bíblia abre o índice", 390, async (p) => {
     await p.goto(BASE + "/");
-    await esperar(p, () => typeof iniciar === "function");
+    await esperar(p, () => document.documentElement.dataset.pronto);
     await p.click('#abasCel [data-aba="biblia"]');
     await esperar(p, () => !document.getElementById("painelLivros").classList.contains("oculto") && document.querySelector('#listaLivros [data-livro="GEN"]'));
   });
@@ -172,13 +172,21 @@ async function testar(motor, nomeMotor, rapido) {
     await p.goto(BASE + "/planos/advento/");
     await esperar(p, () => !document.getElementById("painelPlanos").classList.contains("oculto"));
   });
-  await teste("Seu caminho: \"monte para mim\" (/comece/)", 390, async (p) => {
+  await teste("Seu caminho: o estudo de hoje já pronto (/comece/)", 390, async (p) => {
     await p.goto(BASE + "/comece/");
-    await esperar(p, () => document.getElementById("cmhRapido"));
-    await p.click("#cmhRapido");
-    await esperar(p, () => document.querySelectorAll("#conteudoCaminho .cmh-tarefa").length > 0 && /biblia/.test(localStorage.getItem("logos_caminho") || ""));
+    await esperar(p, () => document.documentElement.dataset.pronto && document.querySelectorAll(".cmh-previa .cmh-tarefa").length > 2);
+    const antes = await p.evaluate(() => document.querySelectorAll(".cmh-previa .cmh-tarefa").length);
+    await p.click('[data-min="5"]');                                            // o tempo muda a lista na hora, sem gravar nada
+    await esperar(p, (n) => document.querySelectorAll(".cmh-previa .cmh-tarefa").length < n && !localStorage.getItem("logos_caminho"), antes);
+    await p.click('[data-obj="original"]');
+    await p.click("#cmhGuardar");
+    await esperar(p, () => document.querySelectorAll("#conteudoCaminho .cmh-bx").length > 0 && /original/.test(localStorage.getItem("logos_caminho") || ""));
+    await p.evaluate(() => { localStorage.removeItem("logos_caminho"); localStorage.removeItem("logos_caminho_hoje"); });
+    await p.goto(BASE + "/comece/");
+    await esperar(p, () => document.documentElement.dataset.pronto && document.querySelector(".cmh-previa"));
+    await p.click('.cmh-btn[data-comecar="0"]');                                // começar guarda e abre o primeiro passo
+    await esperar(p, () => location.pathname === "/biblia/marcos/1/" && /biblia/.test(localStorage.getItem("logos_caminho") || ""));
   });
-  // Cenas em 3D: o capítulo leva à peça, e os modelos prontos têm as medidas e as quantidades que o texto dá (em côvados)
   await teste("Êxodo 25 leva à arca em 3D, nas medidas do texto", 1280, async (p) => {
     p.setDefaultTimeout(90000);
     await p.goto(BASE + "/biblia/exodo/25/");
@@ -244,7 +252,7 @@ async function testar(motor, nomeMotor, rapido) {
     const r = await p.goto(BASE + "/nao-existe/");
     if (r.status() !== 404) throw new Error("esperava 404, veio " + r.status());
     p.erros = p.erros.filter((x) => !x.startsWith("404 /nao-existe"));
-    await esperar(p, () => typeof iniciar === "function" && document.querySelector(".inicio"));
+    await esperar(p, () => document.documentElement.dataset.pronto && document.querySelector(".inicio"));
   });
   for (const u of rapido ? AVULSAS.slice(0, 6) : AVULSAS) {
     await teste(`página ${u}`, 390, async (p) => {
