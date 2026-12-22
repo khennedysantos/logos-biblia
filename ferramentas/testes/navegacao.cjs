@@ -39,7 +39,7 @@ const AVULSAS = ["/biblia/joao/", "/biblia/joao/3/", "/biblia/joao/3/16/", "/lex
   "/dicionario/", "/dicionario/belem/", "/temas/", "/temas/fe/", "/confissoes/", "/confissoes/canones-de-dort/",
   "/confissoes/heidelberg/1/", "/confissoes/westminster/1/", "/confissoes/credos/niceno/", "/confissoes/confissao-escocesa/18/", "/confissoes/segunda-helvetica/15/", "/linha-do-tempo/", "/pais/", "/pais/agostinho/confissoes/1/1/", "/pais/atanasio/encarnacao/", "/pais/atanasio/encarnacao/8/", "/pais/diogneto/carta/", "/pais/inacio-de-antioquia/cartas/4/", "/pais/leao-magno/tomo-a-flaviano/", "/leituras/", "/leituras/jonathan-edwards/pecadores-nas-maos-de-um-deus-irado/",
   "/leituras/spurgeon/encarnacao-e-nascimento-de-cristo/", "/familia/", "/familia/marco/1/", "/atlas/", "/atlas/belem/",
-  "/atlas/jerusalem/", "/natal/", "/3d/", "/3d/arca-de-noe/", "/3d/golias/", "/3d/templo/", "/3d/tumulo-vazio/", "/planos/", "/comece/", "/transparencia/", "/apoiar/", "/privacidade/"];
+  "/atlas/jerusalem/", "/natal/", "/palavras/", "/palavras/amem/", "/palavras/emanuel/", "/3d/", "/3d/arca-de-noe/", "/3d/golias/", "/3d/templo/", "/3d/tumulo-vazio/", "/planos/", "/comece/", "/transparencia/", "/apoiar/", "/privacidade/"];
 
 async function testar(motor, nomeMotor, rapido) {
   // o WebGL das cenas em 3D (/3d/) no Chromium sem placa de vídeo: desenho por software
@@ -186,6 +186,15 @@ async function testar(motor, nomeMotor, rapido) {
     await esperar(p, () => document.documentElement.dataset.pronto && document.querySelector(".cmh-previa"));
     await p.click('.cmh-btn[data-comecar="0"]');                                // começar guarda e abre o primeiro passo
     await esperar(p, () => location.pathname === "/biblia/marcos/1/" && /biblia/.test(localStorage.getItem("logos_caminho") || ""));
+  });
+  await teste("o amém no original leva à explicação em /palavras/", 390, async (p) => {
+    await p.goto(BASE + "/biblia/neemias/8/#v6");
+    await esperar(p, () => document.documentElement.dataset.pronto && document.querySelector("#v6.ativo, #v6"));
+    await p.click("#v6 > p");
+    await p.click('#v6 .acao[data-acao="original"]');
+    await p.click('#v6 .inter-palavra[data-strong="H543"]');
+    await p.click('#v6 .lex-significa');
+    await esperar(p, () => location.pathname === "/palavras/amem/" && /isto é firme/.test(document.querySelector(".pl-resumo").textContent));
   });
   await teste("Êxodo 25 leva à arca em 3D, nas medidas do texto", 1280, async (p) => {
     p.setDefaultTimeout(90000);

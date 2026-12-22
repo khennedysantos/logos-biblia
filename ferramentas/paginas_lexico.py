@@ -93,6 +93,7 @@ def gerar(raiz, site, livros, slug, cortar, cabeca_seo):
     texto_bl = {b["id"]: json.loads((raiz / "data" / "bibles" / "blivre" / f"{b['id']}.json").read_text(encoding="utf-8"))
                 for b in livros}
     oc = ocorrencias(raiz, livros)
+    significados = json.loads((raiz / "data" / "significados" / "indice.json").read_text(encoding="utf-8"))
     fonte = ('<p class="fonte">Léxico de Strong (1890), domínio público; definições e usos em tradução automática (Claude). '
              'Interlinear e morfologia: STEPBible/Tyndale House de Cambridge (CC BY). Texto bíblico: Bíblia Livre. <a href="/lexico/#contexto">Quem foi Strong?</a></p>')
     urls = []
@@ -133,6 +134,8 @@ def gerar(raiz, site, livros, slug, cortar, cabeca_seo):
                      f'<h1><span class="lema" lang="{lang}">{e(ent["lemma"])}</span></h1>',
                      f'<p class="lex-translit">{e(ent["translit"])}<b>{cod}</b></p>',
                      f'<p class="lex-resumo">{e(defpt)}</p>']
+            if cod in significados:        # explicada em /palavras/ (paginas_palavras.py, que roda antes)
+                corpo.append(f'<a class="lex-abrir" href="/palavras/{significados[cod][0]}/">{e(significados[cod][1])} Leia a explicação</a>')
             if ent.get("usopt"):
                 corpo.append(f'<h2>Como a KJV traduz</h2><p>{e(ent["usopt"])}</p>')
             if lista:
