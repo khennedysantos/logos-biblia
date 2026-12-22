@@ -162,9 +162,9 @@ Veja abaixo <a href="#como">como contamos</a>.</p>
           barras(entradas.slice(0, 10), somaDe(entradas)) : "") +
         "<h3>Livros mais abertos</h3><p class=\"nm-sub\">Quantas vezes um capítulo de cada livro foi aberto.</p>" + barras(livros) +
         "<h3>Ferramentas mais usadas</h3><p class=\"nm-sub\">Quantas vezes cada uma foi usada no período.</p>" + barras(ferr.slice(0, 12)) +
-        "<h3>Seu caminho de estudo</h3><p class=\"nm-sub\">Das visitas em que alguém abriu o “Seu caminho” sem ter um estudo montado, em quantas montou o estudo; e em quantas visitas alguém fez um passo do estudo. Contado assim desde 04/12/2026; a porta usada para montar (o botão “Monte para mim” ou escolhendo os objetivos), desde dez/2026.</p>" +
+        "<h3>Seu caminho de estudo</h3><p class=\"nm-sub\">Das visitas em que alguém abriu o “Seu caminho” sem ter um estudo montado, em quantas montou o estudo; e em quantas visitas alguém fez um passo do estudo. Contado assim desde 04/12/2026; e se a pessoa começou com o estudo como veio ou mudou algo antes. Em 22/12/2026 a tela passou a abrir com o estudo de hoje já pronto.</p>" +
         barras([["Abriram sem estudo", s("cam:aberto")], ["Montaram o estudo", s("cam:montado")]], s("cam:aberto"), "nm-funil") +
-        (s("cam:rapido") + s("cam:escolhido") ? '<div style="margin-top:.9rem">' + barras([["Pelo “Monte para mim”", s("cam:rapido")], ["Escolhendo os objetivos", s("cam:escolhido")]], s("cam:montado"), "nm-funil") + "</div>" : "") +
+        (s("cam:rapido") + s("cam:escolhido") ? '<div style="margin-top:.9rem">' + barras([["Com o estudo pronto", s("cam:rapido")], ["Mudando o tempo ou os assuntos", s("cam:escolhido")]], s("cam:montado"), "nm-funil") + "</div>" : "") +
         '<div style="margin-top:.9rem">' + barras([["Fizeram um passo", s("cam:passo")]], 0, "nm-funil") + "</div>" +
         "<h3>Como as pessoas acessam</h3><p class=\"nm-sub\">Em cada visita.</p>" +
         '<div class="nm-divisoes">' +

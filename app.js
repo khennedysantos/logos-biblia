@@ -130,8 +130,10 @@ const UI = {
       anoRot:"Ano novo", anoTit:"Comece <em>{ano}</em> lendo a Bíblia", anoTxt:"O plano de M’Cheyne lê a Bíblia inteira em um ano, com o Novo Testamento e os Salmos duas vezes: quatro leituras por dia, para o estudo pessoal e para a família. Ou monte o seu próprio caminho de estudo, no seu tempo.",
       anoBtn:"Começar o M’Cheyne", anoBtn2:"Montar meu caminho" },
     cm:{ titulo:"Seu caminho de estudo", chapeu1:"Seu caminho de estudo", q1:"O que você quer <em>aprender</em>?",
-      rapido:"Não sei por onde começar: monte para mim ›", rapidoSub:"Bíblia e fé cristã, 15 minutos por dia, com pequenas lições. Dá para mudar depois.", ou:"ou escolha você",
-      ajustar:"Ajustar tempo e dias", q2curta:"Quanto tempo por dia?", todosDias:"todos os dias", diasSemana:"dias por semana", n1Curto:"começando", n2Curto:"mais a fundo",
+      exTit:"Seu estudo de <em>hoje</em> já está pronto", exSub:"Toque em qualquer passo para começar. Amanhã tem o próximo.", exNada:"Marque um assunto abaixo e o estudo de hoje aparece aqui.",
+      exComecar:"Começar: {p} ›", exGuardar:"Guardar para depois", exOutro:"Quer outros <em>assuntos</em>?", exOutroSub:"Marque ou desmarque: o estudo de hoje muda na hora.",
+      exGuardado:"Estudo guardado neste aparelho. Ele fica na página inicial.", exVer:"Ver", exHoje:"Hoje, em {n} minutos",
+      ajustar:"Ajustar tempo e dias", ajustarNovo:"Escolher os dias e o nível", q2curta:"Quanto tempo por dia?", todosDias:"todos os dias", diasSemana:"dias por semana", n1Curto:"começando", n2Curto:"mais a fundo",
       s1:"Marque quantos quiser. Montamos um estudo diário com o que já existe no Sola, e você pode mudar quando quiser.",
       cont:"Continuar ›", chapeu2:"Seu ritmo", q2:"Quanto tempo você tem <em>por dia</em>?", s2:"É melhor pouco todo dia do que muito de vez em quando.",
       quaisDias:"Em quais dias?", nivel:"Você já lê a Bíblia?", n1:"Estou começando", n1s:"Explicamos cada ferramenta na primeira vez",
@@ -144,8 +146,8 @@ const UI = {
       confRecomecar:"Apagar o progresso das trilhas e começar de novo?", de:"de", feitoHoje:"Tudo feito por hoje. Até amanhã!",
       maisUm:"Fazer mais um passo", minAbrev:"min", passos:"passos", objetivos:"Seus objetivos", vazio:"Marque pelo menos um objetivo.",
       comeceChapeu:"Comece aqui", comeceTit:"Quer estudar a Bíblia e não sabe <em>por onde começar?</em>",
-      comeceTxt:"Diga o que quer aprender e quanto tempo tem. O Sola monta um estudo diário e ensina pelo caminho. Leva 1 minuto.",
-      comeceBtn:"Montar meu caminho ›", comeceNota:"Gratuito · sem cadastro · fica no seu aparelho", hojeTit:"Seu estudo de hoje",
+      comeceTxt:"O estudo de hoje já está montado. É só começar, e dá para mudar o tempo e os assuntos.",
+      comeceBtn:"Ver o estudo de hoje ›", comeceNota:"Gratuito · sem cadastro · fica no seu aparelho", hojeTit:"Seu estudo de hoje",
       feitosHoje:"{a} de {b} passos feitos", continuar:"Continuar ›", familiaTit:"Leitura diária de hoje",
       familiaSub:"Promessa do dia e Luz diária", estude:"Estude {r}", estudeSub:"Comentário de Calvino, referências e confissões",
       ler:"Ler {r}", palavra:"A palavra {l} ({t})", soPT:"As trilhas e as lições estão em português." },
@@ -301,8 +303,10 @@ const UI = {
       anoRot:"New year", anoTit:"Start <em>{ano}</em> reading the Bible", anoTxt:"M’Cheyne’s plan reads the whole Bible in a year, the New Testament and Psalms twice: four readings a day, for personal study and for the family. Or build your own study path, at your pace.",
       anoBtn:"Start M’Cheyne", anoBtn2:"Build my path" },
     cm:{ titulo:"Your study path", chapeu1:"Your study path", q1:"What do you want to <em>learn</em>?",
-      rapido:"I don't know where to start: build it for me ›", rapidoSub:"The Bible and the Christian faith, 15 minutes a day, with short lessons. You can change it later.", ou:"or choose yourself",
-      ajustar:"Adjust time and days", q2curta:"How much time a day?", todosDias:"every day", diasSemana:"days a week", n1Curto:"starting", n2Curto:"going deeper",
+      exTit:"<em>Today's</em> study is ready for you", exSub:"Tap any step to begin. Tomorrow brings the next one.", exNada:"Check a subject below and today's study shows up here.",
+      exComecar:"Start: {p} ›", exGuardar:"Save for later", exOutro:"Want other <em>subjects</em>?", exOutroSub:"Check or uncheck: today's study changes right away.",
+      exGuardado:"Study saved on this device. You will find it on the home page.", exVer:"View", exHoje:"Today, in {n} minutes",
+      ajustar:"Adjust time and days", ajustarNovo:"Choose days and level", q2curta:"How much time a day?", todosDias:"every day", diasSemana:"days a week", n1Curto:"starting", n2Curto:"going deeper",
       s1:"Check as many as you like. We build a daily study from what is already in Sola, and you can change it any time.",
       cont:"Continue ›", chapeu2:"Your pace", q2:"How much time do you have <em>each day</em>?", s2:"A little every day beats a lot once in a while.",
       quaisDias:"On which days?", nivel:"Do you already read the Bible?", n1:"I'm just starting", n1s:"We explain each tool the first time",
@@ -315,8 +319,8 @@ const UI = {
       confRecomecar:"Erase your path progress and start again?", de:"of", feitoHoje:"All done for today. See you tomorrow!",
       maisUm:"Do one more step", minAbrev:"min", passos:"steps", objetivos:"Your goals", vazio:"Check at least one goal.",
       comeceChapeu:"Start here", comeceTit:"Want to study the Bible and don't know <em>where to start?</em>",
-      comeceTxt:"Tell us what you want to learn and how much time you have. Sola builds a daily study and teaches along the way. It takes 1 minute.",
-      comeceBtn:"Build my path ›", comeceNota:"Free · no sign-up · stays on your device", hojeTit:"Today's study",
+      comeceTxt:"Today's study is already built. Just begin, and change the time and the subjects if you like.",
+      comeceBtn:"See today's study ›", comeceNota:"Free · no sign-up · stays on your device", hojeTit:"Today's study",
       feitosHoje:"{a} of {b} steps done", continuar:"Continue ›", familiaTit:"Today's daily reading",
       familiaSub:"Promise of the day and Daily Light", estude:"Study {r}", estudeSub:"Calvin's commentary, cross references and confessions",
       ler:"Read {r}", palavra:"The word {l} ({t})", soPT:"The paths and lessons are in Portuguese." },
@@ -472,8 +476,10 @@ const UI = {
       anoRot:"Año nuevo", anoTit:"Empieza <em>{ano}</em> leyendo la Biblia", anoTxt:"El plan de M’Cheyne lee toda la Biblia en un año, el Nuevo Testamento y los Salmos dos veces: cuatro lecturas al día, para el estudio personal y para la familia. O arma tu propio camino de estudio, a tu ritmo.",
       anoBtn:"Empezar M’Cheyne", anoBtn2:"Armar mi camino" },
     cm:{ titulo:"Tu camino de estudio", chapeu1:"Tu camino de estudio", q1:"¿Qué quieres <em>aprender</em>?",
-      rapido:"No sé por dónde empezar: ármalo por mí ›", rapidoSub:"La Biblia y la fe cristiana, 15 minutos al día, con lecciones cortas. Puedes cambiarlo después.", ou:"o elige tú",
-      ajustar:"Ajustar tiempo y días", q2curta:"¿Cuánto tiempo por día?", todosDias:"todos los días", diasSemana:"días por semana", n1Curto:"empezando", n2Curto:"más a fondo",
+      exTit:"Tu estudio de <em>hoy</em> ya está listo", exSub:"Toca cualquier paso para empezar. Mañana llega el siguiente.", exNada:"Marca un tema abajo y el estudio de hoy aparece aquí.",
+      exComecar:"Empezar: {p} ›", exGuardar:"Guardar para después", exOutro:"¿Quieres otros <em>temas</em>?", exOutroSub:"Marca o desmarca: el estudio de hoy cambia al instante.",
+      exGuardado:"Estudio guardado en este dispositivo. Lo encuentras en la página inicial.", exVer:"Ver", exHoje:"Hoy, en {n} minutos",
+      ajustar:"Ajustar tiempo y días", ajustarNovo:"Elegir los días y el nivel", q2curta:"¿Cuánto tiempo por día?", todosDias:"todos los días", diasSemana:"días por semana", n1Curto:"empezando", n2Curto:"más a fondo",
       s1:"Marca cuantos quieras. Armamos un estudio diario con lo que ya existe en Sola, y puedes cambiarlo cuando quieras.",
       cont:"Continuar ›", chapeu2:"Tu ritmo", q2:"¿Cuánto tiempo tienes <em>por día</em>?", s2:"Es mejor poco cada día que mucho de vez en cuando.",
       quaisDias:"¿Qué días?", nivel:"¿Ya lees la Biblia?", n1:"Estoy empezando", n1s:"Explicamos cada herramienta la primera vez",
@@ -486,8 +492,8 @@ const UI = {
       confRecomecar:"¿Borrar el progreso de los caminos y empezar de nuevo?", de:"de", feitoHoje:"Todo hecho por hoy. ¡Hasta mañana!",
       maisUm:"Hacer un paso más", minAbrev:"min", passos:"pasos", objetivos:"Tus objetivos", vazio:"Marca al menos un objetivo.",
       comeceChapeu:"Empieza aquí", comeceTit:"¿Quieres estudiar la Biblia y no sabes <em>por dónde empezar?</em>",
-      comeceTxt:"Dinos qué quieres aprender y cuánto tiempo tienes. Sola arma un estudio diario y enseña por el camino. Toma 1 minuto.",
-      comeceBtn:"Armar mi camino ›", comeceNota:"Gratis · sin registro · queda en tu dispositivo", hojeTit:"Tu estudio de hoy",
+      comeceTxt:"El estudio de hoy ya está armado. Solo empieza, y cambia el tiempo y los temas si quieres.",
+      comeceBtn:"Ver el estudio de hoy ›", comeceNota:"Gratis · sin registro · queda en tu dispositivo", hojeTit:"Tu estudio de hoy",
       feitosHoje:"{a} de {b} pasos hechos", continuar:"Continuar ›", familiaTit:"Lectura diaria de hoy",
       familiaSub:"Promesa del día y Luz diaria", estude:"Estudia {r}", estudeSub:"Comentario de Calvino, referencias y confesiones",
       ler:"Leer {r}", palavra:"La palabra {l} ({t})", soPT:"Los caminos y las lecciones están en portugués." },
@@ -554,7 +560,7 @@ const AJUDA = {
         ["marcar","anotacoes","Marcar, anotar e compartilhar","Toque num versículo para marcá-lo com uma das quatro cores de lápis seco, escrever uma anotação, copiar o texto ou compartilhá-lo como imagem. No comentário de Calvino ou de Henry, selecione um trecho para marcá-lo também, ou para levá-lo à anotação do versículo."],
         ["notas","anotacoes","Marcações e anotações","Os versículos marcados (com o texto e o filtro por cor), as suas anotações e os trechos marcados nos comentários num só lugar. Em Meu estudo, toque no número de versículos marcados ou de anotações para abrir."],
         ["planos","planos","Planos de leitura","A Bíblia em um ano, o plano de M'Cheyne (4 leituras por dia, com o Novo Testamento e os Salmos duas vezes), o Novo Testamento em 90 dias, Salmos e Provérbios e os catecismos: Heidelberg em 52 Domingos, Breve Catecismo e Catecismo Batista em 52 semanas (as perguntas e respostas abrem no próprio plano; o botão Memorizar esconde as respostas para você tentar lembrar antes de ver). O Sola lembra em que dia você está. Na página inicial, a pergunta do dia percorre o Breve Catecismo."],
-        ["caminho","lampada","Seu caminho de estudo","Marque o que quer aprender (ler a Bíblia, a fé cristã, a teologia reformada, o grego e o hebraico, um texto a fundo, a família ou a história da Igreja) e quanto tempo tem por dia: o Sola monta um estudo diário com o acervo e ensina a usar cada ferramenta com lições curtas. Fica em Estudar › Seu caminho e no topo da página inicial."],
+        ["caminho","lampada","Seu caminho de estudo","O estudo de hoje já vem pronto: é só começar. Mude o tempo e os assuntos (a Bíblia, a fé cristã, a teologia reformada, o grego e o hebraico, um texto a fundo, a família ou a história da Igreja) e a lista muda na hora. Lições curtas ensinam cada ferramenta. Fica em Estudar › Seu caminho e no topo da página inicial."],
         ["familia","coracao","Leitura diária","Todo dia, uma leitura curta, sozinho ou em família: a promessa do dia com o comentário de Spurgeon (1888) e o Luz diária (1875), só versículos juntos por assunto. Fica no menu Estudar › Leitura diária e no cartão da página inicial."],
         ["meu","progresso","Meu estudo","Seu perfil (nome, avatar, capa, versículo de vida), que você pode compartilhar como imagem, a semana de leitura com meta, as últimas 12 semanas, conquistas, a sua prateleira de livros (teologia, filosofia, vida cristã, literatura), o progresso por livro e as marcações. Em Perfil › Personalizar, escolha o tamanho da letra, a confissão em destaque e quais seções aparecem. Funciona sem conta; com conta, dá também para publicar uma página pública do perfil (solabiblia.com.br/perfil/seu-nome)."],
         ["conta","pessoa","Conta e backup","Entrar com o Google é opcional: serve para levar anotações, marcações e progresso para outros aparelhos. Sem conta, tudo fica neste aparelho, e você pode salvar um backup em arquivo em Perfil."],
@@ -591,7 +597,7 @@ const AJUDA = {
         ["marcar","anotacoes","Highlight, note and share","Tap a verse to highlight it in one of four colors, write a note, copy it or share it as an image. In Calvin's or Henry's commentary, select a passage to highlight it too, or to add it to the verse note."],
         ["notas","anotacoes","Highlights and notes","Your highlighted verses (with their text and a colour filter), your notes and the passages marked in the commentaries, all in one place. In My study, tap the number of highlighted verses or notes to open it."],
         ["planos","planos","Reading plans","The Bible in a year, M'Cheyne's plan (4 readings a day, with the New Testament and the Psalms twice), the New Testament in 90 days, Psalms and Proverbs, and the catechisms: Heidelberg in 52 Lord's Days, the Shorter Catechism and the Baptist Catechism in 52 weeks (the questions and answers open right in the plan; the Memorize button hides the answers so you can try to recall them first). Sola remembers your day. On the home page, the question of the day goes through the Shorter Catechism."],
-        ["caminho","lampada","Your study path","Choose what you want to learn and how much time you have each day: Sola builds a daily study from its library and teaches each tool with short lessons (in Portuguese). In Study › Your path and at the top of the home page."],
+        ["caminho","lampada","Your study path","Today's study is ready: just begin. Change the time and the subjects and the list changes right away. Short lessons teach each tool (in Portuguese). In Study › Your path and at the top of the home page."],
         ["familia","coracao","Daily reading","Every day, a short reading, alone or with the family (in Portuguese): the promise of the day with Spurgeon's comment (1888) and Daily Light (1875), only verses grouped by subject. In the Study menu › Daily reading and on the home page."],
         ["meu","progresso","My study","Your profile (name, avatar, cover, life verse), your reading week with a goal, the last 12 weeks, achievements, your bookshelf (theology, philosophy, Christian life, literature), a shareable profile image, progress by book and highlights. In Profile › Customize, pick the text size, the featured confession and which sections show. Works without an account; with one, you can also publish a public profile page (solabiblia.com.br/perfil/your-name)."],
         ["conta","pessoa","Account and backup","Signing in with Google is optional: it carries notes, highlights and progress to your other devices. Without an account everything stays on this device, and you can save a backup file in Profile."],
@@ -628,7 +634,7 @@ const AJUDA = {
         ["marcar","anotacoes","Resaltar, anotar y compartir","Toca un versículo para resaltarlo en uno de cuatro colores, anotar, copiarlo o compartirlo como imagen. En el comentario de Calvino o de Henry, selecciona un fragmento para resaltarlo también, o para llevarlo a la nota del versículo."],
         ["notas","anotacoes","Resaltados y notas","Los versículos resaltados (con el texto y un filtro por color), tus notas y los pasajes marcados en los comentarios en un solo lugar. En Mi estudio, toca el número de versículos resaltados o de notas para abrirlo."],
         ["planos","planos","Planes de lectura","La Biblia en un año, el plan de M'Cheyne (4 lecturas por día, con el Nuevo Testamento y los Salmos dos veces), el Nuevo Testamento en 90 días, Salmos y Proverbios y los catecismos: Heidelberg en 52 domingos, Catecismo Menor y Catecismo Bautista en 52 semanas (las preguntas y respuestas se abren en el propio plan; el botón Memorizar oculta las respuestas para que intentes recordarlas antes). Sola recuerda tu día. En la página de inicio, la pregunta del día recorre el Catecismo Menor."],
-        ["caminho","lampada","Tu camino de estudio","Elige qué quieres aprender y cuánto tiempo tienes por día: Sola arma un estudio diario con su acervo y enseña cada herramienta con lecciones cortas (en portugués). En Estudiar › Tu camino y arriba en la página de inicio."],
+        ["caminho","lampada","Tu camino de estudio","El estudio de hoy ya está listo: solo empieza. Cambia el tiempo y los temas y la lista cambia al instante. Lecciones cortas enseñan cada herramienta (en portugués). En Estudiar › Tu camino y arriba en la página de inicio."],
         ["familia","coracao","Lectura diaria","Cada día, una lectura corta, solo o en familia (en portugués): la promesa del día con el comentario de Spurgeon (1888) y la Luz diaria (1875), solo versículos agrupados por tema. En el menú Estudiar › Lectura diaria y en la página de inicio."],
         ["meu","progresso","Mi estudio","Tu perfil (nombre, avatar, portada, versículo de vida), tu semana de lectura con meta, las últimas 12 semanas, logros, tu estantería de libros (teología, filosofía, vida cristiana, literatura), una imagen del perfil para compartir, el progreso por libro y los resaltados. En Perfil › Personalizar, elige el tamaño de letra, la confesión destacada y qué secciones aparecen. Funciona sin cuenta; con cuenta, también puedes publicar una página pública del perfil (solabiblia.com.br/perfil/tu-nombre)."],
         ["conta","pessoa","Cuenta y copia de seguridad","Entrar con Google es opcional: lleva notas, resaltados y progreso a tus otros dispositivos. Sin cuenta todo queda en este dispositivo, y puedes guardar una copia en archivo en Perfil."],
@@ -5066,6 +5072,7 @@ function mostrarInstalar(pedido){
    O estudo do dia fica fixo até a meia-noite (logos_caminho_hoje, só neste aparelho), para não mudar enquanto a pessoa
    marca os passos; logos_caminho_dias guarda quantos passos foram feitos em cada dia, para a semana. */
 const TEMPOS_CAMINHO = [5, 15, 30, 60];
+const CAMINHO_PRONTO = { obj: ["biblia", "fe"], min: 15, dias: [0,1,2,3,4,5,6], nivel: 1, licoes: true };
 const trilhasDados = ()=>comCache(est.cachePalavras, "trilhas", "data/trilhas.json");
 function caminhoValido(v){
   if(!v || typeof v !== "object" || !Array.isArray(v.obj)) return null;
@@ -5101,22 +5108,17 @@ function passoConcluido(tr, i, p){
   return false;
 }
 const diaDoAno = (d = new Date())=>Math.round((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(d.getFullYear(), 0, 0)) / 864e5);
-/* O estudo do dia: as trilhas escolhidas em rodízio (cada dia começa por uma), o próximo passo de cada uma, até
-   completar o tempo; pelo menos um passo, no máximo oito. "Fazer mais um passo" acrescenta o seguinte. */
-function montarHoje(T, extra){
-  const c = est.caminho, hoje = diaLocal(Date.now());
-  const salvo = lerLS("logos_caminho_hoje", null);
-  if(!extra && salvo && salvo.data === hoje && salvo.obj === c.obj.join(",") + c.min && Array.isArray(salvo.itens)) return salvo.itens;
-  const itens = extra && salvo && salvo.data === hoje ? salvo.itens.slice() : [];
+/* os próximos passos (o montarHoje os grava como o estudo do dia; a prévia de quem ainda não montou só os mostra) */
+function passosDoDia(T, c, itens, extra, feito){
   const usados = new Set(itens.map(x=>x.join(":")));
-  const desde = Math.max(0, Math.round((Date.parse(hoje) - Date.parse(c.ini)) / 864e5));
+  const desde = Math.max(0, Math.round((Date.parse(diaLocal(Date.now())) - Date.parse(c.ini)) / 864e5));
   const ordem = c.obj.filter(o=>T.trilhas[o]).map((_, i, a)=>a[(i + desde) % a.length]);
   const prox = {};
   const proximo = (tr)=>{
     if(tr === "familia") return usados.has("familia:" + diaDoAno()) ? -1 : diaDoAno();
     const lista = T.trilhas[tr];
     let i = prox[tr] ?? 0;
-    while(i < lista.length && (passoConcluido(tr, i, lista[i]) || usados.has(tr + ":" + i))) i++;
+    while(i < lista.length && (feito(tr, i, lista[i]) || usados.has(tr + ":" + i))) i++;
     prox[tr] = i + 1;
     return i < lista.length ? i : -1;
   };
@@ -5133,6 +5135,16 @@ function montarHoje(T, extra){
     }
     if(!algum || extra) break;
   }
+  return itens;
+}
+/* O estudo do dia: as trilhas escolhidas em rodízio (cada dia começa por uma), o próximo passo de cada uma, até
+   completar o tempo; pelo menos um passo, no máximo oito. "Fazer mais um passo" acrescenta o seguinte. */
+function montarHoje(T, extra){
+  const c = est.caminho, hoje = diaLocal(Date.now());
+  const salvo = lerLS("logos_caminho_hoje", null);
+  if(!extra && salvo && salvo.data === hoje && salvo.obj === c.obj.join(",") + c.min && Array.isArray(salvo.itens)) return salvo.itens;
+  const itens = extra && salvo && salvo.data === hoje ? salvo.itens.slice() : [];
+  passosDoDia(T, c, itens, extra, passoConcluido);
   gravarLS("logos_caminho_hoje", { data: hoje, obj: c.obj.join(",") + c.min, itens });
   return itens;
 }
@@ -5164,46 +5176,60 @@ async function abrirCaminho(passo){
   alternarPainel("painelCaminho", true);
 }
 function montarCaminho(T){
-  const x = t().cm, alvo = $("conteudoCaminho"), c = est.caminho;
+  const x = t().cm, alvo = $("conteudoCaminho"), c = est.caminho, rola = alvo.closest(".painel-caixa");   // quem rola é a caixa do painel
   const rascunho = est.rascunhoCaminho = est.rascunhoCaminho || (c ? { ...c, obj: c.obj.slice(), dias: c.dias.slice() }
-    : { obj: [], min: 15, dias: [0,1,2,3,4,5,6], nivel: 1, licoes: true });
+    : { ...CAMINHO_PRONTO, obj: CAMINHO_PRONTO.obj.slice(), dias: CAMINHO_PRONTO.dias.slice(), ini: diaLocal(Date.now()) });
   const aviso = emPT() ? "" : `<p class="cmh-aviso">${x.soPT}</p>`;
   const opcao = (on, ic, tit, sub, attr)=>`<button type="button" class="cmh-op${on ? " on" : ""}" ${attr} aria-pressed="${on}">
     <span class="cmh-ic">${esc(ic)}</span><span class="cmh-op-t"><b>${esc(tit)}</b><small>${esc(sub)}</small></span><span class="cmh-ck"></span></button>`;
-  /* uma tela só: o botão "Monte para mim" (quem ainda não tem estudo) monta Bíblia e fé cristã, 15 min, todos os dias,
-     iniciante e com lições; quem quer escolher marca os objetivos, e o tempo, os dias e o nível ficam em "Ajustar"
-     (fechado, já preenchido). Antes eram duas telas e umas dez escolhas, e quase ninguém chegava ao fim (os números
-     de dez/2026). cam:rapido e cam:escolhido contam qual das duas portas foi usada. */
+  /* uma tela só. Quem ainda não tem estudo já vê o de hoje pronto (CAMINHO_PRONTO: Bíblia e fé cristã, 15 min), com o
+     tempo e os assuntos mudando a lista na hora; começar por um passo guarda o estudo. Antes (dez/2026) a tela pedia as
+     escolhas primeiro, e 1 em cada 3 visitas chegava ao fim. Quem já tem estudo e quer mudar vê os objetivos e os ajustes.
+     cam:rapido = começou com o estudo pronto como veio; cam:escolhido = mudou alguma coisa antes. */
   if(est.passoCaminho === 1 || est.passoCaminho === 2){
     const pil = (on, rot, attr)=>`<button type="button" class="cmh-pil${on ? " on" : ""}" ${attr} aria-pressed="${on}">${esc(rot)}</button>`;
-    const resumo = `${rascunho.min < 60 ? `${rascunho.min} ${x.minAbrev}` : "1 h"} · ${rascunho.dias.length === 7 ? x.todosDias : rascunho.dias.length + " " + x.diasSemana} · ${rascunho.nivel === 2 ? x.n2Curto : x.n1Curto}`;
-    alvo.innerHTML = `<p class="cmh-chapeu">${x.chapeu1}</p>
-      ${c ? "" : `<button type="button" class="cmh-rapido" id="cmhRapido"><b>${x.rapido}</b><small>${x.rapidoSub}</small></button>
-      <p class="cmh-ou"><span>${x.ou}</span></p>`}
-      <h3 class="cmh-h">${x.q1}</h3><p class="cmh-sub">${x.s1}</p>${aviso}
+    const resumo = `${!c ? "" : (rascunho.min < 60 ? `${rascunho.min} ${x.minAbrev}` : "1 h") + " · "}${rascunho.dias.length === 7 ? x.todosDias : rascunho.dias.length + " " + x.diasSemana} · ${rascunho.nivel === 2 ? x.n2Curto : x.n1Curto}`;
+    const tempos = `<div class="cmh-pils">${TEMPOS_CAMINHO.map(m=>pil(rascunho.min === m, m < 60 ? `${m} ${x.minAbrev}` : "1 h", `data-min="${m}"`)).join("")}</div>`;
+    const previa = c || !rascunho.obj.length ? [] : passosDoDia(T, rascunho, [], false, (tr, i, p)=>passoFeito(tr, i) || (p.t === "cap" && foiLido(p.l, p.c)))
+      .map(([tr, i])=>({ tr, i, ...dadosPasso(T, tr, i) }));
+    const botaoComecar = previa.length ? `<button type="button" class="cmh-btn" data-comecar="0">${esc(x.exComecar.replace("{p}", previa[0].tit))}</button>` : "";
+    const nadaMudou = ()=>JSON.stringify([rascunho.obj, rascunho.min, rascunho.dias.length, rascunho.nivel, rascunho.licoes]) === JSON.stringify([CAMINHO_PRONTO.obj, 15, 7, 1, true]);
+    alvo.innerHTML = `${c ? `<p class="cmh-chapeu">${x.chapeu1}</p><h3 class="cmh-h">${x.q1}</h3><p class="cmh-sub">${x.s1}</p>${aviso}` :
+      `<h3 class="cmh-h">${x.exTit}</h3><p class="cmh-sub">${x.exSub}</p>${aviso}${tempos}
+      ${previa.length ? `<div class="cmh-card cmh-previa">${previa.map((d, k)=>`<a class="cmh-tarefa cmh-tt" href="${esc(d.href)}" data-comecar="${k}"><span class="cmh-num">${k + 1}</span>
+        <span><b>${esc(d.tit)}</b><small>${d.sub ? esc(encurtar(d.sub, 80)) + " · " : ""}${d.min || 5} ${x.minAbrev}</small></span></a>`).join("")}</div>
+      ${botaoComecar}
+      <button type="button" class="cmh-link" id="cmhGuardar">${x.exGuardar}</button>` : `<p class="cmh-card cmh-nada">${x.exNada}</p>`}
+      <h3 class="cmh-h cmh-h2">${x.exOutro}</h3><p class="cmh-sub">${x.exOutroSub}</p>`}
       <div class="cmh-ops">${T.objetivos.map(o=>opcao(rascunho.obj.includes(o.id), o.ic, o.nome, o.desc, `data-obj="${o.id}"`)).join("")}</div>
-      <details class="cmh-ajustes" id="cmhAjustes"${est.ajustesCaminho ? " open" : ""}><summary><span>${x.ajustar}</span><small>${esc(resumo)}</small></summary>
-      <p class="cmh-rot">${x.q2curta}</p>
-      <div class="cmh-pils">${TEMPOS_CAMINHO.map(m=>pil(rascunho.min === m, m < 60 ? `${m} ${x.minAbrev}` : "1 h", `data-min="${m}"`)).join("")}</div>
+      <details class="cmh-ajustes" id="cmhAjustes"${est.ajustesCaminho ? " open" : ""}><summary><span>${c ? x.ajustar : x.ajustarNovo}</span><small>${esc(resumo)}</small></summary>
+      ${c ? `<p class="cmh-rot">${x.q2curta}</p>${tempos}` : ""}
       <p class="cmh-rot">${x.quaisDias}</p>
       <div class="cmh-pils">${[1,2,3,4,5,6,0].map(d=>pil(rascunho.dias.includes(d), x.dias[d], `data-dia="${d}"`)).join("")}</div>
       <p class="cmh-rot">${x.nivel}</p>
       <div class="cmh-ops">${opcao(rascunho.nivel === 1, "1", x.n1, x.n1s, 'data-nivel="1"')}${opcao(rascunho.nivel === 2, "2", x.n2, x.n2s, 'data-nivel="2"')}</div>
       <p class="cmh-rot">${x.ensinar}</p>
       <div class="cmh-ops">${opcao(rascunho.licoes, "?", x.lic, x.lics, "data-licoes")}</div></details>
-      <p class="cmh-erro oculto" id="cmhErro">${x.vazio}</p>
+      ${c ? `<p class="cmh-erro oculto" id="cmhErro">${x.vazio}</p>
       <button type="button" class="cmh-btn" id="cmhMontar">${x.montar}</button>
-      ${c ? `<button type="button" class="cmh-btn linha" id="cmhCancelar">${x.voltar}</button>` : ""}`;
-    const redesenhar = ()=>{ const y = alvo.scrollTop; montarCaminho(T); alvo.scrollTop = y; };
+      <button type="button" class="cmh-btn linha" id="cmhCancelar">${x.voltar}</button>` : botaoComecar}`;
+    // a lista de hoje muda de altura: o que a pessoa tocou fica no mesmo lugar da tela
+    const redesenhar = (sel)=>{
+      const y = rola.scrollTop, antes = sel && alvo.querySelector(sel).getBoundingClientRect().top;
+      montarCaminho(T); rola.scrollTop = y;
+      const el = sel && alvo.querySelector(sel);
+      if(el){ rola.scrollTop += el.getBoundingClientRect().top - antes; el.focus({ preventScroll: true }); }
+    };
     const concluir = (dados)=>{
       salvarCaminho({ ...dados, ini: (c && c.ini) || diaLocal(Date.now()) });
-      est.rascunhoCaminho = null; est.ajustesCaminho = false; est.passoCaminho = "hoje"; montarCaminho(T); alvo.scrollTop = 0;
+      est.rascunhoCaminho = null; est.ajustesCaminho = false; est.passoCaminho = "hoje"; montarCaminho(T); rola.scrollTop = 0;
       if(est.vista === "inicio") preencherCaminhoInicio(T);
     };
     $("cmhAjustes").addEventListener("toggle", ()=>{ est.ajustesCaminho = $("cmhAjustes").open; });
     alvo.querySelectorAll("[data-obj]").forEach(b=>b.addEventListener("click", ()=>{
       const o = b.dataset.obj, i = rascunho.obj.indexOf(o);
       if(i >= 0) rascunho.obj.splice(i, 1); else rascunho.obj.push(o);
+      if(!c) return redesenhar(`[data-obj="${o}"]`);
       b.classList.toggle("on", i < 0); b.setAttribute("aria-pressed", i < 0);
       if(rascunho.obj.length) $("cmhErro").classList.add("oculto");
     }));
@@ -5215,16 +5241,25 @@ function montarCaminho(T){
     }));
     alvo.querySelectorAll("[data-nivel]").forEach(b=>b.addEventListener("click", ()=>{ rascunho.nivel = +b.dataset.nivel; redesenhar(); }));
     alvo.querySelector("[data-licoes]").addEventListener("click", ()=>{ rascunho.licoes = !rascunho.licoes; redesenhar(); });
-    if($("cmhRapido")) $("cmhRapido").addEventListener("click", ()=>{
-      contarNaVisita("cam:rapido");
-      concluir({ obj: ["biblia", "fe"], min: 15, dias: [0,1,2,3,4,5,6], nivel: 1, licoes: true });
-    });
+    if(!c){
+      const guardar = ()=>{ contarNaVisita(nadaMudou() ? "cam:rapido" : "cam:escolhido"); concluir(rascunho); };
+      alvo.querySelectorAll("[data-comecar]").forEach(b=>b.addEventListener("click", (e)=>{
+        const d = previa[+b.dataset.comecar];
+        guardar();
+        if(d.t !== "cap") marcarPasso(d.tr, d.i, true);
+        e.preventDefault(); e.stopPropagation();
+        if(!d.app) return void (location.href = d.href);                  // as páginas avulsas (catecismo, credo, Pais…)
+        alternarPainel("painelCaminho", false); d.app();
+        avisar(x.exGuardado, x.exVer, ()=>abrirCaminho(), 7000);
+      }));
+      if($("cmhGuardar")) $("cmhGuardar").addEventListener("click", guardar);
+      return;
+    }
     $("cmhMontar").addEventListener("click", ()=>{
       if(!rascunho.obj.length){ $("cmhErro").classList.remove("oculto"); $("cmhErro").scrollIntoView({ block: "center", behavior: "smooth" }); return; }
-      if(!c) contarNaVisita("cam:escolhido");
       concluir(rascunho);
     });
-    if($("cmhCancelar")) $("cmhCancelar").addEventListener("click", ()=>{ est.rascunhoCaminho = null; est.ajustesCaminho = false; est.passoCaminho = "hoje"; montarCaminho(T); });
+    $("cmhCancelar").addEventListener("click", ()=>{ est.rascunhoCaminho = null; est.ajustesCaminho = false; est.passoCaminho = "hoje"; montarCaminho(T); });
     return;
   }
   // o estudo de hoje e o acompanhamento
@@ -5290,7 +5325,7 @@ function montarCaminho(T){
     irPara(a[1], a[2], a[3] || 0, a[4] || null);
   });
   if($("cmhJaSei")) $("cmhJaSei").addEventListener("click", ()=>{ verLicao(); refazer(); });
-  $("cmhMudar").addEventListener("click", ()=>{ est.passoCaminho = 1; montarCaminho(T); alvo.scrollTop = 0; });
+  $("cmhMudar").addEventListener("click", ()=>{ est.passoCaminho = 1; montarCaminho(T); rola.scrollTop = 0; });
   $("cmhZerar").addEventListener("click", ()=>{
     if(!confirm(x.confRecomecar)) return;
     Object.keys(est.progresso).filter(k=>k.startsWith("t-")).forEach(k=>{
@@ -5346,8 +5381,10 @@ function preencherCaminhoInicio(T){
   if(!caixa) return;
   const x = t().cm, c = est.caminho;
   if(!c){
+    const dadosEx = passosDoDia(T, { ...CAMINHO_PRONTO, ini: diaLocal(Date.now()) }, [], false, (tr, i, p)=>passoFeito(tr, i) || (p.t === "cap" && foiLido(p.l, p.c))).map(([tr, i])=>dadosPasso(T, tr, i));
     caixa.className = "cartao-mesa cm-caminho comece";
-    caixa.innerHTML = `<div><p class="cm-rotulo">${x.comeceChapeu}</p><h2 class="cm-titulo">${x.comeceTit}</h2><p class="cm-nota">${x.comeceTxt}</p></div>
+    caixa.innerHTML = `<div><p class="cm-rotulo">${x.comeceChapeu}</p><h2 class="cm-titulo">${x.comeceTit}</h2><p class="cm-nota">${x.comeceTxt}</p>
+      <p class="cm-nota cm-exemplo"><b>${x.exHoje.replace("{n}", dadosEx.reduce((n, d)=>n + (d.min || 5), 0))}:</b> ${dadosEx.map(d=>esc(d.tit)).join(" · ")}</p></div>
       <div class="cm-rodape"><span>${x.comeceNota}</span><button type="button" class="cm-acao" id="btnCaminhoInicio">${x.comeceBtn}</button></div>`;
   } else {
     const descanso = !c.dias.includes(new Date().getDay());
@@ -5752,7 +5789,7 @@ function avisar(texto, botao, acao, some){
   const a = document.createElement("div");
   a.className = "aviso-topo"; a.setAttribute("role", "alert");
   a.innerHTML = `<span>${esc(texto)}</span>` + (botao ? `<button>${esc(botao)}</button>` : "");
-  if(botao) a.querySelector("button").addEventListener("click", acao);
+  if(botao) a.querySelector("button").addEventListener("click", ()=>{ a.remove(); acao(); });
   document.body.appendChild(a);
   if(some) setTimeout(()=>a.remove(), some);
 }
@@ -5979,5 +6016,6 @@ async function iniciar(){
   if("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost"))
     navigator.serviceWorker.register("/sw.js").catch(()=>{});
   if(abrirAoIniciar) $(abrirAoIniciar).click();
+  document.documentElement.dataset.pronto = "1";     // o app carregou e já responde aos toques (os testes esperam por isto)
 }
 iniciar();

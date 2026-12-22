@@ -162,8 +162,8 @@ def pagina_inicial(livros):
 <span class="pv-estante" aria-hidden="true"><span class="pv-abas"><span class="atual">Original</span><span>Comentário</span><span>Refs</span></span><span class="pv-corpo"><span class="pv-lema" lang="grc">λόγος</span><span class="pv-translit">lógos · G3056</span><span class="pv-glosa">Algo dito, incluindo o pensamento. Em João, com o artigo, a Expressão Divina, isto é, Cristo.</span><span class="pv-abrir">Abrir com o original</span></span></span></a>
 </div></section>
 <section class="inicio-comece"><article class="cartao-mesa cm-caminho comece"><div><h2 class="cm-titulo">Quer estudar a Bíblia e não sabe por onde começar?</h2>
-<p class="cm-nota">Diga o que quer aprender e quanto tempo tem. O Sola monta um estudo diário e ensina pelo caminho. Leva 1 minuto.</p></div>
-<div class="cm-rodape"><span>Gratuito · sem cadastro · fica no seu aparelho</span><a class="cm-acao" href="/comece/">Montar meu caminho ›</a></div></article></section>
+<p class="cm-nota">O estudo de hoje já está montado. É só começar, e dá para mudar o tempo e os assuntos.</p></div>
+<div class="cm-rodape"><span>Gratuito · sem cadastro · fica no seu aparelho</span><a class="cm-acao" href="/comece/">Ver o estudo de hoje ›</a></div></article></section>
 """ + novidades_html() + f"""<section class="inicio-sec inicio-livros"><h2>Livros da Bíblia</h2>
 <h3>Antigo Testamento · 39</h3><nav class="livros-blocos" aria-label="Antigo Testamento">{blocos("AT")}</nav>
 <h3>Novo Testamento · 27</h3><nav class="livros-blocos" aria-label="Novo Testamento">{blocos("NT")}</nav>
@@ -355,8 +355,8 @@ def main():
             encoding="utf-8")
 
     # /comece/: o início com o painel "Seu caminho de estudo" aberto (o app lê o endereço; data/trilhas.json, gerar_trilhas.py)
-    nome, d = "Comece aqui: seu caminho de estudo", ("Quer estudar a Bíblia e não sabe por onde começar? Diga o que quer aprender "
-              "e quanto tempo tem: o Sola monta um estudo diário com o seu acervo e ensina pelo caminho. Gratuito e sem cadastro.")
+    nome, d = "Comece aqui: seu caminho de estudo", ("Quer estudar a Bíblia e não sabe por onde começar? O estudo de hoje já está "
+              "pronto: é só começar, e dá para mudar o tempo e os assuntos. Gratuito e sem cadastro.")
     url, desc = SITE + "/comece/", cortar(d)
     destino = RAIZ / "comece" / "index.html"
     destino.parent.mkdir(exist_ok=True)
