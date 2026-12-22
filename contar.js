@@ -9,6 +9,7 @@
    app.js (origemVisita): ao mudar uma, mude a outra. */
 (function(){
   "use strict";
+  if(!/(^|\.)solabiblia\.com\.br$/.test(location.hostname)) return;     // em localhost (testes, vídeos) nada é contado
   var URL = "https://rxmxxuyqvetbkjfilayc.supabase.co", CHAVE = "sb_publishable_l4W4kfy9e24ajcdxKNtGFA_yIBhqbY-";
   try{
     if(navigator.globalPrivacyControl === true || navigator.doNotTrack === "1" || window.doNotTrack === "1") return;

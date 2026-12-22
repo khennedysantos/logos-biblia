@@ -10,7 +10,8 @@
    Saída: ferramentas/video/saida/<episódio>.mp4 (~3 min para 85 s de vídeo).
 
    Cada episódio é uma pasta em episodios/ com roteiro.txt, tempos.json (do alinhar.py) e cenas.cjs, que exporta
-   { telas, montar }. telas: fotos do site a tirar antes (nome → { url, preparar(page) }), num celular 390×1150 a 3x.
+   { telas, montar }. telas: fotos do site a tirar antes (nome → { url, preparar(page) }), num celular 390×1150 a 3x;
+   com { cena3d: "templo", pos, alvo, fov }, a foto é de uma cena de /3d/ sem os botões, 1080×1920, dessa câmera.
    montar({ tempos, LIVRO, tela }) devolve { css, cenas: [{ classe, ini, fim, html }], semLegenda: [blocos],
    dados, atualizar(t, dados), scripts }. scripts (opcional): [{path} | {content}] postos na página antes do atualizar
    (veja motorDesenho() no comum.cjs). Elementos com class="e" e data-t="<segundos>" entram com um leve deslize nesse
@@ -107,9 +108,27 @@ function definir(t, cfg) {
   const nav = await chromium.launch();
   // fotos do site
   const telas = {};
-  for (const [nome, { url, preparar }] of Object.entries(roteiro.telas || {})) {
+  const de3d = Object.entries(roteiro.telas || {}).filter(([, x]) => x.cena3d);
+  if (de3d.length) {
+    const nav3 = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
+    await Promise.all(de3d.map(async ([nome, x]) => {
+      const p = await (await nav3.newContext({ viewport: { width: 1080, height: 1920 }, serviceWorkers: "block", reducedMotion: "reduce" })).newPage();
+      await p.goto(`${SITE}/3d/${x.cena3d}/`); await p.waitForSelector("html.pronto3d", { timeout: 120000 });
+      await p.addStyleTag({ content: "#palco3d{position:fixed!important;inset:0!important;width:auto!important;height:auto!important;z-index:999;border-radius:0} #palco3d>:not(canvas){display:none!important}" });
+      await p.evaluate(async (x) => {
+        const id = x.parada || "visao";
+        Object.assign(Sola3D.mundo.paradas[id], { recuo: 0, emPe: null }, x.pos ? { pos: x.pos, alvo: x.alvo } : {}, x.fov ? { fov: x.fov } : {});
+        await new Promise((r) => setTimeout(r, 600)); Sola3D.ir(id, { corte: true, refazer: true });
+      }, x);
+      await p.waitForTimeout(2500);
+      telas[nome] = "data:image/jpeg;base64," + (await p.screenshot({ type: "jpeg", quality: 90 })).toString("base64");
+    }));
+    await nav3.close();
+  }
+  for (const [nome, { url, preparar, cena3d }] of Object.entries(roteiro.telas || {})) {
+    if (cena3d) continue;
     const c = await nav.newContext({ viewport: { width: 390, height: 1150 }, deviceScaleFactor: 3, serviceWorkers: "block", reducedMotion: "reduce" });
-    await c.addInitScript(() => { localStorage.setItem("logos_tema", JSON.stringify("claro")); localStorage.setItem("logos_convite", JSON.stringify({ n: 9, ate: Date.now() + 9e11 })); });
+    await c.addInitScript(() => { localStorage.setItem("logos_tema", JSON.stringify("claro")); localStorage.setItem("logos_dica_gesto", "true"); localStorage.setItem("logos_convite", JSON.stringify({ n: 9, ate: Date.now() + 9e11 })); });
     const p = await c.newPage();
     await p.goto(SITE + url); await p.waitForTimeout(1500);
     if (preparar) await preparar(p);
@@ -123,6 +142,7 @@ function definir(t, cfg) {
   if (arg("--duracao")) VEL = Math.min(1.2, Math.max(1.05, FIM / +arg("--duracao")));
   const cfg = { cenas: m.cenas.map((c) => [c.ini, c.fim]), legendas: tempos.legendas.filter((l) => !(m.semLegenda || []).includes(l.bloco)) };
   const html = m.cenas.map((c) => `<section class="s ${c.classe || "claro"}">${c.html}</section>`).join("") + `<div id="leg"><span></span></div>`;
+  const montada = async () => {
   const pg = await nav.newPage({ viewport: { width: 1080, height: 1920 } });
   await pg.goto(SITE + "/robots.txt");
   await pg.evaluate(([css, html]) => { document.open(); document.write(`<!doctype html><meta charset="utf-8"><style>${css}</style><body>${html}</body>`); document.close(); }, [BASE + (m.css || ""), html]);
@@ -132,7 +152,9 @@ function definir(t, cfg) {
   // atualizar pode vir como método ("atualizar(t, d) {…}"): vira function para valer como expressão
   const fn = m.atualizar ? m.atualizar.toString() : "()=>{}", expr = /^(function|\(|\w+\s*=>)/.test(fn) ? fn : "function " + fn;
   await pg.addScriptTag({ content: `window.definir = ${definir.toString()};\nwindow.atualizar = ${expr};` });
-  const quadro = (t) => pg.evaluate(([t, cfg, dados]) => { definir(t, cfg); window.atualizar(t, dados); }, [t, cfg, m.dados || {}]);
+  return { pg, quadro: (t) => pg.evaluate(([t, cfg, dados]) => { definir(t, cfg); window.atualizar(t, dados); }, [t, cfg, m.dados || {}]) };
+  };
+  const { pg, quadro } = await montada();
   fs.mkdirSync(SAIDA, { recursive: true });
   if (previa) {
     for (const t of previa.split(",").map(Number)) { await quadro(t); await pg.screenshot({ path: path.join(SAIDA, `${ep}-previa-${t}.png`) }); }
@@ -156,15 +178,22 @@ function definir(t, cfg) {
   if (comMusica) filtro.push(
     `[musbruta]aresample=44100,pan=mono|c0=0.5*c0+0.5*c1,afade=t=in:st=0:d=1.5,afade=t=out:st=${(T - 3.5).toFixed(2)}:d=3.5,volume=0.17[mus]`,
     `[mus][chave]sidechaincompress=threshold=0.03:ratio=4:attack=60:release=700:makeup=1[musd]`,
-    `[voz][musd]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[a]`);
+    `[voz][musd]amix=inputs=2:duration=first:normalize=0[mix]`);
+  // volume das redes (~−15 LUFS): até 22/12/2026 os vídeos saíam a −24, bem mais baixos que os outros do feed
+  if (!comMusica) filtro[1] = filtro[1].replace(/\[a\]$/, "[mix]");
+  filtro.push("[mix]acompressor=threshold=0.09:ratio=2.5:attack=8:release=180:makeup=2,loudnorm=I=-15:TP=-1.5:LRA=7,aresample=44100[a]");
   const ff = spawn("ffmpeg", ["-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", String(QPS), "-c:v", "mjpeg", "-i", "-",
     "-i", voz, ...(comMusica ? Array.from({ length: voltas }, () => ["-i", musica]).flat() : []), "-filter_complex", filtro.join(";"), "-map", "[v]", "-map", "[a]", "-t", T,
     "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "medium", "-crf", "18", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", saida],
     { stdio: ["pipe", "inherit", "inherit"] });
   const N = Math.round(FIM * QPS);
+  // três páginas desenham quadros alternados ao mesmo tempo (cada quadro só depende do instante); o ffmpeg os recebe em ordem
+  const pags = [{ pg, quadro }, await montada(), await montada()], P = pags.length, fila = [], vez = pags.map(() => Promise.resolve());
+  const pedir = (f) => { const x = pags[f % P]; return vez[f % P] = vez[f % P].then(async () => { await x.quadro(f / QPS); return x.pg.screenshot({ type: "jpeg", quality: 92 }); }); };
+  for (let f = 0; f < Math.min(P * 2, N); f++) fila.push(pedir(f));
   for (let f = 0; f < N; f++) {
-    await quadro(f / QPS);
-    const q = await pg.screenshot({ type: "jpeg", quality: 92 });
+    const q = await fila.shift();
+    if (f + P * 2 < N) fila.push(pedir(f + P * 2));
     if (!ff.stdin.write(q)) await new Promise((r) => ff.stdin.once("drain", r));
     if (f % 300 === 0) console.log(`quadro ${f}/${N}`);
   }

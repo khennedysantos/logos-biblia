@@ -141,8 +141,22 @@ async function testar(motor, nomeMotor, rapido) {
     await p.click('.verso[data-v="16"] > p');
     await p.click('.verso[data-v="16"] .acao[data-acao="original"]');
     await esperar(p, () => /[Ͱ-Ͽἀ-῿]/.test((document.querySelector('.verso[data-v="16"] .gavetas') || {}).textContent || ""));
+    // o título da gaveta fica dentro dela (o estilo dos nomes do mapa já o fez flutuar por cima do versículo)
+    if (!await p.evaluate(() => { const g = document.querySelector('.verso[data-v="16"] .gaveta').getBoundingClientRect(), s = document.querySelector('.verso[data-v="16"] .gav-rotulo span').getBoundingClientRect(); return s.height > 0 && s.top >= g.top; })) throw new Error("o título da gaveta saiu de dentro dela");
     await p.click('.verso[data-v="16"] .acao[data-acao="comentario"]');
     await esperar(p, () => ((document.querySelector('.verso[data-v="16"] .gavetas') || {}).textContent || "").length > 300);
+  });
+  await teste("Meu estudo: o número de versículos marcados abre a lista", 390, async (p) => {
+    await p.addInitScript(() => { if (!localStorage.logos_marcas) localStorage.setItem("logos_marcas", JSON.stringify({ "PSA.51.1": "verde", "JHN.3.16": "ouro" })); });
+    await p.goto(BASE + "/biblia/joao/3/");
+    await esperar(p, () => typeof iniciar === "function" && document.querySelectorAll(".verso").length >= 36);
+    await p.evaluate(() => abrirMeuEstudo());
+    await p.click('.estudo-numeros [data-abre="notasMarcas"]');
+    await esperar(p, () => { const i = [...document.querySelectorAll(".marca-item")].map((e) => e.innerText); return i.length === 2 && /misericórdia/.test(i[0]) && !/regente/.test(i[0]) && /amou ao mundo/.test(i[1]); });
+    await p.click('.marca-item[data-k="PSA.51.1"] button');
+    await esperar(p, () => document.querySelectorAll(".marca-item").length === 1 && !/PSA/.test(localStorage.logos_marcas));
+    await p.click(".marca-item p");
+    await esperar(p, () => document.getElementById("painelNotas").classList.contains("oculto") && location.hash === "#v16");
   });
   await teste("celular: aba Bíblia abre o índice", 390, async (p) => {
     await p.goto(BASE + "/");

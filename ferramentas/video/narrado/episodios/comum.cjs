@@ -146,4 +146,40 @@ function motorDesenho(estilo = "paper") {
 }
 const des = (nome, p = {}, st = "") => `<canvas class="des" width="1080" height="1920" data-des="${nome}" data-p='${JSON.stringify(p)}' style="${st}"></canvas>`;
 
-module.exports = { CSS, CODIGO, atualizar, verso, calv, topo, po, gotas, tr, estrela, motorDesenho, des };
+// um recorte do mapa do Atlas do Sola (Natural Earth, data/mapa/base.json) na tela 1080×1920: oeste/leste/norte em graus, meio = a
+// latitude em que as distâncias ficam certas; ponto(lon, lat) dá o lugar na tela
+function recorteMapa({ oeste: L0, leste: L1, norte: A1, meio }) {
+  const fs = require("fs"), path = require("path");
+  const base = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "..", "..", "..", "data", "mapa", "base.json"), "utf8")).niveis.detalhe;
+  const cl = Math.cos((meio * Math.PI) / 180), esc = 1080 / ((L1 - L0) * cl);
+  const ponto = (lo, la) => [+((lo - L0) * cl * esc).toFixed(1), +((A1 - la) * esc).toFixed(1)];
+  const dentro = ([x, y]) => x > -120 && x < 1200 && y > -120 && y < 2040;
+  // linhas: só os trechos que caem na tela, sem pontos a menos de 2,5 px um do outro
+  const trechos = (plano) => {
+    const out = []; let atual = [];
+    for (let i = 0; i < plano.length; i += 2) {
+      const q = ponto(plano[i], plano[i + 1]);
+      if (!dentro(q)) { if (atual.length > 1) out.push(atual); atual = []; continue; }
+      const u = atual[atual.length - 1];
+      if (!u || Math.hypot(q[0] - u[0], q[1] - u[1]) > 2.5) atual.push(q);
+    }
+    if (atual.length > 1) out.push(atual);
+    return out;
+  };
+  const costa = base.costa.flatMap(trechos), rios = base.rios.flatMap(trechos);
+  const poligonos = (lista) => lista.map((pol) => {
+    const anel = pol[0], pts = [];
+    for (let i = 0; i < anel.length; i += 2) { const q = ponto(anel[i], anel[i + 1]), u = pts[pts.length - 1]; if (!u || Math.hypot(q[0] - u[0], q[1] - u[1]) > 2.5) pts.push(q); }
+    return pts;
+  }).filter((p) => p.length > 3 && p.some(dentro));
+  const terra = poligonos(base.terra), lagos = poligonos(base.lagos);
+  const naTerra = ([x, y]) => terra.some((p) => { let d = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if ((p[i][1] > y) !== (p[j][1] > y) && x < ((p[j][0] - p[i][0]) * (y - p[i][1])) / (p[j][1] - p[i][1]) + p[i][0]) d = !d; return d; });
+  const ondas = [];
+  for (let i = 0; ondas.length < 10 && i < 400; i++) {
+    const q = [140 + ((i * 397) % 760), 1020 + ((i * 263) % 620)];
+    if (!naTerra(q) && !naTerra([q[0] + 50, q[1]]) && ondas.every((o) => Math.hypot(o[0] - q[0], o[1] - q[1]) > 150)) ondas.push(q);
+  }
+  return { costa, rios, terra, lagos, ondas, ponto };
+}
+
+module.exports = { recorteMapa, CSS, CODIGO, atualizar, verso, calv, topo, po, gotas, tr, estrela, motorDesenho, des };
