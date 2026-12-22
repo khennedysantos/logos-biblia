@@ -524,9 +524,9 @@ const UI = {
     conviteTexto:"Entra con Google para guardar notas, resaltados y capítulos leídos y continuar en cualquier dispositivo. Es gratis." },
 };
 const NAV = {
-  pt:{caminho:"Seu caminho",familia:"Leitura diária",pais:"Pais da Igreja",leituras:"Leituras",lexico:"Léxico",meu:"Meu estudo",buscar:"Buscar",temas:"Temas",confissoes:"Confissões",dicionario:"Dicionário",planos:"Planos",tempo:"Linha do tempo",atlas:"Atlas",tresd:"Em 3D",contexto:"Contexto",notas:"Anotações",ajuda:"Como usar",estudo:"Estante",apoiar:"Apoiar",mais:"Mais",prefs:"Tradução e idioma",estudar:"Estudar",inicio:"Início",biblia:"Bíblia",estudoCurto:"Estudo"},
-  en:{caminho:"Your path",familia:"Daily reading",pais:"Church Fathers",leituras:"Readings",lexico:"Lexicon",meu:"My study",buscar:"Search",temas:"Topics",confissoes:"Confessions",dicionario:"Dictionary",planos:"Plans",tempo:"Timeline",atlas:"Atlas",tresd:"In 3D",contexto:"Context",notas:"Notes",ajuda:"How to use",apoiar:"Support",estudo:"Study pane",mais:"More",prefs:"Translation and language",estudar:"Study",inicio:"Home",biblia:"Bible",estudoCurto:"Study"},
-  es:{caminho:"Tu camino",familia:"Lectura diaria",pais:"Padres de la Iglesia",leituras:"Lecturas",lexico:"Léxico",meu:"Mi estudio",buscar:"Buscar",temas:"Temas",confissoes:"Confesiones",dicionario:"Diccionario",planos:"Planes",tempo:"Cronología",atlas:"Atlas",tresd:"En 3D",contexto:"Contexto",notas:"Notas",ajuda:"Cómo usar",estudo:"Estante",apoiar:"Apoyar",mais:"Más",prefs:"Traducción e idioma",estudar:"Estudiar",inicio:"Inicio",biblia:"Biblia",estudoCurto:"Estudio"}
+  pt:{caminho:"Seu caminho",familia:"Leitura diária",pais:"Pais da Igreja",leituras:"Leituras",palavras:"Palavras",lexico:"Léxico",meu:"Meu estudo",buscar:"Buscar",temas:"Temas",confissoes:"Confissões",dicionario:"Dicionário",planos:"Planos",tempo:"Linha do tempo",atlas:"Atlas",tresd:"Em 3D",contexto:"Contexto",notas:"Anotações",ajuda:"Como usar",estudo:"Estante",apoiar:"Apoiar",mais:"Mais",prefs:"Tradução e idioma",estudar:"Estudar",inicio:"Início",biblia:"Bíblia",estudoCurto:"Estudo"},
+  en:{caminho:"Your path",familia:"Daily reading",pais:"Church Fathers",leituras:"Readings",palavras:"Words",lexico:"Lexicon",meu:"My study",buscar:"Search",temas:"Topics",confissoes:"Confessions",dicionario:"Dictionary",planos:"Plans",tempo:"Timeline",atlas:"Atlas",tresd:"In 3D",contexto:"Context",notas:"Notes",ajuda:"How to use",apoiar:"Support",estudo:"Study pane",mais:"More",prefs:"Translation and language",estudar:"Study",inicio:"Home",biblia:"Bible",estudoCurto:"Study"},
+  es:{caminho:"Tu camino",familia:"Lectura diaria",pais:"Padres de la Iglesia",leituras:"Lecturas",palavras:"Palabras",lexico:"Léxico",meu:"Mi estudio",buscar:"Buscar",temas:"Temas",confissoes:"Confesiones",dicionario:"Diccionario",planos:"Planes",tempo:"Cronología",atlas:"Atlas",tresd:"En 3D",contexto:"Contexto",notas:"Notas",ajuda:"Cómo usar",estudo:"Estante",apoiar:"Apoyar",mais:"Más",prefs:"Traducción e idioma",estudar:"Estudiar",inicio:"Inicio",biblia:"Biblia",estudoCurto:"Estudio"}
 };
 /* Guia "Como usar": grupos → [ação, ícone, título, texto]. A ação (mesma nos três idiomas) está em ACOES_AJUDA. */
 const AJUDA = {
@@ -882,6 +882,11 @@ function htmlCitacoes(cits, x, selo = x.citSelo, fonte = x.citFonte){
 async function carregarCenas(){
   if(!est.cenas){ try{ est.cenas = await json("data/cenas/indice.json"); }catch(e){ return {}; } }
   return est.cenas;
+}
+/* {strong: [id, título]} das palavras explicadas em /palavras/ (gerado pelo paginas_palavras.py) */
+async function carregarSignificados(){
+  if(!est.significados){ try{ est.significados = await json("data/significados/indice.json"); }catch(e){ return {}; } }
+  return est.significados;
 }
 const cenasDoCap = ()=>((est.cenas || {})[est.livro] || []).filter(c=>c[0] === est.cap);
 const urlCena = (c)=>`/3d/${c[3]}/#${c[4]}`;
@@ -1590,6 +1595,7 @@ function abrirPalavra(el, peloTeclado){
       <h4>${x.vocSig}</h4><p class="voc-sig">${esc(lema.s)}</p>
       ${lema.n ? `<p class="voc-nota">${esc(lema.n)}</p>` : ""}
       ${o ? `<div class="voc-orig"><span class="voc-rot">${x.vocOrig}</span> ${htmlOriginalBadge(m[3], o[0], o[1])}</div>` : ""}
+      ${htmlSignifica(m[3])}
       <div class="cp-pe">${o ? botaoOriginal : ""}<span class="fonte">${htmlFontesNota([lema.f || []], x.vocFonte)}</span></div>`;
   } else {
     c.setAttribute("aria-label", `${el.textContent} — ${lema.pt}`);
@@ -1599,6 +1605,7 @@ function abrirPalavra(el, peloTeclado){
       <p class="cp-trad"><span>${x.chaveTrad}</span> ${esc(lema.pt)}</p>
       ${m[3] ? `<h4>${x.chaveAqui}</h4><p>${esc(m[3])}</p>` : ""}
       ${lema.nota ? `<h4>${x.chavePalavra}</h4><p>${esc(lema.nota)}</p>` : ""}
+      ${htmlSignifica(m[2])}
       <div class="cp-pe">${botaoOriginal}<span class="fonte">${htmlFontesNota([m[4] || [], lema.nota ? lema.f || [] : []], x.chaveFonte)}</span></div>`;
   }
   document.body.appendChild(c);
@@ -2189,9 +2196,14 @@ function urlLexico(cod){
   const m = /^([GH])(\d+)$/.exec(cod || "");
   return m ? `/lexico/${m[1]==="G" ? "grego" : "hebraico"}/${+m[2]}/` : "";
 }
+// a página de /palavras/ sobre a palavra, quando existe ("O que significa amém?"; o conteúdo dos vídeos de quarta)
+function htmlSignifica(cod){
+  const pal = emPT() && (est.significados || {})[cod];
+  return pal ? `<a class="lex-pagina lex-significa" href="/palavras/${pal[0]}/">${esc(pal[1])} Leia a explicação ›</a>` : "";
+}
 function htmlLinkLexico(cod, x){
   const url = urlLexico(cod);
-  return url ? `<a class="lex-pagina" href="${url}">${x.lexPagina} ›</a>` : "";
+  return htmlSignifica(cod) + (url ? `<a class="lex-pagina" href="${url}">${x.lexPagina} ›</a>` : "");
 }
 function htmlStrongItem(k, ent, idxPal, x){
   const lema = idxPal && idxPal.lemas && idxPal.lemas[k];
@@ -5550,9 +5562,10 @@ function ligarModoLeitura(){
 /* na primeira vez que alguém lê um capítulo no celular, uma dica curta do gesto (uma vez só) */
 function dicaGestoCapitulo(){
   if(window.innerWidth >= 760 || lerLS("logos_dica_gesto", false)) return;
-  gravarLS("logos_dica_gesto", true);
   setTimeout(()=>{
-    if(est.vista !== "cap") return;
+    // com o original ou o comentário aberto, a dica cobria o que a pessoa foi ler: fica para o próximo capítulo
+    if(est.vista !== "cap" || lerLS("logos_dica_gesto", false) || document.querySelector(".verso.ativo, .gaveta:not(.oculto)")) return;
+    gravarLS("logos_dica_gesto", true);
     const d = document.createElement("div"); d.className = "dica-gesto"; d.setAttribute("role", "status"); d.textContent = t().dicaGesto;
     document.body.appendChild(d);
     setTimeout(()=>{ d.classList.add("saindo"); setTimeout(()=>d.remove(), 400); }, 4200);
@@ -5866,6 +5879,7 @@ async function iniciar(){
   $("navPais").addEventListener("click", ()=>{ location.href = "/pais/"; });
   $("navLeituras").addEventListener("click", ()=>{ location.href = "/leituras/"; });
   $("navTresd").addEventListener("click", ()=>{ location.href = "/3d/"; });
+  $("navPalavras").addEventListener("click", ()=>{ location.href = "/palavras/"; });
   $("navLexico").addEventListener("click", ()=>{ contar("ferr:lexico"); location.href = "/lexico/"; });
   $("navDic").addEventListener("click", ()=>abrirBusca("dicionario"));
   $("navTempo").addEventListener("click", ()=>{ montarTempo(); alternarPainel("painelTempo"); });
@@ -6017,5 +6031,6 @@ async function iniciar(){
     navigator.serviceWorker.register("/sw.js").catch(()=>{});
   if(abrirAoIniciar) $(abrirAoIniciar).click();
   document.documentElement.dataset.pronto = "1";     // o app carregou e já responde aos toques (os testes esperam por isto)
+  carregarSignificados();
 }
 iniciar();

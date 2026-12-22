@@ -384,6 +384,9 @@ def main():
     # a área 3D (ferramentas/paginas_3d.py): /3d/ e uma página por cena
     from paginas_3d import gerar as gerar_3d
     confissoes += gerar_3d(RAIZ, SITE, livros, slug, cortar, cabeca_seo, css_leve)
+    # palavras da Bíblia (ferramentas/paginas_palavras.py): /palavras/ e uma página por palavra dos vídeos de quarta
+    from paginas_palavras import gerar as gerar_palavras_pag
+    confissoes += gerar_palavras_pag(RAIZ, SITE, livros, slug, cortar, cabeca_seo, css_leve)
     versiculos = gerar_versiculos(RAIZ, SITE, livros, slug, cortar, css_leve, citacoes, citacoes_pais)
     urls += versiculos
 
