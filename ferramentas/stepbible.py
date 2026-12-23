@@ -4,9 +4,9 @@ O interlinear do site (data/interlinear) guarda só a glosa em português; a fon
 em inglês, a gramática e (no NT) uma glosa em espanhol. Alinhando as duas (mesmo versículo, mesmas palavras
 originais), cada palavra do site recupera esses dados — é o que permite achar e corrigir glosas erradas.
 
-A fonte fica em ferramentas/fontes/ (fora do git); gerar_interlinear_at.py e corrigir_interlinear_nt.py baixam.
+A fonte fica em ferramentas/fontes/ (fora do git); gerar_interlinear_at.py e interlinear_tr.py baixam.
 A numeração é a da Bíblia Livre, como nesses dois scripts: no NT vale a referência entre colchetes (KJV), menos
-nos versículos de PRINCIPAL; no AT vale a primeira, e o título do salmo (versículo 0) entra no versículo 1."""
+nos versículos de PRINCIPAL (e o interlinear_tr.py faz os poucos acertos restantes); no AT vale a primeira, e o título do salmo (versículo 0) entra no versículo 1."""
 import collections, json, re
 from pathlib import Path
 
@@ -26,21 +26,9 @@ def ler(p):
 
 
 def fonte_nt():
-    """{(livro, cap, v): [(grego, en, gramática, es), ...]}"""
-    versos = collections.defaultdict(list)
-    for a in ("Mat-Jhn", "Act-Rev"):
-        for linha in (FONTES / f"TAGNT-{a}.txt").read_text(encoding="utf-8").split("\n"):
-            c = linha.split("\t")
-            m = REF_NT.match(c[0])
-            if not m or len(c) < 9:
-                continue
-            livro, cap, v = m.group(1).upper(), int(m.group(2)), int(m.group(3))
-            if m.group(4) == "[" and (livro, cap, v) not in PRINCIPAL:
-                cap, v = int(m.group(5)), int(m.group(6))
-            g = GREGO.match(c[1])
-            gram = c[3].split("=", 1)[1] if "=" in c[3] else ""
-            versos[(livro, cap, v)].append((g.group(1) if g else c[1], MARCA.sub("", c[2]), gram, c[8]))
-    return versos
+    """{(livro, cap, v): [(grego, en, gramática, es), ...]}: o Textus Receptus, montado pelo interlinear_tr.py"""
+    from interlinear_tr import fonte_tr
+    return fonte_tr()
 
 
 def fonte_at():

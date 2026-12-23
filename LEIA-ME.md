@@ -69,7 +69,8 @@ Os detalhes de cada arquivo de dados, as decisões do projeto e as regras para a
 
 - `gerar_paginas.py` — páginas estáticas, sitemap e versões.
 - `validar_dados.py` — confere a integridade de `data/`.
-- `gerar_interlinear_at.py` e `corrigir_interlinear_nt.py` — interlinear a partir da STEPBible, na
+- `biblia_livre.py` — importa o Novo Testamento da Bíblia Livre (Textus Receptus).
+- `gerar_interlinear_at.py` e `interlinear_tr.py` — interlinear a partir da STEPBible (no NT, sobre o Textus Receptus), na
   numeração de versículos das nossas traduções.
 - `gerar_palavras.py` — as palavras sublinhadas: as notas das palavras-chave ficam nele, e as definições do
   vocabulário em `vocabulario.py`.

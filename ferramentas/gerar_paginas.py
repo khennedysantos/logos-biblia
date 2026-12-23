@@ -286,7 +286,7 @@ def main():
     for marca in ("<!--SEO-->", "<!--/SEO-->", "<!--CONTEUDO-->", "<!--/CONTEUDO-->", 'id="lblLivroAtual"', '<body data-vista="'):
         assert marca in modelo, f"marcador ausente no index.html: {marca}"
     # o crédito das traduções sai das fichas de data/books.json (ferramentas/traducao.py)
-    for marca, texto in (("TRADUCOES", credito_painel()), ("CREDITO", credito_curto())):
+    for marca, texto in (("TRADUCOES", credito_painel()), ("CREDITO", credito_curto(versao=True))):
         assert f"<!--{marca}-->" in modelo, f"marcador ausente no index.html: {marca}"
         modelo = re.sub(rf"<!--{marca}-->.*?<!--/{marca}-->", lambda _: f"<!--{marca}-->{texto}<!--/{marca}-->", modelo, flags=re.S)
     modelo = montar(modelo, vista="inicio", conteudo=pagina_inicial(livros), rotulo="Livros")

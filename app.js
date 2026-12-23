@@ -1807,7 +1807,7 @@ function ligarMss(raiz, v){
     const tTR = tr && tr[est.cap-1] ? (tr[est.cap-1][v-1]||"") : "";
     const tBZ = byz && byz[est.cap-1] ? (byz[est.cap-1][v-1]||"") : "";
     const modo = b.dataset.mss;
-    if(modo==="tr") alvo.innerHTML = `<p class="mss-texto" lang="grc"><span class="rot">Textus Receptus (1550)</span>${esc(tTR)}</p>`;
+    if(modo==="tr") alvo.innerHTML = `<p class="mss-texto" lang="grc"><span class="rot">Textus Receptus (ed. Scrivener, 1894)</span>${esc(tTR)}</p>`;
     else if(modo==="byz") alvo.innerHTML = `<p class="mss-texto" lang="grc"><span class="rot">Texto Bizantino (Robinson-Pierpont)</span>${esc(tBZ)}</p>`;
     else {
       const A = tTR.split(/\s+/), B = tBZ.split(/\s+/);
