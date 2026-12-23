@@ -1,7 +1,7 @@
 """Confere os dados do site antes de publicar. Sai com erro se algo essencial estiver quebrado.
     python3 ferramentas/validar_dados.py
 Roda em segundos; o GitHub Actions (.github/workflows/verificar.yml) roda a cada envio."""
-import json, re, sys
+import json, re, sys, unicodedata
 from pathlib import Path
 from traducao import FICHAS, TEXTO_PT, TRAD
 
@@ -176,6 +176,14 @@ def main():
                     erros.append(f"plans.json {plano['id']}: leitura inválida {item}")
 
     # palavras-chave sublinhadas: posições dentro do versículo da Bíblia Livre, sem sobreposição, com palavra no índice
+    # e em cima de uma das formas da palavra (se o texto da Bíblia mudar sem rodar o gerar_palavras.py, a marca escorrega)
+    import gerar_palavras as gp
+    formas = {s: [gp.padrao(l["formas"])] for s, l in gp.LEMAS.items()}
+    for (_, s, _), c in gp.CONTEXTOS.items():
+        if c["formas"]:
+            formas[s].append(gp.padrao(c["formas"]))
+    for tm in gp.TERMOS:
+        formas["v:" + (tm["id"] or gp.slug(tm["palavra"]))] = [gp.padrao(tm["formas"])]
     indice = ler(DATA / "palavras" / "indice.json")
     sublinhadas = 0
     if indice:
@@ -196,6 +204,8 @@ def main():
                         sublinhadas += 1
                         if not (fim <= m[0] < m[1] <= len(verso)) or not verso[m[0]:m[1]].strip():
                             erros.append(f"palavras/{i} {cap}:{v}: posição {m[:2]} fora do versículo ou sobreposta")
+                        elif not any(r.match(verso, m[0]) for r in formas.get(m[2], [])):
+                            erros.append(f"palavras/{i} {cap}:{v}: “{verso[m[0]:m[1]]}” não é uma forma de {m[2]} (rode o gerar_palavras.py)")
                         if str(m[2]).startswith("v:"):         # vocabulário: [início, fim, "v:id", strong?]
                             if m[2] not in indice.get("termos", {}):
                                 erros.append(f"palavras/{i} {cap}:{v}: {m[2]} não está no índice")
@@ -227,12 +237,32 @@ def main():
                                 erros.append(f"{onde}: livro {r[0]} desconhecido")
         avisos.append(f"pais/{arq.stem}: {traduzidas} seções traduzidas")
 
+    # o grego do interlinear é o mesmo do texto grego (Textus Receptus), palavra por palavra. A comparação é pelo livro
+    # inteiro porque a divisão dos versículos difere em alguns lugares (o interlinear segue a da Bíblia Livre)
+    letras = lambda s: "".join(c for c in unicodedata.normalize("NFD", s.lower()) if "α" <= c <= "ω")
+    for b in livros:
+        if b["t"] != "NT":
+            continue
+        caps = [ler(DATA / "interlinear" / b["id"] / f"{c}.json") or [] for c in range(1, b["ch"] + 1)]
+        do_inter = [x for c in caps for v in c for x in [letras(p[0]) for p in v] if x]
+        do_texto = [x for c in ler(DATA / "bibles" / "orig" / f"{b['id']}.json") or [] for v in c for x in map(letras, v.split()) if x]
+        if do_inter != do_texto:
+            k = next((k for k, (x, y) in enumerate(zip(do_inter, do_texto)) if x != y), min(len(do_inter), len(do_texto)))
+            erros.append(f"interlinear/{b['id']}: o grego difere do texto de bibles/orig na palavra {k + 1} "
+                         f"({' '.join(do_inter[k:k + 3])} × {' '.join(do_texto[k:k + 3])})")
+
     # leituras em família (data/familia/, ferramentas/devocionais.py): 366 dias, referências na Bíblia Livre
     if (DATA / "familia" / "spurgeon.json").exists():
+        from devocionais import texto_bl
+        biblia_pt = {b["id"]: ler(TEXTO_PT / f"{b['id']}.json") or [] for b in livros}
         for nome in ("spurgeon", "luz-diaria"):
             doc = ler(DATA / "familia" / f"{nome}.json")
             if len(doc["dias"]) != 366 or len({d["d"] for d in doc["dias"]}) != 366:
                 erros.append(f"familia/{nome}: {len(doc['dias'])} dias (esperava 366, um por data)")
+            if nome == "spurgeon":
+                velhas = [d["d"] for d in doc["dias"] if d["verso"] != texto_bl(biblia_pt, d["refs"])]
+                if velhas:
+                    erros.append(f"familia/spurgeon: promessa diferente da Bíblia Livre em {velhas[:5]} (rode devocionais.py versos)")
             for d in doc["dias"]:
                 refs = d.get("refs") or [r for g in d.get("grupos", []) for r in g]
                 if not refs:

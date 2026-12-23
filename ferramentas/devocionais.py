@@ -14,7 +14,8 @@
    liga versículos do mesmo parágrafo; ponto e o nome do livro abrem parágrafo novo.
    -> data/familia/luz-diaria.json
 
-uso:  python3 ferramentas/devocionais.py            (depois: python3 ferramentas/gerar_paginas.py)"""
+uso:  python3 ferramentas/devocionais.py            (depois: python3 ferramentas/gerar_paginas.py)
+      python3 ferramentas/devocionais.py versos     (só refaz o texto das promessas, quando a Bíblia Livre muda)"""
 import datetime, difflib, json, re, sys, unicodedata
 from html import unescape
 from pathlib import Path
@@ -244,7 +245,20 @@ def analisar(txt, nomes, biblia, problemas, d):
     return grupos
 
 
+def versos(biblia):
+    """o texto das promessas do Spurgeon de novo, a partir da Bíblia Livre de agora"""
+    doc, mudou = ler(DESTINO / "spurgeon.json"), 0
+    for d in doc["dias"]:
+        novo = texto_bl(biblia, d["refs"])
+        mudou += novo != d["verso"]
+        d["verso"] = novo
+    gravar("spurgeon.json", doc)
+    print(f"Spurgeon: {mudou} promessas atualizadas")
+
+
 def main():
+    if "versos" in sys.argv:
+        return versos(bl())
     biblia, problemas = bl(), []
     sp = spurgeon(biblia, problemas)
     gravar("spurgeon.json", sp)

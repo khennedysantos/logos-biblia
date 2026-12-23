@@ -95,7 +95,7 @@ GLOSAS_FIXAS = {
     "peaks": "picos", "prince of": "príncipe de", "I multiplied": "multipliquei", "[is] much": "[é] muito",
     "[is] only": "[é] somente", "[those who] love": "[os que] amam", "[those who] speak": "[os que] falam",
     "they shook": "eles tremeram", "you will abhor": "abominarás", "and  let us serve": "e  sirvamos",
-    # versículos do NT que entraram com corrigir_interlinear_nt.py
+    # versículos do NT que entraram depois, com o alinhamento pela STEPBible
     "Grace [be]": "Graça [seja]", "Christ’s": "de Cristo", "Eternal": "Eterno", "He has reconciled [You]": "Ele [vos] reconciliou",
     "I am appointed;": "estou posto;", "I have been crucified with;": "fui crucificado com;", "Luke.": "Lucas.",
     "Philippi": "Filipos", "Phoebe": "Febe", "They were persuaded": "Foram persuadidos", "Timothy": "Timóteo",

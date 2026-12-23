@@ -75,7 +75,7 @@ def gerar(raiz, site, livros, slug, cortar, css, citacoes=None, pais=None):
         return f"{info[l]['pt']} {c}:{a}" + (f"-{b}" if b and b != a else "")
 
     def link(l, c, a, b=None):
-        # versículo vazio na Bíblia Livre (Sl 46:3, unido ao anterior) não tem página: vai para o capítulo
+        # versículo vazio na tradução (unido ao anterior) não tem página: vai para o capítulo
         destino = f"/biblia/{s_de[l]}/{c}/{a}/" if bl(l, c, a) else f"/biblia/{s_de[l]}/{c}/#v{a}"
         return f'<a href="{destino}">{e(ref_txt(l, c, a, b))}</a>'
 
