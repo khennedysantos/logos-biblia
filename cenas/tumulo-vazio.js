@@ -140,6 +140,14 @@ export function montar(ctx) {
   const mundo = {
     zonas: ["fora", "dentro"], paradas, alvos, alcance, cotas, lugarPessoa, pessoa: gente, corpos, contas, NOSSO, perto: 0.06, longe: 1500,
     portais: [{ ponto: [0, 1.35, 0], dentro: [-1, 0, 0], raio: 11, abrir: (v) => { est.passa = v; porPedra(); } }],
+    andar: {   // anda-se na manhã, com a pedra já removida
+      caixa: [-8.6, -13, 38, 13], corte: 2.9, fundo: -4, passo: 0.15, raio: 0.42, degrau: 0.5, semente: [14, 0], inicio: [13, -1], busca: 8, olhar: 2,
+      muro: [[X0, -13, 0.35, -0.85], [X0, 0.85, 0.35, 13]],
+      passagem: [[X0 - 0.45, -0.8, 0.5, 0.8, 0]], teto: (x, z) => x > X0 - 1 && x < 1.2 && Math.abs(z) < 1.6 ? 1.6 : x < 0 ? ch - 0.8 : 1e9,
+      zona: (x) => x < X0 + 0.6 ? "dentro" : "fora", como: { visao: "manha", pedra: "manha", guarda: "manha" },
+      perto: { manha: [16, -3, 11], porta: [3.2, 0.3, 4.5], lugar: [X0 - 2, 0.6, 3.2], lenco: [X0 - 1, -Z + 1.7, 1.2] },
+      arrumar() { const v = [mulheres.visible, est.rola]; mulheres.visible = true; const z = gPedra.position.z; gPedra.position.z = NOSSO.aberta; for (const g of guarda) { g.userData.v = g.visible; g.visible = false; } return () => { mulheres.visible = v[0]; gPedra.position.z = z; for (const g of guarda) g.visible = g.userData.v; }; },
+    },
     mexendo: () => est.k < 1 || est.rola !== est.quer,
     aoChegar(id) { est.id = id; const h = HORA[id]; if (h !== est.para) { est.de = est.para; est.para = h; est.k = calmo ? 1 : 0; est.pronto = 0; } if (bt) bt.hidden = id !== "pedra"; rolar(id === "pedra" || id === "guarda" ? 0 : 1); if (calmo) { est.rola = est.quer; porPedra(); } },
     quadro(t, dt, camera) {
@@ -150,7 +158,7 @@ export function montar(ctx) {
         firma.misturar(est.de, est.para, q); sol.intensity = v("sol"); sol.color.setRGB(...[0, 1, 2].map((i) => mist(a.corSol[i], b.corSol[i], q))); est.ar = v("ar"); est.amb = v("amb"); est.exp = v("exp"); espaco.fog.color.copy(c1.set(a.nev[0])).lerp(c2.set(b.nev[0]), q); espaco.fog.near = mist(a.nev[1], b.nev[1], q); espaco.fog.far = mist(a.nev[2], b.nev[2], q);
         const n = mist(est.de === "noite" ? 1 : 0, est.para === "noite" ? 1 : 0, q); estrelas.material.opacity = n * 0.9; estrelas.visible = n > 0.01; est.n = n; for (const g of guarda) g.visible = n > 0.5; selo.visible = n > 0.62 && est.rola < 0.02; espaco.environment = firma.ambiente(q > 0.5 ? est.para : est.de); desenhista.shadowMap.needsUpdate = true;
       }
-      mulheres.visible = est.id === "manha" && est.k > 0.55; lFogo.intensity = est.n * 34 * (calmo ? 1 : 0.88 + 0.08 * Math.sin(t * 9) + 0.06 * Math.sin(t * 15.7));
+      mulheres.visible = (est.id === "manha" || (mundo.aPe && est.para === "manha")) && est.k > 0.55; lFogo.intensity = est.n * 34 * (calmo ? 1 : 0.88 + 0.08 * Math.sin(t * 9) + 0.06 * Math.sin(t * 15.7));
       const al = d ? 1 : 0; est.l = calmo || est.l === undefined ? al : est.l + (al - est.l) * Math.min(1, dt * 3); const l = est.l, man = est.para === "manha" ? est.k : 0;
       ar.intensity = mist(est.ar, 0.16, l); espaco.environmentIntensity = mist(est.amb, 0.17, l); desenhista.toneMappingExposure = mist(est.exp, 1.12, l); est.f = calmo || est.f === undefined ? (est.id === "fim" ? 1 : 0) : est.f + ((est.id === "fim" ? 1 : 0) - est.f) * Math.min(1, dt * 1.5); clarao.material.opacity = 0.9 * l * est.f; clarao.visible = l * est.f > 0.01; lD.intensity = man * mist(4, 5.2, l) * (1 - 0.72 * est.f); lL.intensity = man * mist(2, 2.6, l);
       if (est.k >= 1) { const n = TEMPOS[est.para].nev; espaco.fog.color.copy(c1.set(n[0])).lerp(c2.set(0xffe9c4), l); espaco.fog.near = mist(n[1], 7 - 2 * est.f, l); espaco.fog.far = mist(n[2], 62 - 28 * est.f, l); }   // de dentro, o jardim aparece banhado de luz

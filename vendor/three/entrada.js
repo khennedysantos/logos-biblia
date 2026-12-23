@@ -3,4 +3,4 @@ export { ACESFilmicToneMapping, AdditiveBlending, AmbientLight, BackSide, Box3, 
   HemisphereLight, InstancedMesh, LatheGeometry, Line, LineBasicMaterial, LineSegments, MathUtils, Matrix4, Mesh, MeshBasicMaterial,
   MeshStandardMaterial, NormalBlending, PCFShadowMap, PerspectiveCamera, PlaneGeometry, PMREMGenerator, PointLight, Quaternion, Raycaster,
   RepeatWrapping, Scene, ShaderMaterial, ShapeGeometry, Shape, ExtrudeGeometry, SphereGeometry, Sprite, SpriteMaterial, SRGBColorSpace,
-  TorusGeometry, TubeGeometry, Vector2, Vector3, WebGLRenderer, CircleGeometry } from "three";
+  TorusGeometry, TubeGeometry, Vector2, Vector3, WebGLRenderer, CircleGeometry, OrthographicCamera, RingGeometry, WebGLRenderTarget } from "three";
