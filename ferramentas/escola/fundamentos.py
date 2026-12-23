@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """As aulas da etapa "Fundamentos" da escola do Sola (o formato dos blocos está no topo do ../escola.py).
 
-O texto das explicações, das perguntas e das respostas é do Sola e só vai ao ar depois de aprovado pelo mantenedor.
+O texto das explicações, das perguntas e das respostas é do Sola, revisado e aprovado pelo mantenedor (23/12/2026).
 As citações (v, f, c) são conferidas palavra por palavra pelo escola.py com o acervo do site."""
 
 ETAPA = {
