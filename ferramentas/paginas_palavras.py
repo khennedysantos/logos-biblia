@@ -17,6 +17,7 @@ from paginas_confissoes import TOPO_NEUTRO
 from paginas_lexico import url_de
 from paginas_pais import ESTILO_PAIS
 from paginas_versiculos import pagina_versiculo
+from traducao import TRAD
 
 BASE = "/palavras/"
 DESC = ("O que significam as palavras da Bíblia: amém, Emanuel, Messias, Belém e outras, explicadas a partir do hebraico e do "
@@ -101,7 +102,7 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
 
     def texto(ref, trecho):
         l, c, a, b = partes(ref)
-        cap = ler(f"bibles/blivre/{l}.json")[c - 1]
+        cap = ler(f"bibles/{TRAD}/{l}.json")[c - 1]
         inteiro = " ".join(cap[v - 1] for v in range(a, b + 1))
         if trecho and trecho not in inteiro:
             raise SystemExit(f"palavras: o trecho “{trecho}” não está em {ref}: {inteiro}")

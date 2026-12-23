@@ -17,6 +17,7 @@ from html import escape as e
 from paginas_confissoes import TOPO_NEUTRO
 from paginas_pais import ESTILO_PAIS
 from paginas_versiculos import pagina_versiculo
+from traducao import TEXTO_PT
 
 CENAS = ["arca-de-noe", "tabernaculo", "golias", "templo", "tumulo-vazio"]          # a ordem em /3d/
 DESC = "Os lugares e objetos da Bíblia em 3D, nas medidas que o texto dá, com o versículo de cada uma."
@@ -140,7 +141,7 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
     def verso(ref):
         l, c, v = ref.split(".")
         if l not in textos:
-            textos[l] = json.loads((raiz / "data" / "bibles" / "blivre" / f"{l}.json").read_text(encoding="utf-8"))
+            textos[l] = json.loads((TEXTO_PT / f"{l}.json").read_text(encoding="utf-8"))
         return textos[l][int(c) - 1][int(v) - 1]
 
     def rot(ref):

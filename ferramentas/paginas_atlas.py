@@ -16,6 +16,7 @@ from paginas_acervo import slug_url, titulo_de, linkar
 from paginas_confissoes import TOPO_NEUTRO
 from paginas_pais import ESTILO_PAIS
 from paginas_versiculos import pagina_versiculo
+from traducao import TEXTO_PT
 
 TIPOS = {"cidade": "Cidade", "regiao": "Região", "agua": "Rio, mar ou fonte", "monte": "Monte", "outro": "Lugar"}
 DIRECOES = ["norte", "nordeste", "leste", "sudeste", "sul", "sudoeste", "oeste", "noroeste"]
@@ -235,7 +236,7 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css, so=None):
 
     def texto(l, c, v):
         if l not in bl:
-            bl[l] = json.loads((raiz / "data" / "bibles" / "blivre" / f"{l}.json").read_text(encoding="utf-8"))
+            bl[l] = json.loads((TEXTO_PT / f"{l}.json").read_text(encoding="utf-8"))
         cap = bl[l][c - 1] if c <= len(bl[l]) else []
         return cap[v - 1] if v <= len(cap) else ""
 

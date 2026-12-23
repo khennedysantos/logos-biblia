@@ -13,10 +13,10 @@ Rodar duas vezes seguidas não muda nada: o GitHub Actions usa isso para conferi
 """
 import hashlib, html, json, re, shutil, unicodedata
 from pathlib import Path
+from traducao import TEXTO_PT, TRAD, credito_curto, credito_painel
 
 RAIZ = Path(__file__).resolve().parent.parent
 SITE = "https://solabiblia.com.br"
-TRAD = "blivre"
 ORNAMENTO = '<div class="ornamento" aria-hidden="true"><i></i></div>'
 # os mesmos grupos estão no app.js (GRUPOS)
 GRUPOS = [
@@ -147,7 +147,7 @@ def pagina_inicial(livros):
     """a página inicial como a vê quem chega pela primeira vez (o app a refaz ao carregar, com o "Para hoje").
     Dez/2026: o topo mostra o próprio leitor (João 1 na Bíblia Livre, com a Estante no λόγος), como o renderizarInicio do app."""
     ab = abrev_curta()
-    jo = json.loads((RAIZ / "data" / "bibles" / "blivre" / "JHN.json").read_text(encoding="utf-8"))[0][:3]
+    jo = json.loads((TEXTO_PT / "JHN.json").read_text(encoding="utf-8"))[0][:3]
     versos = "".join(f'<span class="pv-verso"><sup>{i + 1}</sup>{e(v).replace("Palavra", "<mark>Palavra</mark>", 1) if i == 0 else e(v)}</span>'
                      for i, v in enumerate(jo))
     blocos = lambda t: "".join(
@@ -285,6 +285,10 @@ def main():
     modelo = idx.read_text(encoding="utf-8")
     for marca in ("<!--SEO-->", "<!--/SEO-->", "<!--CONTEUDO-->", "<!--/CONTEUDO-->", 'id="lblLivroAtual"', '<body data-vista="'):
         assert marca in modelo, f"marcador ausente no index.html: {marca}"
+    # o crédito das traduções sai das fichas de data/books.json (ferramentas/traducao.py)
+    for marca, texto in (("TRADUCOES", credito_painel()), ("CREDITO", credito_curto())):
+        assert f"<!--{marca}-->" in modelo, f"marcador ausente no index.html: {marca}"
+        modelo = re.sub(rf"<!--{marca}-->.*?<!--/{marca}-->", lambda _: f"<!--{marca}-->{texto}<!--/{marca}-->", modelo, flags=re.S)
     modelo = montar(modelo, vista="inicio", conteudo=pagina_inicial(livros), rotulo="Livros")
     idx.write_text(modelo, encoding="utf-8")
     carimbar_sw()

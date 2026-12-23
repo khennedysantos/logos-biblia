@@ -11,6 +11,7 @@ import collections, hashlib, html, json, re, shutil
 from pathlib import Path
 
 from contexto import caixa
+from traducao import TEXTO_PT, credito_curto
 
 e = html.escape
 IDIOMA = {"G": ("grego", "Grego", "grc", "Léxico grego do Novo Testamento"),
@@ -76,7 +77,7 @@ def pagina(*, titulo, desc, css, corpo, seo=""):
 <main class="lex">
 {corpo}
 </main>
-<footer class="rodape"><em>Sola Scriptura</em> · Estudo bíblico gratuito e em português · <a href="/">solabiblia.com.br</a></footer>
+<footer class="rodape">{credito_curto()}<br><em>Sola Scriptura</em> · Estudo bíblico gratuito e em português · <a href="/">solabiblia.com.br</a></footer>
 <script src="/contar.js" defer></script>
 </body>
 </html>
@@ -90,7 +91,7 @@ def gerar(raiz, site, livros, slug, cortar, cabeca_seo):
         shutil.rmtree(destino)
     css = "/lexico.css?v=" + hashlib.sha1((raiz / "lexico.css").read_bytes()).hexdigest()[:10]
     por_id = {b["id"]: b for b in livros}
-    texto_bl = {b["id"]: json.loads((raiz / "data" / "bibles" / "blivre" / f"{b['id']}.json").read_text(encoding="utf-8"))
+    texto_bl = {b["id"]: json.loads((TEXTO_PT / f"{b['id']}.json").read_text(encoding="utf-8"))
                 for b in livros}
     oc = ocorrencias(raiz, livros)
     significados = json.loads((raiz / "data" / "significados" / "indice.json").read_text(encoding="utf-8"))

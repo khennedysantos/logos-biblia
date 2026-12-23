@@ -6,6 +6,7 @@ palavra por palavra com link para o léxico, o começo do comentário (Calvino o
 cruzadas principais e o botão para estudar o versículo no Sola (/biblia/joao/3/#v16)."""
 import html, json, re
 from pathlib import Path
+from traducao import TEXTO_PT, credito_curto
 
 e = html.escape
 NUM_VERSO = re.compile(r"^\s*\d+(?:\s*[-,]\s*\d+)*\s*[\.:]?\s*")
@@ -64,7 +65,7 @@ def gerar(raiz, site, livros, slug, cortar, css, citacoes=None, pais=None):
 
     def bl(l, c, v):
         if l not in textos_bl:
-            textos_bl[l] = ler(raiz / "data" / "bibles" / "blivre" / f"{l}.json")
+            textos_bl[l] = ler(TEXTO_PT / f"{l}.json")
         try:
             return textos_bl[l][c - 1][v - 1] or ""
         except IndexError:
@@ -163,7 +164,7 @@ def gerar(raiz, site, livros, slug, cortar, css, citacoes=None, pais=None):
                 pro = todos[i + 1] if i + 1 < len(todos) else None
                 corpo.append('<nav class="lex-viz">' + (f"<span>‹ {link(*ant)}</span>" if ant else "<span></span>") +
                              (f"<span>{link(*pro)} ›</span>" if pro else "<span></span>") + "</nav>")
-                corpo.append('<p class="fonte">Bíblia Livre; King James (1769) e Reina-Valera Antigua, domínio público. '
+                corpo.append('<p class="fonte">King James (1769) e Reina-Valera Antigua: domínio público. '
                              'Interlinear: STEPBible/Tyndale House (CC BY). Referências: openbible.info (CC BY).</p>')
                 titulo = f"{nome} — {cortar_texto(texto, 60)} | Sola"
                 desc = cortar(f"{nome}: {texto}", 158)
@@ -196,5 +197,5 @@ def pagina_versiculo(titulo, desc, css, corpo, seo, cabeca="", topo=None, classe
             f'<link rel="stylesheet" href="{css}"><link rel="icon" href="/favicon.svg" type="image/svg+xml">{seo}{cabeca}</head>'
             + ('<body class="' + classe + '">' if classe else '<body>') +
             (topo or f'<header class="topo"><a class="marca" href="/" aria-label="Sola — página inicial">{LOGO}Sola</a>{NAV_PADRAO}</header>') +
-            f'<main class="lex">{corpo}</main><footer class="rodape"><em>Sola Scriptura</em> · Estudo bíblico gratuito e em '
+            f'<main class="lex">{corpo}</main><footer class="rodape">' + credito_curto() + '<br><em>Sola Scriptura</em> · Estudo bíblico gratuito e em '
             'português · <a href="/">solabiblia.com.br</a></footer><script src="/contar.js" defer></script></body></html>\n')

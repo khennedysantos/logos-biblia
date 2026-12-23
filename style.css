@@ -1126,6 +1126,7 @@ body[data-vista="inicio"] .leitor,body[data-vista="livro"] .leitor{max-width:non
 .rodape-frase{font-size:.8rem;color:rgba(244,239,228,.62);line-height:1.65;max-width:18rem}
 .rodape-legal{max-width:72rem;margin:2rem auto 0;font-size:.68rem;color:rgba(244,239,228,.5);
   border-top:1px solid rgba(244,239,228,.12);padding-top:1rem;line-height:1.7}
+.rodape .rodape-legal a{display:inline;padding:0;min-height:0;font-size:inherit;color:inherit;text-decoration:underline;text-underline-offset:2px}
 .rodape-legal em{font-family:var(--titulo);font-size:.95rem;color:var(--ouro-noite);letter-spacing:.04em}
 
 .aviso-topo{position:fixed;left:50%;bottom:4.6rem;transform:translateX(-50%);z-index:60;background:var(--noite);color:var(--marfim);

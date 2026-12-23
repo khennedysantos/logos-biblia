@@ -40,6 +40,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from vocabulario import TERMOS                                  # noqa: E402
+from traducao import PALAVRAS, TEXTO_PT  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parent.parent
 DATA = RAIZ / "data"
@@ -640,7 +641,7 @@ def main():
     orig = {}
     total, total_voc, n_caps, saida = 0, 0, 0, {}
     for b in livros:
-        texto_livro = ler(DATA / "bibles" / "blivre" / f"{b['id']}.json")
+        texto_livro = ler(TEXTO_PT / f"{b['id']}.json")
         for cap in range(1, b["ch"] + 1):
             arq = DATA / "interlinear" / b["id"] / f"{cap}.json"
             if not arq.exists():

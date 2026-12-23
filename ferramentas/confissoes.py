@@ -15,6 +15,7 @@ Grava o texto em inglês e as provas; o português (campos "pt", "p" e "r") vem 
 preservado quando o importador roda de novo. Depois: python3 ferramentas/gerar_doutrinas.py e gerar_paginas.py."""
 import json, re, sys
 from pathlib import Path
+from traducao import TEXTO_PT
 
 RAIZ = Path(__file__).resolve().parent.parent
 DESTINO = RAIZ / "data" / "confissoes"
@@ -42,7 +43,7 @@ TITULOS_EN = {("confissao-batista-1689", "20"): "Of the Gospel, and of the Exten
 
 
 def bl():
-    return {b["id"]: json.loads((RAIZ / "data" / "bibles" / "blivre" / f"{b['id']}.json").read_text(encoding="utf-8"))
+    return {b["id"]: json.loads((TEXTO_PT / f"{b['id']}.json").read_text(encoding="utf-8"))
             for b in json.loads((RAIZ / "data" / "books.json").read_text(encoding="utf-8"))["books"]}
 
 

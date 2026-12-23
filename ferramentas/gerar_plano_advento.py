@@ -12,6 +12,7 @@ usavam a passagem do Novo Testamento que cita o profeta (1 Pedro 2:24, Lucas 4:1
 uso:  python3 ferramentas/gerar_plano_advento.py      (depois: python3 ferramentas/gerar_paginas.py)"""
 import json
 from pathlib import Path
+from traducao import TEXTO_PT
 
 RAIZ = Path(__file__).resolve().parent.parent
 PLANOS = RAIZ / "data" / "plans.json"
@@ -102,7 +103,7 @@ def main():
     biblia = {}
     for leituras, (l, c, v), *_ in DIAS:
         for r in leituras + [[l, c, v, v]]:
-            caps = biblia.setdefault(r[0], ler(RAIZ / "data" / "bibles" / "blivre" / f"{r[0]}.json"))
+            caps = biblia.setdefault(r[0], ler(TEXTO_PT / f"{r[0]}.json"))
             assert 1 <= r[1] <= len(caps), f"capítulo fora da Bíblia Livre: {r}"
             if len(r) > 2:
                 assert 1 <= r[2] <= r[3] <= len(caps[r[1] - 1]) and caps[r[1] - 1][r[3] - 1], f"versículo fora: {r}"

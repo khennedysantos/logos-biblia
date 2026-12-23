@@ -22,6 +22,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from calvino_caudas import PASSAGEM_EN                              # noqa: E402
+from traducao import TEXTO_PT  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parent.parent
 FONTES = RAIZ / "ferramentas" / "fontes" / "ccel" / "calvin"
@@ -135,7 +136,7 @@ def main():
             for v, partes in versos.items():
                 capitulos[chave][v].extend(partes)
     for l in sorted(livros):
-        biblia[l] = json.loads((RAIZ / "data" / "bibles" / "blivre" / f"{l}.json").read_text(encoding="utf-8"))
+        biblia[l] = json.loads((TEXTO_PT / f"{l}.json").read_text(encoding="utf-8"))
         caps = sorted(c for (b, c) in capitulos if b == l and c in CAPITULOS.get(l, range(1, 999)))
         n_caps = len(biblia[l]) if isinstance(biblia[l], list) else len(biblia[l])
         if caps != list(CAPITULOS.get(l, range(1, n_caps + 1))):

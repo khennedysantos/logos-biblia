@@ -12,6 +12,7 @@ from paginas_confissoes import TOPO_NEUTRO
 from paginas_pais import ESTILO_PAIS
 from paginas_confissoes import OUVIR
 from paginas_versiculos import pagina_versiculo
+from traducao import TEXTO_PT
 
 MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro",
          "dezembro"]
@@ -74,7 +75,7 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
 
     def texto(l, c, a, b):
         if l not in biblia:
-            biblia[l] = json.loads((raiz / "data" / "bibles" / "blivre" / f"{l}.json").read_text(encoding="utf-8"))
+            biblia[l] = json.loads((TEXTO_PT / f"{l}.json").read_text(encoding="utf-8"))
         cap = biblia[l][c - 1]
         return " ".join(sem_titulo_salmo(l, c, v, cap[v - 1]) for v in range(a, b + 1) if v <= len(cap) and cap[v - 1])
 

@@ -14,6 +14,7 @@ uso:  python3 ferramentas/titulos_revisao.py              (aplica; idempotente)
 depois: python3 ferramentas/gerar_paginas.py"""
 import glob, json, re, sys
 from pathlib import Path
+from traducao import TEXTO_PT
 
 RAIZ = Path(__file__).resolve().parent.parent
 DATA = RAIZ / "data"
@@ -365,7 +366,7 @@ def gravar(p, d):
 
 def conferir():
     voc = set()
-    for f in glob.glob(str(DATA / "bibles" / "blivre" / "*.json")):
+    for f in glob.glob(str(TEXTO_PT / "*.json")):
         for c in json.loads(Path(f).read_text(encoding="utf-8")):
             for v in c:
                 voc.update(w.lower() for w in re.findall(r"\w+", v))
