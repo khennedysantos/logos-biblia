@@ -175,6 +175,15 @@ def main():
                 elif not 1 <= c <= caps_livro[l] or len(item) not in (2, 4) or (len(item) == 4 and not 1 <= item[2] <= item[3]):
                     erros.append(f"plans.json {plano['id']}: leitura inválida {item}")
 
+    # as aulas do "Seu caminho" (ferramentas/escola/): cada citação confere com a Bíblia Livre, os catecismos e Calvino
+    import escola
+    etapas, falhas = escola.montar()
+    erros.extend(f"escola: {f}" for f in falhas)
+    publicadas = {e["id"]: [a["id"] for a in e.get("aulas", [])] for e in (ler(DATA / "escola.json") or {"etapas": []})["etapas"]}
+    for e in etapas:
+        if publicadas.get(e["id"]) != [a["id"] for a in e["aulas"]]:
+            erros.append(f"escola.json: a etapa {e['id']} está diferente de ferramentas/escola/ (rode o gerar_paginas.py)")
+
     # palavras-chave sublinhadas: posições dentro do versículo da Bíblia Livre, sem sobreposição, com palavra no índice
     # e em cima de uma das formas da palavra (se o texto da Bíblia mudar sem rodar o gerar_palavras.py, a marca escorrega)
     import gerar_palavras as gp

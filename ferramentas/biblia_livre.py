@@ -40,6 +40,8 @@ CORRECOES = {
     ("MRK", 7, 31): [("Galilea", "Galileia")],
     ("MRK", 11, 8): [("caminho..", "caminho.")],
     ("MRK", 14, 16): [("seusdiscípulos", "seus discípulos")],
+    ("MRK", 16, 7): [("adiante de para", "adiante de vós para")],          # προάγει ὑμᾶς; falta o "vós" na fonte
+    ("LUK", 1, 2): [("viram que desde", "viram desde"), ("das palavra", "da palavra")],
     ("LUK", 2, 38): [("agradeci ao", "agradecia ao")],
     ("LUK", 2, 48): [("ficarm", "ficaram")],
     ("LUK", 4, 40): [("troxeram", "trouxeram"), ("varias", "várias")],
@@ -66,6 +68,7 @@ CORRECOES = {
     ("1CO", 10, 15): [("jugai", "julgai")],
     ("1CO", 10, 23): [("licitas", "lícitas")],
     ("1CO", 11, 8): [("provem", "provém")],
+    ("1CO", 15, 17): [("é vá,", "é vã,")],
     ("1CO", 15, 52): [("ultima", "última")],
     ("1CO", 16, 2): [("à pate", "à parte")],
     ("GAL", 2, 2): [("eu eu", "eu")],

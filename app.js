@@ -127,9 +127,17 @@ const UI = {
     diasSeguidos:"dia(s) seguidos", nNotasRot:"anotações", nMarcasRot:"versículos marcados", rot1:{seq:"dia seguido", notas:"anotação", marcas:"versículo marcado"}, rotSeq:"dias seguidos", progLivros:"Progresso por livro",
     marcacoes:"Versículos marcados", semMarcas:"Nenhum versículo marcado ainda. Toque em um versículo e escolha uma cor.", verTodas:"Ver todas",
     epoca:{ advRot:"Advento com Calvino", advDia:"dia {a} de {b}", advNota:"Do 1º Domingo do Advento ao Natal", advBtn:"Ler o dia de hoje",
-      anoRot:"Ano novo", anoTit:"Comece <em>{ano}</em> lendo a Bíblia", anoTxt:"O plano de M’Cheyne lê a Bíblia inteira em um ano, com o Novo Testamento e os Salmos duas vezes: quatro leituras por dia, para o estudo pessoal e para a família. Ou monte o seu próprio caminho de estudo, no seu tempo.",
-      anoBtn:"Começar o M’Cheyne", anoBtn2:"Montar meu caminho" },
-    cm:{ titulo:"Seu caminho de estudo", chapeu1:"Seu caminho de estudo", q1:"O que você quer <em>aprender</em>?",
+      anoRot:"Ano novo", anoTit:"Comece <em>{ano}</em> lendo a Bíblia", anoTxt:"O plano de M’Cheyne lê a Bíblia inteira em um ano, com o Novo Testamento e os Salmos duas vezes: quatro leituras por dia, para o estudo pessoal e para a família. Nunca leu a Bíblia? Comece pelas aulas, de uns dez minutos cada.",
+      anoBtn:"Começar o M’Cheyne", anoBtn2:"Fazer as aulas" },
+    ec:{ tit:"Da primeira leitura até ensinar outros", intro:"Quatro etapas, no seu ritmo. Cada aula leva uns dez minutos: você aprende, faz na própria Bíblia e confere se entendeu.",
+      volta:"Todas as aulas", aulaDe:"{e}, aula {n} de {t}", min:"min", minutos:"{n} minutos, contando a leitura", fazer:"Fazer a aula {n}", continuar:"Continuar a aula {n}", feita:"feita", agora:"agora",
+      partes:["Aprenda","Faça","Confira"], segue:["Agora faça","Conferir se entendi","Terminar a aula"], falta:["","Faça as atividades acima para continuar.","Responda às perguntas acima para terminar."],
+      isso:"Isso.", ainda:"Ainda não.", ler:"Ler {r}", abrir:"Abrir {r}", lido:"lido", nDeT:"{n} de {t}", resposta:"Sua resposta", soAqui:"O que você escreve fica só neste aparelho.",
+      comparar:"Comparar com um exemplo", exemplo:"Um exemplo, sem ser o único jeito:", esconder:"Esconder e completar", dicaLembrar:"Procure a palavra que vem no primeiro espaço vazio.",
+      pronta:"Aula {n} feita", etapaPronta:"Você terminou a etapa {e}", proxima:"Aula {n}: {t}", depois:"Depois da aula", hoje:"Leitura de hoje", ajustar:"Mudar o tempo e os assuntos",
+      preparo:"em preparo", verTitulos:"Ver o que vem", fimTudo:"Você terminou as aulas que já estão prontas", fimTudoTxt:"A próxima etapa está sendo escrita. Enquanto isso, continue com a leitura de cada dia.",
+      voltarAula:"Voltar à aula: {t}", proxAula:"Próxima aula: {t}", cartaoTxt:"Comece pelas aulas: são curtas, de uns dez minutos. Você aprende, faz na própria Bíblia e confere se entendeu.", verTodas:"Ver todas", refazer:"Fazer de novo" },
+    cm:{ titulo:"Estudo do dia", chapeu1:"Estudo do dia", q1:"O que você quer <em>aprender</em>?",
       exTit:"Seu estudo de <em>hoje</em> já está pronto", exSub:"Toque em qualquer passo para começar. Amanhã tem o próximo.", exNada:"Marque um assunto abaixo e o estudo de hoje aparece aqui.",
       exComecar:"Começar: {p} ›", exGuardar:"Guardar para depois", exOutro:"Quer outros <em>assuntos</em>?", exOutroSub:"Marque ou desmarque: o estudo de hoje muda na hora.",
       exGuardado:"Estudo guardado neste aparelho. Ele fica na página inicial.", exVer:"Ver", exHoje:"Hoje, em {n} minutos",
@@ -302,7 +310,15 @@ const UI = {
     epoca:{ advRot:"Advent with Calvin", advDia:"day {a} of {b}", advNota:"From the first Sunday of Advent to Christmas", advBtn:"Read today",
       anoRot:"New year", anoTit:"Start <em>{ano}</em> reading the Bible", anoTxt:"M’Cheyne’s plan reads the whole Bible in a year, the New Testament and Psalms twice: four readings a day, for personal study and for the family. Or build your own study path, at your pace.",
       anoBtn:"Start M’Cheyne", anoBtn2:"Build my path" },
-    cm:{ titulo:"Your study path", chapeu1:"Your study path", q1:"What do you want to <em>learn</em>?",
+    ec:{ tit:"From your first reading to teaching others", intro:"Four stages, at your own pace. Each lesson takes about ten minutes: you learn, you do it in the Bible itself, and you check that you understood.",
+      volta:"All lessons", aulaDe:"{e}, lesson {n} of {t}", min:"min", minutos:"{n} minutes, reading included", fazer:"Do lesson {n}", continuar:"Continue lesson {n}", feita:"done", agora:"now",
+      partes:["Learn","Do","Check"], segue:["Now do it","Check what I understood","Finish the lesson"], falta:["","Do the activities above to go on.","Answer the questions above to finish."],
+      isso:"Yes.", ainda:"Not yet.", ler:"Read {r}", abrir:"Open {r}", lido:"read", nDeT:"{n} of {t}", resposta:"Your answer", soAqui:"What you write stays on this device only.",
+      comparar:"Compare with an example", exemplo:"One example, not the only way:", esconder:"Hide and complete", dicaLembrar:"Look for the word that goes in the first blank.",
+      pronta:"Lesson {n} done", etapaPronta:"You finished the stage {e}", proxima:"Lesson {n}: {t}", depois:"After the lesson", hoje:"Today's reading", ajustar:"Change the time and the subjects",
+      preparo:"in preparation", verTitulos:"See what is coming", fimTudo:"You finished the lessons that are ready", fimTudoTxt:"The next stage is being written. Meanwhile, keep up with each day's reading.",
+      voltarAula:"Back to the lesson: {t}", proxAula:"Next lesson: {t}", cartaoTxt:"", verTodas:"See all", refazer:"Do it again" },
+    cm:{ titulo:"Daily study", chapeu1:"Daily study", q1:"What do you want to <em>learn</em>?",
       exTit:"<em>Today's</em> study is ready for you", exSub:"Tap any step to begin. Tomorrow brings the next one.", exNada:"Check a subject below and today's study shows up here.",
       exComecar:"Start: {p} ›", exGuardar:"Save for later", exOutro:"Want other <em>subjects</em>?", exOutroSub:"Check or uncheck: today's study changes right away.",
       exGuardado:"Study saved on this device. You will find it on the home page.", exVer:"View", exHoje:"Today, in {n} minutes",
@@ -475,7 +491,15 @@ const UI = {
     epoca:{ advRot:"Adviento con Calvino", advDia:"día {a} de {b}", advNota:"Del primer domingo de Adviento a Navidad", advBtn:"Leer el día de hoy",
       anoRot:"Año nuevo", anoTit:"Empieza <em>{ano}</em> leyendo la Biblia", anoTxt:"El plan de M’Cheyne lee toda la Biblia en un año, el Nuevo Testamento y los Salmos dos veces: cuatro lecturas al día, para el estudio personal y para la familia. O arma tu propio camino de estudio, a tu ritmo.",
       anoBtn:"Empezar M’Cheyne", anoBtn2:"Armar mi camino" },
-    cm:{ titulo:"Tu camino de estudio", chapeu1:"Tu camino de estudio", q1:"¿Qué quieres <em>aprender</em>?",
+    ec:{ tit:"De la primera lectura a enseñar a otros", intro:"Cuatro etapas, a tu ritmo. Cada lección lleva unos diez minutos: aprendes, lo haces en la propia Biblia y compruebas si entendiste.",
+      volta:"Todas las lecciones", aulaDe:"{e}, lección {n} de {t}", min:"min", minutos:"{n} minutos, contando la lectura", fazer:"Hacer la lección {n}", continuar:"Continuar la lección {n}", feita:"hecha", agora:"ahora",
+      partes:["Aprende","Hazlo","Comprueba"], segue:["Ahora hazlo","Comprobar si entendí","Terminar la lección"], falta:["","Haz las actividades de arriba para continuar.","Responde las preguntas de arriba para terminar."],
+      isso:"Eso es.", ainda:"Todavía no.", ler:"Leer {r}", abrir:"Abrir {r}", lido:"leído", nDeT:"{n} de {t}", resposta:"Tu respuesta", soAqui:"Lo que escribes queda solo en este dispositivo.",
+      comparar:"Comparar con un ejemplo", exemplo:"Un ejemplo, no la única forma:", esconder:"Ocultar y completar", dicaLembrar:"Busca la palabra que va en el primer espacio vacío.",
+      pronta:"Lección {n} hecha", etapaPronta:"Terminaste la etapa {e}", proxima:"Lección {n}: {t}", depois:"Después de la lección", hoje:"Lectura de hoy", ajustar:"Cambiar el tiempo y los temas",
+      preparo:"en preparación", verTitulos:"Ver lo que viene", fimTudo:"Terminaste las lecciones que ya están listas", fimTudoTxt:"La próxima etapa se está escribiendo. Mientras tanto, sigue con la lectura de cada día.",
+      voltarAula:"Volver a la lección: {t}", proxAula:"Próxima lección: {t}", cartaoTxt:"", verTodas:"Ver todas", refazer:"Hacerla de nuevo" },
+    cm:{ titulo:"Estudio del día", chapeu1:"Estudio del día", q1:"¿Qué quieres <em>aprender</em>?",
       exTit:"Tu estudio de <em>hoy</em> ya está listo", exSub:"Toca cualquier paso para empezar. Mañana llega el siguiente.", exNada:"Marca un tema abajo y el estudio de hoy aparece aquí.",
       exComecar:"Empezar: {p} ›", exGuardar:"Guardar para después", exOutro:"¿Quieres otros <em>temas</em>?", exOutroSub:"Marca o desmarca: el estudio de hoy cambia al instante.",
       exGuardado:"Estudio guardado en este dispositivo. Lo encuentras en la página inicial.", exVer:"Ver", exHoje:"Hoy, en {n} minutos",
@@ -560,7 +584,7 @@ const AJUDA = {
         ["marcar","anotacoes","Marcar, anotar e compartilhar","Toque num versículo para marcá-lo com uma das quatro cores de lápis seco, escrever uma anotação, copiar o texto ou compartilhá-lo como imagem. No comentário de Calvino ou de Henry, selecione um trecho para marcá-lo também, ou para levá-lo à anotação do versículo."],
         ["notas","anotacoes","Marcações e anotações","Os versículos marcados (com o texto e o filtro por cor), as suas anotações e os trechos marcados nos comentários num só lugar. Em Meu estudo, toque no número de versículos marcados ou de anotações para abrir."],
         ["planos","planos","Planos de leitura","A Bíblia em um ano, o plano de M'Cheyne (4 leituras por dia, com o Novo Testamento e os Salmos duas vezes), o Novo Testamento em 90 dias, Salmos e Provérbios e os catecismos: Heidelberg em 52 Domingos, Breve Catecismo e Catecismo Batista em 52 semanas (as perguntas e respostas abrem no próprio plano; o botão Memorizar esconde as respostas para você tentar lembrar antes de ver). O Sola lembra em que dia você está. Na página inicial, a pergunta do dia percorre o Breve Catecismo."],
-        ["caminho","lampada","Seu caminho de estudo","O estudo de hoje já vem pronto: é só começar. Mude o tempo e os assuntos (a Bíblia, a fé cristã, a teologia reformada, o grego e o hebraico, um texto a fundo, a família ou a história da Igreja) e a lista muda na hora. Lições curtas ensinam cada ferramenta. Fica em Estudar › Seu caminho e no topo da página inicial."],
+        ["caminho","lampada","Seu caminho: as aulas","Para aprender do começo: aulas de uns dez minutos em que você aprende, faz na própria Bíblia e confere se entendeu. A etapa Começar já tem 12 aulas. Junto vem a leitura de cada dia, com o tempo e os assuntos que você escolher. O progresso fica guardado, e você pode parar no meio e continuar depois. Fica em Estudar › Seu caminho e na página inicial."],
         ["familia","coracao","Leitura diária","Todo dia, uma leitura curta, sozinho ou em família: a promessa do dia com o comentário de Spurgeon (1888) e o Luz diária (1875), só versículos juntos por assunto. Fica no menu Estudar › Leitura diária e no cartão da página inicial."],
         ["meu","progresso","Meu estudo","Seu perfil (nome, avatar, capa, versículo de vida), que você pode compartilhar como imagem, a semana de leitura com meta, as últimas 12 semanas, conquistas, a sua prateleira de livros (teologia, filosofia, vida cristã, literatura), o progresso por livro e as marcações. Em Perfil › Personalizar, escolha o tamanho da letra, a confissão em destaque e quais seções aparecem. Funciona sem conta; com conta, dá também para publicar uma página pública do perfil (solabiblia.com.br/perfil/seu-nome)."],
         ["conta","pessoa","Conta e backup","Entrar com o Google é opcional: serve para levar anotações, marcações e progresso para outros aparelhos. Sem conta, tudo fica neste aparelho, e você pode salvar um backup em arquivo em Perfil."],
@@ -597,7 +621,7 @@ const AJUDA = {
         ["marcar","anotacoes","Highlight, note and share","Tap a verse to highlight it in one of four colors, write a note, copy it or share it as an image. In Calvin's or Henry's commentary, select a passage to highlight it too, or to add it to the verse note."],
         ["notas","anotacoes","Highlights and notes","Your highlighted verses (with their text and a colour filter), your notes and the passages marked in the commentaries, all in one place. In My study, tap the number of highlighted verses or notes to open it."],
         ["planos","planos","Reading plans","The Bible in a year, M'Cheyne's plan (4 readings a day, with the New Testament and the Psalms twice), the New Testament in 90 days, Psalms and Proverbs, and the catechisms: Heidelberg in 52 Lord's Days, the Shorter Catechism and the Baptist Catechism in 52 weeks (the questions and answers open right in the plan; the Memorize button hides the answers so you can try to recall them first). Sola remembers your day. On the home page, the question of the day goes through the Shorter Catechism."],
-        ["caminho","lampada","Your study path","Today's study is ready: just begin. Change the time and the subjects and the list changes right away. Short lessons teach each tool (in Portuguese). In Study › Your path and at the top of the home page."],
+        ["caminho","lampada","Your path: the lessons","Start from the beginning: ten-minute lessons in which you learn, do it in the Bible itself and check that you understood (the lessons are in Portuguese). Each day's reading comes along, with the time and subjects you choose. In Study › Your path."],
         ["familia","coracao","Daily reading","Every day, a short reading, alone or with the family (in Portuguese): the promise of the day with Spurgeon's comment (1888) and Daily Light (1875), only verses grouped by subject. In the Study menu › Daily reading and on the home page."],
         ["meu","progresso","My study","Your profile (name, avatar, cover, life verse), your reading week with a goal, the last 12 weeks, achievements, your bookshelf (theology, philosophy, Christian life, literature), a shareable profile image, progress by book and highlights. In Profile › Customize, pick the text size, the featured confession and which sections show. Works without an account; with one, you can also publish a public profile page (solabiblia.com.br/perfil/your-name)."],
         ["conta","pessoa","Account and backup","Signing in with Google is optional: it carries notes, highlights and progress to your other devices. Without an account everything stays on this device, and you can save a backup file in Profile."],
@@ -634,7 +658,7 @@ const AJUDA = {
         ["marcar","anotacoes","Resaltar, anotar y compartir","Toca un versículo para resaltarlo en uno de cuatro colores, anotar, copiarlo o compartirlo como imagen. En el comentario de Calvino o de Henry, selecciona un fragmento para resaltarlo también, o para llevarlo a la nota del versículo."],
         ["notas","anotacoes","Resaltados y notas","Los versículos resaltados (con el texto y un filtro por color), tus notas y los pasajes marcados en los comentarios en un solo lugar. En Mi estudio, toca el número de versículos resaltados o de notas para abrirlo."],
         ["planos","planos","Planes de lectura","La Biblia en un año, el plan de M'Cheyne (4 lecturas por día, con el Nuevo Testamento y los Salmos dos veces), el Nuevo Testamento en 90 días, Salmos y Proverbios y los catecismos: Heidelberg en 52 domingos, Catecismo Menor y Catecismo Bautista en 52 semanas (las preguntas y respuestas se abren en el propio plan; el botón Memorizar oculta las respuestas para que intentes recordarlas antes). Sola recuerda tu día. En la página de inicio, la pregunta del día recorre el Catecismo Menor."],
-        ["caminho","lampada","Tu camino de estudio","El estudio de hoy ya está listo: solo empieza. Cambia el tiempo y los temas y la lista cambia al instante. Lecciones cortas enseñan cada herramienta (en portugués). En Estudiar › Tu camino y arriba en la página de inicio."],
+        ["caminho","lampada","Tu camino: las lecciones","Empieza desde el principio: lecciones de unos diez minutos en las que aprendes, lo haces en la propia Biblia y compruebas si entendiste (están en portugués). Junto viene la lectura de cada día, con el tiempo y los temas que elijas. En Estudiar › Tu camino."],
         ["familia","coracao","Lectura diaria","Cada día, una lectura corta, solo o en familia (en portugués): la promesa del día con el comentario de Spurgeon (1888) y la Luz diaria (1875), solo versículos agrupados por tema. En el menú Estudiar › Lectura diaria y en la página de inicio."],
         ["meu","progresso","Mi estudio","Tu perfil (nombre, avatar, portada, versículo de vida), tu semana de lectura con meta, las últimas 12 semanas, logros, tu estantería de libros (teología, filosofía, vida cristiana, literatura), una imagen del perfil para compartir, el progreso por libro y los resaltados. En Perfil › Personalizar, elige el tamaño de letra, la confesión destacada y qué secciones aparecen. Funciona sin cuenta; con cuenta, también puedes publicar una página pública del perfil (solabiblia.com.br/perfil/tu-nombre)."],
         ["conta","pessoa","Cuenta y copia de seguridad","Entrar con Google es opcional: lleva notas, resaltados y progreso a tus otros dispositivos. Sin cuenta todo queda en este dispositivo, y puedes guardar una copia en archivo en Perfil."],
@@ -643,7 +667,7 @@ const AJUDA = {
         ["sugerir","anotacoes","¿Encontraste un error? Sugiere la corrección","En el léxico, el interlineal y el comentario hay un enlace “Sugerir corrección”: abre un correo con el lugar ya indicado, para que digas qué está mal."]]]]}
 };
 const ACOES_AJUDA = {
-  caminho: ()=>abrirCaminho(),
+  caminho: ()=>{ fecharPaineis(); navegar({ vista:"escola" }); },
   familia: ()=>{ location.href = "/familia/"; },
   livros: ()=>{ montarListaLivros(); alternarPainel("painelLivros", true); },
   traducoes: ()=>innerWidth > 700 ? irPara("JHN", 1, 1) : abrirMais(),   // no celular os seletores ficam no "Mais"
@@ -747,6 +771,7 @@ const est = {
   lidos: lerLS("logos_lidos", {}),                                       // capítulos lidos: {"JHN.3": quando}
   chave: lerLS("logos_chave", true), voc: lerLS("logos_voc", true),       // as duas camadas de palavras sublinhadas
   cachePalavras:{}, palavrasCap:null, caminho: null,
+  aulas: Object.assign({ u:"", e:{} }, lerLS("logos_aulas", null)), aula:"", voltaAula:null,    // a escola (/comece/)
   sinc: Object.assign({ pend:{}, cursor:null, conta:null, ultima:0 }, lerLS("logos_sinc", null)),   // o que falta subir para a conta
   sb:null, sessao:null, sincEstado:"",
   cacheBiblia:{}, cacheComent:{}, cacheInter:{}, cacheLex:{}, cacheRefs:{}, cacheTemas:{}, cacheDic:{}, titulosPT:{}, enderecosAcervo:{}, doutrinas:null,
@@ -931,7 +956,7 @@ function linkRef(usfm, cap, v, rotulo, classe){
   return `<a class="${classe ?? "tema-ref"}" href="${urlCapitulo(usfm, cap, v)}">${rotulo ?? esc(nomeLivro(usfm)+" "+cap+(v ? ":"+v : ""))}</a>`;
 }
 /* Lê um endereço e devolve a rota: {vista:"inicio"} | {vista:"livro",livro} | {vista:"cap",livro,cap,v} | {vista:"perfil",apelido}
-   | {vista:"inicio", plano, dia} (/planos/...)
+   | {vista:"inicio", plano, dia} (/planos/...) | {vista:"escola", aula} (/comece/...)
    | null (não é do app). */
 function rotaDe(caminho, hash){
   const h = (hash||"").match(/^#\/([A-Z0-9]{3})\/(\d+)(?:\/(\d+))?/);   // links antigos: #/JHN/3
@@ -949,12 +974,14 @@ function rotaDe(caminho, hash){
   // planos: /planos/ (a lista), /planos/heidelberg/ e /planos/heidelberg/2/ (já no Domingo 2): o início com o painel aberto
   m = caminho.match(/^\/planos\/?(?:([a-z0-9-]+)\/?(?:(\d{1,3})\/?)?)?$/);
   if(m) return { vista:"inicio", plano: m[1] || "", dia: +m[2] || 0 };
-  if(/^\/comece\/?$/.test(caminho)) return { vista:"inicio", caminho:true };   // o caminho de estudo
+  m = caminho.match(/^\/comece\/?(?:([a-z0-9-]+)\/?)?$/);                      // a escola: o mapa das etapas e cada aula
+  if(m) return { vista:"escola", aula: m[1] || "" };
   return caminho === "/" || caminho === "/index.html" ? { vista:"inicio" } : null;
 }
 function lerRota(){ return rotaDe(location.pathname, location.hash) || { vista:"inicio" }; }   // endereço desconhecido (404): início
 function urlAtual(){
   return est.vista==="inicio" ? "/" : est.vista==="livro" ? urlLivro(est.livro) : est.vista==="perfil" ? urlPerfilPublico(est.apelidoPub)
+    : est.vista==="escola" ? urlAula(est.aula)
     : urlCapitulo(est.livro, est.cap, est.alvoV);
 }
 function atualizarURL(substituir){
@@ -965,6 +992,9 @@ function atualizarURL(substituir){
   history[primeira || substituir ? "replaceState" : "pushState"]({}, "", url);
 }
 function navegar(r, op){
+  // saiu de uma aula para um capítulo: o capítulo mostra o caminho de volta
+  if(r.vista === "cap" && est.vista === "escola" && est.aula) est.voltaAula = { id: est.aula, titulo: document.title.replace(/ — Sola$/, ""), onde: r.livro + "." + r.cap };
+  if(r.vista === "escola") est.aula = r.aula || "";
   est.vista = r.vista;
   if(r.livro) est.livro = r.livro;
   if(r.vista==="perfil") est.apelidoPub = r.apelido;
@@ -972,7 +1002,6 @@ function navegar(r, op){
   else { est.alvoV = 0; est.abrir = null; if(r.vista === "inicio") contar("pag:inicio"); }
   const feito = renderizar(Object.assign({ nav:true }, op));
   if(r.plano !== undefined) feito.then(()=>abrirPlano(r.plano, r.dia));
-  if(r.caminho) feito.then(()=>abrirCaminho());
   return feito;
 }
 function irPara(usfm, cap, v, abrir){ return navegar({ vista:"cap", livro:usfm, cap, v, abrir }); }
@@ -1062,8 +1091,12 @@ async function renderizar(op){
   } else if(est.vista==="perfil"){
     $("lblLivroAtual").textContent = (NAV[est.idioma] || NAV.pt).biblia;
     await renderizarPerfilPublico();
+  } else if(est.vista==="escola"){
+    $("lblLivroAtual").textContent = (NAV[est.idioma] || NAV.pt).biblia;
+    await renderizarEscola();
   } else {
     await renderizarCapitulo(op);
+    porVoltaAula();
     $("lblLivroAtual").textContent = `${nomeLivro(est.livro)} ${est.cap}`;
     document.title = `${nomeLivro(est.livro)} ${est.cap} — Sola`;
     // "onde parei" só muda quando a pessoa vai a um capítulo, não quando a tela é redesenhada (senão um aparelho
@@ -1349,7 +1382,9 @@ function renderizarInicio(){
   }).catch(()=>{});
   trilhasDados().then(T=>{
     if(vez !== est.vez) return;
-    preencherCaminhoInicio(T);
+    return preencherCaminhoInicio(T);
+  }).then(()=>{
+    if(vez !== est.vez) return;
     if($("hojeFaixa")) $("hojeFaixa").scrollLeft = 0;     // o cartão do caminho entra antes dos outros: o carrossel volta ao começo
     if(est.atualizarPontosHoje) est.atualizarPontosHoje();
   }).catch(()=>{});
@@ -3694,7 +3729,7 @@ function limparDados(){
 function exportarBackup(){
   contar("ferr:exportar");
   const dados = { marcas: est.marcas, notas: est.notas, planos: est.progresso, lidos: est.lidos, perfil: est.perfil,
-    prateleira: est.prateleira, meta: est.metaSemana, trechos: est.trechos, v: 3 };
+    prateleira: est.prateleira, meta: est.metaSemana, trechos: est.trechos, aulas: est.aulas, v: 3 };
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([JSON.stringify(dados, null, 1)], {type: "application/json"}));
   a.download = "sola-backup.json";
@@ -3758,6 +3793,12 @@ function importarBackup(arquivo, feito){
         if(d.perfil && perfilValido(d.perfil)){ est.perfil = perfilValido(d.perfil); gravarLS("logos_perfil", est.perfil); tocar("estado", "perfil"); aplicarPerfil(); }
         if(d.prateleira && typeof d.prateleira === "object") for(const [id, v] of Object.entries(d.prateleira)) if(livroValido(id, v)) salvarLivro(id, v);
         if(d.trechos && typeof d.trechos === "object") for(const [id, v] of Object.entries(d.trechos)){ const ok = trechoValido(id, v); if(ok) salvarTrecho(id, ok); }
+        if(d.aulas && d.aulas.e && typeof d.aulas.e === "object") for(const [id, v] of Object.entries(d.aulas.e)) if(/^[a-z0-9-]{1,60}$/.test(id) && v && typeof v === "object"){
+          const st = estadoAula(id), n = (q)=>Math.min(2, Math.max(0, Math.floor(+q) || 0));
+          st.p = n(v.p); st.m = Math.max(st.m, n(v.m));
+          for(const g of ["f", "q", "t"]) for(const [k, z] of Object.entries(v[g] || {})) if(/^\d$/.test(k)) st[g][k] = g === "t" ? String(z).slice(0, 4000) : 1;
+          salvarAulas();
+        }
         if(+d.meta > 0){ est.metaSemana = Math.min(500, Math.round(+d.meta)); gravarLS("logos_meta_semana", est.metaSemana); tocar("estado", "meta"); }
         if(d.planos && typeof d.planos === "object") for(const id of Object.keys(d.planos))
           est.progresso[id] = Object.assign({}, est.progresso[id], d.planos[id]);
@@ -4947,7 +4988,7 @@ function ligarConta(){
    deste aparelho"), que tira estas chaves; as preferências (tema, idioma, tradução, voz, leitura contínua…) ficam.
    Ao guardar um dado pessoal novo no localStorage, acrescente a chave aqui. */
 const DADOS_APARELHO = ["logos_ultimo", "logos_planos", "logos_sinc", "logos_notas", "logos_marcas", "logos_lidos", "logos_perfil",
-  "logos_meta_semana", "logos_caminho", "logos_caminho_hoje", "logos_caminho_dias", "logos_trechos", "logos_prateleira",
+  "logos_meta_semana", "logos_caminho", "logos_caminho_hoje", "logos_caminho_dias", "logos_aulas", "logos_trechos", "logos_prateleira",
   "logos_pub_enviado"];
 function temDadosAparelho(){
   try{ return DADOS_APARELHO.some(k=>localStorage.getItem(k) !== null); }catch(e){ return false; }
@@ -5082,7 +5123,7 @@ function mostrarInstalar(pedido){
   });
 }
 
-/* ---------- seu caminho de estudo (/comece/) ----------
+/* ---------- o estudo do dia (o painel do Seu caminho; as aulas estão em "a escola", abaixo) ----------
    A pessoa marca o que quer aprender (os objetivos de data/trilhas.json, gerado por ferramentas/gerar_trilhas.py), quanto
    tempo tem por dia, em que dias e se quer lições; o app junta as trilhas escolhidas num estudo do dia, sem servidor.
    est.caminho (logos_caminho, sobe como estado|caminho) guarda as escolhas; o progresso de cada trilha fica em
@@ -5319,6 +5360,7 @@ function montarCaminho(T){
     <div class="cmh-card">${progresso}</div>
     <p class="cmh-rot">${x.aprendeu}</p>
     <div class="cmh-selos">${T.licoes.map((l, n)=>`<span class="${vistas[n] ? "on" : ""}" title="${esc(l.tit)}"><i></i>${esc(l.tit)}</span>`).join("")}</div>
+    <a class="cmh-btn linha" href="/comece/">${t().ec.volta}</a>
     <button type="button" class="cmh-btn linha" id="cmhMudar">${x.mudar}</button>
     <button type="button" class="cmh-link" id="cmhZerar">${x.recomecar}</button>`;
   const refazer = ()=>{ montarCaminho(T); if(est.vista === "inicio") preencherCaminhoInicio(T); };
@@ -5352,6 +5394,235 @@ function montarCaminho(T){
     salvarCaminho({ ...c, ini: diaLocal(Date.now()) }); refazer();
   });
 }
+/* ---------- a escola: /comece/ (o mapa das etapas) e /comece/<aula>/ (dez/2026) ----------
+   As aulas vêm de data/escola.json (ferramentas/escola.py: os textos e a conferência das citações). Cada aula tem três
+   partes: Aprenda, Faça e Confira. As aulas feitas ficam em est.progresso["aula-<etapa>"][n] (o mesmo dos planos, então
+   sobem para a conta); em que parte a pessoa está e o que ela já fez e escreveu, em logos_aulas, só neste aparelho:
+   {u: última aula aberta, e: {<aula>: {p: parte, m: até onde chegou, f: {atividade: 1}, q: {pergunta: 1}, t: {atividade: texto}}}}. */
+const escolaDados = ()=>comCache(est.cachePalavras, "escola", "data/escola.json");
+const aulaFeita = (e, n)=>!!(est.progresso["aula-" + e.id] || {})[n];
+const estadoAula = (id)=>est.aulas.e[id] = est.aulas.e[id] || { p:0, m:0, f:{}, q:{}, t:{} };
+const salvarAulas = ()=>gravarLS("logos_aulas", est.aulas);
+const urlAula = (id)=>`/comece/${id ? id + "/" : ""}`;
+function acharAula(D, id){
+  for(const e of D.etapas){ const n = (e.aulas || []).findIndex(a=>a.id === id); if(n >= 0) return { e, n, a: e.aulas[n] }; }
+  return null;
+}
+/* a aula de agora: a que ficou pela metade; senão, a primeira por fazer depois da última feita; senão, a primeira por fazer */
+function proximaAula(D){
+  const meio = est.aulas.u && acharAula(D, est.aulas.u);
+  if(meio && !aulaFeita(meio.e, meio.n) && (est.aulas.e[meio.a.id] || {}).m > 0) return meio;
+  const todas = D.etapas.flatMap(e=>(e.aulas || []).map((a, n)=>({ e, n, a })));
+  const ultima = todas.reduce((u, x, i)=>aulaFeita(x.e, x.n) ? i : u, -1);
+  return todas.slice(ultima + 1).concat(todas).find(x=>!aulaFeita(x.e, x.n)) || null;
+}
+function marcarAula(e, n){
+  const k = "aula-" + e.id;
+  est.progresso[k] = est.progresso[k] || {};
+  if(est.progresso[k][n]) return;
+  est.progresso[k][n] = true;
+  gravarLS("logos_planos", est.progresso); tocar("plano", k + "." + n);
+  const dias = lerLS("logos_caminho_dias", {}), hoje = diaLocal(Date.now());
+  dias[hoje] = (dias[hoje] || 0) + 1;
+  gravarLS("logos_caminho_dias", Object.fromEntries(Object.entries(dias).slice(-60)));
+  contar(`aula:${e.id}-${n + 1}`);
+}
+const negrito = (s)=>esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+async function renderizarEscola(){
+  const vez = ++est.vez, alvo = $("leitor");
+  const D = await escolaDados().catch(()=>null);
+  if(vez !== est.vez || est.vista !== "escola") return;
+  const x = t().ec, aviso = emPT() ? "" : `<p class="cmh-aviso">${t().cm.soPT}</p>`;
+  if(!D){ alvo.innerHTML = `<div class="escola"><p>${t().pubSemRede}</p></div>`; return; }
+  const achou = est.aula && acharAula(D, est.aula);
+  if(achou) return desenharAula(alvo, D, achou, x, aviso);
+  est.aula = "";
+  document.title = `${NAV[est.idioma].caminho} — Sola`;
+  await desenharMapa(alvo, D, x, aviso, vez);
+}
+async function desenharMapa(alvo, D, x, aviso, vez){
+  const T = await trilhasDados().catch(()=>null);
+  if(vez !== est.vez || est.vista !== "escola") return;
+  const c = est.caminho, y = t().cm, px = proximaAula(D), meio = px && (est.aulas.e[px.a.id] || {}).m > 0;
+  // a leitura do dia: a de quem já montou o estudo; para quem não montou, a que vem pronta (começar por ela guarda o estudo)
+  const descanso = c && !c.dias.includes(new Date().getDay());
+  const itens = !T || descanso ? [] : c ? montarHoje(T) : passosDoDia(T, { ...CAMINHO_PRONTO, ini: diaLocal(Date.now()) }, [], false, (tr, i, p)=>passoFeito(tr, i) || (p.t === "cap" && foiLido(p.l, p.c))).slice(0, 2);
+  const dados = itens.map(([tr, i])=>({ tr, i, ...dadosPasso(T, tr, i), feito: !!c && feitoPasso(T, tr, i) }));
+  const leitura = !T ? "" : `<div class="ec-dia"><h3>${px ? x.depois : x.hoje}</h3>${descanso ? `<p class="ec-suave">${y.descanso.replace(/<\/?em>/g, "")}</p>` :
+      `<ul>${dados.map((d, k)=>`<li${d.feito ? ' class="ok"' : ""}><a href="${esc(d.href)}" data-passo="${k}">${esc(d.tit)}</a><span>${d.feito ? "✓" : `${d.min || 5} ${x.min}`}</span></li>`).join("")}</ul>`}
+      <button type="button" class="ec-link" id="ecEstudo">${x.ajustar}</button></div>`;
+  const etapas = D.etapas.map(e=>{
+    if(!e.aulas) return `<section class="ec-etapa ec-preparo"><h2>${esc(e.titulo)} <small>${x.preparo}</small></h2><p class="ec-para">${esc(e.para)}</p>
+      <details><summary>${x.verTitulos}</summary><ol class="ec-lista-aulas">${e.titulos.map((a, n)=>`<li><span class="ec-lin"><span class="ec-n">${n + 1}</span><span class="ec-t">${esc(a)}</span></span></li>`).join("")}</ol></details></section>`;
+    return `<section class="ec-etapa"><h2>${esc(e.titulo)}</h2><p class="ec-para">${esc(e.para)}</p><ol class="ec-lista-aulas">${e.aulas.map((a, n)=>{
+      const ok = aulaFeita(e, n), ag = px && px.a.id === a.id;
+      return `<li class="${ok ? "ok" : ag ? "agora" : ""}"><a href="${urlAula(a.id)}"><span class="ec-n">${n + 1}</span><span class="ec-t">${esc(a.titulo)}</span><span class="ec-m">${ok ? x.feita : ag ? x.agora : `${a.min} ${x.min}`}</span></a></li>`;
+    }).join("")}</ol><p class="ec-fim-etapa">${esc(e.fim)}</p></section>`;
+  }).join("");
+  alvo.innerHTML = `<div class="escola"><h1>${x.tit}</h1><p class="ec-intro">${x.intro}</p>${aviso}
+    <section class="ec-agora">${px ? `<p class="ec-onde">${esc(x.aulaDe.replace("{e}", px.e.titulo).replace("{n}", px.n + 1).replace("{t}", px.e.aulas.length))}</p>
+      <h2>${esc(px.a.titulo)}</h2><p class="ec-suave">${x.minutos.replace("{n}", px.a.min)}</p>
+      <a class="ec-bt" href="${urlAula(px.a.id)}">${(meio ? x.continuar : x.fazer).replace("{n}", px.n + 1)}</a>` : `<h2>${x.fimTudo}</h2><p>${x.fimTudoTxt}</p>`}
+      ${leitura}</section>
+    <div class="ec-etapas"><i class="ec-fita" aria-hidden="true"></i>${etapas}</div></div>`;
+  // a fita de marcar página desce até a aula de agora
+  const fita = ()=>{ const a = alvo.querySelector(".agora, .ec-preparo"), l = alvo.querySelector(".ec-etapas");
+    if(a && l) l.querySelector(".ec-fita").style.height = Math.max(0, (a.classList.contains("agora") ? a.getBoundingClientRect().bottom : a.getBoundingClientRect().top) - l.getBoundingClientRect().top) + "px"; };
+  fita();
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(fita);
+  new ResizeObserver(fita).observe(alvo.querySelector(".ec-etapas"));
+  if($("ecEstudo")) $("ecEstudo").addEventListener("click", ()=>abrirCaminho());
+  alvo.querySelectorAll("[data-passo]").forEach(a=>a.addEventListener("click", ()=>{
+    const d = dados[+a.dataset.passo];
+    if(!c){ contarNaVisita("cam:aberto"); contarNaVisita("cam:rapido"); salvarCaminho({ ...CAMINHO_PRONTO, ini: diaLocal(Date.now()) }); }
+    if(d.t !== "cap" && !d.feito) marcarPasso(d.tr, d.i, true);      // o capítulo se marca quando for lido
+    if(d.t === "verso" || d.t === "palavra") d.app();                // os outros seguem o próprio link
+  }));
+}
+/* um bloco do texto da aula (o mesmo desenho está no html_bloco() do ferramentas/escola.py) */
+function blocoAula(b){
+  if(typeof b === "string") return `<p>${negrito(b)}</p>`;
+  if(b.cita){
+    const [l, c, v] = b.ref ? b.ref.split(".") : [];
+    const fonte = b.coment ? `<button type="button" data-coment="${b.ref}">${esc(b.de)}</button>` : `<a href="${b.url || urlCapitulo(l, +c, parseInt(v, 10))}">${esc(b.de)}</a>`;
+    return `<blockquote class="ec-cita">${esc(b.cita)}<cite>${fonte}</cite></blockquote>`;
+  }
+  if(b.lista) return `<ul class="ec-lista">${b.lista.map(i=>`<li>${negrito(i)}</li>`).join("")}</ul>`;
+  if(b.abas) return `<div class="ec-abas">${b.abas.map((a, i)=>`<button type="button" aria-expanded="${!i}"${i ? "" : ' class="on"'}>${esc(a[0])}</button>`).join("")}</div>` +
+    b.abas.map((a, i)=>`<div class="ec-aba"${i ? " hidden" : ""}>${a[1] ? `<p>${negrito(a[1])}</p>` : ""}${a.slice(2).map(blocoAula).join("")}</div>`).join("");
+  if(b.abrir) return abrirAula(b);
+  return "";
+}
+function abrirAula(b){
+  const x = t().ec, [l, c] = b.abrir.startsWith("/") ? [] : b.abrir.split("."), lido = l && foiLido(l, +c);
+  return `<a class="ec-abrir" href="${l ? urlCapitulo(l, +c) : b.abrir}"><span><b>${esc((l ? x.ler : x.abrir).replace("{r}", b.titulo))}</b>${negrito(b.texto)}</span>
+    ${lido ? `<i class="ok">✓ ${x.lido}</i>` : b.min ? `<i>${b.min} ${x.min}</i>` : ""}</a>`;
+}
+function ligarBlocos(caixa){
+  caixa.querySelectorAll(".ec-abas").forEach(d=>{
+    const bs = [...d.children], abas = []; let el = d.nextElementSibling;
+    while(el && el.classList.contains("ec-aba")){ abas.push(el); el = el.nextElementSibling; }
+    bs.forEach((b, i)=>b.addEventListener("click", ()=>bs.forEach((o, j)=>{ o.classList.toggle("on", i === j); o.setAttribute("aria-expanded", i === j); abas[j].hidden = i !== j; })));
+  });
+  caixa.querySelectorAll("[data-coment]").forEach(b=>b.addEventListener("click", ()=>{ const [l, c, v] = b.dataset.coment.split("."); irPara(l, +c, parseInt(v, 10), "comentario"); }));
+}
+const respBoa = (txt)=>`<p class="ec-resp boa"><b>${t().ec.isso}</b> ${negrito(txt)}</p>`;
+const respNao = (txt)=>`<p class="ec-resp">${t().ec.ainda} ${negrito(txt)}</p>`;
+function desenharAula(alvo, D, { e, n, a }, x, aviso){
+  const st = estadoAula(a.id), p = st.p;
+  est.aulas.u = a.id; salvarAulas(); contarNaVisita("aula:aberta");
+  document.title = `${a.titulo} — Sola`;
+  alvo.innerHTML = `<div class="escola ec-aula"><a class="ec-volta" href="${urlAula()}">‹ ${x.volta}</a>
+    <p class="ec-onde">${esc(x.aulaDe.replace("{e}", e.titulo).replace("{n}", n + 1).replace("{t}", e.aulas.length))}</p><h1 tabindex="-1">${esc(a.titulo)}</h1>${aviso}
+    <ol class="ec-partes">${x.partes.map((r, i)=>`<li class="${i === p ? "on" : i < p ? "ok" : ""}"><button type="button" data-parte="${i}"${i > st.m ? " disabled" : ""}${i === p ? ' aria-current="step"' : ""}>${r}</button></li>`).join("")}</ol>
+    <div id="ecCorpo"></div><button type="button" class="ec-bt" id="ecSegue">${x.segue[p]}</button><p class="ec-suave ec-falta" id="ecFalta">${x.falta[p]}</p></div>`;
+  const corpo = $("ecCorpo"), segue = $("ecSegue");
+  const parte = (i, foco)=>{ st.p = i; st.m = Math.max(st.m, i); salvarAulas(); desenharAula(alvo, D, { e, n, a }, x, aviso);
+    if(foco){ window.scrollTo({ top:0, behavior:"instant" }); alvo.querySelector("h1").focus({ preventScroll:true }); } };
+  alvo.querySelectorAll("[data-parte]").forEach(b=>b.addEventListener("click", ()=>parte(+b.dataset.parte, true)));
+  segue.addEventListener("click", ()=>{
+    if(p < 2) return parte(p + 1, true);
+    marcarAula(e, n); st.p = 0; salvarAulas(); est.voltaAula = null;
+    fimDaAula(alvo, D, e, n, a, x);
+  });
+  // o botão só libera com tudo respondido; refazer uma aula já feita não prende
+  const conferir = ()=>{ const ok = aulaFeita(e, n) || (p === 0 ? true : p === 1 ? a.faca.every((_, j)=>st.f[j]) : a.confira.every((_, k)=>st.q[k]));
+    segue.disabled = !ok; $("ecFalta").hidden = ok; };
+  if(p === 0) corpo.innerHTML = a.aprenda.map(blocoAula).join("");
+  if(p === 1) a.faca.forEach((f, j)=>{
+    const d = document.createElement("section"); d.className = "ec-ativ"; corpo.append(d);
+    atividadeAula(d, f, st, j, x, ()=>{ st.f[j] = 1; salvarAulas(); conferir(); });
+  });
+  if(p === 2){
+    corpo.innerHTML = a.confira.map((q, k)=>`<fieldset class="ec-q" data-q="${k}"><legend>${negrito(q.p)}</legend>${q.o.map((o, i)=>`<button type="button" data-o="${i}"${st.q[k] && i === q.c ? ' class="sim"' : ""}>${negrito(o)}</button>`).join("")}
+      <div aria-live="polite">${st.q[k] ? respBoa(q.e) : ""}</div></fieldset>`).join("") + (a.mais ? `<details class="ec-mais"><summary>${esc(a.mais[0])}</summary>${a.mais[1].map(blocoAula).join("")}</details>` : "");
+    corpo.querySelectorAll(".ec-q").forEach(d=>{ const k = +d.dataset.q, q = a.confira[k], r = d.querySelector("[aria-live]");
+      d.querySelectorAll("button").forEach(b=>b.addEventListener("click", ()=>{
+        if(st.q[k]) return;
+        if(+b.dataset.o === q.c){ b.className = "sim"; st.q[k] = 1; salvarAulas(); r.innerHTML = respBoa(q.e); conferir(); }
+        else { b.className = "nao"; r.innerHTML = respNao(q.d); }
+      })); });
+  }
+  ligarBlocos(corpo);
+  conferir();
+}
+/* as atividades do "Faça": pronto() marca a atividade como feita; voltando do capítulo, o que já foi feito continua feito */
+function atividadeAula(d, f, st, j, x, pronto){
+  const feita = !!st.f[j], um = (s)=>d.querySelector(s), fonte = (de)=>`<cite>${esc(de)}</cite>`;
+  if(f.abrir){ d.innerHTML = abrirAula(f); return pronto(); }
+  if(f.marcar){
+    const certos = new Set(feita ? f.certas : []);
+    d.innerHTML = `<p class="ec-pede">${negrito(f.pede)}</p><div class="ec-verso">${f.partes.map((p, i)=>`<button type="button" aria-pressed="${certos.has(i)}"${certos.has(i) ? ' class="sim"' : ""}>${esc(p)}</button>`).join(" ")}${fonte(f.de)}</div>
+      <div aria-live="polite">${feita ? respBoa(f.certo) : ""}</div>`;
+    const r = um("[aria-live]"), bs = [...d.querySelectorAll(".ec-verso button")];
+    bs.forEach((b, i)=>b.addEventListener("click", ()=>{
+      if(certos.has(i) || certos.size === f.certas.length) return;
+      if(!f.certas.includes(i)){ b.className = "nao"; r.innerHTML = respNao(f.erro); return; }
+      certos.add(i); b.className = "sim"; b.setAttribute("aria-pressed", "true");
+      if(certos.size < f.certas.length){ r.innerHTML = `<p class="ec-suave">${x.nDeT.replace("{n}", certos.size).replace("{t}", f.certas.length)}</p>`; return; }
+      bs.forEach(o=>o.classList.remove("nao")); r.innerHTML = respBoa(f.certo); pronto();
+    }));
+    return;
+  }
+  if(f.ligar){
+    let i = feita ? f.itens.length : 0;
+    const desenhar = (foco)=>{
+      const it = f.itens[i];
+      d.innerHTML = `<p class="ec-pede">${negrito(f.ligar)}</p>${i ? `<ul class="ec-feitos">${f.itens.slice(0, i).map(([b, o])=>`<li><span>${esc(b.de)}</span><b>${esc(f.opcoes[o])}</b></li>`).join("")}</ul>` : ""}` +
+        (!it ? respBoa(f.certo) : `<div class="ec-verso" tabindex="-1">${esc(it[0].cita)}${fonte(it[0].de)}</div><div class="ec-ops">${f.opcoes.map((o, k)=>`<button type="button" data-o="${k}">${esc(o)}</button>`).join("")}</div><div aria-live="polite"></div>`);
+      if(foco && it) um(".ec-verso").focus({ preventScroll:true });
+      d.querySelectorAll(".ec-ops button").forEach(b=>b.addEventListener("click", ()=>{
+        if(+b.dataset.o !== it[1]){ b.className = "nao"; um("[aria-live]").innerHTML = respNao(f.erro); return; }
+        i++; desenhar(true);
+        if(i === f.itens.length) pronto();
+      }));
+    };
+    return desenhar();
+  }
+  if(f.escrever){
+    const exemplo = `<p class="ec-resp"><b>${x.exemplo}</b> ${negrito(f.exemplo)}</p>`;
+    d.innerHTML = `<p class="ec-pede">${negrito(f.escrever)}</p>${f.ver ? blocoAula(f.ver) : ""}<textarea rows="4" maxlength="4000" aria-label="${esc(f.escrever)}" placeholder="${x.resposta}">${esc(st.t[j] || "")}</textarea>
+      <p class="ec-suave">${x.soAqui}</p>${(st.t[j] || "").trim() ? exemplo : `<button type="button" class="ec-link">${x.comparar}</button>`}`;
+    um("textarea").addEventListener("input", (ev)=>{ st.t[j] = ev.target.value; salvarAulas(); });
+    if(um(".ec-link")) um(".ec-link").addEventListener("click", (ev)=>{ ev.target.outerHTML = exemplo; });
+    return pronto();                                                  // escrever ajuda, mas não é obrigatório
+  }
+  if(f.lembrar){
+    let k = 0, resto = f.texto, html = "";
+    f.some.forEach((w, i)=>{ const at = resto.indexOf(w); html += esc(resto.slice(0, at)) + `<span class="ec-vao" data-i="${i}">${feita ? esc(w) : "&nbsp;"}</span>`; resto = resto.slice(at + w.length); });
+    html = `<div class="ec-verso">${html}${esc(resto)}${fonte(f.de)}</div>`;
+    const fichas = [...f.some].sort((a, b)=>a.length - b.length || a.localeCompare(b));
+    d.innerHTML = `<p class="ec-pede">${negrito(f.pede)}</p>` + (feita ? html + respBoa(f.certo) : `<div class="ec-ini"><blockquote class="ec-cita">${esc(f.texto)}${fonte(f.de)}</blockquote><button type="button" class="ec-link">${x.esconder}</button></div>
+      <div class="ec-jogo" hidden>${html}<div class="ec-fichas">${fichas.map(w=>`<button type="button">${esc(w)}</button>`).join("")}</div></div><div aria-live="polite"></div>`);
+    if(feita) return;
+    um(".ec-link").addEventListener("click", ()=>{ um(".ec-ini").remove(); um(".ec-jogo").hidden = false; });
+    d.querySelectorAll(".ec-fichas button").forEach(b=>b.addEventListener("click", ()=>{
+      const r = um("[aria-live]");
+      if(b.textContent !== f.some[k]){ r.innerHTML = respNao(x.dicaLembrar); return; }
+      um(`.ec-vao[data-i="${k}"]`).textContent = b.textContent; b.disabled = true; r.innerHTML = "";
+      if(++k === f.some.length){ um(".ec-fichas").remove(); r.innerHTML = respBoa(f.certo); pronto(); }
+    }));
+  }
+}
+function fimDaAula(alvo, D, e, n, a, x){
+  const pro = e.aulas[n + 1];
+  alvo.innerHTML = `<div class="escola ec-pronta"><h1 tabindex="-1">${esc(pro ? x.pronta.replace("{n}", n + 1) : x.etapaPronta.replace("{e}", e.titulo))}</h1><p class="ec-intro">${negrito(a.leva)}</p>
+    ${!pro && !proximaAula(D) ? `<p class="ec-suave">${x.fimTudoTxt}</p>` : ""}
+    ${pro ? `<a class="ec-bt" href="${urlAula(pro.id)}">${esc(x.proxima.replace("{n}", n + 2).replace("{t}", pro.titulo))}</a>` : ""}
+    <a class="ec-bt linha" href="${urlAula()}">${x.volta}</a></div>`;
+  window.scrollTo({ top:0, behavior:"instant" });
+  alvo.querySelector("h1").focus({ preventScroll:true });
+}
+/* No capítulo aberto por uma aula, o caminho de volta: em cima e junto do "Marcar capítulo como lido". */
+function porVoltaAula(){
+  const v = est.voltaAula;
+  if(!v || v.onde !== est.livro + "." + est.cap) return;
+  const link = ()=>{ const a = document.createElement("a"); a.className = "volta-aula"; a.href = urlAula(v.id); a.textContent = "‹ " + t().ec.voltarAula.replace("{t}", v.titulo); return a; };
+  $("leitor").prepend(link());
+  const fim = document.querySelector("#leitor .fim-cap");
+  if(fim) fim.after(link());
+}
+
 /* O cartão da época, no começo de "Para hoje": no Advento (as datas do plano "advento"), o dia de hoje do plano com o
    tema e as leituras; do dia 26/12 ao dia 15/01, o convite para começar o ano lendo a Bíblia (M'Cheyne ou o Seu caminho).
    Fora dessas datas não aparece. */
@@ -5390,14 +5661,26 @@ async function preencherEpoca(x){
       <button type="button" class="cm-acao cm-acao-2" id="btnEpoca2">${y.anoBtn2}</button></div>`;
     caixa.classList.remove("oculto");
     $("btnEpoca").addEventListener("click", ()=>abrirPlano("mcheyne"));
-    $("btnEpoca2").addEventListener("click", ()=>abrirCaminho());
+    $("btnEpoca2").addEventListener("click", ()=>emPT() ? navegar({ vista:"escola" }) : abrirCaminho());
   }
 }
 /* O cartão da página inicial: "Comece aqui" para quem ainda não montou o caminho; para quem montou, o estudo de hoje. */
-function preencherCaminhoInicio(T){
-  const caixa = $("caminhoInicio");
+async function preencherCaminhoInicio(T){
+  if(!$("caminhoInicio")) return;
+  const D = emPT() ? await escolaDados() : null, caixa = $("caminhoInicio");    // as aulas estão em português
   if(!caixa) return;
-  const x = t().cm, c = est.caminho;
+  const x = t().cm, y = t().ec, c = est.caminho, px = D && proximaAula(D);
+  const comecou = Object.keys(est.progresso).some(k=>k.startsWith("aula-")) || (px && (est.aulas.e[px.a.id] || {}).m > 0);
+  const onde = px && y.aulaDe.replace("{e}", px.e.titulo).replace("{n}", px.n + 1).replace("{t}", px.e.aulas.length);
+  if(!c && px){                          // as aulas: o convite para quem chega; a próxima, para quem já começou
+    caixa.className = "cartao-mesa cm-caminho comece";
+    caixa.innerHTML = `<div><p class="cm-rotulo">${comecou ? esc(onde) : x.comeceChapeu}</p><h2 class="cm-titulo">${comecou ? esc(px.a.titulo) : x.comeceTit}</h2>
+      <p class="cm-nota">${comecou ? y.minutos.replace("{n}", px.a.min) : y.cartaoTxt}</p></div>
+      <div class="cm-rodape"><span>${comecou ? "" : x.comeceNota}</span><a class="cm-acao cm-acao-2" href="/comece/">${y.verTodas}</a>
+      <a class="cm-acao" href="${urlAula(px.a.id)}">${((est.aulas.e[px.a.id] || {}).m > 0 ? y.continuar : y.fazer).replace("{n}", px.n + 1)} ›</a></div>`;
+    caixa.classList.remove("oculto");
+    return;
+  }
   if(!c){
     const dadosEx = passosDoDia(T, { ...CAMINHO_PRONTO, ini: diaLocal(Date.now()) }, [], false, (tr, i, p)=>passoFeito(tr, i) || (p.t === "cap" && foiLido(p.l, p.c))).map(([tr, i])=>dadosPasso(T, tr, i));
     caixa.className = "cartao-mesa cm-caminho comece";
@@ -5411,7 +5694,8 @@ function preencherCaminhoInicio(T){
     caixa.className = "cartao-mesa cm-caminho";
     caixa.innerHTML = `<div><p class="cm-rotulo">${x.hojeTit} <span>${descanso ? "" : x.feitosHoje.replace("{a}", feitos).replace("{b}", dados.length)}</span></p>
       <h2 class="cm-titulo">${descanso ? x.descanso : prox ? esc(prox.tit) : x.feitoHoje}</h2>
-      ${prox && prox.sub ? `<p class="cm-nota">${esc(encurtar(prox.sub, 160))}</p>` : ""}</div>
+      ${prox && prox.sub ? `<p class="cm-nota">${esc(encurtar(prox.sub, 160))}</p>` : ""}
+      ${px ? `<p class="cm-nota cm-aula"><a href="${urlAula(px.a.id)}">${esc(y.proxAula.replace("{t}", px.a.titulo))} ›</a></p>` : ""}</div>
       <div class="cm-rodape"><span>${dados.map(d=>`<i class="cmh-ponto${d.feito ? " ok" : ""}"></i>`).join("")}</span>
       <button type="button" class="cm-acao" id="btnCaminhoInicio">${x.continuar}</button></div>`;
   }
@@ -5686,6 +5970,7 @@ function atualizarTelas(tipos){
   if(/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName) || est.gaveta) return;
   const mexeu = (...l)=>l.some(tp=>tipos.has(tp));
   if(est.vista === "perfil") return;
+  if(est.vista === "escola"){ if(!est.aula && mexeu("plano", "lido", "estado")) renderizar({ manter:true }); return; }   // na aula, não mexe no que a pessoa está fazendo
   if(est.vista === "inicio" ? mexeu("estado", "lido") : est.vista === "livro" ? mexeu("lido") : mexeu("nota", "marca", "lido"))
     renderizar({ manter:true });
 }
@@ -5881,7 +6166,7 @@ async function iniciar(){
   $("navTemas").addEventListener("click", ()=>abrirBusca("temas"));
   $("navConf").addEventListener("click", ()=>{ location.href = "/confissoes/"; });   // páginas avulsas, fora do app
   $("navFamilia").addEventListener("click", ()=>{ location.href = "/familia/"; });
-  $("navCaminho").addEventListener("click", ()=>abrirCaminho());
+  $("navCaminho").addEventListener("click", ()=>{ fecharPaineis(); navegar({ vista:"escola" }); });
   $("navPais").addEventListener("click", ()=>{ location.href = "/pais/"; });
   $("navLeituras").addEventListener("click", ()=>{ location.href = "/leituras/"; });
   $("navTresd").addEventListener("click", ()=>{ location.href = "/3d/"; });
@@ -5993,7 +6278,7 @@ async function iniciar(){
   // botão voltar/avançar do navegador e links antigos com "#/JHN/3"
   const seguirRota = ()=>{
     const r = lerRota(), antigoHash = /^#\//.test(location.hash);
-    const mesma = r.vista===est.vista && (r.vista==="inicio" || r.livro===est.livro || (r.vista==="perfil" && r.apelido===est.apelidoPub))
+    const mesma = r.vista===est.vista && (r.vista==="inicio" || r.livro===est.livro || (r.vista==="perfil" && r.apelido===est.apelidoPub) || (r.vista==="escola" && r.aula===est.aula))
       && (r.vista!=="cap" || r.cap===est.cap);
     if(mesma && !antigoHash){
       if(r.plano !== undefined) return abrirPlano(r.plano, r.dia);
