@@ -160,6 +160,11 @@ export function montar(ctx) {
   bt?.addEventListener("click", () => trocar(est.quer ? 0 : 1));
   const mundo = {
     zonas: ["fora"], paradas, alvos, alcance, cotas, lugarPessoa, pessoa: gente, corpos, contas, NOSSO, portais: [], longe: 1500,
+    andar: {
+      caixa: [-62, -42, 62, 74], corte: 4.2, fundo: -6, semente: [22, 9], inicio: [13, 11], como: { pedra: "davi" },
+      perto: { altura: [0.5, 5, 8], couraca: [1.6, 3.4, 1.8], lanca: [-3.4, 3.2, 2], pernas: [2.6, -3.4, 3], escudeiro: [6.4, 5.4, 3.4], davi: [DX, DZ, 9] },
+      arrumar() { const v = regua.visible; regua.visible = false; return () => { regua.visible = v; }; },
+    },
     mexendo: () => est.menor !== est.quer || (est.id === "pedra" && est.voo < 1),
     aoChegar(id) { est.id = id; if (bt) bt.hidden = !["visao", "altura"].includes(id); if (!["visao", "altura"].includes(id)) trocar(0); regua.visible = id === "altura"; const p = id === "pedra"; daviA.visible = !p; daviB.visible = gPedra.visible = caja.visible = p; est.voo = calmo ? 0.62 : 0; desenhista.shadowMap.needsUpdate = true; },
     quadro(t, dt, camera) {

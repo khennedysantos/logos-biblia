@@ -188,7 +188,14 @@ export function montar(ctx) {
   bt?.addEventListener("click", () => trocar(est.quer ? 0 : 1));
   const mundo = {
     zonas: ["fora", "santo", "santissimo"], paradas, alvos, alcance, cotas, lugarPessoa, pessoa: gente, corpos, contas, NOSSO, longe: 2600, perto: 0.2,
-    portais: [{ ponto: [1.5, 7.2, 0], dentro: [-1, 0, 0], raio: 30, abrir: abrePorta }, { ponto: [xs, 6, 0], dentro: [-1, 0, 0], raio: 15, abrir: veu }],
+    portais: [{ ponto: [1.5, 7.2, 0], dentro: [-1, 0, 0], raio: 30, meia: 5.6, fundo: 2.6, abrir: abrePorta }, { ponto: [xs, 6, 0], dentro: [-1, 0, 0], raio: 15, abrir: veu }],
+    andar: {
+      caixa: [-90, -64, 118, 64], corte: 3.7, fundo: -6, semente: [84, 14], inicio: [88, 7], raio: 0.8,
+      muro: [[-C - 6, -L - 12, FX, -L], [-C - 6, L, FX, L + 12], [-C - 12, -L, -C, L], [xs - 0.5, -L, xs + 0.5, L], [0, -L, FX, L]],
+      passagem: [[-1.4, -2.9, FX + 0.6, 2.9, 0], [xs - 1.4, -2.4, xs + 1.4, 2.4, 0]], pode: (id) => id !== "maior", mira: () => est.quer ? [0, -C, -L, 0, L] : null,
+      zona: (x, z) => x > 0 || x < -C || Math.abs(z) > L ? "fora" : x > xs ? "santo" : "santissimo", entrar: () => trocar(0),
+      perto: { altar: [ax + 4, 0, 24], mar: [mx, mz, 13], pias: [-4, zf + 17, 24], colunas: [NOSSO.colunaX + 6, 0, 14], santo: [-6, 0, 12], candelabros: [-19, -3, 7], santissimo: [xs - 5, 0, 20] },
+    },
     mexendo: () => est.k !== est.quer,
     aoChegar(id) { est.id = id; if (bt) bt.hidden = !FORA.includes(id); trocar(id === "casa" ? 1 : 0); },
     quadro(t, dt, camera) {

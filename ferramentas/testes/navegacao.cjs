@@ -194,7 +194,7 @@ async function testar(motor, nomeMotor, rapido) {
     await p.click('#v6 .acao[data-acao="original"]');
     await p.click('#v6 .inter-palavra[data-strong="H543"]');
     await p.click('#v6 .lex-significa');
-    await esperar(p, () => location.pathname === "/palavras/amem/" && /isto é firme/.test(document.querySelector(".pl-resumo").textContent));
+    await esperar(p, () => location.pathname === "/palavras/amem/" && /isto é firme/.test(document.querySelector(".pl-resumo")?.textContent || ""));
   });
   await teste("Êxodo 25 leva à arca em 3D, nas medidas do texto", 1280, async (p) => {
     p.setDefaultTimeout(90000);
@@ -230,6 +230,30 @@ async function testar(motor, nomeMotor, rapido) {
     if (erradas.length) throw new Error(erradas.join("; "));
   });
   // As outras cenas: cada medida é [nome, o que o modelo tem, o id no texto ou o número esperado, folga]
+  // andar a pé: do lugar em que a cena abre, chega-se a cada peça sem atravessar nada (onde há WebGL)
+  const A_PE = { "arca-de-noe": ["aposentos", "madeira", "tamanho"], tabernaculo: ["altar", "candelabro", "veu", "arca"], golias: ["couraca", "davi"], templo: ["mar", "santo", "santissimo"], "tumulo-vazio": ["porta", "lugar", "lenco"] };
+  for (const [cena, pecas] of Object.entries(A_PE)) await teste("anda-se a pé pela cena " + cena, 1280, async (p) => {
+    await p.goto(BASE + "/3d/" + cena + "/");
+    await p.waitForFunction(() => document.documentElement.classList.contains("pronto3d") || document.getElementById("aviso3d")?.classList.contains("sem-3d"), null, { timeout: 60000 });
+    if (!(await p.evaluate(() => !!window.Sola3D))) return;
+    if (!(await p.locator("#btAndar").isVisible())) throw new Error("falta o botão Andar a pé");
+    const erros = await p.evaluate((pecas) => {
+      const { pe, mundo } = Sola3D, A = mundo.andar, m = pe.mapear(), r = [], c = A.passo ?? 0.5, W = Math.round((A.caixa[2] - A.caixa[0]) / c);
+      const livre = () => m.anda[Math.floor((pe.eu.z - A.caixa[1]) / c) * W + Math.floor((pe.eu.x - A.caixa[0]) / c)];
+      if (!pe.comecar()) return ["não começa a andar"];
+      for (const id of pecas) {
+        if (!pe.ir(id)) { r.push("sem caminho até " + id); continue; }
+        let n = 0, fora = 0; while (pe.mexendo() && n++ < 3000) { pe.quadro(0.04); if (!livre()) fora++; }
+        if (n >= 3000) r.push(id + ": não para de andar"); if (fora) r.push(id + ": passou " + fora + " vezes por dentro de alguma coisa");
+        const [x, , z] = mundo.paradas[id].alvo, d = Math.hypot(x - pe.eu.x, z - pe.eu.z); if (id !== "aposentos" && id !== "tamanho" && d > 26) r.push(id + ": parou a " + d.toFixed(1) + " côvados");
+        if (Sola3D.estado().atual !== id) r.push("chegou a " + id + " com a explicação de " + Sola3D.estado().atual);
+      }
+      return r;
+    }, pecas);
+    if (erros.length) throw new Error(erros.join("; "));
+    await p.evaluate(() => new Promise((r) => { Sola3D.pe.avancar(-0.3); let n = 0; const f = () => ++n > 4 ? r() : requestAnimationFrame(f); f(); }));   // e desenha uns quadros a pé: erro ali reprova
+  });
+
   const CENAS_3D = {
     "arca-de-noe": (c, n) => [["comprimento", c.arca[0], "arca.c"], ["largura", c.arca[2], "arca.l"], ["altura", c.arca[1], "arca.a"], ["pisos", n.pisos, "pisos"], ["pessoas", n.pessoas, "pessoas"]],
     golias: (c, n) => [["altura de Golias", c.golias[1], "golias.a", 0.03], ["ponta da lança, em siclos", n.ponta, "ponta", 1], ["pedras", n.pedras, "pedras"]],

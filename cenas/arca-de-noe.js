@@ -330,6 +330,14 @@ export function montar(ctx) {
     perto: 0.3, longe: 2100,
     zonas: ["fora", "dentro"], paradas, alvos, alcance, cotas, lugarPessoa, pessoa: gente, corpos, contas, NOSSO,
     portais: [{ ponto: [DX, PY + 4.6, Z + 1], dentro: [0, 0, -1], raio: 46, abrir: (k) => { est.passa = k; } }],
+    andar: {   // anda-se no campo, pela rampa e no corredor do segundo piso
+      caixa: [-172, -58, 172, 118], corte: PY + 3.9, fundo: -2, semente: [DX + 20, 70], inicio: [DX + 9, 80],
+      muro: [[-X, -K - 0.4, X, -K + 0.4], [-X, K - 0.4, DX - 5, K + 0.4], [DX + 5, K - 0.4, X, K + 0.4], [DX - 5.4, K, DX - 4.8, Z], [DX + 4.8, K, DX + 5.4, Z]],
+      passagem: [[DX - DL + 0.8, Z - 1.6, DX + DL - 0.8, Z + 1.4, PY]], pode: (id) => !TEMPO_DE[id], mira: () => est.quer ? [PY, -X + 1, -Z + 1, X - 1, Z - 1] : null,
+      zona: (x, z) => Math.abs(x) < X && Math.abs(z) < Z ? "dentro" : "fora", entrar: () => abrirArca(false),
+      perto: { porta: [DX + 3, Z + 34, 30], madeira: [-131, 48, 24], tamanho: [158, 30, 40], aposentos: [DX - 14, 0, 300] },
+      arrumar() { const v = [gDentro.visible, gFila.visible]; gDentro.visible = gFila.visible = true; return () => { [gDentro.visible, gFila.visible] = v; }; },
+    },
     mexendo: () => est.k < 1 || est.corte !== est.quer,
     aoChegar(id) {
       if (id !== "pisos" && est.id === "pisos" && id !== "visao") abrirArca(false);
@@ -361,6 +369,8 @@ export function montar(ctx) {
       const q = dentro ? 1 : 0;
       if (est.dentro !== q) { est.dentro = q; const a = TEMPOS[est.para]; espaco.environment = firma.ambiente(est.k > 0.5 ? est.para : est.de); espaco.environmentIntensity = dentro ? 0.3 : a.amb; ar.intensity = dentro ? 0.3 : a.ar; desenhista.toneMappingExposure = dentro ? 1.25 : a.exp; }
       const tr = calmo ? 0 : Math.sin(t * 9.1) * 0.05 + Math.sin(t * 23.7) * 0.035; l1.intensity = dentro ? 62 * (1 + tr) : est.corte * 60; l2.intensity = dentro ? 62 * (1 - tr) : est.corte * 60;
+      // a pé, as lamparinas acesas são as do trecho em que a pessoa está
+      if (mundo.aPe && dentro) { const f = camera.matrixWorld.elements[8]; l1.position.x = camera.position.x; l2.position.x = camera.position.x - f * 28; } else { l1.position.x = 10; l2.position.x = -18; }
       if (agua.m.visible) agua.u.tm.value = calmo ? 4 : t;
       if (chuva.gr.visible) { chuva.gr.position.set(p.x, p.y - 60 - (calmo ? 0 : (t * 95) % 120), p.z); }
       if (pomba.visible && !calmo) { pomba.position.y = JY - 0.5 + Math.sin(t * 1.3) * 0.22; corvo.position.x = jx - 26 + Math.sin(t * 0.3) * 7; corvo.position.y = JY + 5 + Math.sin(t * 0.7) * 1.2; }

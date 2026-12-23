@@ -53,6 +53,7 @@ ESTILO_3D = ESTILO_PAIS + """<style>
 .p3-botoes{position:absolute;right:.7rem;top:.7rem;display:flex;flex-direction:column;align-items:flex-end;gap:.4rem}
 .p3-botoes button,.p3-anda button{border:1px solid rgba(255,248,232,.28);background:rgba(29,24,17,.76);color:#fdf6e6;border-radius:.35rem;cursor:pointer;
   font:600 .82rem/1.2 var(--ui);min-height:2.5rem;padding:.45rem .8rem}
+.p3-botoes button[hidden]{display:none}
 .p3-botoes button:hover,.p3-anda button:hover:not(:disabled){background:rgba(60,45,28,.92)}
 .p3-botoes button[aria-pressed="true"]{background:#fff3d6;color:#3b2a12;border-color:#fff3d6}
 .p3-anda{position:absolute;left:50%;bottom:.8rem;transform:translateX(-50%);display:flex;align-items:stretch;gap:.35rem;max-width:calc(100% - 1.2rem)}
@@ -206,14 +207,14 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
         titulo = f'{d["nome"]} em 3D'
         url = f"/3d/{cid}/"
         capa = f"/cenas/img/{cid}.jpg"
-        scripts = json.dumps([versao("vendor/three/three.min.js"), versao("cenas/motor.js"), versao(f"cenas/{cid}.js")] + ([versao("cenas/cenario.js")] if cid != "tabernaculo" else []))
+        scripts = json.dumps([versao("vendor/three/three.min.js"), versao("cenas/motor.js"), versao(f"cenas/{cid}.js"), versao("cenas/andar.js")] + ([versao("cenas/cenario.js")] if cid != "tabernaculo" else []))
         html = (
             f'<div class="p3-linha"><h1>{e(titulo)}</h1><a href="/3d/">Todas as cenas</a><a class="p3-ir" href="#texto">Ler tudo em texto</a></div>'
             f'<div class="p3-cena"><div id="palco3d"><img src="{capa}" alt="" width="1600" height="900">'
-            f'<canvas id="tela3d" tabindex="0" role="img" aria-label="{e(titulo)}: arraste ou use as setas do teclado para girar"></canvas><div id="marcas3d"></div>'
-            f'{PLANTAS[cid]()}<div class="p3-botoes"><button type="button" id="btMedidas" aria-pressed="false">Medidas</button>'
+            f'<canvas id="tela3d" tabindex="0" role="img" aria-label="{e(titulo)}: arraste ou use as setas do teclado para girar; clique no chão, ou use as teclas W, A, S e D, para andar"></canvas><div id="marcas3d"></div>'
+            f'{PLANTAS[cid]()}<div class="p3-botoes"><button type="button" id="btAndar" aria-pressed="false" hidden><span>Andar a pé</span></button><button type="button" id="btMedidas" aria-pressed="false">Medidas</button>'
             f'<button type="button" id="btCena"><span></span></button><button type="button" id="btCheio" aria-pressed="false"><span>Tela cheia</span></button></div>'
-            '<p id="dica3d">Arraste para girar e toque numa peça</p>'
+            '<p id="dica3d">Toque no chão para andar, arraste para olhar</p>'
             '<div class="p3-anda"><button type="button" id="antes3d" aria-label="Parada anterior">‹</button><p aria-live="polite"><span id="nome3d"></span>'
             '<small id="conta3d"></small></p><button type="button" id="depois3d" aria-label="Próxima parada">›</button></div>'
             f'<p id="falta3d">Carregando a cena…</p></div><aside id="painel3d" aria-label="Explicação">{secoes[0].replace(chr(34) + "t-visao" + chr(34), chr(34) + "p-inicio" + chr(34))}</aside></div>'
@@ -225,7 +226,7 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
             f'<p class="fonte">Cena, modelos e textos do Sola. Texto bíblico: Bíblia Livre. Comentário: {" e ".join(dict.fromkeys(autores))}, em tradução automática. '
             'Desenho em 3D com three.js (MIT).</p></div>'
             f'<script type="application/json" id="dados3d">{json.dumps(leve, ensure_ascii=False, separators=(",", ":"))}</script>'
-            f'<script type="module">const F=document.getElementById("falta3d");try{{const [T,m,c,k]=await Promise.all({scripts}.map(u=>import(u)));m.abrir(T,c,k);window.SolaContar&&SolaContar("ferr:tresd")}}'
+            f'<script type="module">const F=document.getElementById("falta3d");try{{const [T,m,c,a,k]=await Promise.all({scripts}.map(u=>import(u)));m.abrir(T,c,k,a);window.SolaContar&&SolaContar("ferr:tresd")}}'
             'catch(x){console.warn(x);F.textContent="Seu navegador não abriu a cena em 3D. A explicação de cada peça está logo abaixo, em texto."}</script>')
         seo = cabeca_seo(site + url, titulo, d["desc"], "article", [("Sola", "/"), ("Sola em 3D", "/3d/"), (d["nome"], url)]).replace("/og.png", f"/cenas/img/{cid}-og.jpg")
         arq = raiz / "3d" / cid / "index.html"

@@ -3,7 +3,7 @@
    modelos e diz onde ficam as paradas. O texto vem pronto da página (seções #t-<parada>), então sem WebGL a página continua
    inteira para ler. */
 
-export function abrir(T, cena, extra) {
+export function abrir(T, cena, extra, passos) {
   const $ = (id) => document.getElementById(id);
   const palco = $("palco3d"), tela = $("tela3d"), marcas = $("marcas3d"), painel = $("painel3d");
   const dados = JSON.parse($("dados3d").textContent);
@@ -31,7 +31,7 @@ export function abrir(T, cena, extra) {
   // ---------- câmera ----------
   const paradas = dados.paradas, ordem = paradas.map((p) => p.id);
   const alvo = new T.Vector3(), polar = { r: 10, th: 0, ph: 1 }, giro = { th: 0, ph: 0 };
-  let atual = null, voo = null, sujo = 3, ativo = performance.now(), retrato = 1;
+  let atual = null, pe = null, voo = null, sujo = 3, ativo = performance.now(), retrato = 1;
 
   const vet = (a) => new T.Vector3(a[0], a[1], a[2]);
   /** a posição da parada: numa tela em pé, a câmera se afasta (recuo) para a peça caber na largura, ou usa a posição emPe */
@@ -56,18 +56,19 @@ export function abrir(T, cena, extra) {
 
   /** ir a uma parada: passa pelas portas entre uma zona e outra (a câmera não atravessa parede) */
   function ir(id, { corte = false, historico = true, refazer = false } = {}) {
-    if (!mundo.paradas[id] || (id === atual && !refazer)) return;
-    const de = atual, fim = posicao(id);
-    if (!refazer) mudarPainel(id);
+    if (!mundo.paradas[id] || (id === atual && !refazer && !pe?.ativo)) return;
+    const de = atual, fim = posicao(id), aPe = !!pe?.ativo, lugar = aPe && mundo.andar.zona?.(camera.position.x, camera.position.z);
+    if (aPe) { camera.getWorldDirection(alvo).multiplyScalar(5).add(camera.position); pe.sair(); mostrarPe(); }
+    if (!refazer || aPe) mudarPainel(id);
     if (historico) history.replaceState(history.state, "", id === ordem[0] ? location.pathname : "#" + id);
     atual = id; giro.th = giro.ph = 0;
-    mundo.aoChegar?.(id);
+    mundo.aoChegar?.(id); mostrarPe();
     if (corte || calmo || !de) {
       voo = null; focar(lente(id)); alvo.copy(fim.alvo); lerPolar(fim.pos); aplicarPolar(); sujo = 3; mostrarMedidas(); return;
     }
     const zona = (p) => mundo.zonas.indexOf(paradas[ordem.indexOf(p)].zona);
     const pts = [camera.position.clone()], olhos = [alvo.clone()], cruza = [];
-    const a = zona(de), b = zona(id), alto = mundo.paradas[de].alto || mundo.paradas[id].alto;
+    const a = lugar ? mundo.zonas.indexOf(lugar) : zona(de), b = zona(id), alto = aPe ? mundo.paradas[id].alto && camera.position.y > 12 : mundo.paradas[de].alto || mundo.paradas[id].alto;
     const passo = b > a ? 1 : -1;
     for (let z = a; z !== b; z += passo) {
       const porta = mundo.portais[passo > 0 ? z : z - 1];
@@ -100,24 +101,55 @@ export function abrir(T, cena, extra) {
   const distancia = () => { const [a, b] = [...dedos.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
   tela.addEventListener("pointermove", (e) => {
     const d = dedos.get(e.pointerId);
-    if (!d) { if (!toque) tela.style.cursor = apontar(e) ? "pointer" : "grab"; return; }
+    if (!d) { if (!toque) passar(e); return; }
     const dx = e.clientX - d.x, dy = e.clientY - d.y; d.x = e.clientX; d.y = e.clientY;
     andou += Math.abs(dx) + Math.abs(dy); acordar();
     if (voo) return;
-    if (dedos.size === 2) { const v = distancia(); if (vao > 0) aproximar(vao / v); vao = v; return; }
+    if (dedos.size === 2) { const v = distancia(); if (vao > 0) { if (pe?.ativo) pe.avancar((v - vao) * 0.03); else aproximar(vao / v); } vao = v; return; }
     if (andou < 5) return;
     const f = 4.2 / Math.max(tela.clientHeight, 420);
+    if (pe?.ativo) { pe.girar(dx * f * 0.62, dy * f * 0.62); return; }
     giro.th = dx * f; giro.ph = -dy * f * 0.8; girar(giro.th, giro.ph);
   });
   const soltar = (e) => {
     if (!dedos.delete(e.pointerId)) return;
-    if (e.type === "pointerup" && andou < 7 && !voo) { const id = apontar(e); if (id) ir(id); }
+    if (e.type === "pointerup" && andou < 7 && !voo) {
+      if (pe?.ativo) { pe.parar(); caminhar(e); return; }
+      const id = apontar(e);
+      if (id && id !== atual) ir(id); else if (pe?.pode(atual)) caminhar(e);
+    }
   };
+  // ---------- a pé: clicar no chão e andar até lá (cenas/andar.js) ----------
+  const btPe = $("btAndar");
+  const mirar = (e) => { const r = tela.getBoundingClientRect(); return pe.mirar(e.clientX - r.left, e.clientY - r.top, r.width, r.height, atual); };
+  function comoAndar() {   // algumas paradas são outra hora da cena: quem sai andando dela vai para a hora em que se anda
+    const id = mundo.andar.como?.[atual]; if (id && id !== atual) chegarPe(id);
+  }
+  function caminhar(e) {
+    const antes = pe.ativo, m = mirar(e); if (!pe.clicar(m)) return;
+    if (!antes) comecou();
+  }
+  function comecou() { limparMedidas(); comoAndar(); mostrarPe(); giro.th = giro.ph = 0; sujo = 3; palco.classList.add("mexeu"); if (!comecou.foi) { comecou.foi = true; window.SolaContar?.("ferr:andar3d"); } }
+  function chegarPe(id) { if (id === atual) return; mudarPainel(id); history.replaceState(history.state, "", id === ordem[0] ? location.pathname : "#" + id); atual = id; mundo.aoChegar?.(id); if (medindo) mostrarMedidas(); mostrarPe(); }
+  function mostrarPe() { if (!btPe) return; btPe.hidden = !pe || !(pe.ativo || pe.pode(atual)); btPe.setAttribute("aria-pressed", !!pe?.ativo); btPe.querySelector("span").textContent = pe?.ativo ? "Parar de andar" : "Andar a pé"; }
+  btPe?.addEventListener("click", () => { palco.classList.add("mexeu"); if (pe.ativo) ir(atual, { refazer: true, historico: false }); else if (!voo && pe.comecar()) comecou(); tela.focus({ preventScroll: true }); acordar(); });
+  let passou = 0;
+  function passar(e) {
+    const id = pe?.ativo || voo ? null : apontar(e); tela.style.cursor = id ? "pointer" : "grab";
+    if (!pe || voo || pe.indo || !(pe.ativo || pe.pode(atual)) || performance.now() - passou < 70) return;
+    const t0 = performance.now(), m = id ? null : mirar(e); pe.mostrar(m); passou = performance.now() + (performance.now() - t0) * 4; if (m) tela.style.cursor = "pointer"; sujo = Math.max(sujo, 2);   // aparelho lento mira menos vezes
+  }
+  tela.addEventListener("pointerleave", () => { pe?.mostrar(null); sujo = 2; });
+  addEventListener("blur", () => pe?.soltarTeclas());
+  tela.addEventListener("blur", () => pe?.soltarTeclas());
+  tela.addEventListener("keyup", (e) => { pe?.tecla(e, false); });
   tela.addEventListener("pointerup", soltar); tela.addEventListener("pointercancel", soltar);
-  tela.addEventListener("wheel", (e) => { e.preventDefault(); if (!voo) aproximar(Math.exp(T.MathUtils.clamp(e.deltaY, -80, 80) * 0.0022)); }, { passive: false });
+  tela.addEventListener("wheel", (e) => { e.preventDefault(); if (pe?.ativo) pe.avancar(-T.MathUtils.clamp(e.deltaY, -80, 80) * 0.006); else if (!voo) aproximar(Math.exp(T.MathUtils.clamp(e.deltaY, -80, 80) * 0.0022)); }, { passive: false });
   tela.addEventListener("keydown", (e) => {
     const g = { ArrowLeft: [-0.12, 0], ArrowRight: [0.12, 0], ArrowUp: [0, -0.08], ArrowDown: [0, 0.08] }[e.key];
-    if (voo) return;
+    if (voo || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (pe && !pe.ativo && /^Key[WASD]$/.test(e.code) && pe.pode(atual) && pe.comecar()) comecou();
+    if (pe?.ativo) { if (pe.tecla(e, true)) { e.preventDefault(); acordar(); } return; }
     if (g) { girar(...g); e.preventDefault(); } else if (e.key === "+" || e.key === "=") aproximar(0.88); else if (e.key === "-") aproximar(1.14);
   });
   function girar(dth, dph) {
@@ -147,7 +179,7 @@ export function abrir(T, cena, extra) {
     const b = document.createElement("button");
     b.type = "button"; b.className = "marca3d"; b.innerHTML = `<i></i><span></span>`;
     b.lastChild.textContent = paradas[ordem.indexOf(o.userData.id)].nome;
-    b.addEventListener("click", () => ir(o.userData.id));
+    b.addEventListener("click", () => { if (!(pe?.ativo && pe.ir(o.userData.id))) ir(o.userData.id); });
     marcas.append(b);
     return { id: o.userData.id, el: b, ponto: vet(o.userData.nome) };
   });
@@ -157,7 +189,8 @@ export function abrir(T, cena, extra) {
     return tmp.z < 1 && Math.abs(tmp.x) < 1.02 && Math.abs(tmp.y) < 1.02 ? [(tmp.x + 1) / 2 * palco.clientWidth, (1 - tmp.y) / 2 * palco.clientHeight] : null;
   }
   function atualizarNomes() {
-    const vis = voo ? [] : mundo.alcance(atual), ocupados = [];
+    const entrando = pe?.ativo && mundo.andar.zona && mundo.andar.zona(camera.position.x, camera.position.z) !== paradas[ordem.indexOf(atual)].zona;   // ainda do outro lado da parede
+    const vis = voo || entrando ? [] : mundo.alcance(atual), ocupados = [];
     for (const n of nomes) {
       const p = vis.includes(n.id) && n.id !== atual ? naTela(n.ponto) : null;
       n.el.hidden = !p;
@@ -233,8 +266,9 @@ export function abrir(T, cena, extra) {
 
   // ---------- desenho ----------
   /** o campo de visão da parada; em tela em pé ele cresce para manter a largura */
-  function lente(id) {
-    const f = mundo.paradas[id]?.fov ?? 50, prop = palco.clientWidth / Math.max(1, palco.clientHeight);
+  const lentePe = () => pe.fov(lente(null, mundo.andar.fov ?? 58));
+  function lente(id, f = mundo.paradas[id]?.fov ?? 50) {
+    const prop = palco.clientWidth / Math.max(1, palco.clientHeight);
     return prop >= 1.25 ? f : Math.min(f + 17, T.MathUtils.radToDeg(2 * Math.atan(Math.tan(T.MathUtils.degToRad(f / 2)) * 1.25 / prop)));
   }
   const focar = (f) => { if (Math.abs(camera.fov - f) > 0.01) { camera.fov = f; camera.updateProjectionMatrix(); } };
@@ -243,9 +277,9 @@ export function abrir(T, cena, extra) {
     desenhista.setPixelRatio(nitidez); desenhista.setSize(l, a, false);
     const prop = l / a;
     retrato = Math.max(1, 1.25 / prop);
-    camera.aspect = prop; camera.fov = lente(atual);
-        camera.updateProjectionMatrix();
-    if (atual && !voo) { const f = posicao(atual); alvo.copy(f.alvo); lerPolar(f.pos); aplicarPolar(); }
+    camera.aspect = prop; camera.fov = pe?.ativo ? lentePe() : lente(atual);
+    camera.updateProjectionMatrix();
+    if (atual && !voo && !pe?.ativo) { const f = posicao(atual); alvo.copy(f.alvo); lerPolar(f.pos); aplicarPolar(); }
     sujo = 3;
   }
   new ResizeObserver(medir).observe(palco);
@@ -258,11 +292,12 @@ export function abrir(T, cena, extra) {
     requestAnimationFrame(quadro);
     const dt = Math.min(0.05, (agora - antes) / 1000);
     if (!naVista || document.hidden) { antes = agora; return; }
-    const mexendo = voo || agora - ativo < 1500 || mundo.mexendo?.();
+    const mexendo = voo || pe?.mexendo() || agora - ativo < 1500 || mundo.mexendo?.();
     if (!mexendo && !sujo) { if (calmo) { antes = agora; return; } pula = !pula; if (pula) return; }   // parado: só as chamas, a meio ritmo
     if (mexendo && agora - antes < 100) { soma += agora - antes; if (++conta === 45) { if (soma / conta > 28 && nitidez > 1) { nitidez = Math.max(1, nitidez * 0.72); medir(); } conta = soma = 0; } }
     antes = agora; tempo += dt;
-    if (voo) {
+    if (pe?.ativo) { if (pe.mexendo()) sujo = 2; pe.quadro(dt); if (pe.ativo) focar(lentePe()); }
+    else if (voo) {
       voo.t = Math.min(1, voo.t + dt / voo.dur);
       const u = voo.curva.getUtoTmapping(suave(voo.t));
       voo.curva.getPoint(u, camera.position); voo.olhar.getPoint(u, alvo); camera.lookAt(alvo); focar(voo.f0 + (voo.f1 - voo.f0) * suave(voo.t));
@@ -270,7 +305,7 @@ export function abrir(T, cena, extra) {
       sujo = 2;
     } else if (!dedos.size && (Math.abs(giro.th) > 1e-4 || Math.abs(giro.ph) > 1e-4)) { giro.th *= 0.9; giro.ph *= 0.9; girar(giro.th, giro.ph); }
     for (const p of mundo.portais) {
-      const perto = voo && voo.cruza.includes(p) && camera.position.distanceTo(tmp.fromArray(p.ponto)) < p.raio;
+      const perto = pe?.ativo ? pe.passa(p) : voo && voo.cruza.includes(p) && camera.position.distanceTo(tmp.fromArray(p.ponto)) < p.raio;
       p.k = p.k ?? 0;
       const quer = perto ? 1 : 0, novo = p.k + T.MathUtils.clamp(quer - p.k, -dt * 1.1, dt * 1.7);
       if (novo !== p.k) { p.k = novo; p.abrir(suave(novo)); sujo = 2; }
@@ -284,13 +319,15 @@ export function abrir(T, cena, extra) {
 
   mundo.refazer = () => { if (atual) ir(atual, { refazer: true, historico: false }); };
   mundo.avisar = () => { sujo = 3; acordar(); desenhista.shadowMap.needsUpdate = true; };
+  if (passos) pe = passos.aPe(T, { espaco, desenhista, camera, mundo, zonaDe: (id) => paradas[ordem.indexOf(id)].zona, calmo, acordar, abrirPainel: chegarPe });
+  mundo.ficou = () => atual;
   medir();
   const h = location.hash.slice(1);
   ir(mundo.paradas[h] ? h : ordem[0], { corte: true, historico: false });
   medir();
   desenhista.compile(espaco, camera);
   requestAnimationFrame((t) => { antes = t; quadro(t); document.documentElement.classList.add("pronto3d"); });
-  window.Sola3D = { ir, mundo, camera, M, medida, estado: () => ({ atual, voando: !!voo, triangulos: desenhista.info.render.triangles, chamadas: desenhista.info.render.calls }), desenhar: () => { sujo = 3; } };
+  window.Sola3D = { ir, mundo, camera, M, medida, pe, estado: () => ({ atual, voando: !!voo, aPe: !!pe?.ativo, triangulos: desenhista.info.render.triangles, chamadas: desenhista.info.render.calls }), desenhar: () => { sujo = 3; } };
 }
 
 /** o que toda cena usa para construir: juntar geometrias por material, texturas desenhadas em canvas e panos que se abrem */

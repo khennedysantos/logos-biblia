@@ -532,6 +532,13 @@ export function montar(ctx) {
       { ponto: [x0, 3.9, 1.13], dentro: [-1, 0, 0], raio: 9, abrir: cEntrada.abrir },
       { ponto: [veuX, 3.6, 0], dentro: [-1, 0, 0], raio: 6.5, abrir: cVeu.abrir },
     ],
+    andar: {
+      caixa: [-64, -40, 100, 40], corte: 3.9, passo: 0.25, raio: 0.45, olhar: 3.6, semente: [X + 14, 0], inicio: [X + 17, 2.5],
+      muro: [[-X - 0.4, Z - 0.4, X + 0.4, Z + 0.4], [-X - 0.4, -Z - 0.4, X + 0.4, -Z + 0.4], [-X - 0.4, -Z, -X + 0.4, Z], [X - 0.4, -Z, X + 0.4, Z], [x0 - 0.3, -5, x0 + 0.3, 5], [veuX - 0.1, -5, veuX + 0.1, 5], [xF - 1, -6, xF, 6]],
+      passagem: [...[-7.5, -2.5, 2.5, 7.5].map((z) => [X - 1, z - 1.7, X + 1, z + 1.7, 0]), [x0 - 1, 0.2, x0 + 1, 2.05, 0], [veuX - 1, -1.2, veuX + 1, 1.2, 0]],
+      zona: (x, z) => Math.abs(x) > X || Math.abs(z) > Z ? "fora" : Math.abs(z) > 5.2 || x > x0 || x < xF ? "patio" : x > veuX ? "santo" : "santissimo",
+      perto: { porta: [X + 8, 0, 26], altar: [ax, 0, 15], pia: [px, 0, 7.5], tenda: [x0 + 5, 0, 7], santo: [x0 - 3, 0, 5], mesa: [mx, -2, 3], candelabro: [mx, 2, 3], incenso: [ix + 3.4, 0, 2.2], veu: [veuX + 4.6, 2.8, 1.8], arca: [arcaX + 2, 0, 9] },
+    },
     mexendo: () => camadas.some((c) => c.k !== c.quer),
     aoChegar(id) { if (bt) bt.hidden = !["visao", "altar", "pia", "tenda", "porta"].includes(id); if (["santo", "mesa", "candelabro", "incenso", "veu", "arca"].includes(id) && cobertas < topo) cobrir(topo); },
     noPainel(id, el) {
