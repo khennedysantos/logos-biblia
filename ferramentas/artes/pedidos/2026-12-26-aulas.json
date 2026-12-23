@@ -1,0 +1,15 @@
+{
+ "tipo": "anuncio",
+ "selo": "24 aulas",
+ "chapeu": "Seu caminho no Sola",
+ "titulo": "Aprenda a estudar\na *Bíblia*",
+ "texto": "Aulas de uns **dez minutos**, para começar do zero.",
+ "itens": [
+  {"icone": "livro", "texto": "Aprenda com a Bíblia e os catecismos"},
+  {"icone": "marcar", "texto": "Faça você mesmo, no próprio texto"},
+  {"icone": "check", "texto": "Confira se entendeu, sem nota"}
+ ],
+ "caixa": {"titulo": "Não sabe por onde começar?", "texto": "Comece pela aula 1. É de graça e não precisa de cadastro."},
+ "tela": "/comece/",
+ "tema": "claro"
+}
