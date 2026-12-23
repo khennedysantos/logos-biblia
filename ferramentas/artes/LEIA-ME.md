@@ -86,3 +86,9 @@ Se o texto for longo demais, o modelo diminui tudo até caber, e o log avisa "fi
    sem atacar outras tradições.
 4. Sempre verdadeiro: só anuncie o que o site já tem no ar.
 5. Na legenda do post (fora da arte), termine com o endereço da página e "Gratuito e sem anúncios".
+
+## Carrossel das aulas
+
+`node ferramentas/artes/carrossel-aulas.cjs`, com o site servido na porta 8000, faz as 8 imagens de feed (1080 × 1350) que
+apresentam as aulas de `/comece/`, em `ferramentas/artes/saida/aulas-1.png` a `aulas-8.png`. As telas e os títulos vêm do próprio
+site; ao publicar uma etapa nova, acrescente a imagem dela na lista `slides` e mude o número de aulas da capa.
