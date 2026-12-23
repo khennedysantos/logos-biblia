@@ -1,6 +1,8 @@
 """Importa o Novo Testamento da Bíblia Livre na edição do Textus Receptus (lançamento 2018.2.0, fevereiro de 2018) para
 data/bibles/blivre/. O Antigo Testamento é o mesmo nas duas edições da Bíblia Livre (Textus Receptus e Nestle 1904) e fica
-como está; a única mudança nele é o Salmo 46:3, que vinha junto do 46:2.
+o da edição de 2017, com duas mudanças: o Salmo 46:3, que vinha junto do 46:2, e os erros de digitação evidentes, um a um,
+em correcoes_at.json ([{l, c, v, de, para}]: "de" é a grafia da edição de 2017; dá erro se o versículo não tiver nem uma
+nem outra). Nenhuma palavra da tradução é trocada fora disso.
 
 Fonte: github.com/blivre/BibliaLivre, textos/f4/tr (CC BY 3.0 BR; © Diego Santos, Mario Sérgio e Marco Teles), baixada para
 ferramentas/fontes/blivre-<versão>/. O formato "f4" tem um "\\v Jo.1.18" por versículo e os trechos marcados em linhas
@@ -15,6 +17,7 @@ O que o importador ajusta, sem mexer nas palavras da tradução:
 
 uso:  python3 ferramentas/biblia_livre.py              (grava; idempotente)
       python3 ferramentas/biblia_livre.py --conferir   (só diz o que mudaria e o que parece erro)
+      python3 ferramentas/biblia_livre.py --at         (só o Antigo Testamento, que não precisa da fonte baixada)
 depois: interlinear_tr.py aplicar, corrigir_glosas.py aplicar, gerar_palavras.py, gerar_trilhas.py, devocionais.py versos e
 gerar_paginas.py"""
 import json, re, sys, urllib.request
@@ -161,6 +164,23 @@ def importar(livro):
     return v
 
 
+def corrigir_at():
+    """As correções de correcoes_at.json no texto que está em data/: [(arquivo, capítulos)] e quantos versículos mudam"""
+    livros, mudaram = {"PSA": salmo_46()}, set()
+    for x in ler(DATA.parent / "ferramentas" / "correcoes_at.json"):
+        l, c, v, de, para = x["l"], x["c"], x["v"], x["de"], x["para"]
+        assert l not in ARQUIVOS, f"{l} é do Novo Testamento: use CORRECOES"
+        if l not in livros:
+            livros[l] = (TEXTO_PT / f"{l}.json", ler(TEXTO_PT / f"{l}.json"))
+        t = livros[l][1][c - 1][v - 1]
+        if para in t and (de in para or de not in t):
+            continue                                    # já corrigido
+        assert t.count(de) == 1, f"{l} {c}:{v}: o versículo não tem {de!r} uma vez só"
+        livros[l][1][c - 1][v - 1] = t.replace(de, para)
+        mudaram.add((l, c, v))
+    return list(livros.values()), len(mudaram)
+
+
 def salmo_46():
     """46:2 e 46:3 vinham juntos no 46:2 (o 46:3 ficava vazio)"""
     arq = TEXTO_PT / "PSA.json"
@@ -173,8 +193,8 @@ def salmo_46():
 
 def main():
     conferir = "--conferir" in sys.argv
-    saidas, mudam, estranhos = [salmo_46()], 0, []
-    for livro in ARQUIVOS:
+    (saidas, mudam_at), mudam, estranhos = corrigir_at(), 0, []
+    for livro in ARQUIVOS if "--at" not in sys.argv else ():
         arq = TEXTO_PT / f"{livro}.json"
         antes, novo = ler(arq), importar(livro)
         depois = [[novo.pop((c, n)) for n in range(1, len(cap) + 1)] for c, cap in enumerate(antes, 1)]
@@ -189,6 +209,9 @@ def main():
     if not conferir:
         for arq, caps in saidas:
             arq.write_text(json.dumps(caps, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(f"Antigo Testamento: {mudam_at} versículos {'mudariam' if conferir else 'mudaram'}")
+    if "--at" in sys.argv:
+        return
     print(f"Novo Testamento da Bíblia Livre {VERSAO} (Textus Receptus): {mudam} versículos {'mudariam' if conferir else 'mudaram'}")
     for x in estranhos:
         print("  confira:", x)
