@@ -134,7 +134,7 @@ const UI = {
       partes:["Aprenda","Faça","Confira"], segue:["Agora faça","Conferir se entendi","Terminar a aula"], falta:["","Faça as atividades acima para continuar.","Responda às perguntas acima para terminar."],
       isso:"Isso.", ainda:"Ainda não.", ler:"Ler {r}", abrir:"Abrir {r}", lido:"lido", nDeT:"{n} de {t}", resposta:"Sua resposta", soAqui:"O que você escreve fica só neste aparelho.",
       comparar:"Comparar com um exemplo", exemplo:"Um exemplo, sem ser o único jeito:", esconder:"Esconder e completar", dicaLembrar:"Procure a palavra que vem no primeiro espaço vazio.",
-      pronta:"Aula {n} feita", etapaPronta:"Você terminou a etapa {e}", proxima:"Aula {n}: {t}", depois:"Depois da aula", hoje:"Leitura de hoje", ajustar:"Mudar o tempo e os assuntos",
+      pronta:"Aula {n} feita", etapaPronta:"Você terminou a etapa {e}", irEtapa:"Ir para a etapa {e}", proxima:"Aula {n}: {t}", depois:"Depois da aula", hoje:"Leitura de hoje", ajustar:"Mudar o tempo e os assuntos",
       preparo:"em preparo", verTitulos:"Ver o que vem", fimTudo:"Você terminou as aulas que já estão prontas", fimTudoTxt:"A próxima etapa está sendo escrita. Enquanto isso, continue com a leitura de cada dia.",
       voltarAula:"Voltar à aula: {t}", proxAula:"Próxima aula: {t}", cartaoTxt:"Comece pelas aulas: são curtas, de uns dez minutos. Você aprende, faz na própria Bíblia e confere se entendeu.", verTodas:"Ver todas", refazer:"Fazer de novo" },
     cm:{ titulo:"Estudo do dia", chapeu1:"Estudo do dia", q1:"O que você quer <em>aprender</em>?",
@@ -315,7 +315,7 @@ const UI = {
       partes:["Learn","Do","Check"], segue:["Now do it","Check what I understood","Finish the lesson"], falta:["","Do the activities above to go on.","Answer the questions above to finish."],
       isso:"Yes.", ainda:"Not yet.", ler:"Read {r}", abrir:"Open {r}", lido:"read", nDeT:"{n} of {t}", resposta:"Your answer", soAqui:"What you write stays on this device only.",
       comparar:"Compare with an example", exemplo:"One example, not the only way:", esconder:"Hide and complete", dicaLembrar:"Look for the word that goes in the first blank.",
-      pronta:"Lesson {n} done", etapaPronta:"You finished the stage {e}", proxima:"Lesson {n}: {t}", depois:"After the lesson", hoje:"Today's reading", ajustar:"Change the time and the subjects",
+      pronta:"Lesson {n} done", etapaPronta:"You finished the stage {e}", irEtapa:"Go to the stage {e}", proxima:"Lesson {n}: {t}", depois:"After the lesson", hoje:"Today's reading", ajustar:"Change the time and the subjects",
       preparo:"in preparation", verTitulos:"See what is coming", fimTudo:"You finished the lessons that are ready", fimTudoTxt:"The next stage is being written. Meanwhile, keep up with each day's reading.",
       voltarAula:"Back to the lesson: {t}", proxAula:"Next lesson: {t}", cartaoTxt:"", verTodas:"See all", refazer:"Do it again" },
     cm:{ titulo:"Daily study", chapeu1:"Daily study", q1:"What do you want to <em>learn</em>?",
@@ -496,7 +496,7 @@ const UI = {
       partes:["Aprende","Hazlo","Comprueba"], segue:["Ahora hazlo","Comprobar si entendí","Terminar la lección"], falta:["","Haz las actividades de arriba para continuar.","Responde las preguntas de arriba para terminar."],
       isso:"Eso es.", ainda:"Todavía no.", ler:"Leer {r}", abrir:"Abrir {r}", lido:"leído", nDeT:"{n} de {t}", resposta:"Tu respuesta", soAqui:"Lo que escribes queda solo en este dispositivo.",
       comparar:"Comparar con un ejemplo", exemplo:"Un ejemplo, no la única forma:", esconder:"Ocultar y completar", dicaLembrar:"Busca la palabra que va en el primer espacio vacío.",
-      pronta:"Lección {n} hecha", etapaPronta:"Terminaste la etapa {e}", proxima:"Lección {n}: {t}", depois:"Después de la lección", hoje:"Lectura de hoy", ajustar:"Cambiar el tiempo y los temas",
+      pronta:"Lección {n} hecha", etapaPronta:"Terminaste la etapa {e}", irEtapa:"Ir a la etapa {e}", proxima:"Lección {n}: {t}", depois:"Después de la lección", hoje:"Lectura de hoy", ajustar:"Cambiar el tiempo y los temas",
       preparo:"en preparación", verTitulos:"Ver lo que viene", fimTudo:"Terminaste las lecciones que ya están listas", fimTudoTxt:"La próxima etapa se está escribiendo. Mientras tanto, sigue con la lectura de cada día.",
       voltarAula:"Volver a la lección: {t}", proxAula:"Próxima lección: {t}", cartaoTxt:"", verTodas:"Ver todas", refazer:"Hacerla de nuevo" },
     cm:{ titulo:"Estudio del día", chapeu1:"Estudio del día", q1:"¿Qué quieres <em>aprender</em>?",
@@ -584,7 +584,7 @@ const AJUDA = {
         ["marcar","anotacoes","Marcar, anotar e compartilhar","Toque num versículo para marcá-lo com uma das quatro cores de lápis seco, escrever uma anotação, copiar o texto ou compartilhá-lo como imagem. No comentário de Calvino ou de Henry, selecione um trecho para marcá-lo também, ou para levá-lo à anotação do versículo."],
         ["notas","anotacoes","Marcações e anotações","Os versículos marcados (com o texto e o filtro por cor), as suas anotações e os trechos marcados nos comentários num só lugar. Em Meu estudo, toque no número de versículos marcados ou de anotações para abrir."],
         ["planos","planos","Planos de leitura","A Bíblia em um ano, o plano de M'Cheyne (4 leituras por dia, com o Novo Testamento e os Salmos duas vezes), o Novo Testamento em 90 dias, Salmos e Provérbios e os catecismos: Heidelberg em 52 Domingos, Breve Catecismo e Catecismo Batista em 52 semanas (as perguntas e respostas abrem no próprio plano; o botão Memorizar esconde as respostas para você tentar lembrar antes de ver). O Sola lembra em que dia você está. Na página inicial, a pergunta do dia percorre o Breve Catecismo."],
-        ["caminho","lampada","Seu caminho: as aulas","Para aprender do começo: aulas de uns dez minutos em que você aprende, faz na própria Bíblia e confere se entendeu. A etapa Começar já tem 12 aulas. Junto vem a leitura de cada dia, com o tempo e os assuntos que você escolher. O progresso fica guardado, e você pode parar no meio e continuar depois. Fica em Estudar › Seu caminho e na página inicial."],
+        ["caminho","lampada","Seu caminho: as aulas","Para aprender do começo: aulas de uns dez minutos em que você aprende, faz na própria Bíblia e confere se entendeu. As etapas Começar e Fundamentos já estão prontas, com 24 aulas. Junto vem a leitura de cada dia, com o tempo e os assuntos que você escolher. O progresso fica guardado, e você pode parar no meio e continuar depois. Fica em Estudar › Seu caminho e na página inicial."],
         ["familia","coracao","Leitura diária","Todo dia, uma leitura curta, sozinho ou em família: a promessa do dia com o comentário de Spurgeon (1888) e o Luz diária (1875), só versículos juntos por assunto. Fica no menu Estudar › Leitura diária e no cartão da página inicial."],
         ["meu","progresso","Meu estudo","Seu perfil (nome, avatar, capa, versículo de vida), que você pode compartilhar como imagem, a semana de leitura com meta, as últimas 12 semanas, conquistas, a sua prateleira de livros (teologia, filosofia, vida cristã, literatura), o progresso por livro e as marcações. Em Perfil › Personalizar, escolha o tamanho da letra, a confissão em destaque e quais seções aparecem. Funciona sem conta; com conta, dá também para publicar uma página pública do perfil (solabiblia.com.br/perfil/seu-nome)."],
         ["conta","pessoa","Conta e backup","Entrar com o Google é opcional: serve para levar anotações, marcações e progresso para outros aparelhos. Sem conta, tudo fica neste aparelho, e você pode salvar um backup em arquivo em Perfil."],
@@ -5605,10 +5605,11 @@ function atividadeAula(d, f, st, j, x, pronto){
   }
 }
 function fimDaAula(alvo, D, e, n, a, x){
-  const pro = e.aulas[n + 1];
+  const pro = e.aulas[n + 1], etapa = !pro && D.etapas[D.etapas.indexOf(e) + 1], segue = etapa && etapa.aulas;   // a etapa seguinte, se já tem aulas
   alvo.innerHTML = `<div class="escola ec-pronta"><h1 tabindex="-1">${esc(pro ? x.pronta.replace("{n}", n + 1) : x.etapaPronta.replace("{e}", e.titulo))}</h1><p class="ec-intro">${negrito(a.leva)}</p>
     ${!pro && !proximaAula(D) ? `<p class="ec-suave">${x.fimTudoTxt}</p>` : ""}
     ${pro ? `<a class="ec-bt" href="${urlAula(pro.id)}">${esc(x.proxima.replace("{n}", n + 2).replace("{t}", pro.titulo))}</a>` : ""}
+    ${segue ? `<a class="ec-bt" href="${urlAula(segue[0].id)}">${esc(x.irEtapa.replace("{e}", etapa.titulo))}</a>` : ""}
     <a class="ec-bt linha" href="${urlAula()}">${x.volta}</a></div>`;
   window.scrollTo({ top:0, behavior:"instant" });
   alvo.querySelector("h1").focus({ preventScroll:true });

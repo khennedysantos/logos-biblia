@@ -39,7 +39,7 @@ const AVULSAS = ["/biblia/joao/", "/biblia/joao/3/", "/biblia/joao/3/16/", "/lex
   "/dicionario/", "/dicionario/belem/", "/temas/", "/temas/fe/", "/confissoes/", "/confissoes/canones-de-dort/",
   "/confissoes/heidelberg/1/", "/confissoes/westminster/1/", "/confissoes/credos/niceno/", "/confissoes/confissao-escocesa/18/", "/confissoes/segunda-helvetica/15/", "/linha-do-tempo/", "/pais/", "/pais/agostinho/confissoes/1/1/", "/pais/atanasio/encarnacao/", "/pais/atanasio/encarnacao/8/", "/pais/diogneto/carta/", "/pais/inacio-de-antioquia/cartas/4/", "/pais/leao-magno/tomo-a-flaviano/", "/leituras/", "/leituras/jonathan-edwards/pecadores-nas-maos-de-um-deus-irado/",
   "/leituras/spurgeon/encarnacao-e-nascimento-de-cristo/", "/familia/", "/familia/marco/1/", "/atlas/", "/atlas/belem/",
-  "/atlas/jerusalem/", "/natal/", "/palavras/", "/palavras/amem/", "/palavras/emanuel/", "/3d/", "/3d/arca-de-noe/", "/3d/golias/", "/3d/templo/", "/3d/tumulo-vazio/", "/planos/", "/comece/", "/comece/quem-e-jesus/", "/transparencia/", "/apoiar/", "/privacidade/"];
+  "/atlas/jerusalem/", "/natal/", "/palavras/", "/palavras/amem/", "/palavras/emanuel/", "/3d/", "/3d/arca-de-noe/", "/3d/golias/", "/3d/templo/", "/3d/tumulo-vazio/", "/planos/", "/comece/", "/comece/quem-e-jesus/", "/comece/os-dez-mandamentos/", "/transparencia/", "/apoiar/", "/privacidade/"];
 
 async function testar(motor, nomeMotor, rapido) {
   // o WebGL das cenas em 3D (/3d/) no Chromium sem placa de vídeo: desenho por software
@@ -215,6 +215,20 @@ async function testar(motor, nomeMotor, rapido) {
     await esperar(p, () => document.querySelector(".ec-pronta") && JSON.parse(localStorage.getItem("logos_planos"))["aula-comecar"][0]);
     await p.click(".ec-pronta .linha");
     await esperar(p, () => document.querySelectorAll(".ec-lista-aulas .ok").length === 1 && /2/.test(document.querySelector(".ec-agora .ec-bt").textContent));
+  });
+  await teste("as aulas: o fim de uma etapa leva à seguinte", 390, async (p) => {
+    const [um, dois] = JSON.parse(fs.readFileSync(path.join(RAIZ, "data/escola.json"), "utf8")).etapas, n = um.aulas.length - 1, ultima = um.aulas[n];
+    await p.goto(BASE + "/privacidade/");                                       // só para gravar o progresso antes de o app abrir
+    await p.evaluate(([n, id]) => {
+      localStorage.setItem("logos_planos", JSON.stringify({ "aula-comecar": Object.fromEntries(Array.from({ length: n }, (_, i) => [i, true])) }));
+      localStorage.setItem("logos_aulas", JSON.stringify({ u: id, e: { [id]: { p: 2, m: 2, f: {}, q: {}, t: {} } } }));
+    }, [n, ultima.id]);
+    await p.goto(BASE + `/comece/${ultima.id}/`);
+    await esperar(p, () => document.documentElement.dataset.pronto && document.querySelector(".ec-q"));
+    for (const [k, q] of ultima.confira.entries()) await p.click(`.ec-q[data-q="${k}"] button[data-o="${q.c}"]`);
+    await p.click("#ecSegue");
+    await p.click(`.ec-pronta .ec-bt[href="/comece/${dois.aulas[0].id}/"]`);
+    await esperar(p, (u) => location.pathname === u && document.getElementById("ecSegue"), `/comece/${dois.aulas[0].id}/`);
   });
   await teste("Seu caminho: o estudo de hoje já pronto (painel aberto de /comece/)", 390, async (p) => {
     const abrir = async () => {

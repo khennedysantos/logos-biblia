@@ -24,7 +24,8 @@ O progresso de quem estuda é guardado pelo número da aula (est.progresso["aula
 aula não muda de lugar; aula nova entra no fim da etapa.
 
 O gerar_paginas.py chama gerar(): grava data/escola.json (o que o app lê), /comece/ e /comece/<aula>/ (o app com o texto
-da aula já no HTML, para o Google). Sozinho, este arquivo só confere: python3 ferramentas/escola.py [--json arquivo]"""
+da aula já no HTML, para o Google). Sozinho, este arquivo só confere: python3 ferramentas/escola.py [--rascunho etapa] [--json arquivo]
+O --rascunho confere uma etapa que ainda não está em ETAPAS, isto é, que o mantenedor ainda não aprovou."""
 import html, importlib.util, json, re, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -32,12 +33,9 @@ from traducao import TRAD
 
 RAIZ = Path(__file__).resolve().parent.parent
 DATA = RAIZ / "data"
-ETAPAS = ["comecar"]
+ETAPAS = ["comecar", "fundamentos"]
 # as etapas que ainda não têm aulas: aparecem no mapa como "em preparo" (títulos aprovados pelo mantenedor no protótipo)
 PROXIMAS = [
-    {"id": "fundamentos", "titulo": "Fundamentos", "para": "A fé cristã em ordem, e como ler cada tipo de livro.",
-     "titulos": ["Deus, a criação e a queda", "As alianças, de Adão a Cristo", "Cristo: profeta, sacerdote e rei", "Como Deus salva",
-                 "Os Dez Mandamentos hoje", "A oração do Senhor", "Ler a lei e as histórias", "Ler salmos e provérbios", "Ler os profetas", "Ler as cartas"]},
     {"id": "aprofundar", "titulo": "Aprofundar", "para": "Estudar uma passagem inteira, com as ferramentas do Sola.",
      "titulos": ["O contexto vem primeiro", "A Escritura explica a Escritura", "Usar o original sem exagerar", "Ler Calvino com proveito",
                  "A Confissão de Westminster por dentro", "As Três Formas de Unidade", "A história da Igreja, dos Pais à Reforma", "Um estudo completo: Romanos 8:28–30"]},
@@ -162,9 +160,9 @@ def atividade(a, onde):
     raise Erro(f"{onde}: atividade desconhecida {list(a)}")
 
 
-def montar():
+def montar(etapas=None):
     saida, erros = [], []
-    for id_ in ETAPAS:
+    for id_ in etapas or ETAPAS:
         spec = importlib.util.spec_from_file_location(id_, Path(__file__).parent / "escola" / f"{id_}.py")
         m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
         aulas = []
@@ -259,7 +257,7 @@ def gerar(raiz, site, slug, cortar, cabeca_seo, montar_pagina):
         for n, a in enumerate(et["aulas"], 1):
             primeira = next(b for b in a["aprenda"] if isinstance(b, str))
             depois = "".join(f"<li>{t_(x.get('pede') or x.get('ligar') or x.get('escrever') or ('Ler ' + x['titulo'] + '. ' + x['texto']))}</li>" for x in a["faca"])
-            gravar(f"/comece/{a['id']}/", a["titulo"], f"{primeira.rstrip(':')} Aula {n} de {len(et['aulas'])} da etapa {et['titulo']}, gratuita.",
+            gravar(f"/comece/{a['id']}/", a["titulo"], f"{re.sub(r':$', '.', primeira).replace('**', '')} Aula {n} de {len(et['aulas'])} da etapa {et['titulo']}, gratuita.",
                    f'<div class="escola ec-aula"><a class="ec-volta" href="/comece/">‹ Todas as aulas</a><p class="ec-onde">{e_(et["titulo"])}, aula {n} de {len(et["aulas"])}</p>'
                    f'<h1>{e_(a["titulo"])}</h1><ol class="ec-partes"><li class="on">Aprenda</li><li>Faça</li><li>Confira</li></ol>'
                    + "".join(html_bloco(b, slug) for b in a["aprenda"])
@@ -270,7 +268,7 @@ def gerar(raiz, site, slug, cortar, cabeca_seo, montar_pagina):
 
 
 if __name__ == "__main__":
-    etapas, erros = montar()
+    etapas, erros = montar([sys.argv[sys.argv.index("--rascunho") + 1]] if "--rascunho" in sys.argv else None)
     for e in erros:
         print("  !", e)
     if "--json" in sys.argv:
