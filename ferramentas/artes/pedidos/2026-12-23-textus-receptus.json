@@ -1,0 +1,27 @@
+{
+ "tipo": "anuncio",
+ "selo": "Mudança no Sola",
+ "chapeu": "Bíblia em português",
+ "titulo": "Novo Testamento\nno *Textus Receptus*",
+ "texto": "Agora seguimos o texto grego da **Reforma**, base da Almeida antiga e da King James.",
+ "itens": [
+  {
+   "icone": "livro",
+   "texto": "Atos 8:37 e Mateus 17:21 de volta"
+  },
+  {
+   "icone": "original",
+   "texto": "O grego palavra por palavra também"
+  },
+  {
+   "icone": "marcar",
+   "texto": "Suas marcações continuam no lugar"
+  }
+ ],
+ "caixa": {
+  "titulo": "“Deus foi revelado em carne.”",
+  "texto": "É assim que 1 Timóteo 3:16 aparece agora, o versículo que a Confissão de Westminster cita ao falar de Cristo (8.2)."
+ },
+ "tela": "/biblia/1-timoteo/3/16/",
+ "tema": "claro"
+}
