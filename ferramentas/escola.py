@@ -24,7 +24,8 @@ O progresso de quem estuda é guardado pelo número da aula (est.progresso["aula
 aula não muda de lugar; aula nova entra no fim da etapa.
 
 O gerar_paginas.py chama gerar(): grava data/escola.json (o que o app lê), /comece/ e /comece/<aula>/ (o app com o texto
-da aula já no HTML, para o Google). Sozinho, este arquivo só confere: python3 ferramentas/escola.py [--json arquivo]"""
+da aula já no HTML, para o Google). Sozinho, este arquivo só confere: python3 ferramentas/escola.py [--rascunho etapa] [--json arquivo]
+O --rascunho confere uma etapa que ainda não está em ETAPAS, isto é, que o mantenedor ainda não aprovou."""
 import html, importlib.util, json, re, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -162,9 +163,9 @@ def atividade(a, onde):
     raise Erro(f"{onde}: atividade desconhecida {list(a)}")
 
 
-def montar():
+def montar(etapas=None):
     saida, erros = [], []
-    for id_ in ETAPAS:
+    for id_ in etapas or ETAPAS:
         spec = importlib.util.spec_from_file_location(id_, Path(__file__).parent / "escola" / f"{id_}.py")
         m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
         aulas = []
@@ -270,7 +271,7 @@ def gerar(raiz, site, slug, cortar, cabeca_seo, montar_pagina):
 
 
 if __name__ == "__main__":
-    etapas, erros = montar()
+    etapas, erros = montar([sys.argv[sys.argv.index("--rascunho") + 1]] if "--rascunho" in sys.argv else None)
     for e in erros:
         print("  !", e)
     if "--json" in sys.argv:
