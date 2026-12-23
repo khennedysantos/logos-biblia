@@ -16,6 +16,7 @@ from contexto import caixa, linha
 
 from paginas_confissoes import ESTILO, OUVIR, TOPO_NEUTRO
 from paginas_versiculos import pagina_versiculo
+from traducao import TEXTO_PT
 
 RE_MARCA = re.compile(r"\s?\[(\d+)\]")
 ROMANOS = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV"]
@@ -131,7 +132,7 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
 
     def texto(l, c, a):
         if l not in biblia:
-            biblia[l] = json.loads((raiz / "data" / "bibles" / "blivre" / f"{l}.json").read_text(encoding="utf-8"))
+            biblia[l] = json.loads((TEXTO_PT / f"{l}.json").read_text(encoding="utf-8"))
         try:
             return biblia[l][c - 1][a - 1] or ""
         except IndexError:

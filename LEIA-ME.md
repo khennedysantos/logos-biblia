@@ -7,8 +7,8 @@ GitHub Pages a partir da raiz do branch `main`. Custo de operação: zero.
 
 ## O que tem
 
-- **Bíblia completa** em três traduções de domínio público: Bíblia Livre (português), King James 1769
-  (inglês) e Reina-Valera Antigua (espanhol), com comparação lado a lado.
+- **Bíblia completa** em três traduções de uso livre: Bíblia Livre (português, CC BY), King James 1769
+  (inglês) e Reina-Valera Antigua (espanhol), as duas em domínio público, com comparação lado a lado.
 - **Interlinear palavra por palavra** do grego (NT) e do hebraico (AT): transliteração, glosa em
   português e número de Strong; um toque abre o verbete do léxico (14.197 entradas).
 - **Palavras-chave sublinhadas**: um toque mostra a palavra original, a tradução e por que ela pesa
@@ -79,7 +79,8 @@ Os detalhes de cada arquivo de dados, as decisões do projeto e as regras para a
 
 ## Fontes e licenças
 
-- Textos bíblicos: scrollmapper/bible_databases (domínio público).
+- Bíblia Livre: © Diego Santos, Mario Sérgio e Marco Teles, https://sites.google.com/site/biblialivre/ (CC BY 3.0 BR).
+- King James (1769), Reina-Valera Antigua e textos originais: domínio público, via scrollmapper/bible_databases.
 - Interlinear e morfologia: STEPBible / Tyndale House, Cambridge (CC BY).
 - Léxico de Strong (1890), comentários de Calvino e Matthew Henry, dicionário de Easton, Nave's
   Topical Bible: domínio público.

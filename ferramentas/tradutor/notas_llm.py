@@ -29,6 +29,7 @@ DATA = RAIZ / "data"
 sys.path.insert(0, str(PASTA))
 sys.path.insert(0, str(FERR))
 from calvino_llm import gravar_atomico, http_json, ler_json, obter_chave, pos_processar   # noqa: E402
+from traducao import TEXTO_PT  # noqa: E402
 
 TRAB = PASTA / "trabalho"
 SAIDA = TRAB / "notas_llm_saida.json"
@@ -106,7 +107,7 @@ class Fontes:
         self.por_nome = {}
         for b in self.livros:
             self.por_nome[b["pt"].lower()] = b["id"]
-        self.bl = {b["id"]: ler(DATA / "bibles" / "blivre" / f"{b['id']}.json") for b in self.livros}
+        self.bl = {b["id"]: ler(TEXTO_PT / f"{b['id']}.json") for b in self.livros}
         # onde cada Strong aparece (versículos)
         self.versos = collections.defaultdict(set)
         for arq in (DATA / "interlinear").glob("*/*.json"):

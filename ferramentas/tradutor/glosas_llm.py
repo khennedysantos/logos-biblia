@@ -34,6 +34,7 @@ sys.path.insert(0, str(PASTA))
 sys.path.insert(0, str(FERR))
 from calvino_llm import gravar_atomico, http_json, http_texto, ler_json, obter_chave    # noqa: E402
 from stepbible import DATA, alinhar                                                     # noqa: E402
+from traducao import TEXTO_PT  # noqa: E402
 
 TRAB = PASTA / "trabalho"
 SAIDA = TRAB / "glosas_llm_saida.json"
@@ -80,7 +81,7 @@ def refs_versos():
     for (livro, cap, v), ps in sorted(por_verso.items(), key=lambda k: (livros.index(k[0][0]) if k[0][0] in livros
                                                                       else 99, k[0][1], k[0][2])):
         if livro not in bl:
-            bl[livro] = ler_json(DATA / "bibles" / "blivre" / f"{livro}.json", [])
+            bl[livro] = ler_json(TEXTO_PT / f"{livro}.json", [])
         try:
             texto = bl[livro][cap - 1][v - 1]
         except IndexError:

@@ -12,6 +12,7 @@ de Calvino em português (fora dos livros provisórios), a pergunta, o capítulo
 uso:  python3 ferramentas/gerar_trilhas.py      (depois: python3 ferramentas/gerar_paginas.py)"""
 import json, re
 from pathlib import Path
+from traducao import TEXTO_PT
 
 RAIZ = Path(__file__).resolve().parent.parent
 DATA = RAIZ / "data"
@@ -138,7 +139,7 @@ def main():
 
     def bl(l):
         if l not in biblia:
-            biblia[l] = ler(DATA / "bibles" / "blivre" / f"{l}.json")
+            biblia[l] = ler(TEXTO_PT / f"{l}.json")
         return biblia[l]
 
     trilhas = {}

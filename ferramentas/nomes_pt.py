@@ -13,6 +13,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from stepbible import DATA, RAIZ, alinhar, nome_proprio   # noqa: E402
+from traducao import TEXTO_PT  # noqa: E402
 
 SAIDA = RAIZ / "ferramentas" / "nomes_pt.json"
 TOKEN = re.compile(r"[A-ZÀ-Ý][a-zà-ÿ]+(?:-[A-ZÀ-Ýa-zà-ÿ]+)*|[A-ZÀ-Ý]{2,}")
@@ -53,7 +54,7 @@ def semelhanca(en, pt):
 
 def textos_blivre():
     textos, minusc = {}, collections.Counter()
-    for arq in (DATA / "bibles" / "blivre").glob("*.json"):
+    for arq in TEXTO_PT.glob("*.json"):
         for c, caps in enumerate(json.loads(arq.read_text(encoding="utf-8")), 1):
             for v, t in enumerate(caps, 1):
                 textos[(arq.stem, c, v)] = t

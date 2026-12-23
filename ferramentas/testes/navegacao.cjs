@@ -87,6 +87,25 @@ async function testar(motor, nomeMotor, rapido) {
     await p.click('#listaCapitulos [data-cap="3"]');
     await esperar(p, () => location.pathname === "/biblia/joao/3/" && document.querySelectorAll(".verso").length >= 36);
   });
+  // uma tradução nova entra só com a ficha em data/books.json: abre, sem sublinhados nem voz gravada, e sem erro
+  await teste("uma tradução nova entra só com a ficha", 1280, async (p) => {
+    const versos = Array.from({ length: 36 }, (_, i) => `Texto de teste ${i + 1}.`);
+    await p.route("**/data/books.json*", async (r) => {
+      const d = await (await r.fetch()).json();
+      d.translations.push({ id: "teste", name: "Tradução de teste", lang: "pt", voz: "pt-BR", licenca: "teste", edicao: "teste" });
+      await r.fulfill({ json: d });
+    });
+    await p.route("**/data/bibles/teste/JHN.json*", (r) => r.fulfill({ json: [versos, versos, versos] }));
+    await p.goto(BASE + "/biblia/joao/3/");
+    await esperar(p, () => document.documentElement.dataset.pronto && document.querySelector(".verso .chave"));
+    if (await p.evaluate(() => est.traducao) !== "blivre") throw new Error("a Bíblia Livre deixou de ser a padrão");
+    await p.selectOption("#selTraducao", "teste");
+    await esperar(p, () => /Texto de teste 16\./.test(document.querySelector("#leitor").textContent));
+    const r = await p.evaluate(() => ({ trad: est.traducao, pal: est.palavrasCap, audio: est.audioCap, sub: document.querySelector(".sub-cap").textContent }));
+    if (r.trad !== "teste" || r.pal || r.audio || !/Tradução de teste/.test(r.sub)) throw new Error("a tradução de teste abriu errado: " + JSON.stringify(r));
+    await p.reload();
+    await esperar(p, () => document.documentElement.dataset.pronto && /Texto de teste 16\./.test(document.querySelector("#leitor").textContent));
+  });
   await teste("busca por referência (Rm 8:28)", 1280, async (p) => {
     await p.goto(BASE + "/?abrir=buscar");
     await p.waitForSelector("#campoBusca", { state: "visible" });

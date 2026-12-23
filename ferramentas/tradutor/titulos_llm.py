@@ -28,7 +28,9 @@ from pathlib import Path
 
 PASTA = Path(__file__).resolve().parent
 sys.path.insert(0, str(PASTA))
+sys.path.insert(0, str(PASTA.parent))
 from calvino_llm import gravar_atomico, http_json, ler_json, obter_chave   # noqa: E402
+from traducao import TEXTO_PT  # noqa: E402
 
 DATA = PASTA.parent.parent / "data"
 TRAB = PASTA / "trabalho"
@@ -100,7 +102,7 @@ _PALAVRAS_BL = set()
 
 def palavras_bl():
     if not _PALAVRAS_BL:
-        for arq in (DATA / "bibles" / "blivre").glob("*.json"):
+        for arq in TEXTO_PT.glob("*.json"):
             for cap in json.loads(arq.read_text(encoding="utf-8")):
                 for v in cap:
                     _PALAVRAS_BL.update(re.findall(r"[A-ZÀ-Ú][\wÀ-ÿ'-]*", v or ""))

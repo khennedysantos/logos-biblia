@@ -738,7 +738,7 @@ const CONTA = { url:"https://rxmxxuyqvetbkjfilayc.supabase.co", chave:"sb_publis
 
 /* ---------- estado ---------- */
 const est = {
-  meta:null, idioma:"pt", traducao:"blivre", comparar:"",
+  meta:null, idioma:"pt", traducao:"", comparar:"",
   vista:"inicio", livro:"JHN", cap:1, alvoV:0, abrir:null, tema:"claro",
   marcas: lerLS("logos_marcas", {}), notas: lerLS("logos_notas", {}), trechos: lerLS("logos_trechos", {}),
   corrida: lerLS("logos_corrida", false), estudo: lerLS("logos_estudo", true), progresso: lerLS("logos_planos", {}),
@@ -787,13 +787,18 @@ async function comCache(cache, chave, url){
   }
   return cache[chave];
 }
+/* A ficha de cada tradução (data/books.json; os campos estão explicados em ferramentas/traducao.py): o app só pergunta a
+   ela o que a tradução tem, e uma tradução nova entra sem mexer aqui. O original (orig, byz) não tem ficha. */
+const fichaTrad = (id)=>est.meta.translations.find(tr=>tr.id===id) || {};
+const tradDoIdioma = (lang = est.idioma)=>(est.meta.translations.find(tr=>tr.lang===lang && tr.padrao) || est.meta.translations[0]).id;
+const tradLida = ()=>fichaTrad(est.traducao).id || tradDoIdioma();       // a aberta; no original, a do idioma da interface
 const carregarLivro = (trad, usfm)=>comCache(est.cacheBiblia, trad+"/"+usfm, `data/bibles/${trad}/${usfm}.json`);
 /* Palavras sublinhadas (data/palavras, gerado por ferramentas/gerar_palavras.py). As posições valem para o texto da
-   Bíblia Livre, então só aparecem nela. Duas camadas: palavras-chave [início, fim, "H1254", nota de contexto?] e
+   tradução de que foram tiradas (o campo "palavras" da ficha), então só aparecem nela. Duas camadas: palavras-chave [início, fim, "H1254", nota de contexto?] e
    vocabulário [início, fim, "v:covado", strong?]. O índice traz "lemas", "termos", "orig" e os livros com arquivo. */
 const ehVoc = (m)=>String(m[2]).startsWith("v:");
 async function carregarPalavras(usfm, cap){
-  if((!est.chave && !est.voc) || est.traducao !== "blivre" || est.corrida) return null;
+  if((!est.chave && !est.voc) || !fichaTrad(est.traducao).palavras || est.corrida) return null;
   const idx = await comCache(est.cachePalavras, "indice", "data/palavras/indice.json");
   if(!idx || !idx.livros.includes(usfm)) return null;
   const livro = await comCache(est.cachePalavras, usfm, `data/palavras/${usfm}.json`);
@@ -1016,7 +1021,7 @@ function aplicarTextos(){
 }
 function preencherTraducoes(){
   const doIdioma = est.meta.translations.filter(tr=>tr.lang===est.idioma);
-  if(!doIdioma.find(tr=>tr.id===est.traducao)) est.traducao = doIdioma[0].id;
+  if(!doIdioma.find(tr=>tr.id===est.traducao)) est.traducao = tradDoIdioma();
   $("selTraducao").innerHTML = doIdioma.map(tr=>`<option value="${tr.id}">${esc(tr.name)}</option>`).join("");
   $("selTraducao").value = est.traducao;
   const outras = est.meta.translations.filter(tr=>tr.id!==est.traducao);
@@ -1110,11 +1115,11 @@ async function preencherNovidades(){
 async function preencherPreviaVolta(ult){
   const caixa = $("previaInicio"), x = t(), vez = est.vez, { livro, cap } = ult;
   if(!caixa) return;
-  const trad = ["blivre", "kjv", "rva"].includes(est.traducao) ? est.traducao : ({ en:"kjv", es:"rva" }[est.idioma] || "blivre");
+  const trad = tradLida();
   const textoLivro = await carregarLivro(trad, livro), versos = textoLivro && textoLivro[cap - 1];
   if(!versos || !versos.length || vez !== est.vez) return;
   let esc_ = null;
-  if(trad === "blivre"){
+  if(fichaTrad(trad).palavras){
     const idx = await comCache(est.cachePalavras, "indice", "data/palavras/indice.json").catch(()=>null);
     const pal = idx && idx.livros.includes(livro) ? await comCache(est.cachePalavras, livro, `data/palavras/${livro}.json`).catch(()=>null) : null;
     let semNota = null, voc = null;
@@ -1993,7 +1998,7 @@ async function sha1Curto(texto){
 async function prepararAudio(){
   const chave = `${est.livro}.${est.cap}`, versos = est.versos || [];
   est.audioCap = null;
-  if(est.traducao !== "blivre" || est.vista !== "cap" || !versos.length) return;
+  if(!fichaTrad(est.traducao).audio || est.vista !== "cap" || !versos.length) return;
   try{
     if(!est.audioIdx) est.audioIdx = lerIndiceAudio();
     const idx = await est.audioIdx;
@@ -2014,7 +2019,7 @@ async function prepararAudio(){
 /* Ouvir o capítulo (dez/2026): os versículos vão para o /ouvir.js, que toca o áudio gravado (quando há) ou lê com a voz
    do navegador e destaca o versículo lido; no fim, segue para o próximo capítulo (est.ouvirSeguir) */
 function ouvirCapitulo(desde){
-  const lang = { blivre:"pt-BR", kjv:"en-US", rva:"es-ES" }[est.traducao];
+  const lang = fichaTrad(est.traducao).voz;
   if(!window.SolaOuvir || !lang || est.vista !== "cap") return;
   const x = t(), nome = nomeLivro(est.livro);
   const itens = [{ texto: `${nome}, ${x.capituloFalado} ${est.cap}.`, el: document.querySelector(".titulo-cap"), rot: `${nome} ${est.cap}` }];
@@ -2403,7 +2408,7 @@ async function abrirPrevia(a){
   }
   const x = t(), c = cartaoPrevia();
   clearTimeout(prv.fechar); prv.link = a;
-  const trad = ["orig", "byz"].includes(est.traducao) ? (emPT() ? "blivre" : est.idioma === "es" ? "rva" : "kjv") : est.traducao;
+  const trad = tradLida();
   const titulo = refStr(id, cap, v1) + (v2 > v1 ? "-" + v2 : "");
   c.innerHTML = `<div class="rp-topo"><b>${esc(titulo)}</b><a href="${esc(a.getAttribute("href"))}">${x.refAbrir} ›</a></div>
     <p class="rp-texto">${x.carregando}</p>`;
@@ -3179,7 +3184,7 @@ function sinalizarAbasEstante(v, doutsVerso){
 }
 function htmlPalavraEstante(v, x){
   const idx = est.cachePalavras.indice;
-  const todas = (est.traducao === "blivre" && idx && est.palavrasCap && est.palavrasCap[v]) || [];
+  const todas = (fichaTrad(est.traducao).palavras && idx && est.palavrasCap && est.palavrasCap[v]) || [];
   const texto = est.versos[v - 1] || "";
   const ativas = todas.map((m, i)=>({ m, i, voc: ehVoc(m), txt: texto.slice(m[0], m[1]) }))
     .filter(o=>o.m[0] >= 0 && o.m[1] <= texto.length && (o.voc ? est.voc : est.chave));
@@ -3796,8 +3801,7 @@ async function preencherMarcas(alvo){
     const livro = await carregarLivro(est.traducao, l).catch(()=>null);
     for(const el of alvo.querySelectorAll(`.marca-item[data-k^="${l}."]`)){
       const [, c, v] = el.dataset.k.split("."), txt = livro && livro[c - 1] && livro[c - 1][v - 1];
-      if(txt) el.querySelector("p").textContent = est.traducao === "blivre" ? semTituloSalmo(l, +c, +v, txt)
-        : est.traducao === "kjv" || est.traducao === "rva" ? await semTituloSalmoOutra(l, +c, +v, txt) : txt;
+      if(txt) el.querySelector("p").textContent = await textoSemTitulo(est.traducao, l, c, v, txt);
     }
   }
 }
@@ -3899,7 +3903,7 @@ async function baixarOffline(){
   btn.disabled = true;
   const urls = est.meta.books.map(b=>`/data/bibles/${est.traducao}/${b.id}.json`)
     .concat(["/data/books.json","/data/context.json","/data/plans.json","/data/timeline.json","/data/commentaries/calvin/manifest.json","/data/commentaries/henry/manifest.json"]);
-  if(est.traducao === "blivre"){     // as palavras-chave sublinhadas acompanham a Bíblia Livre
+  if(fichaTrad(est.traducao).palavras){     // as palavras sublinhadas acompanham a tradução de que foram tiradas
     const idx = await comCache(est.cachePalavras, "indice", "data/palavras/indice.json");
     if(idx) urls.push("/data/palavras/indice.json", ...idx.livros.map(l=>`/data/palavras/${l}.json`));
   }
@@ -4049,12 +4053,14 @@ async function semTituloSalmoOutra(l, c, v, texto){
   const m = texto.match(/^.{3,400}?[.?]\s+(?=\S)/) || texto.match(/^.{3,400}?:\s+(?=\S)/);
   return tituloSalmoBL(bl) && m ? texto.slice(m[0].length) : texto;
 }
+const textoSemTitulo = async (trad, l, c, v, texto)=>trad === "blivre" ? semTituloSalmo(l, +c, +v, texto)
+  : fichaTrad(trad).id ? semTituloSalmoOutra(l, +c, +v, texto) : texto;
 async function textoVersiculoVida(chave){
   if(!chave) return "";
   const [l, c, v] = chave.split(".");
-  const trad = est.idioma === "en" ? "kjv" : est.idioma === "es" ? "rva" : "blivre";
+  const trad = tradDoIdioma();
   try{ const caps = await carregarLivro(trad, l); const tx = (caps[+c - 1] || [])[+v - 1] || "";
-    return trad === "blivre" ? semTituloSalmo(l, +c, +v, tx) : await semTituloSalmoOutra(l, +c, +v, tx); }catch(e){ return ""; }
+    return await textoSemTitulo(trad, l, c, v, tx); }catch(e){ return ""; }
 }
 function htmlCartaoPerfil(x, extra, p = perfil(), nome = nomeExibicao() || x.visitante, compartilhar = true){
   const [l, c, v] = (p.vers || "").split(".");
@@ -4439,7 +4445,7 @@ function ligarEditorPerfil(){
   $("pfNome").addEventListener("input", (e)=>adiar(()=>{ salvarPerfil({ nome: e.target.value.trim() }); atualizarCartaoTopo(); }));
   $("pfBio").addEventListener("input", (e)=>adiar(()=>{ salvarPerfil({ bio: e.target.value.trim() }); atualizarCartaoTopo(); }));
   // enquanto digita: o que entendeu, o texto do versículo, ou os números para tocar quando falta o versículo
-  const versosDe = async (r)=>{ try{ return (await carregarLivro(est.idioma === "en" ? "kjv" : est.idioma === "es" ? "rva" : "blivre", r.livro))[r.cap - 1] || []; }catch(e){ return []; } };
+  const versosDe = async (r)=>{ try{ return (await carregarLivro(tradDoIdioma(), r.livro))[r.cap - 1] || []; }catch(e){ return []; } };
   const dicaVers = async ()=>{
     const el = $("pfVersDica"), txt = $("pfVers").value.trim(), vez = est.vezVers = (est.vezVers || 0) + 1;
     if(!txt){ el.innerHTML = ""; return; }
@@ -5832,8 +5838,8 @@ async function iniciar(){
   await carregarVersoes();
   try{ est.meta = await json("data/books.json"); }
   catch(e){ avisar(t().erroIniciar, t().recarregar, ()=>location.reload()); return; }
-  est.traducao = lerLS("logos_trad","blivre");
-  if(!est.meta.translations.find(tr=>tr.id===est.traducao)) est.traducao = "blivre";
+  est.traducao = lerLS("logos_trad", "");
+  if(!fichaTrad(est.traducao).id) est.traducao = tradDoIdioma();
   limparDados();
   contarDiaDeUso();
   const rota = lerRota();

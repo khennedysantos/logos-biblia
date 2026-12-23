@@ -3,6 +3,7 @@
 Roda em segundos; o GitHub Actions (.github/workflows/verificar.yml) roda a cada envio."""
 import json, re, sys
 from pathlib import Path
+from traducao import FICHAS, TEXTO_PT, TRAD
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 erros, avisos = [], []
@@ -49,6 +50,15 @@ def main():
     meta = ler(DATA / "books.json")
     livros = meta["books"]
     assert len(livros) == 66, "books.json deveria ter 66 livros"
+    # as fichas das traduções (ferramentas/traducao.py): uma padrão por idioma, com licença; a que tem direitos, com os autores
+    for lang in ("pt", "en", "es"):
+        if sum(1 for f in FICHAS if f["lang"] == lang and f.get("padrao")) != 1:
+            erros.append(f"books.json: o idioma {lang} precisa de exatamente uma tradução com \"padrao\"")
+    for f in FICHAS:
+        falta = [k for k in ("name", "voz", "licenca", "edicao") + (() if "domínio público" in f.get("licenca", "") else
+                 ("autores", "licenca_url", "url", "ajustes")) if not f.get(k)]
+        if falta:
+            erros.append(f"books.json: a tradução {f['id']} está sem {', '.join(falta)}")
     lexico = {l: ler(DATA / "strongs" / f"{l}.json") or {} for l in "GH"}
     autores = {a: set((ler(DATA / "commentaries" / a / "manifest.json") or {}).get("books", [])) for a in ("calvin", "henry")}
     palavras = sem_lexico = em_ingles = 0
@@ -57,11 +67,11 @@ def main():
         i, at = b["id"], b["t"] == "AT"
         # texto bíblico: todas as traduções com o número certo de capítulos
         textos = {}
-        for tr in ["blivre", "kjv", "rva", "orig"] + ([] if at else ["byz"]):
+        for tr in [f["id"] for f in FICHAS] + ["orig"] + ([] if at else ["byz"]):
             t = textos[tr] = ler(DATA / "bibles" / tr / f"{i}.json")
             if t is not None and len(t) != b["ch"]:
                 erros.append(f"bibles/{tr}/{i}: {len(t)} capítulos, esperados {b['ch']}")
-        base = textos.get(meta["translations"][0]["id"]) or []   # a tradução em português
+        base = textos.get(TRAD) or []   # a tradução em português
         for cap in range(1, b["ch"] + 1):
             # interlinear: um arquivo por capítulo, alinhado com a numeração das traduções
             arq = DATA / "interlinear" / i / f"{cap}.json"
@@ -131,7 +141,7 @@ def main():
         for s in d["sec"]:
             for l, c, a, b in s["v"]:
                 if l not in textos_bl:
-                    textos_bl[l] = ler(DATA / "bibles" / "blivre" / f"{l}.json") or []
+                    textos_bl[l] = ler(TEXTO_PT / f"{l}.json") or []
                 caps = textos_bl[l]
                 if not (1 <= c <= len(caps) and 1 <= a <= len(caps[c - 1]) and (b == 999 or a <= b <= len(caps[c - 1]))):
                     erros.append(f"doutrinas.json {d['id']}: {l} {c}:{a}-{b} não existe")
@@ -173,7 +183,7 @@ def main():
             if arq.stem != "indice" and arq.stem not in indice["livros"]:
                 erros.append(f"palavras/{arq.name}: não está no índice")
         for i in indice["livros"]:
-            texto, do_livro = ler(DATA / "bibles" / "blivre" / f"{i}.json") or [], ler(DATA / "palavras" / f"{i}.json") or {}
+            texto, do_livro = ler(TEXTO_PT / f"{i}.json") or [], ler(DATA / "palavras" / f"{i}.json") or {}
             for cap, versos in do_livro.items():
                 for v, marcas in versos.items():
                     try:

@@ -22,6 +22,7 @@ from html import escape as e
 from contexto import caixa
 
 from paginas_lexico import mil, pagina
+from traducao import TEXTO_PT
 
 RE_REF = re.compile(r"(?:\b([1-3]?[A-Z]{2,3}) )?(\d+)(?::(\d+))?((?:[-–]\d+(?::\d+)?)?(?:, ?\d+(?:[-–]\d+)?(?![\dA-Z]))*)")
 RE_VEJA = re.compile(r"\b(Veja(?: também)?,? )([A-ZÀ-Ú][A-ZÀ-Ú0-9 ,'()\-]*[A-ZÀ-Ú)])")
@@ -81,7 +82,7 @@ def palavras_comuns(raiz):
     se o título é nome próprio: 'fé' e 'furor' são comuns; 'Ana' e 'Arão', não)"""
     if not _COMUNS:
         cont = {}
-        for arq in [*(raiz / "data" / "bibles" / "blivre").glob("*.json"), *(raiz / "data" / "dictionary" / "pt").glob("[A-Z].json")]:
+        for arq in [*TEXTO_PT.glob("*.json"), *(raiz / "data" / "dictionary" / "pt").glob("[A-Z].json")]:
             for w in re.findall(r"(?<![\w-])[^\W\d_]{2,}", arq.read_text(encoding="utf-8")):
                 c = cont.setdefault(w.lower(), [0, 0])
                 c[w[:1].isupper()] += 1

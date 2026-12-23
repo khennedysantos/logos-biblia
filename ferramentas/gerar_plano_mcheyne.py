@@ -12,6 +12,7 @@ Cada dia guarda também, em "grupos", quantos itens cabem em cada uma das 4 leit
 uso:  python3 ferramentas/gerar_plano_mcheyne.py"""
 import json, re, urllib.request
 from pathlib import Path
+from traducao import TEXTO_PT
 
 RAIZ = Path(__file__).resolve().parent.parent
 PLANOS = RAIZ / "data" / "plans.json"
@@ -31,7 +32,7 @@ PLANO = {
 
 
 def versos_por_cap(livro):
-    caps = json.loads((RAIZ / "data" / "bibles" / "blivre" / f"{livro}.json").read_text(encoding="utf-8"))
+    caps = json.loads((TEXTO_PT / f"{livro}.json").read_text(encoding="utf-8"))
     return [len(c) for c in caps]
 
 
