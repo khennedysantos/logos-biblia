@@ -1,8 +1,8 @@
 """Importa o Novo Testamento da Bíblia Livre na edição do Textus Receptus (lançamento 2018.2.0, fevereiro de 2018) para
 data/bibles/blivre/. O Antigo Testamento é o mesmo nas duas edições da Bíblia Livre (Textus Receptus e Nestle 1904) e fica
-o da edição de 2017, com duas mudanças: o Salmo 46:3, que vinha junto do 46:2, e os erros de digitação evidentes, um a um,
-em correcoes_at.json ([{l, c, v, de, para}]: "de" é a grafia da edição de 2017; dá erro se o versículo não tiver nem uma
-nem outra). Nenhuma palavra da tradução é trocada fora disso.
+o da edição de 2017, com duas mudanças: o Salmo 46:3, que vinha junto do 46:2, e os erros evidentes, de digitação e de português, um
+a um, em correcoes_at.json ([{l, c, v, de, para}]: "de" é a grafia da edição de 2017; dá erro se o versículo não tiver nem
+uma nem outra). Nenhuma palavra da tradução é trocada fora disso.
 
 Fonte: github.com/blivre/BibliaLivre, textos/f4/tr (CC BY 3.0 BR; © Diego Santos, Mario Sérgio e Marco Teles), baixada para
 ferramentas/fontes/blivre-<versão>/. O formato "f4" tem um "\\v Jo.1.18" por versículo e os trechos marcados em linhas
