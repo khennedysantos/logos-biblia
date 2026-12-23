@@ -20,8 +20,12 @@ Atividades:
   {"escrever": pergunta, "exemplo"}           resposta própria, com um exemplo para comparar
   {"lembrar": "PSA.119.11", "some": [palavras], "pede", "certo"}        completar de memória
 
-Uso: python3 ferramentas/escola.py [--json arquivo]"""
-import importlib.util, json, re, sys
+O progresso de quem estuda é guardado pelo número da aula (est.progresso["aula-comecar"][0]): depois de publicada, uma
+aula não muda de lugar; aula nova entra no fim da etapa.
+
+O gerar_paginas.py chama gerar(): grava data/escola.json (o que o app lê), /comece/ e /comece/<aula>/ (o app com o texto
+da aula já no HTML, para o Google). Sozinho, este arquivo só confere: python3 ferramentas/escola.py [--json arquivo]"""
+import html, importlib.util, json, re, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from traducao import TRAD
@@ -29,6 +33,18 @@ from traducao import TRAD
 RAIZ = Path(__file__).resolve().parent.parent
 DATA = RAIZ / "data"
 ETAPAS = ["comecar"]
+# as etapas que ainda não têm aulas: aparecem no mapa como "em preparo" (títulos aprovados pelo mantenedor no protótipo)
+PROXIMAS = [
+    {"id": "fundamentos", "titulo": "Fundamentos", "para": "A fé cristã em ordem, e como ler cada tipo de livro.",
+     "titulos": ["Deus, a criação e a queda", "As alianças, de Adão a Cristo", "Cristo: profeta, sacerdote e rei", "Como Deus salva",
+                 "Os Dez Mandamentos hoje", "A oração do Senhor", "Ler a lei e as histórias", "Ler salmos e provérbios", "Ler os profetas", "Ler as cartas"]},
+    {"id": "aprofundar", "titulo": "Aprofundar", "para": "Estudar uma passagem inteira, com as ferramentas do Sola.",
+     "titulos": ["O contexto vem primeiro", "A Escritura explica a Escritura", "Usar o original sem exagerar", "Ler Calvino com proveito",
+                 "A Confissão de Westminster por dentro", "As Três Formas de Unidade", "A história da Igreja, dos Pais à Reforma", "Um estudo completo: Romanos 8:28–30"]},
+    {"id": "avancado", "titulo": "Avançado", "para": "Grego, hebraico e os grandes livros da fé reformada.",
+     "titulos": ["Grego: as primeiras letras", "Grego: o alfabeto inteiro", "Hebraico: as letras e a direção", "Estudar uma palavra do começo ao fim",
+                 "As Institutas de Calvino, com guia", "Dort e as doutrinas da graça", "Agostinho e os Pais", "Preparar um estudo para ensinar"]},
+]
 LIVROS = {b["id"]: b for b in json.loads((DATA / "books.json").read_text())["books"]}
 _cache = {}
 
@@ -173,6 +189,84 @@ def montar():
             aulas.append(nova)
         saida.append({**m.ETAPA, "aulas": aulas})
     return saida, erros
+
+
+# ---------- as páginas (/comece/ e /comece/<aula>/) ----------
+e_ = html.escape
+
+
+def t_(s):
+    return re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", e_(s, quote=False))
+
+
+def html_bloco(b, slug):
+    """O mesmo desenho do blocoAula() do app.js (que assume quando carrega)."""
+    if isinstance(b, str):
+        return f"<p>{t_(b)}</p>"
+    if "cita" in b:
+        if "url" in b:
+            fonte = f'<a href="{b["url"]}">{e_(b["de"])}</a>'
+        else:
+            l, c, v = b["ref"].split(".")
+            fonte = f'<a href="/biblia/{slug[l]}/{c}/#v{v.split("-")[0]}">{e_(b["de"])}</a>'
+        return f'<blockquote class="ec-cita">{e_(b["cita"], quote=False)}<cite>{fonte}</cite></blockquote>'
+    if "lista" in b:
+        return '<ul class="ec-lista">' + "".join(f"<li>{t_(x)}</li>" for x in b["lista"]) + "</ul>"
+    if "abas" in b:
+        bts = "".join(f'<button type="button"{" class=on" if not i else ""}>{e_(a[0])}</button>' for i, a in enumerate(b["abas"]))
+        # sem JavaScript, as abas aparecem todas abertas
+        return f'<noscript><style>.ec-aba[hidden]{{display:block!important}}</style></noscript><div class="ec-abas">{bts}</div>' + "".join(
+            f'<div class="ec-aba"{" hidden" if i else ""}>' + (f"<p>{t_(a[1])}</p>" if a[1] else "") + "".join(html_bloco(x, slug) for x in a[2:]) + "</div>"
+            for i, a in enumerate(b["abas"]))
+    if "abrir" in b:
+        alvo = b["abrir"]
+        if not alvo.startswith("/"):
+            l, c = alvo.split(".")
+            alvo = f"/biblia/{slug[l]}/{c}/"
+        return f'<p><a href="{alvo}">{"Abrir" if b["abrir"].startswith("/") else "Ler"} {e_(b["titulo"])}</a>. {t_(b["texto"])}</p>'
+    return ""
+
+
+def gerar(raiz, site, slug, cortar, cabeca_seo, montar_pagina):
+    """Grava data/escola.json e as páginas; devolve os endereços. Para com erro se alguma citação não conferir."""
+    import shutil
+    etapas, erros = montar()
+    if erros:
+        raise SystemExit("ferramentas/escola: " + "\n  ".join(erros))
+    (raiz / "data" / "escola.json").write_text(json.dumps({"etapas": etapas + PROXIMAS}, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    if (raiz / "comece").is_dir():
+        shutil.rmtree(raiz / "comece")
+    urls = []
+
+    def gravar(caminho, titulo, desc, conteudo, trilha):
+        url, desc = site + caminho, cortar(desc)
+        destino = raiz / caminho.strip("/") / "index.html"
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        destino.write_text(montar_pagina(vista="escola", rotulo="Bíblia", conteudo=conteudo, titulo=f"{titulo} — Sola", desc=desc,
+                                         seo=cabeca_seo(url, f"{titulo} — Sola", desc, "website", trilha)), encoding="utf-8")
+        urls.append(url)
+
+    mapa = "".join(f'<section class="ec-etapa"><h2>{e_(et["titulo"])}</h2><p class="ec-para">{e_(et["para"])}</p><ol class="ec-lista-aulas">' + "".join(
+        f'<li><a href="/comece/{a["id"]}/"><span class="ec-n">{n}</span><span class="ec-t">{e_(a["titulo"])}</span><span class="ec-m">{a["min"]} min</span></a></li>'
+        for n, a in enumerate(et["aulas"], 1)) + f'</ol><p class="ec-fim-etapa">{e_(et["fim"])}</p></section>' for et in etapas) + "".join(
+        f'<section class="ec-etapa ec-preparo"><h2>{e_(et["titulo"])}</h2><p class="ec-para">{e_(et["para"])}</p></section>' for et in PROXIMAS)
+    gravar("/comece/", "Aprenda a estudar a Bíblia, do começo", "Aulas curtas e gratuitas para aprender a ler e estudar a Bíblia: você aprende, "
+           "faz na própria Bíblia e confere se entendeu. Sem cadastro.",
+           '<div class="escola"><h1>Da primeira leitura até ensinar outros</h1><p class="ec-intro">Quatro etapas, no seu ritmo. Cada aula leva uns dez '
+           f'minutos: você aprende, faz na própria Bíblia e confere se entendeu.</p><div class="ec-etapas">{mapa}</div></div>',
+           [("Sola", "/"), ("Seu caminho", "/comece/")])
+    for et in etapas:
+        for n, a in enumerate(et["aulas"], 1):
+            primeira = next(b for b in a["aprenda"] if isinstance(b, str))
+            depois = "".join(f"<li>{t_(x.get('pede') or x.get('ligar') or x.get('escrever') or ('Ler ' + x['titulo'] + '. ' + x['texto']))}</li>" for x in a["faca"])
+            gravar(f"/comece/{a['id']}/", a["titulo"], f"{primeira.rstrip(':')} Aula {n} de {len(et['aulas'])} da etapa {et['titulo']}, gratuita.",
+                   f'<div class="escola ec-aula"><a class="ec-volta" href="/comece/">‹ Todas as aulas</a><p class="ec-onde">{e_(et["titulo"])}, aula {n} de {len(et["aulas"])}</p>'
+                   f'<h1>{e_(a["titulo"])}</h1><ol class="ec-partes"><li class="on">Aprenda</li><li>Faça</li><li>Confira</li></ol>'
+                   + "".join(html_bloco(b, slug) for b in a["aprenda"])
+                   + f'<h2>Faça</h2><ul class="ec-lista">{depois}</ul><h2>Confira</h2><ul class="ec-lista">'
+                   + "".join(f"<li>{t_(q['p'])}</li>" for q in a["confira"]) + "</ul></div>",
+                   [("Sola", "/"), ("Seu caminho", "/comece/"), (a["titulo"], f"/comece/{a['id']}/")])
+    return urls
 
 
 if __name__ == "__main__":

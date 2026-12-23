@@ -837,6 +837,65 @@ body[data-vista="inicio"] .leitor,body[data-vista="livro"] .leitor{max-width:non
 .cmh-rot{font:700 .66rem/1.2 var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--suave);margin:1.15rem 0 .1rem}
 .cmh-btn{display:block;width:100%;margin-top:1rem;padding:.8rem;border-radius:999px;border:1.5px solid var(--rubrica);background:var(--rubrica);color:#fff;font:700 .9rem var(--ui);cursor:pointer;text-align:center}
 .cmh-btn.linha{background:transparent;color:var(--rubrica);margin-top:.6rem}
+/* a escola (/comece/): o mapa das etapas, com a fita de marcar página, e as aulas (dez/2026) */
+.escola{--ec-boa:#E4ECE4;--ec-verde:#3d5a3d;--ec-sobre:#fff;max-width:42rem;margin:0 auto;padding:1.7rem 0 3rem;font:400 1rem/1.6 var(--ui);color:var(--tinta)}
+:root[data-tema="escuro"] .escola{--ec-boa:#24301F;--ec-verde:#A9C7A4;--ec-sobre:#1D1B18}
+.escola,.escola *{font-variant-numeric:lining-nums!important}
+.escola h1{font:600 2.25rem/1.08 var(--titulo);margin:0 0 .5rem;text-wrap:balance;outline:none}.escola h2{font:600 1.6rem/1.15 var(--titulo);margin:0}
+.escola p{margin:0 0 1rem}.escola .ec-intro{font:400 1.12rem/1.65 var(--escritura)}
+.escola .ec-suave,.escola .ec-onde{color:var(--suave);font-size:.88rem}.escola .ec-onde{margin:0}
+.ec-bt{display:block;width:100%;border:0;background:var(--rubrica);color:var(--ec-sobre);border-radius:2rem;padding:.95rem 1.2rem;font:700 .98rem/1.35 var(--ui);text-align:center;text-decoration:none;cursor:pointer}
+.ec-bt:disabled{opacity:.38;cursor:default}.ec-bt.linha{background:none;color:var(--rubrica);box-shadow:inset 0 0 0 1.5px var(--rubrica)}
+.ec-link{border:0;background:none;padding:.4rem 0;color:var(--rubrica);font:600 .92rem/1.4 var(--ui);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.ec-agora{background:var(--mesa);border-radius:1rem;padding:1.2rem;margin:1.4rem 0 2.2rem}.ec-agora h2{margin:.15rem 0 .2rem}
+.ec-dia{margin-top:1.1rem;padding-top:.9rem;border-top:1px solid var(--borda)}.ec-dia h3{font:600 .92rem/1.3 var(--ui);margin:0 0 .2rem}
+.ec-dia ul{list-style:none;margin:0 0 .2rem;padding:0}.ec-dia li{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;font-size:.95rem}
+.ec-dia a{color:inherit;text-decoration:none;padding:.42rem 0;flex:1}.ec-dia a:hover{color:var(--rubrica);text-decoration:underline}.ec-dia li span{color:var(--suave);font-size:.86rem;white-space:nowrap}
+.ec-dia .ok a{color:var(--suave)}.ec-dia .ok span{color:var(--ec-verde);font-weight:700}
+.ec-etapas{position:relative;padding-left:2.2rem}.ec-etapas::before{content:"";position:absolute;left:.55rem;top:.4rem;bottom:0;width:1px;background:var(--fio)}
+.ec-fita{position:absolute;left:.18rem;top:0;width:.8rem;background:var(--rubrica);clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - .5rem),0 100%);z-index:1}
+.ec-etapa{margin-bottom:2.2rem;position:relative}.escola .ec-para{color:var(--tinta-2);font-size:.95rem;margin:.25rem 0 0}
+.escola .ec-fim-etapa{font:400 1rem/1.55 var(--escritura);color:var(--tinta-2);margin:.9rem 0 0}
+.ec-preparo::before{content:"";position:absolute;left:-1.93rem;top:.5rem;width:.6rem;height:.6rem;border-radius:50%;background:var(--papel);border:1.5px solid var(--fio);z-index:1}
+.ec-preparo h2 small{font:500 .82rem/1 var(--ui);color:var(--suave);margin-left:.35rem}
+.ec-preparo summary{cursor:pointer;color:var(--rubrica);font-weight:600;font-size:.88rem;padding:.4rem 0}
+.ec-lista-aulas{list-style:none;margin:.9rem 0 0;padding:0}.ec-lista-aulas li{border-top:1px solid var(--borda)}.ec-preparo .ec-lista-aulas{margin-top:.2rem;color:var(--tinta-2)}
+.ec-lista-aulas a,.ec-lin{display:flex;gap:.8rem;align-items:baseline;padding:.68rem 0;font-size:.97rem;line-height:1.4;color:inherit;text-decoration:none}.ec-lista-aulas a:hover .ec-t{color:var(--rubrica)}
+.ec-n{flex:0 0 1.3rem;color:var(--suave);font:600 1.1rem/1 var(--titulo)}.ec-t{flex:1}.ec-m{color:var(--suave);font-size:.82rem;white-space:nowrap}
+.ec-lista-aulas .ok .ec-t{color:var(--suave)}.ec-lista-aulas .ok .ec-m{color:var(--ec-verde);font-weight:600}
+.ec-lista-aulas .agora a{background:var(--rubrica-suave);margin:0 -.7rem;padding:.8rem .7rem;border-radius:.6rem;font-weight:600}.ec-lista-aulas .agora .ec-m{color:var(--rubrica)}
+.ec-volta,.volta-aula{display:inline-block;color:var(--rubrica);font:600 .92rem/1.4 var(--ui);text-decoration:none}.ec-volta{margin-bottom:.9rem;padding:.2rem 0}
+.volta-aula{display:block;padding:.9rem 0 .2rem}.fim-cap + .volta-aula{text-align:center;padding:.2rem 0 1.4rem}.volta-aula:hover,.ec-volta:hover{text-decoration:underline}
+.ec-partes{display:flex;gap:.4rem;margin:1.2rem 0 1.5rem;padding:0;list-style:none}.ec-partes li{flex:1;border-top:4px solid var(--borda);font-size:.84rem;font-weight:600;color:var(--suave)}
+.ec-partes button{display:block;width:100%;text-align:left;border:0;background:none;padding:.45rem 0;font:inherit;color:inherit;cursor:pointer}.ec-partes button:disabled{cursor:default}
+.ec-partes .on,.ec-partes .ok{border-color:var(--rubrica)}.ec-partes .on{color:var(--rubrica)}
+#ecSegue{margin-top:1.6rem}.escola .ec-falta{margin:.6rem 0 0;text-align:center}
+.ec-cita{margin:0 0 1.2rem;padding:0 0 0 1rem;border-left:3px solid var(--rubrica);font:400 1.14rem/1.6 var(--escritura)}
+.escola cite{display:block;font:500 .86rem/1.5 var(--ui);color:var(--ouro);margin-top:.3rem}.escola cite a,.escola cite button{border:0;background:none;padding:0;font:inherit;color:inherit;text-align:left;text-decoration:none;cursor:pointer}
+.escola cite a:hover,.escola cite button:hover{text-decoration:underline}
+.ec-lista{margin:0 0 1.1rem;padding-left:1.2rem}.ec-lista li{margin-bottom:.45rem}
+.ec-abas{display:flex;flex-wrap:wrap;gap:.45rem}.ec-abas button{flex:1 1 auto;border:1.5px solid var(--borda);background:var(--painel);border-radius:.6rem;padding:.6rem .8rem;font:600 1.08rem/1.15 var(--titulo);cursor:pointer}
+.ec-abas .on{background:var(--rubrica);border-color:var(--rubrica);color:var(--ec-sobre)}.ec-aba{padding:.9rem 0 .4rem}.ec-aba p{margin-bottom:.7rem}
+.ec-ativ{margin:0 0 2.2rem}.escola .ec-pede{font-weight:600}
+.ec-abrir{display:flex;gap:1rem;align-items:center;justify-content:space-between;text-decoration:none;color:inherit;border:1.5px solid var(--borda);border-radius:.9rem;padding:.85rem 1.05rem;background:var(--painel);margin-bottom:1.3rem}
+.ec-ativ .ec-abrir{margin:0}.ec-abrir:hover{border-color:var(--rubrica)}.ec-abrir b{display:block;font:600 1.22rem/1.2 var(--titulo);color:var(--rubrica)}.ec-abrir span{font-size:.92rem;line-height:1.45}
+.ec-abrir i{font-style:normal;color:var(--suave);font-size:.84rem;white-space:nowrap}.ec-abrir i.ok{color:var(--ec-verde);font-weight:600}
+.ec-verso{font:400 1.3rem/1.75 var(--escritura);background:var(--mesa);border-radius:.9rem;padding:1.05rem 1.15rem;margin:0 0 1rem;outline:none}
+.ec-verso button{display:inline;border:0;border-bottom:1.5px dotted var(--fio);background:none;font:inherit;padding:0;text-align:left;cursor:pointer}
+.ec-verso .sim{background:var(--m-ouro);border-color:transparent;border-radius:.2rem}.ec-verso .nao{color:var(--suave);text-decoration:line-through}
+.escola .ec-resp{border-radius:.8rem;padding:.9rem 1rem;margin:0 0 1rem;background:var(--mesa)}.escola .ec-resp.boa{background:var(--ec-boa)}.ec-resp.boa > b:first-child{color:var(--ec-verde)}
+.ec-q{border:0;margin:0 0 1.9rem;padding:0;min-width:0}.ec-q legend{font:600 1.3rem/1.2 var(--titulo);margin-bottom:.7rem;padding:0}
+.ec-q > button,.ec-ops button{display:block;width:100%;text-align:left;border:1.5px solid var(--borda);background:var(--painel);border-radius:.75rem;padding:.75rem .95rem;margin-bottom:.5rem;font:400 1rem/1.4 var(--ui);cursor:pointer}
+.ec-q > button:hover,.ec-ops button:hover{border-color:var(--fio)}.ec-q > .sim{border-color:var(--ec-verde);background:var(--ec-boa);font-weight:600}.ec-q .nao,.ec-ops .nao{color:var(--suave);text-decoration:line-through}
+.ec-mais{border-top:1px solid var(--borda);border-bottom:1px solid var(--borda);padding:.75rem 0}.ec-mais summary{cursor:pointer;font-weight:600;color:var(--rubrica);font-size:.94rem}.ec-mais > :nth-child(2){margin-top:.9rem}.ec-mais > :last-child{margin-bottom:.2rem}
+.ec-feitos{list-style:none;margin:0 0 1rem;padding:0;font-size:.92rem}.ec-feitos li{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--borda);padding:.45rem 0}.ec-feitos b{color:var(--ec-verde)}
+.escola textarea{display:block;width:100%;min-height:7rem;border:1.5px solid var(--fio);border-radius:.8rem;background:var(--painel);font:400 1.05rem/1.55 var(--escritura);padding:.8rem .95rem;margin-bottom:.4rem;resize:vertical}.escola textarea + .ec-suave{margin-bottom:.4rem}
+.ec-vao{display:inline-block;min-width:4.6rem;border-bottom:2px solid var(--rubrica);text-align:center;line-height:1.2}
+.ec-fichas{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}.ec-fichas button{border:1.5px solid var(--borda);background:var(--painel);border-radius:2rem;padding:.5rem 1rem;font:400 1.1rem/1.3 var(--escritura);cursor:pointer}.ec-fichas button:disabled{opacity:.3}
+.ec-pronta{text-align:center;padding-top:3rem}.ec-pronta .ec-bt{margin-top:.8rem}
+body:has(.ec-aula) .convite{display:none}      /* o convite da conta espera a aula acabar (no celular cobria o botão) */
+a.cmh-btn{text-decoration:none}.cartao-mesa.cm-caminho .cm-aula{margin-top:.5rem}.cm-aula a{color:var(--rubrica);font-weight:600;text-decoration:none}
+@media (min-width:760px){.escola{padding-top:2.6rem}.escola h1{font-size:2.8rem}.ec-bt{max-width:22rem}.ec-pronta .ec-bt{margin-left:auto;margin-right:auto}.escola .ec-falta{text-align:left}}
 /* "Monte para mim" e o "Ajustar tempo e dias" do Seu caminho (uma tela só, dez/2026) */
 .cmh-previa{padding:.1rem .9rem}.cmh-previa .cmh-tarefa{align-items:flex-start;padding:.65rem 0}.cmh-previa .cmh-tarefa:hover b{color:var(--rubrica)}
 .cmh-num,.cmh-h{font-variant-numeric:lining-nums !important}

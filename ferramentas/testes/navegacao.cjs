@@ -39,7 +39,7 @@ const AVULSAS = ["/biblia/joao/", "/biblia/joao/3/", "/biblia/joao/3/16/", "/lex
   "/dicionario/", "/dicionario/belem/", "/temas/", "/temas/fe/", "/confissoes/", "/confissoes/canones-de-dort/",
   "/confissoes/heidelberg/1/", "/confissoes/westminster/1/", "/confissoes/credos/niceno/", "/confissoes/confissao-escocesa/18/", "/confissoes/segunda-helvetica/15/", "/linha-do-tempo/", "/pais/", "/pais/agostinho/confissoes/1/1/", "/pais/atanasio/encarnacao/", "/pais/atanasio/encarnacao/8/", "/pais/diogneto/carta/", "/pais/inacio-de-antioquia/cartas/4/", "/pais/leao-magno/tomo-a-flaviano/", "/leituras/", "/leituras/jonathan-edwards/pecadores-nas-maos-de-um-deus-irado/",
   "/leituras/spurgeon/encarnacao-e-nascimento-de-cristo/", "/familia/", "/familia/marco/1/", "/atlas/", "/atlas/belem/",
-  "/atlas/jerusalem/", "/natal/", "/palavras/", "/palavras/amem/", "/palavras/emanuel/", "/3d/", "/3d/arca-de-noe/", "/3d/golias/", "/3d/templo/", "/3d/tumulo-vazio/", "/planos/", "/comece/", "/transparencia/", "/apoiar/", "/privacidade/"];
+  "/atlas/jerusalem/", "/natal/", "/palavras/", "/palavras/amem/", "/palavras/emanuel/", "/3d/", "/3d/arca-de-noe/", "/3d/golias/", "/3d/templo/", "/3d/tumulo-vazio/", "/planos/", "/comece/", "/comece/quem-e-jesus/", "/transparencia/", "/apoiar/", "/privacidade/"];
 
 async function testar(motor, nomeMotor, rapido) {
   // o WebGL das cenas em 3D (/3d/) no Chromium sem placa de vídeo: desenho por software
@@ -191,9 +191,39 @@ async function testar(motor, nomeMotor, rapido) {
     await p.goto(BASE + "/planos/advento/");
     await esperar(p, () => !document.getElementById("painelPlanos").classList.contains("oculto"));
   });
-  await teste("Seu caminho: o estudo de hoje já pronto (/comece/)", 390, async (p) => {
+  await teste("as aulas: uma aula inteira, com a ida ao capítulo e a volta (/comece/)", 390, async (p) => {
+    const aula = JSON.parse(fs.readFileSync(path.join(RAIZ, "data/escola.json"), "utf8")).etapas[0].aulas[0];
     await p.goto(BASE + "/comece/");
-    await esperar(p, () => document.documentElement.dataset.pronto && document.querySelectorAll(".cmh-previa .cmh-tarefa").length > 2);
+    await esperar(p, () => document.documentElement.dataset.pronto && document.querySelector(".ec-agora .ec-bt"));
+    await p.click(".ec-agora .ec-bt");
+    await esperar(p, (u) => location.pathname === u && document.getElementById("ecSegue"), `/comece/${aula.id}/`);
+    await p.click("#ecSegue");
+    const f = aula.faca.findIndex((x) => x.marcar), errado = aula.faca[f].partes.findIndex((_, i) => !aula.faca[f].certas.includes(i));
+    if (!(await p.isDisabled("#ecSegue"))) throw new Error("a aula seguiu sem a atividade feita");
+    const toca = (i) => p.click(`.ec-ativ:nth-child(${f + 1}) .ec-verso button:nth-of-type(${i + 1})`);
+    await toca(errado);                                                         // errar explica, não trava
+    await esperar(p, () => /Ainda não/.test(document.getElementById("ecCorpo").textContent));
+    for (const i of aula.faca[f].certas) await toca(i);
+    await esperar(p, () => !document.getElementById("ecSegue").disabled);
+    await p.click('.ec-ativ .ec-abrir[href^="/biblia/"]');                      // o capítulo mostra o caminho de volta
+    await esperar(p, () => location.pathname.startsWith("/biblia/") && document.querySelectorAll(".volta-aula").length === 2);
+    await p.click(".fim-cap + .volta-aula");
+    await esperar(p, () => document.getElementById("ecSegue") && !document.getElementById("ecSegue").disabled && document.querySelector(".ec-ativ .boa"));
+    await p.click("#ecSegue");
+    for (const [k, q] of aula.confira.entries()) await p.click(`.ec-q[data-q="${k}"] button[data-o="${q.c}"]`);
+    await p.click("#ecSegue");
+    await esperar(p, () => document.querySelector(".ec-pronta") && JSON.parse(localStorage.getItem("logos_planos"))["aula-comecar"][0]);
+    await p.click(".ec-pronta .linha");
+    await esperar(p, () => document.querySelectorAll(".ec-lista-aulas .ok").length === 1 && /2/.test(document.querySelector(".ec-agora .ec-bt").textContent));
+  });
+  await teste("Seu caminho: o estudo de hoje já pronto (painel aberto de /comece/)", 390, async (p) => {
+    const abrir = async () => {
+      await p.goto(BASE + "/comece/");
+      await esperar(p, () => document.documentElement.dataset.pronto && document.getElementById("ecEstudo"));
+      await p.click("#ecEstudo");
+    };
+    await abrir();
+    await esperar(p, () => document.querySelectorAll(".cmh-previa .cmh-tarefa").length > 2);
     const antes = await p.evaluate(() => document.querySelectorAll(".cmh-previa .cmh-tarefa").length);
     await p.click('[data-min="5"]');                                            // o tempo muda a lista na hora, sem gravar nada
     await esperar(p, (n) => document.querySelectorAll(".cmh-previa .cmh-tarefa").length < n && !localStorage.getItem("logos_caminho"), antes);
@@ -201,8 +231,8 @@ async function testar(motor, nomeMotor, rapido) {
     await p.click("#cmhGuardar");
     await esperar(p, () => document.querySelectorAll("#conteudoCaminho .cmh-bx").length > 0 && /original/.test(localStorage.getItem("logos_caminho") || ""));
     await p.evaluate(() => { localStorage.removeItem("logos_caminho"); localStorage.removeItem("logos_caminho_hoje"); });
-    await p.goto(BASE + "/comece/");
-    await esperar(p, () => document.documentElement.dataset.pronto && document.querySelector(".cmh-previa"));
+    await abrir();
+    await esperar(p, () => document.querySelector(".cmh-previa"));
     await p.click('.cmh-btn[data-comecar="0"]');                                // começar guarda e abre o primeiro passo
     await esperar(p, () => location.pathname === "/biblia/marcos/1/" && /biblia/.test(localStorage.getItem("logos_caminho") || ""));
   });
