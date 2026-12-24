@@ -41,7 +41,7 @@ Corrija:
 - Termo teológico errado, nome próprio fora da forma portuguesa usual, referência bíblica diferente da do inglês.
 
 Não mexa em:
-- Escolha legítima de estilo ou sinônimo aceitável; o texto é elevado e continua assim. Não corrija por gosto e não invente erro para encher a lista.
+- Escolha legítima de estilo ou sinônimo aceitável; o texto é elevado e continua assim. Não corrija por gosto e não invente erro para encher a lista. Se o leitor entende a frase e o sentido é o do inglês, deixe como está, mesmo que você a escrevesse melhor.
 - Citação bíblica que segue o inglês: nunca a troque por uma Bíblia publicada em português.
 - As palavras duras de Calvino contra os adversários.
 - Marcadores [n], grego, hebraico e latim.
