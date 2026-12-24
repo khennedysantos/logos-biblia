@@ -15,6 +15,9 @@ comentário de cada versículo (<scripCom parsed="|Ps|1|3|0|0">):
 O português desses livros é apagado (era a tradução do pedaço repetido) e refeito pelo NLLB no GitHub Actions:
 aba Actions -> "Traduzir (NLLB)", etapa calvino, livros = PSA,1TI,2TI,TIT,ZEC,MAL.
 
+"--faltam GEN" só acrescenta os versículos que a base antiga não trazia (Gn 1:1), sem tocar no resto nem no português; em
+dez/2026 a comparação dos 45 volumes com data/ mostrou que faltavam só esse e o livro de Atos inteiro (calcom36 e 37).
+
 uso:  python3 ferramentas/calvino_ccel.py            (baixa os volumes para ferramentas/fontes/ccel/calvin/, fora do git)"""
 import html, json, re, sys, urllib.request
 from collections import defaultdict
@@ -30,7 +33,9 @@ BASE = RAIZ / "data" / "commentaries" / "calvin"
 VOLUMES = {"PSA": ["calcom08", "calcom09", "calcom10", "calcom11", "calcom12"],
            "1TI": ["calcom43"], "2TI": ["calcom43"], "TIT": ["calcom43"], "ZEC": ["calcom30"], "MAL": ["calcom30"],
            "ISA": ["calcom16"]}
-OSIS = {"Ps": "PSA", "1Tim": "1TI", "2Tim": "2TI", "Titus": "TIT", "Zech": "ZEC", "Mal": "MAL", "Isa": "ISA"}
+FALTAM = {"GEN": ["calcom01", "calcom02"]}
+OSIS = {"Ps": "PSA", "1Tim": "1TI", "2Tim": "2TI", "Titus": "TIT", "Zech": "ZEC", "Mal": "MAL", "Isa": "ISA",
+        "Gen": "GEN"}
 # livros de que só faltam alguns capítulos: os outros (já traduzidos) ficam intocados. Isaías 49–66 veio vazio da base
 # antiga, embora Calvino tenha comentado o livro inteiro (o 4º volume da CTS, calcom16)
 CAPITULOS = {"ISA": range(49, 67)}
@@ -122,7 +127,21 @@ def montar(blocos, n_versos):
     return {str(v): t for v, t in sorted(versos.items())}, fora
 
 
+def faltam(livro):
+    for vol in FALTAM[livro]:
+        for (l, c), versos in sorted(extrair(vol, {livro}).items()):
+            arq = BASE / l / f"{c}.json"
+            tem = json.loads(arq.read_text(encoding="utf-8"))
+            novos = {str(v): "\n\n".join(p) for v, p in versos.items() if v and p and str(v) not in tem}
+            if novos:
+                tudo = {k: x for k, x in sorted({**tem, **novos}.items(), key=lambda i: int(i[0]))}
+                arq.write_text(json.dumps(tudo, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+                print(l, c, "acrescentados:", ", ".join(novos))
+
+
 def main():
+    if sys.argv[1:2] == ["--faltam"]:
+        return faltam(sys.argv[2])
     livros = set(sys.argv[1:]) or set(VOLUMES)
     biblia = {}
     problemas, total = [], {}
