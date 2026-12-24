@@ -1,31 +1,36 @@
-"""Revisa traduções já feitas dos comentários de Calvino pela Batch API da Anthropic (paga, metade do preço): manda o
+"""Revisa traduções já feitas dos comentários de Calvino pela Batch API (paga, metade do preço) da Anthropic ou da OpenAI: manda o
 inglês e o português de cada versículo e recebe só a lista de correções (trecho exato → trecho corrigido). Não altera
 data/: as correções são lidas por gente e entram à mão em ferramentas/correcoes_traducoes.json.
 
-Roda no GitHub Actions (.github/workflows/revisar-traducao.yml, secret ANTHROPIC_API_KEY), a partir do pedido em
-ferramentas/tradutor/entradas/revisao_pedido.json:
+Roda no GitHub Actions, a partir do pedido em ferramentas/tradutor/entradas/: revisao_pedido.json (Anthropic, workflow
+revisar-traducao.yml, secret ANTHROPIC_API_KEY) e revisao_pedido_openai.json (revisar-traducao-openai.yml, OPENAI_API_KEY):
   {"nome": "teste-joao", "modelos": {"claude-...": "medium"}, "trechos": ["JHN|1|1-5", "JHN|3"], "teto_usd": 0.3}
-"modelos" diz o esforço de cada um; "LIVRO|cap" é o capítulo inteiro. Antes de mandar, conta os tokens (de graça) e
-PARA se o pior caso (toda resposta no tamanho máximo) passar do "teto_usd". Um pedido com "lotes": {"modelo": "msgbatch_..."}
-não manda nada: só espera e baixa o que já foi pago. Pedido vazio ({}) não faz nada.
+"modelos" diz o esforço de cada um; "LIVRO|cap" é o capítulo inteiro, "LIVRO" o livro inteiro, e "pular" lista o que já foi
+revisto. Manda em levas: a primeira só vai se o pior caso (toda resposta no tamanho máximo) couber no "teto_usd"; as
+seguintes, pelo custo médio medido, com folga, e o script para quando o que resta do teto não paga mais um pedido. Um pedido
+com "lotes": {"modelo": ["msgbatch_..."]} não manda nada: só baixa o que já foi pago. Pedido vazio ({}) não faz nada.
 
-uso:  python3 ferramentas/tradutor/revisar_llm.py ver       (os pedaços e o tamanho, sem gastar)
-      ANTHROPIC_API_KEY=... python3 ferramentas/tradutor/revisar_llm.py rodar
+uso:  python3 ferramentas/tradutor/revisar_llm.py ver [openai]      (os pedaços e o tamanho, sem gastar)
+      ANTHROPIC_API_KEY=... python3 ferramentas/tradutor/revisar_llm.py rodar [openai]
       gh api repos/<dono>/<repo>/actions/jobs/<job>/logs | python3 ferramentas/tradutor/revisar_llm.py do-log <saida.json>"""
 import base64, gzip, json, os, re, sys, time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from calvino_llm import http_json, http_texto   # noqa: E402
+from calvino_llm import http_json, http_texto, upload_multipart_openai   # noqa: E402
 
 RAIZ = Path(__file__).resolve().parents[2]
 CALVINO = RAIZ / "data" / "commentaries" / "calvin"
 PEDIDO = Path(__file__).resolve().parent / "entradas" / "revisao_pedido.json"
 API = "https://api.anthropic.com/v1/messages"
-TAM = 20_000          # caracteres (inglês + português) por pedido
+OPENAI = "https://api.openai.com/v1"
+TAM = 30_000          # caracteres (inglês + português) por pedido
 MAX_SAIDA = 12_000    # tokens por resposta, com o pensamento dentro
+PROVA = 40            # pedidos medidos antes de confiar no custo médio
+FOLGA = 1.25
 # US$ por milhão de tokens na Batch API (dez/2026): entrada, saída
-PRECO = {"claude-sonnet-5-6": (1.0, 5.0), "claude-haiku-5-5": (0.05, 0.25)}
+PRECO = {"claude-sonnet-5-6": (1.0, 5.0), "claude-haiku-5-5": (0.05, 0.25),
+         "gpt-6.2-sol": (1.0, 5.0)}
 
 PROMPT = """Você é revisor de tradução. Recebe trechos do comentário de João Calvino (inglês da Calvin Translation Society, século XIX, domínio público) e a tradução automática deles em português do Brasil, publicada num site reformado de estudo bíblico. Compare frase a frase e devolva só as correções necessárias.
 
@@ -57,10 +62,17 @@ ESQUEMA = {"type": "object", "additionalProperties": False, "required": ["correc
         for c in CAMPOS}}}}}
 
 
-def cabecalhos():
-    k = os.environ.get("ANTHROPIC_API_KEY", "").strip()
+def chave(nome):
+    k = os.environ.get(nome, "").strip()
     if not k:
-        sys.exit("falta o secret ANTHROPIC_API_KEY no repositório")
+        sys.exit(f"falta o secret {nome} no repositório")
+    return k
+
+
+def cabecalhos(modelo):
+    if modelo.startswith("gpt"):
+        return {"Authorization": f"Bearer {chave('OPENAI_API_KEY')}"}
+    k = chave("ANTHROPIC_API_KEY")
     return {"x-api-key": k, "anthropic-version": "2023-06-01"}
 
 
@@ -68,7 +80,12 @@ def versiculos(trechos):
     """[(id, inglês, português)]; o comentário em bloco, repetido em vários versículos, vai uma vez só."""
     saida, vistos = [], set()
     for t in trechos:
-        livro, cap, *faixa = t.split("|")
+        livro, *resto = t.split("|")
+        if not resto:
+            caps = sorted((int(f.stem) for f in (CALVINO / "pt" / livro).glob("*.json")))
+            saida += [x for x in versiculos([f"{livro}|{c}" for c in caps]) if x[2] not in vistos]
+            continue
+        cap, *faixa = resto
         en = json.loads((CALVINO / livro / f"{cap}.json").read_text(encoding="utf-8"))
         pt = json.loads((CALVINO / "pt" / livro / f"{cap}.json").read_text(encoding="utf-8"))
         a, b = 0, 999
@@ -95,6 +112,10 @@ def pedacos(itens):
 def corpo(modelo, esforco, pedaco):
     texto = "\n\n".join(f'<trecho id="{i}">\n<ingles>\n{en}\n</ingles>\n<portugues>\n{pt}\n</portugues>\n</trecho>'
                         for i, en, pt in pedaco)
+    if modelo.startswith("gpt"):
+        return {"model": modelo, "max_output_tokens": MAX_SAIDA, "instructions": PROMPT, "input": texto, "store": False,
+                "reasoning": {"effort": esforco},
+                "text": {"format": {"type": "json_schema", "name": "correcoes", "strict": True, "schema": ESQUEMA}}}
     return {"model": modelo, "max_tokens": MAX_SAIDA, "system": PROMPT,
             "output_config": {"effort": esforco, "format": {"type": "json_schema", "schema": ESQUEMA}},
             "messages": [{"role": "user", "content": texto}]}
@@ -118,47 +139,106 @@ def conferir(resposta, textos):
     return boas, ruins
 
 
+def contar(modelo, esforco, pedaco, cab):
+    """Tokens de entrada: contados pela API (de graça) na Anthropic; por cima, pelo tamanho, na OpenAI."""
+    c = corpo(modelo, esforco, pedaco)
+    if modelo.startswith("gpt"):
+        return len(json.dumps(c, ensure_ascii=False)) / 2.5
+    del c["max_tokens"]
+    return http_json(API + "/count_tokens", "POST", cab, c)["input_tokens"]
+
+
+def enviar(modelo, esforco, peds, inicio, cab):
+    """Manda um lote. Uma tentativa só: repetir um envio que deu erro de rede poderia cobrar duas vezes."""
+    corpos = [(f"p{inicio + k}", corpo(modelo, esforco, p)) for k, p in enumerate(peds)]
+    if modelo.startswith("gpt"):
+        linhas = [json.dumps({"custom_id": i, "method": "POST", "url": "/v1/responses", "body": c}, ensure_ascii=False)
+                  for i, c in corpos]
+        arq = upload_multipart_openai(chave("OPENAI_API_KEY"), "revisao.jsonl", ("\n".join(linhas) + "\n").encode())
+        return http_json(OPENAI + "/batches", "POST", cab, {"input_file_id": arq, "endpoint": "/v1/responses",
+                                                            "completion_window": "24h"}, tentativas=1)["id"]
+    return http_json(API + "/batches", "POST", cab, {"requests": [{"custom_id": i, "params": c} for i, c in corpos]},
+                     tentativas=1)["id"]
+
+
+def respostas(lote, cab, openai):
+    """Espera o lote acabar e devolve [(pedido, uso ou None, texto, problema)]."""
+    fim = {"completed", "failed", "expired", "cancelled"} if openai else {"ended"}
+    while True:
+        info = http_json(f"{OPENAI if openai else API}/batches/{lote}", cabecalhos=cab)
+        if info["status" if openai else "processing_status"] in fim:
+            break
+        print(f"  {info.get('request_counts')}", flush=True); time.sleep(60)
+    if openai and info["status"] != "completed":
+        print(f"  lote {info['status']}: {json.dumps(info.get('errors'))[:600]}", flush=True)
+    urls = ([f"{OPENAI}/files/{a}/content" for a in (info.get("output_file_id"), info.get("error_file_id")) if a]
+            if openai else [info["results_url"]])
+    for linha in (x for u in urls for x in http_texto(u, cab).splitlines() if x.strip()):
+        r = json.loads(linha)
+        if openai:
+            c = (r.get("response") or {}).get("body") or {}
+            if "usage" not in c:
+                yield r["custom_id"], None, "", json.dumps(r.get("error") or c)[:300]; continue
+            texto = "".join(b.get("text", "") for o in c["output"] if o["type"] == "message" for b in o["content"])
+            yield r["custom_id"], c["usage"], texto, "" if c["status"] == "completed" else json.dumps(c.get("incomplete_details"))
+        elif r["result"]["type"] != "succeeded":
+            yield r["custom_id"], None, "", r["result"]["type"] + " " + json.dumps(r["result"].get("error"))[:300]
+        else:
+            m = r["result"]["message"]
+            yield (r["custom_id"], m["usage"], "".join(b["text"] for b in m["content"] if b["type"] == "text"),
+                   "" if m["stop_reason"] == "end_turn" else m["stop_reason"])
+
+
+def baixar(modelo, lote, cab):
+    """(custo em US$, pedidos cobrados, correções brutas, falhas) de um lote."""
+    usd, n, brutas, falhas = 0, 0, [], []
+    for pedido, uso, texto, problema in respostas(lote, cab, modelo.startswith("gpt")):
+        if uso:
+            n += 1
+            usd += (uso["input_tokens"] * PRECO[modelo][0] + uso["output_tokens"] * PRECO[modelo][1]) / 1e6
+        if problema:
+            falhas.append([pedido, problema]); continue
+        brutas += json.loads(texto)["correcoes"]
+    return usd, n, brutas, falhas
+
+
 def rodar(ped):
     if not ped.get("modelos"):
         print("pedido vazio: nada a fazer"); return
-    cab = cabecalhos()
-    itens = versiculos(ped["trechos"]); textos = {i: (en, pt) for i, en, pt in itens}; peds = pedacos(itens)
-    lotes = dict(ped.get("lotes") or {})
-    if not lotes:
-        pior = 0
-        for m, esf in ped["modelos"].items():
-            ent = sum(http_json(API + "/count_tokens", "POST", cab,
-                                {k: v for k, v in corpo(m, esf, p).items() if k != "max_tokens"})["input_tokens"] for p in peds)
-            custo = (ent * PRECO[m][0] + len(peds) * MAX_SAIDA * PRECO[m][1]) / 1e6
-            pior += custo
-            print(f"{m}: {len(peds)} pedidos, {ent:,} tokens de entrada, no máximo US$ {custo:.3f}", flush=True)
-        if pior > ped["teto_usd"]:
-            sys.exit(f"parei sem gastar: o pior caso é US$ {pior:.3f} e o teto é US$ {ped['teto_usd']}")
-        for m, esf in ped["modelos"].items():
-            reqs = [{"custom_id": f"p{n}", "params": corpo(m, esf, p)} for n, p in enumerate(peds)]
-            # uma tentativa só: repetir um envio que deu erro de rede poderia cobrar duas vezes
-            lotes[m] = http_json(API + "/batches", "POST", cab, {"requests": reqs}, tentativas=1)["id"]
-            print(f"{m}: lote {lotes[m]}", flush=True)
+    pular = {i for i, *_ in versiculos(ped.get("pular", []))}
+    itens = [x for x in versiculos(ped["trechos"]) if x[0] not in pular]
+    textos = {i: (en, pt) for i, en, pt in itens}; peds = pedacos(itens)
     final = {"nome": ped.get("nome"), "trechos": ped["trechos"], "modelos": {}}
-    for m, lote in lotes.items():
-        while (info := http_json(f"{API}/batches/{lote}", cabecalhos=cab))["processing_status"] != "ended":
-            print(f"  {m}: {info['request_counts']}", flush=True); time.sleep(60)
-        ent = sai = 0; brutas, falhas = [], []
-        for linha in filter(str.strip, http_texto(info["results_url"], cab).splitlines()):
-            r = json.loads(linha); res = r["result"]
-            if res["type"] != "succeeded":
-                falhas.append([r["custom_id"], res["type"], json.dumps(res.get("error"))[:300]]); continue
-            msg = res["message"]; ent += msg["usage"]["input_tokens"]; sai += msg["usage"]["output_tokens"]
-            if msg["stop_reason"] != "end_turn":
-                falhas.append([r["custom_id"], msg["stop_reason"]]); continue
-            brutas += json.loads("".join(b["text"] for b in msg["content"] if b["type"] == "text"))["correcoes"]
-        boas, ruins = conferir(brutas, textos)
-        custo = (ent * PRECO[m][0] + sai * PRECO[m][1]) / 1e6
-        final["modelos"][m] = {"lote": lote, "entrada": ent, "saida": sai, "usd": round(custo, 4), "falhas": falhas,
-                               "correcoes": boas, "recusadas": ruins}
-        car = sum(len(e) + len(p) for _, e, p in itens)
-        print(f"{m}: {len(boas)} correções, {len(ruins)} recusadas, falhas {falhas}; {ent:,} + {sai:,} tokens = "
-              f"US$ {custo:.4f} (US$ {custo / car * 1e6:.2f} por milhão de caracteres)", flush=True)
+    gasto = 0
+    for m, esf in ped["modelos"].items():
+        cab = cabecalhos(m)
+        prontos = list((ped.get("lotes") or {}).get(m, [])); so_baixar = bool(ped.get("lotes"))
+        r = final["modelos"][m] = {"lotes": [], "usd": 0, "falhas": [], "correcoes": [], "recusadas": []}
+        feito = cobrados = 0; brutas = []
+        while prontos if so_baixar else feito < len(peds):
+            if so_baixar:
+                lote = prontos.pop(0)
+            else:
+                resta = len(peds) - feito
+                ent = sum(contar(m, esf, p, cab) for p in peds[feito:feito + 8]) / min(8, resta)
+                # até medir PROVA pedidos, vale o pior caso (toda resposta no tamanho máximo); depois, a média com folga
+                pior = cada = (ent * 1.3 * PRECO[m][0] + MAX_SAIDA * PRECO[m][1]) / 1e6
+                n = min(resta, int((ped["teto_usd"] - gasto) / pior), resta if cobrados >= PROVA else PROVA)
+                if cobrados >= PROVA and (k := min(resta, int((ped["teto_usd"] - gasto) / (r["usd"] / cobrados * FOLGA)))) >= 10:
+                    n, cada = k, r["usd"] / cobrados * FOLGA   # em leva pequena a média engana: aí volta a valer o pior caso
+                if n < 1:
+                    print(f"{m}: parei no teto, com {resta} pedidos por fazer, de {peds[feito][0][0]} em diante", flush=True); break
+                lote = enviar(m, esf, peds[feito:feito + n], feito, cab)
+                print(f"{m}: lote {lote}, {n} pedidos ({peds[feito][0][0]} a {peds[feito + n - 1][-1][0]}), "
+                      f"reservado US$ {n * cada:.2f}", flush=True)
+                feito += n
+            usd, k, b, f = baixar(m, lote, cab)
+            r["lotes"].append(lote); r["usd"] = round(r["usd"] + usd, 4); r["falhas"] += f; gasto += usd; cobrados += k; brutas += b
+            print(f"{m}: lote {lote} US$ {usd:.4f}, {len(b)} correções, falhas {f}; até aqui US$ {gasto:.4f}", flush=True)
+            if f and not k:
+                print("nenhum pedido deu certo: parei", flush=True); break
+        r["correcoes"], r["recusadas"] = conferir(brutas, textos)
+        print(f"{m}: {len(r['correcoes'])} correções, {len(r['recusadas'])} recusadas, US$ {r['usd']}", flush=True)
     b64 = base64.b64encode(gzip.compress(json.dumps(final, ensure_ascii=False).encode())).decode()
     print("=== REVISAO-INICIO")   # o agente lê o resultado pelo log, porque não alcança os Artifacts
     print("\n".join(b64[i:i + 4000] for i in range(0, len(b64), 4000)))
@@ -174,7 +254,8 @@ if __name__ == "__main__":
         Path(sys.argv[2]).write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
         print({m: (len(x["correcoes"]), x["usd"]) for m, x in d["modelos"].items()})
     elif cmd in ("ver", "rodar"):
-        pedido = json.loads(PEDIDO.read_text(encoding="utf-8"))
+        arq = PEDIDO.with_name("revisao_pedido_openai.json") if sys.argv[2:] == ["openai"] else PEDIDO
+        pedido = json.loads(arq.read_text(encoding="utf-8"))
         if cmd == "rodar":
             rodar(pedido)
         else:
