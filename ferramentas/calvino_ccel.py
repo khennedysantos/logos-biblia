@@ -16,7 +16,8 @@ O português desses livros é apagado (era a tradução do pedaço repetido) e r
 aba Actions -> "Traduzir (NLLB)", etapa calvino, livros = PSA,1TI,2TI,TIT,ZEC,MAL.
 
 "--faltam GEN" só acrescenta os versículos que a base antiga não trazia (Gn 1:1), sem tocar no resto nem no português; em
-dez/2026 a comparação dos 45 volumes com data/ mostrou que faltavam só esse e o livro de Atos inteiro (calcom36 e 37).
+dez/2026 a comparação dos 45 volumes com data/ mostrou que faltavam só esse e o livro de Atos inteiro
+(calcom36 e 37), importado em 24/dez/2026 ("calvino_ccel.py ACT") e traduzido pelo Gemini.
 
 uso:  python3 ferramentas/calvino_ccel.py            (baixa os volumes para ferramentas/fontes/ccel/calvin/, fora do git)"""
 import html, json, re, sys, urllib.request
@@ -32,17 +33,17 @@ FONTES = RAIZ / "ferramentas" / "fontes" / "ccel" / "calvin"
 BASE = RAIZ / "data" / "commentaries" / "calvin"
 VOLUMES = {"PSA": ["calcom08", "calcom09", "calcom10", "calcom11", "calcom12"],
            "1TI": ["calcom43"], "2TI": ["calcom43"], "TIT": ["calcom43"], "ZEC": ["calcom30"], "MAL": ["calcom30"],
-           "ISA": ["calcom16"]}
+           "ISA": ["calcom16"], "ACT": ["calcom36", "calcom37"]}
 FALTAM = {"GEN": ["calcom01", "calcom02"]}
 OSIS = {"Ps": "PSA", "1Tim": "1TI", "2Tim": "2TI", "Titus": "TIT", "Zech": "ZEC", "Mal": "MAL", "Isa": "ISA",
-        "Gen": "GEN"}
+        "Gen": "GEN", "Acts": "ACT"}
 # livros de que só faltam alguns capítulos: os outros (já traduzidos) ficam intocados. Isaías 49–66 veio vazio da base
 # antiga, embora Calvino tenha comentado o livro inteiro (o 4º volume da CTS, calcom16)
 CAPITULOS = {"ISA": range(49, 67)}
 # divisões cujo texto é do comentário; as outras (prefácios, a "versão de Calvino" do livro inteiro, índices) ficam de fora
 DIVISOES = {"psalm", "chapter", "scripture", "lecture", "prayer"}
 # títulos soltos que não são comentário: "CHAPTER 1", "PSALM 23.", "Lecture One Hundred…", o título do volume
-TITULO = re.compile(r"^(?:[^a-z]{1,80}|Lecture [A-Za-z -]+\.?|Commentary|upon the book of Psalms|Prayer)$")
+TITULO = re.compile(r"^(?:[^a-z]{1,80}|Chapter \d+\.?|Lecture [A-Za-z -]+\.?|Commentary|upon the book of Psalms|Prayer)$")
 MARCO = re.compile(r'<scripCom\b[^>]*\bparsed="\|([A-Za-z0-9]+)\|(\d+)\|(\d+)\|[^"]*"[^>]*/?>'
                    r'|<div\d\b([^>]*)>|</ThML\.body>', re.S)
 
@@ -127,6 +128,18 @@ def montar(blocos, n_versos):
     return {str(v): t for v, t in sorted(versos.items())}, fora
 
 
+def soltar(versos):
+    """em Atos, três versículos vêm sem marcador, dentro do anterior ("19. Entering into the synagogue…" no fim do 18)"""
+    for v in list(versos):
+        pars, n = versos.pop(v).split("\n\n"), v
+        for p in pars:
+            m = re.match(r"(\d+)\. ", p)
+            if m and int(v) < int(m.group(1)) <= int(v) + 3 and m.group(1) not in versos:
+                n = m.group(1)
+            versos[n] = f"{versos[n]}\n\n{p}" if n in versos else p
+    return dict(sorted(versos.items(), key=lambda i: int(i[0])))
+
+
 def faltam(livro):
     for vol in FALTAM[livro]:
         for (l, c), versos in sorted(extrair(vol, {livro}).items()):
@@ -164,6 +177,8 @@ def main():
             cap_bl = biblia[l][c - 1] if isinstance(biblia[l], list) else biblia[l][str(c)]
             n_versos = len(cap_bl)
             versos, fora = montar(capitulos[(l, c)], n_versos)
+            if l == "ACT":
+                versos = soltar(versos)
             if fora:
                 problemas.append(f"{l} {c}: comentário dos versículos {fora} (o capítulo tem {n_versos}) foi junto do anterior")
             (BASE / l).mkdir(exist_ok=True)
