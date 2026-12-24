@@ -1,10 +1,1 @@
-{
- "nome": "genesis",
- "modelos": {
-  "gpt-6.2-sol": "medium"
- },
- "trechos": [
-  "GEN"
- ],
- "teto_usd": 4.5
-}
+{}
