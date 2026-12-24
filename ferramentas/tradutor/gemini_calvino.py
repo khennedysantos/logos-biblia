@@ -135,7 +135,8 @@ def validar(en, pt):
     palavras = len(pt.split())
     if palavras > 40 and len(INGLES.findall(pt)) / palavras > 0.03:
         prob.append("inglês sobrando")
-    if re.search(r"\*\*|^#+ |Aqui está|tradução:", pt, re.M):
+    # "Aqui está" no meio do texto é do próprio autor (alarme falso nas Institutas e no Watson)
+    if re.search(r"\*\*|^#+ ", pt, re.M) or re.match(r"\W*(?:Aqui está a tradução|Tradução:|Segue a tradução)", pt, re.I):
         prob.append("marcação ou comentário do modelo")
     return prob
 
@@ -199,7 +200,21 @@ def traduzir_verso(en, chave):
 
 # capítulos que não tinham português nenhum (vieram vazios da base antiga e foram importados da CCEL por
 # ferramentas/calvino_ccel.py): vêm antes dos livros provisórios
-LACUNAS = []           # Isaías 49–66 ficou pronto em dez/2026 (Gemini até o 62, Haiku do 63 ao 66)
+# Isaías 49–66 ficou pronto em dez/2026; Atos inteiro entrou em 24/dez/2026. Enquanto falta, Atos fica fora do "books" do
+# manifest.json e o site segue mostrando o Matthew Henry.
+LACUNAS = ["ACT"]
+
+# Atos é a tradução inglesa de Featherstone (1585), bem mais antiga que a dos outros volumes. As palavras que mudaram de
+# sentido são as que a revisão de dez/2026 mais achou erradas.
+INGLES_ANTIGO = """
+
+6. INGLÊS DO SÉCULO XVI (este volume é a tradução de Christopher Featherstone, de 1585):
+   - O inglês é arcaico (gathereth, doth, hath, spake, unto, thereunto), mas a tradução deve ser em português brasileiro culto de hoje: frases claras, sem arcaísmos imitados, com "você/vocês" evitado e "tu/vós" só onde Calvino cita ou se dirige a alguém.
+   - Palavras que mudaram de sentido: "nay" / "yea" no meio do argumento = "mais ainda", "ou melhor" (não é negação); "let" (verbo ou nome) muitas vezes = impedir, impedimento; "prevent" = antecipar-se a; "by and by", "presently", "straightway" = imediatamente; "conversation" = conduta, modo de viver; "conversant" = presente, que convive; "meat" = alimento; "corn" = trigo, cereal; "without" = fora (quando é lugar); "allow" = aprovar; "prove" = pôr à prova (quando for o caso); "quick" = vivo; "lively" = vivo, vivificante; "painful" = laborioso; "careful" = preocupado, cuidadoso; "cunning" = habilidade, saber; "simple" = sem malícia; "divers" = vários; "sundry" = diversos; "peevish", "froward" = teimoso, perverso; "bruit" = espalhar a notícia; "it skilleth not" = não importa; "to the end (that)" = a fim de que; "in respect of" = em comparação com, por causa de; "wit" = entendimento; "to wit" = a saber; "admonish" = advertir, lembrar; "profess" / "professor" = professar a fé, quem professa a fé; "pretend" = alegar; "intimate" = dar a entender; "commend" = realçar, recomendar; "sentiment" = opinião; "denounce" = anunciar, ameaçar; "nothing less than" = tudo menos; "but" depois de negação = senão; "want" = faltar, carecer; "charity" = amor; "ghost" = espírito ("Holy Ghost" = Espírito Santo); "after a sort", "as it were" = de certo modo, por assim dizer.
+   - Cuidado com a negação e com quem faz a ação: não inverta o sentido de "not only… but", "neither", "lest", "unless", "no doubt… but that" (= sem dúvida que).
+   - Nomes na forma portuguesa usual: Luke = Lucas, Stephen = Estêvão, James = Tiago, Agrippa = Agripa, Festus = Festo, Barnabas = Barnabé, Silas = Silas, Cesarea = Cesareia, Jewry = Judeia, Austin/Augustine = Agostinho, Jerome = Jerônimo, Chrysostom = Crisóstomo.
+   - Colchetes do editor inglês ("[not]", "[lineaments,]") indicam correção dele: traduza o sentido já corrigido, sem os colchetes."""
+EXTRA = {"ACT": INGLES_ANTIGO}
 
 
 def unidades(livros):
@@ -256,6 +271,7 @@ def main():
         feitos["feitos"].append(uid)
         feitos_agora += 1
 
+    global SISTEMA
     try:
         i = 0
         while i < len(faltam):
@@ -266,9 +282,12 @@ def main():
             lote, tam = [], 0
             while i < len(faltam) and (not lote or tam + len(faltam[i][3]) <= LOTE) \
                     and not (a.max and feitos_agora + len(lote) >= a.max):
+                if lote and lote[0][0] != faltam[i][0]:     # um livro por lote (as regras extras são por livro)
+                    break
                 lote.append(faltam[i]); tam += len(faltam[i][3]); i += 1
                 if tam > LOTE:
                     break
+            SISTEMA = PROMPT_SISTEMA + EXTRA.get(lote[0][0], "")
             if len(lote) == 1:
                 livro, c, v, en = lote[0]
                 guardar(livro, c, v, en, *traduzir_verso(en, chave))
