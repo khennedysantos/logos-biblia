@@ -1,0 +1,31 @@
+name: Revisar tradução (Batch)
+
+# Revisão de traduções pela Batch API da Anthropic (secret ANTHROPIC_API_KEY, crédito do mantenedor). Só roda quando um
+# branch do agente muda ferramentas/tradutor/entradas/revisao_pedido.json. O script para antes de gastar se o pior caso
+# passar do teto do pedido. Nada é gravado no repositório: a lista de correções sai no log, para ser conferida.
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["ferramentas/tradutor/entradas/revisao_pedido.json"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: revisar-traducao
+
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    # repetir a execução à mão mandaria (e cobraria) o lote de novo
+    if: github.run_attempt == 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Revisar
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python3 ferramentas/tradutor/revisar_llm.py rodar
