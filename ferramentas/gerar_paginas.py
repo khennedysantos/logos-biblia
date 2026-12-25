@@ -384,6 +384,9 @@ def main():
     # palavras da Bíblia (ferramentas/paginas_palavras.py): /palavras/ e uma página por palavra dos vídeos de quarta
     from paginas_palavras import gerar as gerar_palavras_pag
     confissoes += gerar_palavras_pag(RAIZ, SITE, livros, slug, cortar, cabeca_seo, css_leve)
+    # lutas e consolo (ferramentas/paginas_estudos.py): /estudos/ e uma página por tema, só com citações do acervo
+    from paginas_estudos import gerar as gerar_estudos
+    confissoes += gerar_estudos(RAIZ, SITE, livros, slug, cortar, cabeca_seo, css_leve)
     versiculos = gerar_versiculos(RAIZ, SITE, livros, slug, cortar, css_leve, citacoes, citacoes_pais)
     urls += versiculos
 

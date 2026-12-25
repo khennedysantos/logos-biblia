@@ -135,6 +135,7 @@ ESTUDAR = [  # (endereço, ícone, rótulo): o menu "Estudar" (no celular, o ⋯
     ("/familia/", "coracao", "Leitura diária"),
     ("/pais/", "pomba", "Pais da Igreja"),
     ("/leituras/", "estante", "Leituras"), ("/?abrir=temas", "temas", "Temas"),
+    ("/estudos/", "cruz", "Lutas e consolo"),
     ("/?abrir=dicionario", "dicionario", "Dicionário"), ("/palavras/", "aspas", "Palavras"),
     ("/lexico/", "original", "Léxico"), ("/?abrir=atlas", "atlas", "Atlas"),
     ("/3d/", "cubo", "Em 3D"),
