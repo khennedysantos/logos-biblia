@@ -135,6 +135,8 @@ def validar(en, pt):
     palavras = len(pt.split())
     if palavras > 40 and len(INGLES.findall(pt)) / palavras > 0.03:
         prob.append("inglês sobrando")
+    elif re.search(r"\b(?:the|that|which|unto)\b", pt, re.I):       # "Era uma That offense grave" (At 5:28)
+        prob.append("palavra inglesa no meio do texto")
     # "Aqui está" no meio do texto é do próprio autor (alarme falso nas Institutas e no Watson)
     if re.search(r"\*\*|^#+ ", pt, re.M) or re.match(r"\W*(?:Aqui está a tradução|Tradução:|Segue a tradução)", pt, re.I):
         prob.append("marcação ou comentário do modelo")
@@ -213,8 +215,24 @@ INGLES_ANTIGO = """
    - Palavras que mudaram de sentido: "nay" / "yea" no meio do argumento = "mais ainda", "ou melhor" (não é negação); "let" (verbo ou nome) muitas vezes = impedir, impedimento; "prevent" = antecipar-se a; "by and by", "presently", "straightway" = imediatamente; "conversation" = conduta, modo de viver; "conversant" = presente, que convive; "meat" = alimento; "corn" = trigo, cereal; "without" = fora (quando é lugar); "allow" = aprovar; "prove" = pôr à prova (quando for o caso); "quick" = vivo; "lively" = vivo, vivificante; "painful" = laborioso; "careful" = preocupado, cuidadoso; "cunning" = habilidade, saber; "simple" = sem malícia; "divers" = vários; "sundry" = diversos; "peevish", "froward" = teimoso, perverso; "bruit" = espalhar a notícia; "it skilleth not" = não importa; "to the end (that)" = a fim de que; "in respect of" = em comparação com, por causa de; "wit" = entendimento; "to wit" = a saber; "admonish" = advertir, lembrar; "profess" / "professor" = professar a fé, quem professa a fé; "pretend" = alegar; "intimate" = dar a entender; "commend" = realçar, recomendar; "sentiment" = opinião; "denounce" = anunciar, ameaçar; "nothing less than" = tudo menos; "but" depois de negação = senão; "want" = faltar, carecer; "charity" = amor; "ghost" = espírito ("Holy Ghost" = Espírito Santo); "after a sort", "as it were" = de certo modo, por assim dizer.
    - Cuidado com a negação e com quem faz a ação: não inverta o sentido de "not only… but", "neither", "lest", "unless", "no doubt… but that" (= sem dúvida que).
    - Nomes na forma portuguesa usual: Luke = Lucas, Stephen = Estêvão, James = Tiago, Agrippa = Agripa, Festus = Festo, Barnabas = Barnabé, Silas = Silas, Cesarea = Cesareia, Jewry = Judeia, Austin/Augustine = Agostinho, Jerome = Jerônimo, Chrysostom = Crisóstomo.
-   - Colchetes do editor inglês ("[not]", "[lineaments,]") indicam correção dele: traduza o sentido já corrigido, sem os colchetes."""
+   - Colchetes do editor inglês ("[not]", "[lineaments,]", "[context,]") trazem a palavra certa no lugar da anterior: traduza só o sentido corrigido, e a sua resposta não pode ter nenhum colchete. O termo grego entre colchetes vai sem eles.
+   - NÃO DECALQUE A FRASE INGLESA. O sentido tem de ser exato, mas a construção é a do português de hoje: corte os conectivos empilhados, desdobre o período longo em frases menores, use a ordem natural. Evite sobretudo:
+     "Luke signifieth that" → "Lucas quer dizer que", "Lucas dá a entender que" (nunca "Lucas significa que");
+     "the same" retomando algo → "isso", "ele", "ela" (nunca "o mesmo", "a mesma");
+     "yet notwithstanding", "but yet" → um só "mas" ou "ainda assim" (nunca "contudo, não obstante");
+     "had respect unto" → "tinha em vista"; "the respect of men" → "olhar para os homens";
+     "this first member" → "esta primeira parte"; "in this place" → "aqui"; "text" → "passagem";
+     "it is not to be doubted but that" → "não há dúvida de que"; "for which cause" → "por isso";
+     "after that he had proved" → "depois de provar"; "whom also", "which also" → frase nova;
+     "success" → "resultado"; "commend" → "elogiar" (pessoa) ou "realçar" (coisa); "matter" → "assunto", "ponto";
+     "he doth therewithal teach us" → "ele nos ensina também" ("therewithal" = ao mesmo tempo, não "conosco").
+     Exemplo. Inglês: "And hereunto Moses had respect when he said, He shall be put away from among the people." Ruim: "E a isto Moisés tinha respeito quando disse". Bom: "Era isso que Moisés tinha em vista quando disse: Ele será eliminado do meio do povo.\""""
 EXTRA = {"ACT": INGLES_ANTIGO}
+
+# Em Atos o gemini-3.8-flash escreveu o português mais natural (amostra de 24/dez/2026) e vai primeiro. A 1ª rodada saiu fiel,
+# mas dura, nos capítulos feitos pelos outros dois modelos: com as regras 2 eles são refeitos; ficam os que o 3.8 fez (At 7:42–11:21).
+ORDEM = {"ACT": ["gemini-3.8-flash", "gemini-3.5-flash", "gemini-3-flash-preview"]}
+REGRAS = {"ACT": (2, lambda c, v: (7, 42) <= (c, v) <= (11, 21))}      # livro: (versão das regras, o que não precisa refazer)
 
 
 def unidades(livros):
@@ -241,6 +259,11 @@ def main():
     manifesto = ler(CALVINO / "manifest.json", {})
     livros = [x for x in a.livros.split(",") if x] or LACUNAS + list(manifesto.get("provisorio", []))
     feitos = ler(FEITOS, {"feitos": [], "recusados": {}})
+    for livro, (versao, fica) in REGRAS.items():
+        if feitos.setdefault("regras", {}).get(livro, 1) < versao:
+            feitos["feitos"] = [u for u in feitos["feitos"] if not u.startswith(livro + "|")
+                                or fica(*map(int, u.split("|")[1:]))]
+            feitos["regras"][livro] = versao
     ja = set(feitos["feitos"])
     todas = list(unidades(livros))
     faltam = [u for u in todas if f"{u[0]}|{u[1]}|{u[2]}" not in ja]
@@ -288,6 +311,7 @@ def main():
                 if tam > LOTE:
                     break
             SISTEMA = PROMPT_SISTEMA + EXTRA.get(lote[0][0], "")
+            MODELOS[:] = ORDEM.get(lote[0][0], MODELOS)
             if len(lote) == 1:
                 livro, c, v, en = lote[0]
                 guardar(livro, c, v, en, *traduzir_verso(en, chave))
