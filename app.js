@@ -34,6 +34,10 @@ const UI = {
     comInicio:"Neste capítulo, o comentário começa no v.",
     semLivroCalvin:"Ainda não há comentário para este livro.",
     autorCalvin:"João Calvino (1509–1564), domínio público", autorHenry:"Matthew Henry (1662–1714), domínio público",
+    autorAgostinho:"Agostinho de Hipona (354–430), sermões sobre o Evangelho de João, na tradução inglesa de Gibb e Innes (1888), domínio público",
+    nomesAutor:{calvin:"Calvino", henry:"Matthew Henry", agostinho:"Agostinho"}, escolherAutor:"Escolher o autor do comentário",
+    comMais:"Mais de {a} neste versículo", comFalhou:"Não foi possível carregar {a} agora. Enquanto isso, fica aqui o comentário de sempre.",
+    comoLer:"Como ler Agostinho", comoLerAgostinho:"São sermões pregados ao povo de Hipona no começo do século V, não notas de versículo: ele explica, aplica e às vezes se demora. Calvino recorre a ele mais do que a qualquer outro Pai, sobretudo quando fala da graça. Vale pesar à luz da Escritura as leituras alegóricas, como o sentido que ele vê nos números, e o que ele diz da necessidade do batismo.",
     notaHenry:"Calvino não comentou este livro; aqui, o comentário é de Matthew Henry, pastor puritano.",
     fonteNave:"Nave's Topical Bible (1897), domínio público", acvPagina:"Página do verbete", fonteEaston:"Dicionário Bíblico de Easton (1897), domínio público",
     semOriginal:"Texto original indisponível para este versículo.",
@@ -215,6 +219,10 @@ const UI = {
     comInicio:"In this chapter, the commentary begins at v.",
     semLivroCalvin:"No commentary available for this book yet.",
     autorCalvin:"John Calvin (1509–1564), public domain", autorHenry:"Matthew Henry (1662–1714), public domain",
+    autorAgostinho:"Augustine of Hippo (354–430), Tractates on the Gospel of John, tr. Gibb and Innes (1888), public domain",
+    nomesAutor:{calvin:"Calvin", henry:"Matthew Henry", agostinho:"Augustine"}, escolherAutor:"Choose the commentator",
+    comMais:"More from {a} on this verse", comFalhou:"{a} could not be loaded right now. Here is the usual commentary meanwhile.",
+    comoLer:"How to read Augustine", comoLerAgostinho:"These are sermons preached to the people of Hippo in the early fifth century, not verse notes: he explains, applies and sometimes lingers. Calvin turns to him more than to any other Father, above all on grace. Weigh by Scripture his allegorical readings, such as the meaning he finds in numbers, and what he says about the necessity of baptism.",
     notaHenry:"Calvin did not comment on this book; this commentary is by Matthew Henry, Puritan pastor.",
     fonteNave:"Nave's Topical Bible (1897), public domain", acvPagina:"Entry page (in Portuguese)", fonteEaston:"Easton's Bible Dictionary (1897), public domain",
     semOriginal:"Original text unavailable for this verse.",
@@ -396,6 +404,10 @@ const UI = {
     comInicio:"En este capítulo, el comentario comienza en el v.",
     semLivroCalvin:"Aún no hay comentario para este libro.",
     autorCalvin:"Juan Calvino (1509–1564), dominio público", autorHenry:"Matthew Henry (1662–1714), dominio público",
+    autorAgostinho:"Agustín de Hipona (354–430), tratados sobre el Evangelio de Juan, tr. inglesa de Gibb e Innes (1888), dominio público",
+    nomesAutor:{calvin:"Calvino", henry:"Matthew Henry", agostinho:"Agustín"}, escolherAutor:"Elegir el autor del comentario",
+    comMais:"Más de {a} en este versículo", comFalhou:"No se pudo cargar {a} ahora. Mientras tanto, aquí está el comentario de siempre.",
+    comoLer:"Cómo leer a Agustín", comoLerAgostinho:"Son sermones predicados al pueblo de Hipona a comienzos del siglo V, no notas de versículo: explica, aplica y a veces se detiene. Calvino recurre a él más que a ningún otro Padre, sobre todo al hablar de la gracia. Conviene pesar a la luz de la Escritura sus lecturas alegóricas, como el sentido que ve en los números, y lo que dice de la necesidad del bautismo.",
     notaHenry:"Calvino no comentó este libro; aquí el comentario es de Matthew Henry, pastor puritano.",
     fonteNave:"Nave's Topical Bible (1897), dominio público", acvPagina:"Página de la entrada (en portugués)", fonteEaston:"Diccionario Bíblico de Easton (1897), dominio público",
     semOriginal:"Texto original no disponible para este versículo.",
@@ -832,24 +844,52 @@ async function carregarPalavras(usfm, cap){
 const carregarRefs = (usfm, cap)=>comCache(est.cacheRefs, usfm+"/"+cap, `data/crossrefs/${usfm}/${cap}.json`);
 const carregarInterlinear = (usfm, cap)=>comCache(est.cacheInter, usfm+"/"+cap, `data/interlinear/${usfm}/${cap}.json`);
 const carregarLexico = (letra)=>comCache(est.cacheLex, letra, `data/strongs/${letra}.json`);
-/* Comentário do capítulo: Calvino nos livros que ele comentou; nos outros, Matthew Henry.
-   Devolve {versículo: texto, __autor: "calvin"|"henry", __pt?: true} ou null. */
+/* Comentário do capítulo. O autor de sempre é Calvino nos livros que ele comentou e, nos outros, Matthew Henry (em
+   data/commentaries/). Os demais autores (hoje, Agostinho em João) ficam no Cloudflare, em sola-comentarios.pages.dev,
+   montados pelo comentarios/ferramentas/montar.py do repositório sola-audio: data/commentaries/autores.json diz quais
+   capítulos cada um tem, e o texto só é baixado quando a pessoa escolhe aquele autor (est.autorCom).
+   Sem rede ou fora do ar, fica o autor de sempre, com um aviso (__falhou). */
 async function carregarComentario(usfm, cap){
+  const autores = await autoresDoCapitulo(usfm, cap);
+  const quer = autores.includes(est.autorCom) ? est.autorCom : autores[0];
+  let com = await comentarioDe(quer, usfm, cap), falhou = null;
+  if(!com && quer !== autores[0]){ falhou = quer; com = await comentarioDe(autores[0], usfm, cap); }
+  return com ? Object.assign({}, com, { __autores: autores, __falhou: falhou }) : com;
+}
+async function comentarioDe(autor, usfm, cap){
+  if(!autor) return null;
   const pt = emPT();
-  const chave = (pt?"pt/":"") + usfm+"/"+cap;
+  const chave = autor + "/" + (pt?"pt/":"") + usfm+"/"+cap;
   if(!(chave in est.cacheComent)){
-    const livros = await livrosComentario();
-    const autor = autorDoLivro(livros, usfm);
-    let base = null, trad = null;
-    if(autor){
+    let com = null;
+    if(autor === "calvin" || autor === "henry"){
+      let base = null, trad = null;
       try{ base = await json(`data/commentaries/${autor}/${usfm}/${cap}.json`); }catch(e){}
       if(pt){ try{ trad = await json(`data/commentaries/${autor}/pt/${usfm}/${cap}.json`); }catch(e){} }
+      com = base && trad ? Object.assign({}, base, trad) : base;
+    } else {
+      const ext = await autoresExtras();
+      try{
+        const r = await fetch(`${ext.base}${autor}/${pt ? "pt" : "en"}/${usfm}/${cap}.json?v=${ext.autores[autor][usfm].v}`);
+        if(!r.ok) throw new Error(r.status);
+        com = Object.assign(await r.json(), { __pt: pt, __secoes: true });
+      }catch(e){ return null; }                        // não guarda a falha: na próxima vez tenta de novo
     }
-    const com = base && trad ? Object.assign({}, base, trad) : base;
     if(com) com.__autor = autor;
     est.cacheComent[chave] = com;
   }
   return est.cacheComent[chave];
+}
+async function autoresExtras(){
+  if(!est.autoresExtras){
+    try{ est.autoresExtras = await json("data/commentaries/autores.json"); }catch(e){ return { base:"", autores:{} }; }
+  }
+  return est.autoresExtras;
+}
+async function autoresDoCapitulo(usfm, cap){
+  const [livros, ext] = await Promise.all([livrosComentario(), autoresExtras()]);
+  const extras = Object.keys(ext.autores).filter(a=>((ext.autores[a][usfm] || {})[emPT() ? "pt" : "en"] || []).includes(cap));
+  return [autorDoLivro(livros, usfm), ...extras].filter(Boolean);
 }
 async function livrosComentario(){
   if(!est.livrosCom){
@@ -862,7 +902,8 @@ async function livrosComentario(){
   return est.livrosCom;
 }
 function autorDoLivro(livros, usfm){ return livros.calvin.includes(usfm) ? "calvin" : livros.henry.includes(usfm) ? "henry" : null; }
-function autorComentario(com, x){ return com && com.__autor === "henry" ? x.autorHenry : x.autorCalvin; }
+function autorPorId(a, x){ return a === "henry" ? x.autorHenry : a === "agostinho" ? x.autorAgostinho : x.autorCalvin; }
+function autorComentario(com, x){ return autorPorId(com && com.__autor, x); }
 function comentarioProximo(com, v){
   if(!com) return null;
   if(com[String(v)]) return { v: v, texto: com[String(v)] };
@@ -1866,16 +1907,52 @@ function htmlComentarioCorpo(com, v, x, resumir){
     const lv = est.livrosCom || {calvin:[], henry:[]};
     return `<p class="comentario-texto">${autorDoLivro(lv, est.livro) ? x.semComentario : x.semLivroCalvin}</p>`;
   }
+  const escolha = htmlEscolhaAutor(com, x);
   const nota = achado.v !== v
     ? `<p class="aviso-idioma">${achado.seguinte ? x.comInicio : x.comRef} ${achado.v} ${achado.seguinte ? "" : x.comBloco}</p>` : "";
+  if(com.__secoes) return escolha + nota + htmlSecoesAutor(com, achado, v, x);
   const longo = resumir && achado.texto.length > 1400;
   const provisoria = com.__pt && ((est.livrosCom || {}).provisorio || []).includes(est.livro);
   const aviso = est.idioma==="en" ? "" : (com.__pt ? (provisoria ? x.tradProvisoria : x.tradAuto) : x.avisoIdiomaComentario);
   const henry = com.__autor === "henry" ? `<p class="aviso-idioma">${x.notaHenry}</p>` : "";
-  return `${henry}${nota}<p class="comentario-texto${longo ? " recolhido" : ""}" data-cv="${est.livro}.${est.cap}.${achado.v}" data-ca="${com.__autor === "henry" ? "henry" : "calvin"}" data-vv="${v}">${linkarRefsTexto(achado.texto)}</p>
+  return `${escolha}${henry}${nota}<p class="comentario-texto${longo ? " recolhido" : ""}" data-cv="${est.livro}.${est.cap}.${achado.v}" data-ca="${com.__autor}" data-vv="${v}">${linkarRefsTexto(achado.texto)}</p>
     ${longo ? `<button type="button" class="ler-mais" aria-expanded="false">${x.lerMais}</button>` : ""}
     <p class="fonte">${x.fonte}: ${autorComentario(com, x)} · ${linkCorrecao(`Comentário, ${refStr(est.livro, est.cap, achado.v)}`, x)}</p>
     ${aviso ? `<p class="aviso-idioma">${aviso}</p>` : ""}`;
+}
+/* Os botões para trocar de autor, só onde há mais de um naquele capítulo. */
+function htmlEscolhaAutor(com, x){
+  const nomes = x.nomesAutor, lista = com.__autores || [];
+  if(lista.length < 2) return "";
+  return `<div class="com-autores" role="group" aria-label="${x.escolherAutor}">` + lista.map(a=>
+    `<button type="button" data-autor="${a}" aria-pressed="${a === com.__autor}">${nomes[a]}</button>`).join("") + `</div>`
+    + (com.__falhou ? `<p class="aviso-idioma" role="status">${x.comFalhou.replace("{a}", nomes[com.__falhou])}</p>` : "");
+}
+/* Autor que pregava em sermões: a seção que mais cita o versículo vem aberta (k) e as outras ficam recolhidas, na ordem. */
+function htmlSecoesAutor(com, achado, v, x){
+  const { k, s } = achado.texto, nome = x.nomesAutor[com.__autor];
+  const um = ([rot, texto])=>`<p class="com-parte">${esc(rot)}</p>
+    <p class="comentario-texto" data-cv="${est.livro}.${est.cap}.${achado.v}" data-ca="${com.__autor}" data-vv="${v}">${linkarRefsTexto(texto)}</p>`;
+  const resto = s.filter((_, i)=>i !== k);
+  return `${um(s[k])}
+    ${resto.length ? `<details class="com-mais"><summary>${x.comMais.replace("{a}", nome)} (${resto.length})</summary>${resto.map(um).join("")}</details>` : ""}
+    <details class="com-mais"><summary>${x.comoLer}</summary><p class="com-nota">${x.comoLerAgostinho}</p></details>
+    <p class="fonte">${x.fonte}: ${autorComentario(com, x)} · ${linkCorrecao(`${nome}, ${refStr(est.livro, est.cap, achado.v)} (${s[k][0]})`, x)}</p>
+    ${est.idioma === "en" ? "" : `<p class="aviso-idioma">${com.__pt ? x.tradAuto : x.avisoIdiomaComentario}</p>`}`;
+}
+/* Trocar de autor: guarda a escolha (vale nos próximos versículos) e redesenha onde o comentário está aberto. */
+function ligarEscolhaAutor(raiz, redesenhar){
+  raiz.querySelectorAll(".com-autores [data-autor]").forEach(b=>b.addEventListener("click", async (e)=>{
+    e.stopPropagation();
+    if(b.getAttribute("aria-pressed") === "true") return;
+    est.autorCom = b.dataset.autor;
+    raiz.querySelectorAll(".com-autores [data-autor]").forEach(o=>o.setAttribute("aria-pressed", o === b));
+    try{ localStorage.setItem("logos_autor_com", est.autorCom); }catch(er){}
+    if(est.autorCom !== "calvin" && est.autorCom !== "henry") contar("ferr:com-" + est.autorCom);
+    await redesenhar();
+    const ativo = raiz.querySelector('.com-autores [aria-pressed="true"]');
+    if(ativo) ativo.focus({ preventScroll: true });
+  }));
 }
 function ligarLerMais(raiz, x){
   const lm = raiz.querySelector(".ler-mais");
@@ -1953,11 +2030,15 @@ async function acaoVerso(el, v, acao, botao){
     }
   }
   if(acao==="comentario"){
-    const com = await carregarComentario(est.livro, est.cap);
-    if(!aberta()) return;
-    gavetas.innerHTML = gaveta(x.comentario, htmlComentarioCorpo(com, v, x, true));
-    ligarLerMais(gavetas, x);
-    aplicarTrechos(gavetas);
+    const desenhar = async ()=>{
+      const quer = est.autorCom, com = await carregarComentario(est.livro, est.cap);
+      if(!aberta() || est.autorCom !== quer) return;             // trocou de autor enquanto este chegava
+      gavetas.innerHTML = gaveta(x.comentario, htmlComentarioCorpo(com, v, x, true));
+      ligarLerMais(gavetas, x);
+      ligarEscolhaAutor(gavetas, desenhar);
+      aplicarTrechos(gavetas);
+    };
+    await desenhar();
   }
   if(acao==="referencias"){
     const [refs, cits, pais] = await Promise.all([carregarRefs(est.livro, est.cap), citacoesDoVerso(est.livro, est.cap, v),
@@ -3292,6 +3373,7 @@ function verificarEstante(){
 }
 function ligarEstante(){
   est.estudoSegue = !!lerLS("logos_estudo_segue", false);
+  est.autorCom = localStorage.getItem("logos_autor_com") || "";
   aplicarSegue();
   $("estudoRef").addEventListener("click", irVersoEstudo);
   $("estudoRef").addEventListener("keydown", (e)=>{ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); irVersoEstudo(); } });
@@ -3394,10 +3476,11 @@ async function atualizarEstudo(v, focarNota){
   }
 
   if(est.estudoAba === "comentario"){
-    const com = await carregarComentario(est.livro, est.cap);
-    if(est.estudoAtual !== estado) return;
+    const quer = est.autorCom, com = await carregarComentario(est.livro, est.cap);
+    if(est.estudoAtual !== estado || est.autorCom !== quer) return;
     const autor = com && com.__autor ? autorComentario(com, x).split(" (")[0] : x.comentario;
-    corpo.innerHTML = `<div class="estante-cartao"><p class="estante-sub">${esc(autor)}</p>${htmlComentarioCorpo(com, v, x, false)}</div>`;
+    corpo.innerHTML = `<div class="estante-cartao">${com && com.__autores.length > 1 ? "" : `<p class="estante-sub">${esc(autor)}</p>`}${htmlComentarioCorpo(com, v, x, false)}</div>`;
+    ligarEscolhaAutor(corpo, ()=>atualizarEstudo(v, true));
     aplicarTrechos(corpo);
     return;
   }
@@ -3662,7 +3745,7 @@ function anotarTrecho(el, trecho){
   const x = t(), v = +el.dataset.vv;
   if(!v) return;
   const chave = `${est.livro}.${est.cap}.${v}`;
-  const autor = (el.dataset.ca === "henry" ? x.autorHenry : x.autorCalvin).split(" (")[0];
+  const autor = autorPorId(el.dataset.ca, x).split(" (")[0];
   const citacao = `“${trecho}” (${autor})`, antes = est.notas[chave] || "";
   if(!antes.includes(citacao)) salvarNotaVerso(v, (antes ? antes + "\n\n" : "") + citacao + "\n\n");
   const verso = el.closest(".verso");
@@ -3766,7 +3849,7 @@ async function exportarMarkdown(){
     if(it.cor) linhas.push(`*${x.mdMarcado} ${x.cores[it.cor]}*`, "");
     if(it.nota) linhas.push(`**${x.mdAnotacao}:** ${it.nota.trim().replace(/\n{2,}/g, "\n\n")}`, "");
     if(it.trechos.length){
-      const autores = [...new Set(it.trechos.map(tr=>(tr.a === "henry" ? x.autorHenry : x.autorCalvin).split(" (")[0]))].join(", ");
+      const autores = [...new Set(it.trechos.map(tr=>autorPorId(tr.a, x).split(" (")[0]))].join(", ");
       linhas.push(`**${x.mdTrechos} (${autores}):**`, "");
       it.trechos.forEach(tr=>linhas.push(`- “${tr.t.replace(/\s+/g, " ").trim()}”`));
       linhas.push("");
@@ -3888,7 +3971,7 @@ function montarNotas(aviso){
     return ordem.indexOf(la)-ordem.indexOf(lb) || ca-cb || va-vb;
   });
   const htmlTrechos = tr.length ? `<div class="trechos-lista"><h3>${x.trechosTit}</h3>` + tr.map(([id, v])=>{
-    const [usfm, cap, vs] = v.v.split("."), autor = (v.a === "henry" ? x.autorHenry : x.autorCalvin).split(" (")[0];
+    const [usfm, cap, vs] = v.v.split("."), autor = autorPorId(v.a, x).split(" (")[0];
     return `<div class="trecho-item" data-id="${id}"><div class="ref"><span>${linkRef(usfm, +cap, +vs, esc(refStr(usfm, +cap, +vs)), "")} · ${esc(autor)}</span><button>${x.excluir}</button></div>
       <p><span class="mc mc-${v.c}">${esc(v.t)}</span></p></div>`;
   }).join("") + `</div>` : "";
@@ -3943,7 +4026,7 @@ async function baixarOffline(){
   if(!("caches" in window)){ status.textContent = x.offSem; return; }
   btn.disabled = true;
   const urls = est.meta.books.map(b=>`/data/bibles/${est.traducao}/${b.id}.json`)
-    .concat(["/data/books.json","/data/context.json","/data/plans.json","/data/timeline.json","/data/commentaries/calvin/manifest.json","/data/commentaries/henry/manifest.json"]);
+    .concat(["/data/books.json","/data/context.json","/data/plans.json","/data/timeline.json","/data/commentaries/calvin/manifest.json","/data/commentaries/autores.json","/data/commentaries/henry/manifest.json"]);
   if(fichaTrad(est.traducao).palavras){     // as palavras sublinhadas acompanham a tradução de que foram tiradas
     const idx = await comCache(est.cachePalavras, "indice", "data/palavras/indice.json");
     if(idx) urls.push("/data/palavras/indice.json", ...idx.livros.map(l=>`/data/palavras/${l}.json`));

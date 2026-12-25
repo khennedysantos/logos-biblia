@@ -111,13 +111,34 @@ INSTRUCAO_TITULOS_LUTERO = ("Traduza para o português os títulos do objeto JSO
                             "luteranos: o Catecismo Menor, a Confissão de Augsburgo e o comentário de Lutero a Gálatas). Use "
                             "maiúscula só no começo e nos nomes próprios e nos termos que a teologia escreve com maiúscula; sem "
                             "ponto final. Responda SOMENTE com um objeto JSON com exatamente as mesmas chaves.\n\n")
+PROMPT_AGOSTINHO_JOAO = """Você é um tradutor erudito de patrística, traduzindo para o português brasileiro claro, natural e fiel os sermões (tratados) de Agostinho de Hipona sobre o Evangelho de João, a partir da tradução inglesa de John Gibb e James Innes (Nicene and Post-Nicene Fathers, 1888), em domínio público.
+
+Regras inegociáveis:
+
+1. FIDELIDADE E INTEGRIDADE: traduza tudo, frase por frase, sem resumir, sem omitir nem acrescentar. Mantenha as perguntas ao povo, as repetições, as antíteses e a mesma divisão em parágrafos. É um sermão falado: a frase tem de soar bem lida em voz alta. Não decalque o inglês do século XIX; desdobre o período longo quando for preciso.
+
+2. TRATAMENTO: Agostinho fala ao povo com "vós" ("ye", "you", "beloved", "brethren" = "amados", "irmãos") e a um ouvinte imaginário com "tu" ("thou"). Conjugue sempre certo ("vede", "ouvi", "crês", "não te admires"). "Your Charity" e "your Holiness" = "a vossa caridade", "a vossa santidade".
+
+3. DEUS: os pronomes de Deus e de Cristo ficam em minúscula ("ele", "seu", "o"), mesmo quando o inglês escreve He, His, Him.
+
+4. O EVANGELHO: "the Word" (João 1) é "a Palavra", no feminino, como na Bíblia do site. Traduza as citações bíblicas a partir das palavras do inglês que está no texto (que segue o latim de Agostinho), iguais cada vez que a mesma frase voltar. NUNCA substitua por versões prontas com direitos (Almeida Revista e Atualizada, NAA, NVI, NVT, NTLH).
+
+5. REFERÊNCIAS: as referências bíblicas entre parênteses vão por extenso em português, com os mesmos números e no mesmo lugar: "(Exodus 3:14)" = "(Êxodo 3:14)"; "(1 Corinthians 2:14)" = "(1 Coríntios 2:14)". Não crie nem tire nenhuma. O que está entre colchetes é acréscimo da edição inglesa: traduza sem os colchetes, só quando a frase precisar.
+
+6. PALAVRAS QUE ENGANAM: "nay" / "yea" no meio do argumento = "mais ainda", "ou melhor"; "commend" = recomendar, realçar; "conversation" = modo de viver; "meat" = alimento; "want" = faltar; "let" às vezes = impedir; "charity" = amor ou caridade; "admonish" = advertir, lembrar; "presently" = logo; "carnal" = carnal; "sacrament" = sacramento, mistério; "justice" = justiça.
+
+7. LATIM, GREGO E NOMES: preserve as palavras em latim ou grego que Agostinho comenta. Use a forma portuguesa usual: donatistas, arianos, sabelianos, maniqueus, Ário, Donato, Fotino, Nicodemos, Natanael, Caná, Siquém, Betânia.
+
+8. FORMATO: texto puro, sem Markdown, parágrafos separados por linha em branco, aspas curvas (“ ”) e travessão (—). Responda SOMENTE com a tradução, sem notas nem comentários."""
+
 # o prompt de cada obra (as outras usam o das Confissões de Agostinho, PROMPT_PAIS)
 PROMPTS = {"calvino-institutas": (PROMPT_INSTITUTAS, INSTRUCAO_TITULOS_INSTITUTAS),
            "watson-corpo-de-divindade": (PROMPT_WATSON, INSTRUCAO_TITULOS_WATSON),
            "lutero-catecismo-menor": (PROMPT_LUTERO, INSTRUCAO_TITULOS_LUTERO),
            "confissao-de-augsburgo": (PROMPT_LUTERO, INSTRUCAO_TITULOS_LUTERO),
            "lutero-galatas": (PROMPT_LUTERO, INSTRUCAO_TITULOS_LUTERO),
-           "lutero-catecismo-maior": (PROMPT_LUTERO, INSTRUCAO_TITULOS_LUTERO)}
+           "lutero-catecismo-maior": (PROMPT_LUTERO, INSTRUCAO_TITULOS_LUTERO),
+           "agostinho-joao": (PROMPT_AGOSTINHO_JOAO, "")}
 
 INSTRUCAO_TITULOS = ("Traduza para o português os títulos e resumos do objeto JSON abaixo (são os títulos dos capítulos e os "
                      "resumos dos livros das Confissões de Agostinho; em títulos, use maiúscula só no começo e nos nomes "
@@ -225,7 +246,12 @@ def main():
     ap.add_argument("--motor", default="gemini", choices=["gemini", "muse"])
     ap.add_argument("--paralelo", type=int, default=1, help="lotes ao mesmo tempo (só com a Muse, que não tem cota por minuto)")
     ap.add_argument("--amostra", type=int, default=0, help="traduz só N seções, mostra e não grava nada")
+    ap.add_argument("--pasta", default="", help="ler e gravar as obras nesta pasta, em vez de data/pais e data/leituras "
+                    "(os comentários que ficam no Cloudflare: Agostinho em João)")
     a = ap.parse_args()
+    if a.pasta:
+        PASTAS[:] = [Path(a.pasta).resolve()]
+        gc.MODELOS[:] = gc.ORDEM["ACT"]                   # o modelo que escreveu o português mais natural vai primeiro
     obras = [x for x in a.obras.split(",") if x] or sorted(p.stem for pasta in PASTAS for p in pasta.glob("*.json"))
     feitos = ler(FEITOS, {"recusados": {}})
     docs = {o: ler(arquivo(o), None) for o in obras}
