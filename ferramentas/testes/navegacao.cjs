@@ -165,6 +165,25 @@ async function testar(motor, nomeMotor, rapido) {
     await p.click('.verso[data-v="16"] .acao[data-acao="comentario"]');
     await esperar(p, () => ((document.querySelector('.verso[data-v="16"] .gavetas') || {}).textContent || "").length > 300);
   });
+  await teste("comentário: escolher o autor, e Calvino no lugar quando o Cloudflare falha", 390, async (p) => {
+    let noAr = true;
+    await p.route("**/data/commentaries/autores.json*", (r) => r.fulfill({ json: { base: "https://sola-comentarios.pages.dev/", autores: { agostinho: { JHN: { pt: [3], en: [3], v: "1" } } } } }));
+    await p.route("https://sola-comentarios.pages.dev/**", (r) => noAr ? r.fulfill({ headers: { "access-control-allow-origin": "*" }, json: { 16: { k: 1, s: [["Sermão 12, 1", "Começo."], ["Sermão 12, 2", "O remédio enviado ao doente (Romanos 5:8)."]] } } }) : r.abort());
+    const abrir = async () => {
+      await p.goto(BASE + "/biblia/joao/3/");
+      await esperar(p, () => document.documentElement.dataset.pronto && document.querySelectorAll(".verso").length >= 36);
+      await p.click('.verso[data-v="16"] > p');
+      await p.click('.verso[data-v="16"] .acao[data-acao="comentario"]');
+      await p.waitForSelector(".gaveta .com-autores");
+    };
+    await abrir();
+    if (await p.getAttribute('[data-autor="calvin"]', "aria-pressed") !== "true") throw new Error("Calvino devia ser o autor de sempre");
+    await p.click('[data-autor="agostinho"]');
+    await esperar(p, () => /Sermão 12, 2\s+O remédio/.test(document.querySelector(".gaveta").innerText) && document.querySelector(".com-mais summary").textContent.includes("(1)") && document.querySelector(".gaveta a.ref-com"));
+    noAr = false;
+    await abrir();
+    await esperar(p, () => document.querySelector('.gaveta [data-autor="calvin"][aria-pressed="true"]') && document.querySelector(".gaveta .comentario-texto").textContent.length > 300 && /Agostinho/.test(document.querySelector(".gaveta [role=status]").textContent));
+  });
   await teste("Meu estudo: o número de versículos marcados abre a lista", 390, async (p) => {
     await p.addInitScript(() => { if (!localStorage.logos_marcas) localStorage.setItem("logos_marcas", JSON.stringify({ "PSA.51.1": "verde", "JHN.3.16": "ouro" })); });
     await p.goto(BASE + "/biblia/joao/3/");

@@ -5,6 +5,9 @@
 #     ferramentas/tradutor/gemini_pais.py), acumulando no branch "traducao-gemini-obras" (até dez/2026, "traducao-gemini-pais");
 #  2. o comentário de Calvino em Atos (LACUNAS do ferramentas/tradutor/gemini_calvino.py; o inglês está em
 #     data/commentaries/calvin/ACT/), acumulando no branch "traducao-gemini-atos". Quando Atos entrar no site, apague a etapa.
+#  3. os comentários que ficam no Cloudflare, fora deste site (hoje, Agostinho em João): o inglês vem do repositório sola-audio
+#     (comentarios/dados/) e o progresso se acumula em obras/ no branch "traducao-gemini-comentarios". Terminado, o arquivo volta
+#     para o sola-audio, que o publica (comentarios.yml de lá). Vem depois de Atos, com a cota que sobrar.
 #  (até dez/2026 essa etapa era a do Calvino provisório, no branch "traducao-gemini-calvino", que ficou completo em 03/12/2026)
 # Cada um continua de onde parou até acabar; o branch vira pull request quando terminar. Também dá para rodar na mão:
 # aba Actions -> "Traduzir (Gemini)" -> Run workflow. A chave fica no secret GEMINI_API_KEY (Settings -> Secrets and
@@ -150,4 +153,45 @@ jobs:
           if git diff --cached --quiet; then echo "nada novo"; exit 0; fi
           python3 ferramentas/tradutor/gemini_calvino.py --livros ACT --situacao | tee /tmp/situacao.txt
           git commit -q -m "Calvino em Atos pelo Gemini: $(head -1 /tmp/situacao.txt)"
+          git push -q origin "$RAMO"
+
+  comentarios:
+    needs: atos
+    if: ${{ always() && (inputs.motor || 'gemini') == 'gemini' && (inputs.amostra || '0') == '0' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 175
+    env:
+      RAMO: traducao-gemini-comentarios
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      FONTE: https://raw.githubusercontent.com/khennedysantos/sola-audio/main/comentarios/dados
+      OBRAS: agostinho-joao
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Continuar do branch de tradução (se já existir)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          MAIN=$(git rev-parse HEAD)
+          if git fetch --depth 1 origin "$RAMO"; then git checkout -B "$RAMO" FETCH_HEAD; else git checkout -B "$RAMO"; fi
+          git checkout "$MAIN" -- ferramentas/tradutor
+          [ -e obras/feitos.json ] && cp obras/feitos.json ferramentas/tradutor/entradas/gemini_pais_feitos.json
+          mkdir -p obras
+          for o in $OBRAS; do [ -e "obras/$o.json" ] || curl -fsSL "$FONTE/$o.json" -o "obras/$o.json"; done
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Traduzir
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then echo "Falta o secret GEMINI_API_KEY"; exit 0; fi
+          python3 -u ferramentas/tradutor/gemini_pais.py --pasta obras --minutos "${{ inputs.minutos || '160' }}"
+      - name: Gravar o progresso no branch
+        if: always()
+        run: |
+          python3 ferramentas/tradutor/gemini_pais.py --pasta obras --situacao | tee /tmp/situacao.txt
+          [ ! -e ferramentas/tradutor/entradas/gemini_pais_feitos.json ] || cp ferramentas/tradutor/entradas/gemini_pais_feitos.json obras/feitos.json
+          git add obras
+          if git diff --cached --quiet -- obras; then echo "nada novo"; exit 0; fi
+          git commit -q -m "Comentários pelo Gemini: $(head -1 /tmp/situacao.txt)" -- obras
           git push -q origin "$RAMO"

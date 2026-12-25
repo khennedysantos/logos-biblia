@@ -107,6 +107,13 @@ def main():
                 ler(arq)
                 if not (DATA / "commentaries" / autor / arq.parent.name / arq.name).exists():
                     erros.append(f"commentaries/{autor}/{sub_pt}/{arq.parent.name}/{arq.name}: tradução sem o original")
+    # os autores que ficam no Cloudflare: cada capítulo que o índice promete tem de existir no livro
+    extras = (ler(DATA / "commentaries" / "autores.json") or {}).get("autores", {})
+    for autor, obra in extras.items():
+        for i, d in obra.items():
+            total = next((b["ch"] for b in livros if b["id"] == i), 0)
+            if not d.get("v") or any(not 1 <= c <= total for c in d.get("pt", []) + d.get("en", [])):
+                erros.append(f"commentaries/autores.json: {autor} em {i} sem versão ou com capítulo que não existe")
     sem_comentario = [b["id"] for b in livros if b["id"] not in autores["calvin"] | autores["henry"]]
     for tipo in ("dictionary", "topics"):
         indice = ler(DATA / tipo / "index.json") or []
