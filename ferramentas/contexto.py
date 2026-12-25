@@ -272,6 +272,13 @@ CONTEXTO = {
         ("Por quê", "Spurgeon lutava em duas frentes: contra os arminianos, que negavam a graça soberana, e contra os hipercalvinistas, que diziam que não se deve chamar todo pecador ao arrependimento. O sermão sustenta as duas verdades da Escritura ao mesmo tempo: a salvação é toda da graça, e a condenação é toda culpa do homem."),
         ("Hoje", "A imagem das “duas linhas” quase paralelas, que se encontram junto ao trono de Deus, é das mais citadas de Spurgeon sobre a predestinação e a pregação do evangelho."),
         ("Leitura reformada", "É a fé dos Cânones de Dort (capítulos 1 e 2: a eleição é graça, e a culpa da incredulidade é do homem) e da Confissão de Westminster (3.8: a doutrina da predestinação tratada com prudência e cuidado). Spurgeon era batista, e a diferença com os presbiterianos está no batismo, não nesta doutrina.")]),
+    "obra:calvino-natal": ("O sermão de Natal de Calvino", "João Calvino · Genebra, 25 de dezembro de 1552", [
+        ("Onde", "Em Genebra, onde Calvino era pastor e pregava aos domingos e em muitos dias da semana."),
+        ("Quando", "No domingo, 25 de dezembro de 1552. Desde 1550, Genebra já não guardava dias santos além do domingo; naquele ano o Natal caiu num domingo, e a igreja celebrou também a Ceia do Senhor, da qual o sermão fala no fim."),
+        ("Quem", "João Calvino (1509–1564), pastor e mestre da Reforma, autor das Institutas e de comentários de quase toda a Bíblia. Os sermões não eram escritos por ele: um estenógrafo os anotava enquanto ele pregava."),
+        ("Por quê", "Para que a igreja não tropeçasse na pobreza da manjedoura: ali está o Rei do mundo, reconhecido pelos anjos, e só nele há paz com Deus e, por isso, alegria."),
+        ("Hoje", "O sermão foi publicado em francês em 1558 e em inglês em 1581, na tradução de Thomas Stocker, de onde vem esta. É, portanto, tradução de uma tradução antiga; o inglês de 1581 está no fim da página, para comparar."),
+        ("Leitura reformada", "Calvino é da própria tradição reformada. Repare em duas coisas: a paz vem antes da alegria, e vem do perdão dos pecados, por boa vontade de Deus e não por merecimento (Confissão de Westminster, cap. 11); e, na Ceia, Cristo se dá de verdade à fé, sem que o pão e o vinho deixem de ser pão e vinho (cap. 29). As palavras duras contra os incrédulos são para chamar ao arrependimento.")]),
     "obra:spurgeon-encarnacao": ("O sermão de Natal de Spurgeon", "Charles H. Spurgeon · Londres, 23 de dezembro de 1855", [
         ("Onde", "Em Londres, onde Spurgeon pastoreava a igreja batista de New Park Street."),
         ("Quando", "No domingo antes do Natal, 23 de dezembro de 1855. Spurgeon tinha 21 anos."),

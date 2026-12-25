@@ -40,6 +40,8 @@ SOBRE = {"lutero-catecismo-menor": "O pequeno manual de fé de Lutero (1529), em
          "calvino-institutas": "A obra-prima da Reforma: o conhecimento de Deus Criador, de Deus Redentor em Cristo, o modo "
                                "de receber a graça de Cristo pelo Espírito e os meios externos da graça — a Igreja, os "
                                "sacramentos e o governo civil — na edição final de 1559.",
+         "calvino-natal": "Sermão pregado em Genebra no domingo, 25 de dezembro de 1552, dia de Natal e de Ceia, sobre Lucas "
+                          "2:1-14: a manjedoura, os pastores, o cântico dos anjos e a paz com Deus, de onde vem a alegria.",
          "watson-corpo-de-divindade": "Sermões do puritano Thomas Watson sobre o Breve Catecismo de Westminster, da "
                                       "pergunta 1 à 38: o fim principal do homem, a Escritura, Deus, a queda, o pacto da "
                                       "graça, Cristo e a aplicação da redenção, até a morte e a ressurreição.",
@@ -107,10 +109,10 @@ ORDEM = ["clemente-corintios", "didaque", "inacio-cartas", "policarpo", "diognet
          "atanasio-encarnacao", "basilio-espirito-santo", "gregorio-nazianzeno-natal", "agostinho-confissoes",
          "agostinho-espirito-letra", "agostinho-enquiridio", "vicente-commonitorio", "leao-tomo",
          "lutero-catecismo-menor", "lutero-catecismo-maior", "confissao-de-augsburgo", "lutero-galatas",
-         "calvino-institutas", "watson-corpo-de-divindade", "edwards-pecadores", "spurgeon-encarnacao", "spurgeon-graca-soberana"]
-NATAL = ["natal", "encarnacao-e-nascimento-de-cristo"]      # obra_id das leituras de Natal, mostradas em /natal/
-DESC_NATAL = ("Para o Advento e o Natal: o plano de leitura com Calvino, o sermão de Natal de Gregório de Nazianzo (380) e "
-              "o sermão de Spurgeon sobre Miqueias 5:2 (1855), em tradução do Sola a partir de textos em domínio público.")
+         "calvino-natal", "calvino-institutas", "watson-corpo-de-divindade", "edwards-pecadores", "spurgeon-encarnacao", "spurgeon-graca-soberana"]
+NATAL = ["natal", "sermao-de-natal", "encarnacao-e-nascimento-de-cristo"]      # obra_id das leituras de Natal, mostradas em /natal/
+DESC_NATAL = ("Para o Advento e o Natal: o plano de leitura com Calvino, os sermões de Natal de Gregório de Nazianzo (380) "
+              "e de Calvino (1552) e o sermão de Spurgeon sobre Miqueias 5:2 (1855), em tradução do Sola a partir de textos em domínio público.")
 DESC_PAIS = ("Os Pais da Igreja em português: as obras dos primeiros séculos do cristianismo, em tradução do Sola a partir "
              "de textos em domínio público, com as citações bíblicas ligadas à Bíblia.")
 
