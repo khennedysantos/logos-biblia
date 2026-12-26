@@ -1,0 +1,1157 @@
+{
+ "duracao": 203.56,
+ "blocos": [
+  {
+   "ini": 0.3,
+   "fim": 7.89
+  },
+  {
+   "ini": 7.89,
+   "fim": 24.5
+  },
+  {
+   "ini": 24.5,
+   "fim": 30.61
+  },
+  {
+   "ini": 30.61,
+   "fim": 43.29
+  },
+  {
+   "ini": 43.29,
+   "fim": 58.42
+  },
+  {
+   "ini": 58.42,
+   "fim": 64.6
+  },
+  {
+   "ini": 64.6,
+   "fim": 76.05
+  },
+  {
+   "ini": 76.05,
+   "fim": 90.57
+  },
+  {
+   "ini": 90.57,
+   "fim": 99.96
+  },
+  {
+   "ini": 99.96,
+   "fim": 107.04
+  },
+  {
+   "ini": 107.04,
+   "fim": 112.57
+  },
+  {
+   "ini": 112.57,
+   "fim": 122.93
+  },
+  {
+   "ini": 122.93,
+   "fim": 132.39
+  },
+  {
+   "ini": 132.39,
+   "fim": 146.18
+  },
+  {
+   "ini": 146.18,
+   "fim": 152.86
+  },
+  {
+   "ini": 152.86,
+   "fim": 166.5
+  },
+  {
+   "ini": 166.5,
+   "fim": 179.69
+  },
+  {
+   "ini": 179.69,
+   "fim": 187.6
+  },
+  {
+   "ini": 187.6,
+   "fim": 196.67
+  },
+  {
+   "ini": 196.67,
+   "fim": 203.55645161290312
+  }
+ ],
+ "frases": [
+  {
+   "bloco": 0,
+   "texto": "Quem devia pagar era o homem.",
+   "ini": 0.3,
+   "fim": 2.17
+  },
+  {
+   "bloco": 0,
+   "texto": "Quem podia pagar era só Deus.",
+   "ini": 2.62,
+   "fim": 4.49
+  },
+  {
+   "bloco": 0,
+   "texto": "E entre os dois,",
+   "ini": 4.94,
+   "fim": 5.97
+  },
+  {
+   "bloco": 0,
+   "texto": "um abismo.",
+   "ini": 6.09,
+   "fim": 6.74
+  },
+  {
+   "bloco": 1,
+   "texto": "Nos últimos domingos,",
+   "ini": 7.89,
+   "fim": 9.24
+  },
+  {
+   "bloco": 1,
+   "texto": "o Catecismo de Heidelberg derrubou cada ponte que a gente tenta construir.",
+   "ini": 9.36,
+   "fim": 14.14
+  },
+  {
+   "bloco": 1,
+   "texto": "Eu mesmo não consigo.",
+   "ini": 14.59,
+   "fim": 15.94
+  },
+  {
+   "bloco": 1,
+   "texto": "Um anjo não consegue.",
+   "ini": 16.39,
+   "fim": 17.75
+  },
+  {
+   "bloco": 1,
+   "texto": "O sangue de um animal também não.",
+   "ini": 18.2,
+   "fim": 20.33
+  },
+  {
+   "bloco": 1,
+   "texto": "Hoje,",
+   "ini": 20.78,
+   "fim": 21.1
+  },
+  {
+   "bloco": 1,
+   "texto": "ele mostra o único que atravessa.",
+   "ini": 21.22,
+   "fim": 23.35
+  },
+  {
+   "bloco": 2,
+   "texto": "Pergunta dezesseis:",
+   "ini": 24.5,
+   "fim": 25.72
+  },
+  {
+   "bloco": 2,
+   "texto": "Por que ele deve ser verdadeiro homem e sem pecado?",
+   "ini": 26.17,
+   "fim": 29.46
+  },
+  {
+   "bloco": 3,
+   "texto": "Porque a justiça de Deus exige que a mesma natureza humana que pecou dê satisfação pelo pecado;",
+   "ini": 30.61,
+   "fim": 36.74
+  },
+  {
+   "bloco": 3,
+   "texto": "mas nenhum homem,",
+   "ini": 37.19,
+   "fim": 38.29
+  },
+  {
+   "bloco": 3,
+   "texto": "sendo ele mesmo pecador,",
+   "ini": 38.41,
+   "fim": 39.96
+  },
+  {
+   "bloco": 3,
+   "texto": "poderia satisfazer pelos outros.",
+   "ini": 40.08,
+   "fim": 42.14
+  },
+  {
+   "bloco": 4,
+   "texto": "Foi um homem que caiu.",
+   "ini": 43.29,
+   "fim": 44.71
+  },
+  {
+   "bloco": 4,
+   "texto": "Tinha que ser um homem a obedecer.",
+   "ini": 45.16,
+   "fim": 47.36
+  },
+  {
+   "bloco": 4,
+   "texto": "Paulo escreve:",
+   "ini": 47.81,
+   "fim": 48.71
+  },
+  {
+   "bloco": 4,
+   "texto": "pela desobediência de um só homem,",
+   "ini": 49.16,
+   "fim": 51.35
+  },
+  {
+   "bloco": 4,
+   "texto": "muitos foram feitos pecadores.",
+   "ini": 51.47,
+   "fim": 53.41
+  },
+  {
+   "bloco": 4,
+   "texto": "Pela obediência de um só,",
+   "ini": 53.86,
+   "fim": 55.47
+  },
+  {
+   "bloco": 4,
+   "texto": "muitos serão justificados.",
+   "ini": 55.59,
+   "fim": 57.27
+  },
+  {
+   "bloco": 5,
+   "texto": "Pergunta dezessete:",
+   "ini": 58.42,
+   "fim": 59.64
+  },
+  {
+   "bloco": 5,
+   "texto": "Por que ele deve ser ao mesmo tempo verdadeiro Deus?",
+   "ini": 60.09,
+   "fim": 63.45
+  },
+  {
+   "bloco": 6,
+   "texto": "Para que,",
+   "ini": 64.6,
+   "fim": 65.18
+  },
+  {
+   "bloco": 6,
+   "texto": "pelo poder da sua divindade,",
+   "ini": 65.3,
+   "fim": 67.11
+  },
+  {
+   "bloco": 6,
+   "texto": "pudesse suportar na sua humanidade o peso da ira de Deus,",
+   "ini": 67.23,
+   "fim": 70.9
+  },
+  {
+   "bloco": 6,
+   "texto": "e assim alcançar para nós e nos devolver a justiça e a vida.",
+   "ini": 71.02,
+   "fim": 74.9
+  },
+  {
+   "bloco": 7,
+   "texto": "Esse peso esmagaria qualquer um de nós.",
+   "ini": 76.05,
+   "fim": 78.56
+  },
+  {
+   "bloco": 7,
+   "texto": "Ele o carregou,",
+   "ini": 79.01,
+   "fim": 79.98
+  },
+  {
+   "bloco": 7,
+   "texto": "morreu,",
+   "ini": 80.1,
+   "fim": 80.55
+  },
+  {
+   "bloco": 7,
+   "texto": "e a morte não conseguiu segurá-lo.",
+   "ini": 80.67,
+   "fim": 82.86
+  },
+  {
+   "bloco": 7,
+   "texto": "Calvino diz:",
+   "ini": 83.31,
+   "fim": 84.09
+  },
+  {
+   "bloco": 7,
+   "texto": "era impossível que Cristo,",
+   "ini": 84.54,
+   "fim": 86.22
+  },
+  {
+   "bloco": 7,
+   "texto": "que é o autor da vida,",
+   "ini": 86.34,
+   "fim": 87.76
+  },
+  {
+   "bloco": 7,
+   "texto": "fosse retido pela morte.",
+   "ini": 87.88,
+   "fim": 89.42
+  },
+  {
+   "bloco": 8,
+   "texto": "Então,",
+   "ini": 90.57,
+   "fim": 90.96
+  },
+  {
+   "bloco": 8,
+   "texto": "a pergunta dezoito:",
+   "ini": 91.08,
+   "fim": 92.31
+  },
+  {
+   "bloco": 8,
+   "texto": "Mas quem é esse mediador,",
+   "ini": 92.76,
+   "fim": 94.37
+  },
+  {
+   "bloco": 8,
+   "texto": "que é ao mesmo tempo verdadeiro Deus e verdadeiro homem sem pecado?",
+   "ini": 94.49,
+   "fim": 98.81
+  },
+  {
+   "bloco": 9,
+   "texto": "Nosso Senhor Jesus Cristo,",
+   "ini": 99.96,
+   "fim": 101.64
+  },
+  {
+   "bloco": 9,
+   "texto": "que gratuitamente nos foi dado para completa redenção e justiça.",
+   "ini": 101.76,
+   "fim": 105.89
+  },
+  {
+   "bloco": 10,
+   "texto": "Gratuitamente.",
+   "ini": 107.04,
+   "fim": 107.94
+  },
+  {
+   "bloco": 10,
+   "texto": "A dívida era nossa.",
+   "ini": 108.39,
+   "fim": 109.62
+  },
+  {
+   "bloco": 10,
+   "texto": "O pagamento foi dele.",
+   "ini": 110.07,
+   "fim": 111.42
+  },
+  {
+   "bloco": 11,
+   "texto": "E vem a última:",
+   "ini": 112.57,
+   "fim": 113.54
+  },
+  {
+   "bloco": 11,
+   "texto": "Como sabes isso?",
+   "ini": 113.99,
+   "fim": 115.02
+  },
+  {
+   "bloco": 11,
+   "texto": "Pelo santo Evangelho.",
+   "ini": 115.47,
+   "fim": 116.83
+  },
+  {
+   "bloco": 11,
+   "texto": "Mas repare:",
+   "ini": 117.28,
+   "fim": 117.99
+  },
+  {
+   "bloco": 11,
+   "texto": "para o catecismo,",
+   "ini": 118.44,
+   "fim": 119.53
+  },
+  {
+   "bloco": 11,
+   "texto": "o Evangelho não começa em Mateus.",
+   "ini": 119.65,
+   "fim": 121.78
+  },
+  {
+   "bloco": 12,
+   "texto": "Deus o revelou primeiro no Paraíso.",
+   "ini": 122.93,
+   "fim": 125.19
+  },
+  {
+   "bloco": 12,
+   "texto": "Ainda no jardim,",
+   "ini": 125.64,
+   "fim": 126.67
+  },
+  {
+   "bloco": 12,
+   "texto": "ele promete que o descendente da mulher feriria a cabeça da serpente.",
+   "ini": 126.79,
+   "fim": 131.24
+  },
+  {
+   "bloco": 13,
+   "texto": "Depois o anunciou pelos patriarcas e profetas.",
+   "ini": 132.39,
+   "fim": 135.36
+  },
+  {
+   "bloco": 13,
+   "texto": "A Abraão:",
+   "ini": 135.81,
+   "fim": 136.39
+  },
+  {
+   "bloco": 13,
+   "texto": "em tua descendência serão abençoadas todas as nações da terra.",
+   "ini": 136.84,
+   "fim": 140.84
+  },
+  {
+   "bloco": 13,
+   "texto": "Por Isaías:",
+   "ini": 141.29,
+   "fim": 142.0
+  },
+  {
+   "bloco": 13,
+   "texto": "ele foi ferido por nossas transgressões.",
+   "ini": 142.45,
+   "fim": 145.03
+  },
+  {
+   "bloco": 14,
+   "texto": "E o prefigurou nos sacrifícios da lei:",
+   "ini": 146.18,
+   "fim": 148.63
+  },
+  {
+   "bloco": 14,
+   "texto": "o cordeiro,",
+   "ini": 149.08,
+   "fim": 149.79
+  },
+  {
+   "bloco": 14,
+   "texto": "o sangue na porta,",
+   "ini": 149.91,
+   "fim": 151.08
+  },
+  {
+   "bloco": 14,
+   "texto": "o altar.",
+   "ini": 151.2,
+   "fim": 151.71
+  },
+  {
+   "bloco": 15,
+   "texto": "Calvino explica com uma imagem linda.",
+   "ini": 152.86,
+   "fim": 155.25
+  },
+  {
+   "bloco": 15,
+   "texto": "O pintor,",
+   "ini": 155.7,
+   "fim": 156.28
+  },
+  {
+   "bloco": 15,
+   "texto": "antes de aplicar as cores vivas,",
+   "ini": 156.4,
+   "fim": 158.46
+  },
+  {
+   "bloco": 15,
+   "texto": "traça os contornos.",
+   "ini": 158.58,
+   "fim": 159.81
+  },
+  {
+   "bloco": 15,
+   "texto": "A lei era o esboço.",
+   "ini": 160.26,
+   "fim": 161.49
+  },
+  {
+   "bloco": 15,
+   "texto": "No Evangelho,",
+   "ini": 161.94,
+   "fim": 162.77
+  },
+  {
+   "bloco": 15,
+   "texto": "o mesmo quadro aparece em cores vivas.",
+   "ini": 162.89,
+   "fim": 165.35
+  },
+  {
+   "bloco": 16,
+   "texto": "Por fim,",
+   "ini": 166.5,
+   "fim": 167.01
+  },
+  {
+   "bloco": 16,
+   "texto": "Deus o cumpriu pelo seu Filho amado.",
+   "ini": 167.13,
+   "fim": 169.45
+  },
+  {
+   "bloco": 16,
+   "texto": "A promessa do jardim nasceu numa manjedoura.",
+   "ini": 169.9,
+   "fim": 172.74
+  },
+  {
+   "bloco": 16,
+   "texto": "E João apontou para ele:",
+   "ini": 173.19,
+   "fim": 174.74
+  },
+  {
+   "bloco": 16,
+   "texto": "Eis o Cordeiro de Deus,",
+   "ini": 175.19,
+   "fim": 176.68
+  },
+  {
+   "bloco": 16,
+   "texto": "que tira o pecado do mundo.",
+   "ini": 176.8,
+   "fim": 178.54
+  },
+  {
+   "bloco": 17,
+   "texto": "Do jardim perdido até o túmulo vazio,",
+   "ini": 179.69,
+   "fim": 182.07
+  },
+  {
+   "bloco": 17,
+   "texto": "é uma história só.",
+   "ini": 182.19,
+   "fim": 183.36
+  },
+  {
+   "bloco": 17,
+   "texto": "E ela tem um nome só:",
+   "ini": 183.81,
+   "fim": 185.16
+  },
+  {
+   "bloco": 17,
+   "texto": "Jesus Cristo.",
+   "ini": 185.61,
+   "fim": 186.45
+  },
+  {
+   "bloco": 18,
+   "texto": "No Sola,",
+   "ini": 187.6,
+   "fim": 188.12
+  },
+  {
+   "bloco": 18,
+   "texto": "leia o Domingo 6 do Catecismo de Heidelberg com os textos de prova,",
+   "ini": 188.24,
+   "fim": 192.75
+  },
+  {
+   "bloco": 18,
+   "texto": "e o comentário de Calvino em Hebreus 10.",
+   "ini": 192.87,
+   "fim": 195.52
+  },
+  {
+   "bloco": 19,
+   "texto": "Acesse solabiblia.com.br.",
+   "ini": 196.67,
+   "fim": 199.44
+  },
+  {
+   "bloco": 19,
+   "texto": "É gratuito,",
+   "ini": 199.89,
+   "fim": 200.6
+  },
+  {
+   "bloco": 19,
+   "texto": "e sem anúncios.",
+   "ini": 200.72,
+   "fim": 201.69
+  },
+  {
+   "bloco": 19,
+   "texto": "Sola Scriptura.",
+   "ini": 202.14,
+   "fim": 203.11
+  }
+ ],
+ "legendas": [
+  {
+   "bloco": 0,
+   "ini": 0.3,
+   "fim": 2.17,
+   "texto": "Quem devia pagar era o homem."
+  },
+  {
+   "bloco": 0,
+   "ini": 2.62,
+   "fim": 4.49,
+   "texto": "Quem podia pagar era só Deus."
+  },
+  {
+   "bloco": 0,
+   "ini": 4.94,
+   "fim": 5.97,
+   "texto": "E entre os dois,"
+  },
+  {
+   "bloco": 0,
+   "ini": 6.09,
+   "fim": 6.74,
+   "texto": "um abismo."
+  },
+  {
+   "bloco": 1,
+   "ini": 7.89,
+   "fim": 9.24,
+   "texto": "Nos últimos domingos,"
+  },
+  {
+   "bloco": 1,
+   "ini": 9.36,
+   "fim": 14.14,
+   "texto": "o Catecismo de Heidelberg derrubou cada ponte que a gente tenta construir."
+  },
+  {
+   "bloco": 1,
+   "ini": 14.59,
+   "fim": 15.94,
+   "texto": "Eu mesmo não consigo."
+  },
+  {
+   "bloco": 1,
+   "ini": 16.39,
+   "fim": 17.75,
+   "texto": "Um anjo não consegue."
+  },
+  {
+   "bloco": 1,
+   "ini": 18.2,
+   "fim": 20.33,
+   "texto": "O sangue de um animal também não."
+  },
+  {
+   "bloco": 1,
+   "ini": 20.78,
+   "fim": 21.1,
+   "texto": "Hoje,"
+  },
+  {
+   "bloco": 1,
+   "ini": 21.22,
+   "fim": 23.35,
+   "texto": "ele mostra o único que atravessa."
+  },
+  {
+   "bloco": 2,
+   "ini": 24.5,
+   "fim": 25.72,
+   "texto": "Pergunta dezesseis:"
+  },
+  {
+   "bloco": 2,
+   "ini": 26.17,
+   "fim": 29.46,
+   "texto": "Por que ele deve ser verdadeiro homem e sem pecado?"
+  },
+  {
+   "bloco": 3,
+   "ini": 30.61,
+   "fim": 36.74,
+   "texto": "Porque a justiça de Deus exige que a mesma natureza humana que pecou dê satisfação pelo pecado;"
+  },
+  {
+   "bloco": 3,
+   "ini": 37.19,
+   "fim": 38.29,
+   "texto": "mas nenhum homem,"
+  },
+  {
+   "bloco": 3,
+   "ini": 38.41,
+   "fim": 39.96,
+   "texto": "sendo ele mesmo pecador,"
+  },
+  {
+   "bloco": 3,
+   "ini": 40.08,
+   "fim": 42.14,
+   "texto": "poderia satisfazer pelos outros."
+  },
+  {
+   "bloco": 4,
+   "ini": 43.29,
+   "fim": 44.71,
+   "texto": "Foi um homem que caiu."
+  },
+  {
+   "bloco": 4,
+   "ini": 45.16,
+   "fim": 47.36,
+   "texto": "Tinha que ser um homem a obedecer."
+  },
+  {
+   "bloco": 4,
+   "ini": 47.81,
+   "fim": 48.71,
+   "texto": "Paulo escreve:"
+  },
+  {
+   "bloco": 4,
+   "ini": 49.16,
+   "fim": 51.35,
+   "texto": "pela desobediência de um só homem,"
+  },
+  {
+   "bloco": 4,
+   "ini": 51.47,
+   "fim": 53.41,
+   "texto": "muitos foram feitos pecadores."
+  },
+  {
+   "bloco": 4,
+   "ini": 53.86,
+   "fim": 55.47,
+   "texto": "Pela obediência de um só,"
+  },
+  {
+   "bloco": 4,
+   "ini": 55.59,
+   "fim": 57.27,
+   "texto": "muitos serão justificados."
+  },
+  {
+   "bloco": 5,
+   "ini": 58.42,
+   "fim": 59.64,
+   "texto": "Pergunta dezessete:"
+  },
+  {
+   "bloco": 5,
+   "ini": 60.09,
+   "fim": 63.45,
+   "texto": "Por que ele deve ser ao mesmo tempo verdadeiro Deus?"
+  },
+  {
+   "bloco": 6,
+   "ini": 64.6,
+   "fim": 65.18,
+   "texto": "Para que,"
+  },
+  {
+   "bloco": 6,
+   "ini": 65.3,
+   "fim": 67.11,
+   "texto": "pelo poder da sua divindade,"
+  },
+  {
+   "bloco": 6,
+   "ini": 67.23,
+   "fim": 70.9,
+   "texto": "pudesse suportar na sua humanidade o peso da ira de Deus,"
+  },
+  {
+   "bloco": 6,
+   "ini": 71.02,
+   "fim": 74.9,
+   "texto": "e assim alcançar para nós e nos devolver a justiça e a vida."
+  },
+  {
+   "bloco": 7,
+   "ini": 76.05,
+   "fim": 78.56,
+   "texto": "Esse peso esmagaria qualquer um de nós."
+  },
+  {
+   "bloco": 7,
+   "ini": 79.01,
+   "fim": 79.98,
+   "texto": "Ele o carregou,"
+  },
+  {
+   "bloco": 7,
+   "ini": 80.1,
+   "fim": 80.55,
+   "texto": "morreu,"
+  },
+  {
+   "bloco": 7,
+   "ini": 80.67,
+   "fim": 82.86,
+   "texto": "e a morte não conseguiu segurá-lo."
+  },
+  {
+   "bloco": 7,
+   "ini": 83.31,
+   "fim": 84.09,
+   "texto": "Calvino diz:"
+  },
+  {
+   "bloco": 7,
+   "ini": 84.54,
+   "fim": 86.22,
+   "texto": "era impossível que Cristo,"
+  },
+  {
+   "bloco": 7,
+   "ini": 86.34,
+   "fim": 87.76,
+   "texto": "que é o autor da vida,"
+  },
+  {
+   "bloco": 7,
+   "ini": 87.88,
+   "fim": 89.42,
+   "texto": "fosse retido pela morte."
+  },
+  {
+   "bloco": 8,
+   "ini": 90.57,
+   "fim": 90.96,
+   "texto": "Então,"
+  },
+  {
+   "bloco": 8,
+   "ini": 91.08,
+   "fim": 92.31,
+   "texto": "a pergunta dezoito:"
+  },
+  {
+   "bloco": 8,
+   "ini": 92.76,
+   "fim": 94.37,
+   "texto": "Mas quem é esse mediador,"
+  },
+  {
+   "bloco": 8,
+   "ini": 94.49,
+   "fim": 98.81,
+   "texto": "que é ao mesmo tempo verdadeiro Deus e verdadeiro homem sem pecado?"
+  },
+  {
+   "bloco": 9,
+   "ini": 99.96,
+   "fim": 101.64,
+   "texto": "Nosso Senhor Jesus Cristo,"
+  },
+  {
+   "bloco": 9,
+   "ini": 101.76,
+   "fim": 105.89,
+   "texto": "que gratuitamente nos foi dado para completa redenção e justiça."
+  },
+  {
+   "bloco": 10,
+   "ini": 107.04,
+   "fim": 107.94,
+   "texto": "Gratuitamente."
+  },
+  {
+   "bloco": 10,
+   "ini": 108.39,
+   "fim": 109.62,
+   "texto": "A dívida era nossa."
+  },
+  {
+   "bloco": 10,
+   "ini": 110.07,
+   "fim": 111.42,
+   "texto": "O pagamento foi dele."
+  },
+  {
+   "bloco": 11,
+   "ini": 112.57,
+   "fim": 113.54,
+   "texto": "E vem a última:"
+  },
+  {
+   "bloco": 11,
+   "ini": 113.99,
+   "fim": 115.02,
+   "texto": "Como sabes isso?"
+  },
+  {
+   "bloco": 11,
+   "ini": 115.47,
+   "fim": 116.83,
+   "texto": "Pelo santo Evangelho."
+  },
+  {
+   "bloco": 11,
+   "ini": 117.28,
+   "fim": 117.99,
+   "texto": "Mas repare:"
+  },
+  {
+   "bloco": 11,
+   "ini": 118.44,
+   "fim": 119.53,
+   "texto": "para o catecismo,"
+  },
+  {
+   "bloco": 11,
+   "ini": 119.65,
+   "fim": 121.78,
+   "texto": "o Evangelho não começa em Mateus."
+  },
+  {
+   "bloco": 12,
+   "ini": 122.93,
+   "fim": 125.19,
+   "texto": "Deus o revelou primeiro no Paraíso."
+  },
+  {
+   "bloco": 12,
+   "ini": 125.64,
+   "fim": 126.67,
+   "texto": "Ainda no jardim,"
+  },
+  {
+   "bloco": 12,
+   "ini": 126.79,
+   "fim": 131.24,
+   "texto": "ele promete que o descendente da mulher feriria a cabeça da serpente."
+  },
+  {
+   "bloco": 13,
+   "ini": 132.39,
+   "fim": 135.36,
+   "texto": "Depois o anunciou pelos patriarcas e profetas."
+  },
+  {
+   "bloco": 13,
+   "ini": 135.81,
+   "fim": 136.39,
+   "texto": "A Abraão:"
+  },
+  {
+   "bloco": 13,
+   "ini": 136.84,
+   "fim": 140.84,
+   "texto": "em tua descendência serão abençoadas todas as nações da terra."
+  },
+  {
+   "bloco": 13,
+   "ini": 141.29,
+   "fim": 142.0,
+   "texto": "Por Isaías:"
+  },
+  {
+   "bloco": 13,
+   "ini": 142.45,
+   "fim": 145.03,
+   "texto": "ele foi ferido por nossas transgressões."
+  },
+  {
+   "bloco": 14,
+   "ini": 146.18,
+   "fim": 148.63,
+   "texto": "E o prefigurou nos sacrifícios da lei:"
+  },
+  {
+   "bloco": 14,
+   "ini": 149.08,
+   "fim": 149.79,
+   "texto": "o cordeiro,"
+  },
+  {
+   "bloco": 14,
+   "ini": 149.91,
+   "fim": 151.08,
+   "texto": "o sangue na porta,"
+  },
+  {
+   "bloco": 14,
+   "ini": 151.2,
+   "fim": 151.71,
+   "texto": "o altar."
+  },
+  {
+   "bloco": 15,
+   "ini": 152.86,
+   "fim": 155.25,
+   "texto": "Calvino explica com uma imagem linda."
+  },
+  {
+   "bloco": 15,
+   "ini": 155.7,
+   "fim": 156.28,
+   "texto": "O pintor,"
+  },
+  {
+   "bloco": 15,
+   "ini": 156.4,
+   "fim": 158.46,
+   "texto": "antes de aplicar as cores vivas,"
+  },
+  {
+   "bloco": 15,
+   "ini": 158.58,
+   "fim": 159.81,
+   "texto": "traça os contornos."
+  },
+  {
+   "bloco": 15,
+   "ini": 160.26,
+   "fim": 161.49,
+   "texto": "A lei era o esboço."
+  },
+  {
+   "bloco": 15,
+   "ini": 161.94,
+   "fim": 162.77,
+   "texto": "No Evangelho,"
+  },
+  {
+   "bloco": 15,
+   "ini": 162.89,
+   "fim": 165.35,
+   "texto": "o mesmo quadro aparece em cores vivas."
+  },
+  {
+   "bloco": 16,
+   "ini": 166.5,
+   "fim": 167.01,
+   "texto": "Por fim,"
+  },
+  {
+   "bloco": 16,
+   "ini": 167.13,
+   "fim": 169.45,
+   "texto": "Deus o cumpriu pelo seu Filho amado."
+  },
+  {
+   "bloco": 16,
+   "ini": 169.9,
+   "fim": 172.74,
+   "texto": "A promessa do jardim nasceu numa manjedoura."
+  },
+  {
+   "bloco": 16,
+   "ini": 173.19,
+   "fim": 174.74,
+   "texto": "E João apontou para ele:"
+  },
+  {
+   "bloco": 16,
+   "ini": 175.19,
+   "fim": 176.68,
+   "texto": "Eis o Cordeiro de Deus,"
+  },
+  {
+   "bloco": 16,
+   "ini": 176.8,
+   "fim": 178.54,
+   "texto": "que tira o pecado do mundo."
+  },
+  {
+   "bloco": 17,
+   "ini": 179.69,
+   "fim": 182.07,
+   "texto": "Do jardim perdido até o túmulo vazio,"
+  },
+  {
+   "bloco": 17,
+   "ini": 182.19,
+   "fim": 183.36,
+   "texto": "é uma história só."
+  },
+  {
+   "bloco": 17,
+   "ini": 183.81,
+   "fim": 185.16,
+   "texto": "E ela tem um nome só:"
+  },
+  {
+   "bloco": 17,
+   "ini": 185.61,
+   "fim": 186.45,
+   "texto": "Jesus Cristo."
+  },
+  {
+   "bloco": 18,
+   "ini": 187.6,
+   "fim": 188.12,
+   "texto": "No Sola,"
+  },
+  {
+   "bloco": 18,
+   "ini": 188.24,
+   "fim": 192.75,
+   "texto": "leia o Domingo 6 do Catecismo de Heidelberg com os textos de prova,"
+  },
+  {
+   "bloco": 18,
+   "ini": 192.87,
+   "fim": 195.52,
+   "texto": "e o comentário de Calvino em Hebreus 10."
+  },
+  {
+   "bloco": 19,
+   "ini": 196.67,
+   "fim": 199.44,
+   "texto": "Acesse solabiblia.com.br."
+  },
+  {
+   "bloco": 19,
+   "ini": 199.89,
+   "fim": 200.6,
+   "texto": "É gratuito,"
+  },
+  {
+   "bloco": 19,
+   "ini": 200.72,
+   "fim": 201.69,
+   "texto": "e sem anúncios."
+  },
+  {
+   "bloco": 19,
+   "ini": 202.14,
+   "fim": 203.11,
+   "texto": "Sola Scriptura."
+  }
+ ]
+}

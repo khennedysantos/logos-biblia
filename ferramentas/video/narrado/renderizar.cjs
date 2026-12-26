@@ -15,7 +15,7 @@
    montar({ tempos, LIVRO, tela }) devolve { css, cenas: [{ classe, ini, fim, html }], semLegenda: [blocos],
    dados, atualizar(t, dados), scripts }. scripts (opcional): [{path} | {content}] postos na página antes do atualizar
    (veja motorDesenho() no comum.cjs). Elementos com class="e" e data-t="<segundos>" entram com um leve deslize nesse
-   instante; o tempo é o do áudio original (antes de acelerar). As legendas vêm de tempos.legendas. */
+   instante; o tempo é o do áudio original (antes de acelerar). efeitos (opcional): sons discretos, veja efeitos.cjs. As legendas vêm de tempos.legendas. */
 const fs = require("fs"), path = require("path"), { spawn, spawnSync } = require("child_process");
 const { chromium } = require("playwright");
 const SITE = process.env.SITE || "http://localhost:8000";
@@ -179,11 +179,17 @@ function definir(t, cfg) {
     `[musbruta]aresample=44100,pan=mono|c0=0.5*c0+0.5*c1,afade=t=in:st=0:d=1.5,afade=t=out:st=${(T - 3.5).toFixed(2)}:d=3.5,volume=0.17[mus]`,
     `[mus][chave]sidechaincompress=threshold=0.03:ratio=4:attack=60:release=700:makeup=1[musd]`,
     `[voz][musd]amix=inputs=2:duration=first:normalize=0[mix]`);
+  // efeitos sonoros do episódio (opcional, efeitos.cjs), discretos, por baixo da voz
+  const efeitos = (m.efeitos || []).length && !process.argv.includes("--sem-efeitos") ? path.join(SAIDA, `${ep}-efeitos.wav`) : null;
+  if (efeitos) {
+    require("./efeitos.cjs").gravar(m.efeitos, +T, VEL, efeitos);
+    filtro.push(`[${2 + voltas}:a]aresample=44100,volume=0.5[efx]`, `[${comMusica ? "mix" : "a"}][efx]amix=inputs=2:duration=first:normalize=0[mixe]`);
+  }
   // volume das redes (~−15 LUFS): até 22/12/2026 os vídeos saíam a −24, bem mais baixos que os outros do feed
-  if (!comMusica) filtro[1] = filtro[1].replace(/\[a\]$/, "[mix]");
-  filtro.push("[mix]acompressor=threshold=0.09:ratio=2.5:attack=8:release=180:makeup=2,loudnorm=I=-15:TP=-1.5:LRA=7,aresample=44100[a]");
+  if (!comMusica && !efeitos) filtro[1] = filtro[1].replace(/\[a\]$/, "[mix]");
+  filtro.push(`[${efeitos ? "mixe" : "mix"}]acompressor=threshold=0.09:ratio=2.5:attack=8:release=180:makeup=2,loudnorm=I=-15:TP=-1.5:LRA=7,aresample=44100[a${efeitos ? "f" : ""}]`);
   const ff = spawn("ffmpeg", ["-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", String(QPS), "-c:v", "mjpeg", "-i", "-",
-    "-i", voz, ...(comMusica ? Array.from({ length: voltas }, () => ["-i", musica]).flat() : []), "-filter_complex", filtro.join(";"), "-map", "[v]", "-map", "[a]", "-t", T,
+    "-i", voz, ...(comMusica ? Array.from({ length: voltas }, () => ["-i", musica]).flat() : []), ...(efeitos ? ["-i", efeitos] : []), "-filter_complex", filtro.join(";"), "-map", "[v]", "-map", efeitos ? "[af]" : "[a]", "-t", T,
     "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "medium", "-crf", "18", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", saida],
     { stdio: ["pipe", "inherit", "inherit"] });
   const N = Math.round(FIM * QPS);
