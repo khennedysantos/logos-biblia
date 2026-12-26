@@ -16,7 +16,7 @@ GitHub Pages a partir da raiz do branch `main`. Custo de operação: zero.
 - **Vocabulário**: mais de 700 palavras difíceis, antigas ou que mudaram de sentido (côvado, éfode,
   holocausto, filisteus, porquanto, aborrecer, Faraó, Sião…) aparecem com traço pontilhado; um toque mostra o
   significado em português de hoje.
-- **Comentários**: João Calvino (47 livros) e Matthew Henry (18 livros), em português por tradução
+- **Comentários**: João Calvino (48 livros) e Matthew Henry (18 livros), em português por tradução
   automática, sempre com o aviso na tela.
 - **Símbolos de fé** (`/confissoes/`): os credos antigos, os Padrões de Westminster (os 33 capítulos da
   Confissão são as doutrinas da busca de Temas) e as Três Formas de Unidade (Confissão Belga, Catecismo de

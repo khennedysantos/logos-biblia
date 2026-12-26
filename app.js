@@ -71,7 +71,7 @@ const UI = {
     paraHoje:"Para hoje", paraHojeSub:"Muda todo dia.", tambemHoje:"Também hoje",
     livrosBiblia:"Livros da Bíblia", verIndice:"Ver o índice com os nomes e os capítulos", maisEstudar:"Mais para estudar", novidades:"Novidades no Sola",
     maisItens:["Original e Strong","Comentários","Referências","Temas e dicionário","Atlas bíblico","Planos de leitura","Pais da Igreja","Leitura diária","Linha do tempo","A Bíblia em 3D"],
-    maisDesc:["Grego e hebraico palavra por palavra","Calvino em 47 livros, Matthew Henry em outros 18","As passagens paralelas de cada versículo",
+    maisDesc:["Grego e hebraico palavra por palavra","Calvino em 48 livros, Matthew Henry em 18","As passagens paralelas de cada versículo",
       "5.000 temas de Nave, 3.900 verbetes de Easton","1.300 lugares, com as viagens de Paulo","M’Cheyne, NT em 90 dias, Heidelberg em 52 domingos",
       "Agostinho, Atanásio e os primeiros séculos","A promessa do dia de Spurgeon e o Luz diária","A Bíblia e a história da Igreja, dos Pais a 1900","A arca de Noé, o tabernáculo, Golias, o templo e o túmulo vazio"],
     comoUsarSola:"Como usar o Sola",
@@ -82,7 +82,7 @@ const UI = {
     confGrupos:["Igreja antiga","Padrões de Westminster","Três Formas de Unidade","Outras reformadas","Batista reformada","Luterana"],
     confNomes:{credos:"Credos antigos",westminster:"Confissão de Fé","catecismo-maior":"Catecismo Maior","breve-catecismo":"Breve Catecismo","confissao-belga":"Confissão Belga","confissao-escocesa":"Confissão Escocesa","segunda-helvetica":"Segunda Helvética",heidelberg:"Catecismo de Heidelberg","canones-de-dort":"Cânones de Dort","confissao-batista-1644":"1ª Confissão de Londres","confissao-batista-1689":"2ª Confissão de Londres","catecismo-batista":"Catecismo Batista","agostinho-confissoes":"Confissões de Agostinho","lutero-catecismo-menor":"Catecismo Menor de Lutero","lutero-catecismo-maior":"Catecismo Maior de Lutero","confissao-de-augsburgo":"Confissão de Augsburgo"},
     recursos:[["Original e Strong","Cada palavra do grego e do hebraico com transliteração, tradução literal e o verbete do léxico."],
-      ["Comentários clássicos","João Calvino em 47 livros e Matthew Henry em outros 18, versículo por versículo."],
+      ["Comentários clássicos","João Calvino em 48 livros e Matthew Henry em 18, versículo por versículo."],
       ["Referências cruzadas","A Escritura interpreta a Escritura: as passagens paralelas de cada versículo."],
       ["Temas e dicionário","Confissão de Westminster, mais de 5.000 temas de Nave e 3.900 verbetes de Easton."],
       ["Atlas bíblico","1.300 lugares no mapa, com as viagens missionárias de Paulo."],
@@ -257,7 +257,7 @@ const UI = {
     paraHoje:"For today", paraHojeSub:"Changes every day.", tambemHoje:"Also today",
     livrosBiblia:"Books of the Bible", verIndice:"See the index with names and chapters", maisEstudar:"More to study", novidades:"New on Sola",
     maisItens:["Original and Strong's","Commentaries","Cross-references","Topics and dictionary","Bible atlas","Reading plans","Church Fathers","Daily reading","Timeline"],
-    maisDesc:["Greek and Hebrew word by word","Calvin on 47 books, Matthew Henry on 18 more","The parallel passages of every verse",
+    maisDesc:["Greek and Hebrew word by word","Calvin on 48 books, Matthew Henry on 18","The parallel passages of every verse",
       "5,000 Nave's topics, 3,900 Easton's entries","1,300 places, with Paul's journeys","M’Cheyne, NT in 90 days, Heidelberg in 52 Lord's Days",
       "Augustine, Athanasius and the early centuries","Spurgeon's promise of the day and Daily Light","The Bible and Church history, from the Fathers to 1900"],
     comoUsarSola:"How to use Sola",
@@ -268,7 +268,7 @@ const UI = {
     confGrupos:["Early Church","Westminster Standards","Three Forms of Unity","Other Reformed","Reformed Baptist","Lutheran"],
     confNomes:{credos:"Ancient creeds",westminster:"Confession of Faith","catecismo-maior":"Larger Catechism","breve-catecismo":"Shorter Catechism","confissao-belga":"Belgic Confession","confissao-escocesa":"Scots Confession","segunda-helvetica":"Second Helvetic",heidelberg:"Heidelberg Catechism","canones-de-dort":"Canons of Dort","confissao-batista-1644":"First London Confession","confissao-batista-1689":"Second London Confession","catecismo-batista":"Baptist Catechism","agostinho-confissoes":"Augustine’s Confessions","lutero-catecismo-menor":"Luther’s Small Catechism","lutero-catecismo-maior":"Luther’s Large Catechism","confissao-de-augsburgo":"Augsburg Confession"},
     recursos:[["Original and Strong","Every Greek and Hebrew word with transliteration, literal gloss and its lexicon entry."],
-      ["Classic commentaries","John Calvin on 47 books and Matthew Henry on another 18, verse by verse."],
+      ["Classic commentaries","John Calvin on 48 books and Matthew Henry on 18, verse by verse."],
       ["Cross-references","Scripture interprets Scripture: parallel passages for every verse."],
       ["Topics and dictionary","Over 5,000 topics from Nave and 3,900 entries from Easton's dictionary."],
       ["Bible atlas","1,300 places on the map, with Paul's missionary journeys."],
@@ -443,7 +443,7 @@ const UI = {
     paraHoje:"Para hoy", paraHojeSub:"Cambia cada día.", tambemHoje:"También hoy",
     livrosBiblia:"Libros de la Biblia", verIndice:"Ver el índice con los nombres y los capítulos", maisEstudar:"Más para estudiar", novidades:"Novedades en Sola",
     maisItens:["Original y Strong","Comentarios","Referencias","Temas y diccionario","Atlas bíblico","Planes de lectura","Padres de la Iglesia","Lectura diaria","Línea de tiempo"],
-    maisDesc:["Griego y hebreo palabra por palabra","Calvino en 47 libros, Matthew Henry en otros 18","Los pasajes paralelos de cada versículo",
+    maisDesc:["Griego y hebreo palabra por palabra","Calvino en 48 libros, Matthew Henry en 18","Los pasajes paralelos de cada versículo",
       "5.000 temas de Nave, 3.900 artículos de Easton","1.300 lugares, con los viajes de Pablo","M’Cheyne, NT en 90 días, Heidelberg en 52 domingos",
       "Agustín, Atanasio y los primeros siglos","La promesa del día de Spurgeon y Luz diaria","La Biblia y la historia de la Iglesia, de los Padres a 1900"],
     comoUsarSola:"Cómo usar Sola",
@@ -454,7 +454,7 @@ const UI = {
     confGrupos:["Iglesia antigua","Normas de Westminster","Tres Formas de Unidad","Otras reformadas","Bautista reformada","Luterana"],
     confNomes:{credos:"Credos antiguos",westminster:"Confesión de Fe","catecismo-maior":"Catecismo Mayor","breve-catecismo":"Catecismo Menor","confissao-belga":"Confesión Belga","confissao-escocesa":"Confesión Escocesa","segunda-helvetica":"Segunda Helvética",heidelberg:"Catecismo de Heidelberg","canones-de-dort":"Cánones de Dort","confissao-batista-1644":"1.ª Confesión de Londres","confissao-batista-1689":"2.ª Confesión de Londres","catecismo-batista":"Catecismo Bautista","agostinho-confissoes":"Confesiones de Agustín","lutero-catecismo-menor":"Catecismo Menor de Lutero","lutero-catecismo-maior":"Catecismo Mayor de Lutero","confissao-de-augsburgo":"Confesión de Augsburgo"},
     recursos:[["Original y Strong","Cada palabra del griego y del hebreo con transliteración, traducción literal y su entrada del léxico."],
-      ["Comentarios clásicos","Juan Calvino en 47 libros y Matthew Henry en otros 18, versículo por versículo."],
+      ["Comentarios clásicos","Juan Calvino en 48 libros y Matthew Henry en 18, versículo por versículo."],
       ["Referencias cruzadas","La Escritura interpreta la Escritura: pasajes paralelos de cada versículo."],
       ["Temas y diccionario","Más de 5.000 temas de Nave y 3.900 entradas del diccionario de Easton."],
       ["Atlas bíblico","1.300 lugares en el mapa, con los viajes misioneros de Pablo."],
@@ -582,7 +582,7 @@ const AJUDA = {
         ["lido","feito","Marcar capítulo como lido","No fim de cada capítulo há o botão “Marcar capítulo como lido”. Os capítulos lidos aparecem marcados na lista e contam no seu progresso."]]],
       ["Estudar um versículo", [
         ["original","original","Original e Strong","Clique num versículo e abra “Original”: cada palavra do grego ou do hebraico aparece com a transliteração e a tradução literal. Toque na palavra para abrir o verbete do léxico de Strong."],
-        ["comentario","comentario","Comentário","“Comentário” mostra João Calvino no versículo (em 47 livros) ou Matthew Henry, nos livros que Calvino não comentou. As referências citadas no meio do comentário são links: passe o mouse (ou toque) para ler o versículo sem sair do texto."],
+        ["comentario","comentario","Comentário","“Comentário” mostra João Calvino no versículo (em 48 livros) ou Matthew Henry, nos livros que Calvino não comentou. Em Atos há os dois: escolha o autor no alto do comentário. As referências citadas no meio do comentário são links: passe o mouse (ou toque) para ler o versículo sem sair do texto."],
         ["referencias","refs","Referências e Confissão","Nas telas largas, as referências principais já aparecem na margem esquerda de cada versículo (como na Bíblia de Genebra); abrir “Referências” mostra os textos completos, as doutrinas da Confissão de Westminster e onde os Catecismos de Westminster e a Confissão Belga citam o versículo."],
         ["palavras","temas","Palavras sublinhadas","Na Bíblia Livre, o traço cheio marca palavras-chave: toque para ver a palavra original e por que ela importa ali. O traço pontilhado explica palavras difíceis ou antigas. As duas camadas podem ser desligadas em Perfil."],
         ["contexto","contexto","Contexto do livro","O botão “Contexto” mostra autor, data, local, destinatários, tema e passagens paralelas do livro que você está lendo."]]],
@@ -620,7 +620,7 @@ const AJUDA = {
         ["lido","feito","Mark a chapter as read","At the end of each chapter there is a “Mark chapter as read” button. Read chapters are marked in the list and count toward your progress."]]],
       ["Studying a verse", [
         ["original","original","Original and Strong","Tap a verse and choose “Original”: every Greek or Hebrew word with transliteration and a literal gloss. Tap a word to open its Strong’s lexicon entry."],
-        ["comentario","comentario","Commentary","“Commentary” shows John Calvin on the verse (47 books) or Matthew Henry where Calvin did not comment. References cited in the commentary are links: hover (or tap) to read the verse without leaving the text."],
+        ["comentario","comentario","Commentary","“Commentary” shows John Calvin on the verse (48 books) or Matthew Henry where Calvin did not comment. Acts has both: choose the author at the top of the commentary. References cited in the commentary are links: hover (or tap) to read the verse without leaving the text."],
         ["referencias","refs","Cross-references","Key parallel passages appear in the left margin on wide screens; opening “Cross-refs” shows full verse previews and connected Reformed doctrines."],
         ["palavras","temas","Underlined words","In the Bíblia Livre, a solid line marks key words: tap to see the original word and why it matters. A dotted line explains hard or old words. Both layers can be turned off in Profile (Portuguese only)."],
         ["contexto","contexto","Book context","The “Context” button shows author, date, place, audience, theme and parallels for the book you are reading."]]],
@@ -658,7 +658,7 @@ const AJUDA = {
         ["lido","feito","Marcar capítulo como leído","Al final de cada capítulo está el botón “Marcar capítulo como leído”. Los capítulos leídos aparecen marcados y cuentan en tu progreso."]]],
       ["Estudiar un versículo", [
         ["original","original","Original y Strong","Toca un versículo y elige “Original”: cada palabra del griego o del hebreo con transliteración y traducción literal. Toca la palabra para abrir el léxico de Strong."],
-        ["comentario","comentario","Comentario","“Comentario” muestra a Juan Calvino (47 libros) o a Matthew Henry donde Calvino no comentó. Las referencias citadas en el comentario son enlaces: pasa el ratón (o toca) para leer el versículo sin salir del texto."],
+        ["comentario","comentario","Comentario","“Comentario” muestra a Juan Calvino (48 libros) o a Matthew Henry donde Calvino no comentó. En Hechos están los dos: elige el autor en lo alto del comentario. Las referencias citadas en el comentario son enlaces: pasa el ratón (o toca) para leer el versículo sin salir del texto."],
         ["referencias","refs","Referencias cruzadas","Las referencias principales aparecen en el margen izquierdo en pantallas anchas; abrir “Referencias” muestra los pasajes completos y las doctrinas conectadas."],
         ["palavras","temas","Palabras subrayadas","En la Bíblia Livre, la línea continua marca palabras clave y la punteada explica palabras difíciles (en portugués). Se pueden desactivar en Perfil."],
         ["contexto","contexto","Contexto del libro","El botón “Contexto” muestra autor, fecha, lugar, destinatarios, tema y paralelos del libro."]]],
@@ -896,7 +896,7 @@ async function autoresExtras(){
 async function autoresDoCapitulo(usfm, cap){
   const [livros, ext] = await Promise.all([livrosComentario(), autoresExtras()]);
   const extras = Object.keys(ext.autores).filter(a=>((ext.autores[a][usfm] || {})[emPT() ? "pt" : "en"] || []).includes(cap));
-  return [autorDoLivro(livros, usfm), ...extras].filter(Boolean);
+  return [...["calvin", "henry"].filter(a=>livros[a].includes(usfm)), ...extras];     // Atos tem os dois
 }
 async function livrosComentario(){
   if(!est.livrosCom){
@@ -1921,7 +1921,7 @@ function htmlComentarioCorpo(com, v, x, resumir){
   const longo = resumir && achado.texto.length > 1400;
   const provisoria = com.__pt && ((est.livrosCom || {}).provisorio || []).includes(est.livro);
   const aviso = est.idioma==="en" ? "" : (com.__pt ? (provisoria ? x.tradProvisoria : x.tradAuto) : x.avisoIdiomaComentario);
-  const henry = com.__autor === "henry" ? `<p class="aviso-idioma">${x.notaHenry}</p>` : "";
+  const henry = com.__autor === "henry" && !(com.__autores || []).includes("calvin") ? `<p class="aviso-idioma">${x.notaHenry}</p>` : "";
   return `${escolha}${henry}${nota}<p class="comentario-texto${longo ? " recolhido" : ""}" data-cv="${est.livro}.${est.cap}.${achado.v}" data-ca="${com.__autor}" data-vv="${v}">${linkarRefsTexto(achado.texto)}</p>
     ${longo ? `<button type="button" class="ler-mais" aria-expanded="false">${x.lerMais}</button>` : ""}
     <p class="fonte">${x.fonte}: ${autorComentario(com, x)} · ${linkCorrecao(`Comentário, ${refStr(est.livro, est.cap, achado.v)}`, x)}</p>

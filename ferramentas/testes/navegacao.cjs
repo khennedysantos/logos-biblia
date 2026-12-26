@@ -184,6 +184,15 @@ async function testar(motor, nomeMotor, rapido) {
     await abrir();
     await esperar(p, () => document.querySelector('.gaveta [data-autor="calvin"][aria-pressed="true"]') && document.querySelector(".gaveta .comentario-texto").textContent.length > 300 && /Agostinho/.test(document.querySelector(".gaveta [role=status]").textContent));
   });
+  await teste("comentário: em Atos, Calvino primeiro e Matthew Henry como escolha", 390, async (p) => {
+    await p.goto(BASE + "/biblia/atos/28/");
+    await esperar(p, () => document.documentElement.dataset.pronto && document.querySelectorAll(".verso").length >= 31);
+    await p.click('.verso[data-v="5"] > p');
+    await p.click('.verso[data-v="5"] .acao[data-acao="comentario"]');
+    await esperar(p, () => document.querySelector('.gaveta [data-autor="calvin"][aria-pressed="true"]') && /Sacudindo a víbora/.test(document.querySelector(".gaveta").innerText));
+    await p.click('.gaveta [data-autor="henry"]');
+    await esperar(p, () => { const g = document.querySelector(".gaveta").innerText; return /Matthew Henry \(1662/.test(g) && !/Sacudindo a víbora/.test(g) && !/não comentou/.test(g); });
+  });
   await teste("comentário: Spurgeon num salmo, sem rótulo e com a introdução recolhida", 390, async (p) => {
     await p.route("**/data/commentaries/autores.json*", (r) => r.fulfill({ json: { base: "https://sola-comentarios.pages.dev/", autores: { spurgeon: { PSA: { pt: [23], en: [23], v: "1" } } } } }));
     await p.route("https://sola-comentarios.pages.dev/**", (r) => r.fulfill({ headers: { "access-control-allow-origin": "*" }, json: { 1: { k: 1, s: [["Introdução ao salmo", "A pérola dos salmos."], ["", "Que condescendência é esta!"]] } } }));
