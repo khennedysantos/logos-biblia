@@ -108,7 +108,7 @@ function montar({ tempos, tela, cartaoFinal }) {
       trecho(B[15].ini, T(15, 4), cart(T(15, 0), "Calvino, sobre Hebreus 10:1", `o pintor <span class="e" data-t="${T(15, 3)}" style="display:inline-block"><em>traça os contornos</em></span>`)),
       trecho(T(15, 4), T(15, 5), cart(T(15, 4), "Calvino, sobre Hebreus 10:1", "a Lei era <em>o esboço</em>")),
       trecho(T(15, 5), B[16].ini, cart(T(15, 5), "Calvino, sobre Hebreus 10:1", "o mesmo quadro,<br><em>em cores vivas</em>")),
-      trecho(B[16].ini, T(16, 3), cart(T(16, 0), "E por fim", "<em>cumpriu</em> pelo seu Filho amado")),
+      trecho(B[16].ini, T(16, 3), `<div class="e" data-t="${T(16, 0, -0.3)}" style="position:absolute;left:0;right:0;top:-60px;height:700px;background:linear-gradient(rgba(249,229,184,.97) 62%,rgba(249,229,184,0))"></div>` + cart(T(16, 0), "E por fim", "<em>cumpriu</em> pelo seu Filho amado")),
       trecho(T(16, 3), B[17].ini, `<div class="faixa e" data-t="${T(16, 4)}"><p class="fx" style="margin:0;font-size:64px">Eis <em>o Cordeiro de Deus</em>,<br>que tira o pecado do mundo.</p><p class="aut" style="margin-top:12px">João 1:29</p></div>`),
       trecho(B[17].ini, B[18].ini, `<div class="faixa e" data-t="${T(17, 1)}" style="top:250px"><p class="fx" style="margin:0;font-size:70px">É uma história só.</p></div>
         <div class="faixa e" data-t="${T(17, 3)}" style="top:326px"><p class="fin">Jesus Cristo</p></div>`),
@@ -117,7 +117,7 @@ function montar({ tempos, tela, cartaoFinal }) {
         <p class="rot e" data-t="${T(18, 0)}">No Sola</p>
         <div class="duas">
           <div><div class="cel e" data-t="${T(18, 1)}" style="top:0"><div><img src="${tela("pergunta")}"></div></div><p class="leg-cel e" data-t="${T(18, 1, 0.3)}">Heidelberg, Domingo 6</p></div>
-          <div><div class="cel e" data-t="${T(18, 2)}" style="top:0"><div><img src="${tela("calvino")}"></div></div><p class="leg-cel e" data-t="${T(18, 2, 0.3)}">Calvino em Hebreus 10</p></div>
+          <div><div class="cel e" data-t="${T(18, 1, 1.5)}" style="top:0"><div><img src="${tela("calvino")}"></div></div><p class="leg-cel e" data-t="${T(18, 1, 1.8)}">Calvino em Hebreus 10</p></div>
         </div></div>` },
       { classe: "verm", ini: B[19].ini, fim, html: cartaoFinal(T(19, 0), T(19, 1), T(19, 3)) },
     ],
