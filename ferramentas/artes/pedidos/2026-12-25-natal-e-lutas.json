@@ -1,0 +1,15 @@
+{
+ "tipo": "anuncio",
+ "selo": "Novo",
+ "chapeu": "Novidades de Natal",
+ "titulo": "Cristo veio para\nas nossas *lutas*",
+ "texto": "O que acabou de entrar no Sola: **o sermão de Natal de Calvino** e **Lutas e consolo**, com a Escritura primeiro.",
+ "itens": [
+  {"icone": "estrela", "texto": "O Natal com Calvino, Gregório e Spurgeon"},
+  {"icone": "coracao", "texto": "Ansiedade, medo, sofrimento e esperança"},
+  {"icone": "cruz", "texto": "Culpa e pornografia: há perdão e há saída"}
+ ],
+ "caixa": {"titulo": "Conhece alguém que precisa?", "texto": "Envie a página em particular. É de graça e não pede cadastro."},
+ "tela": "/estudos/",
+ "tema": "claro"
+}
