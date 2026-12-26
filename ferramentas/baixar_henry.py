@@ -43,7 +43,7 @@ def texto(item):
 def main():
     livros = {b["id"]: b for b in json.loads((RAIZ / "data/books.json").read_text(encoding="utf-8"))["books"]}
     calvino = set(json.loads((RAIZ / "data/commentaries/calvin/manifest.json").read_text(encoding="utf-8"))["books"])
-    alvo = [u for u in livros if u not in calvino]
+    alvo = [u for u in livros if u not in calvino or u == "ACT"]      # em Atos o site mostra os dois autores
     disponiveis = {b["id"]: b for b in baixar(f"{API}/books.json")["books"]}
     feitos, total, faltam = [], 0, []
     for usfm in alvo:
