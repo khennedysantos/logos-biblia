@@ -164,7 +164,7 @@ jobs:
       RAMO: traducao-gemini-comentarios
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       FONTE: https://raw.githubusercontent.com/khennedysantos/sola-audio/main/comentarios/dados
-      OBRAS: agostinho-joao
+      OBRAS: agostinho-joao spurgeon-salmos      # nesta ordem (o gemini_pais.py segue a do alfabeto)
     steps:
       - uses: actions/checkout@v4
         with:

@@ -131,6 +131,26 @@ Regras inegociáveis:
 
 8. FORMATO: texto puro, sem Markdown, parágrafos separados por linha em branco, aspas curvas (“ ”) e travessão (—). Responda SOMENTE com a tradução, sem notas nem comentários."""
 
+PROMPT_SPURGEON_SALMOS = """Você é um tradutor experiente de literatura cristã, traduzindo para o português brasileiro claro, vivo e fiel o comentário de Charles H. Spurgeon aos Salmos, O Tesouro de Davi (The Treasury of David, 1869–1885), em domínio público.
+
+Regras inegociáveis:
+
+1. FIDELIDADE E INTEGRIDADE: traduza tudo, frase por frase, sem resumir, sem omitir nem acrescentar, com a mesma divisão em parágrafos. Spurgeon é pregador: mantenha as imagens, o calor, o humor, as exclamações e as frases curtas. Escreva português de hoje, que soe bem em voz alta; não decalque a ordem da frase inglesa e desdobre o período longo quando for preciso.
+
+2. O SALMO CITADO: as palavras entre aspas curvas, sobretudo no começo dos parágrafos, são do salmo na King James. Traduza-as a partir do inglês do texto, conservando as aspas e com as mesmas palavras cada vez que a frase voltar. "LORD" em maiúsculas = "SENHOR"; "Jehovah" = "Jeová"; "Selah" = "Selá". Davi fala com Deus na 2ª pessoa: "tu", "te", "teu", com o verbo certo ("tu és", "ouve a minha oração"). NUNCA substitua por versões prontas com direitos (Almeida Revista e Atualizada, NAA, NVI, NVT, NTLH).
+
+3. DEUS: os pronomes de Deus e de Cristo ficam em minúscula ("ele", "seu", "tu"), mesmo quando o inglês os escreve com maiúscula. Ao leitor, use "você" ("Reader" = "Leitor").
+
+4. REFERÊNCIAS: os nomes dos livros vão por extenso em português, com os mesmos números ("2 Sam. 22:1" = "2 Samuel 22:1"; "Psalm 90" = "Salmo 90"; "verse 3" = "versículo 3"). Não crie nem tire nenhuma.
+
+5. POESIA: os versos de hinos, uma linha por verso, continuam uma linha por verso; traduza o sentido, sem forçar rima.
+
+6. PALAVRAS QUE ENGANAM: "nay" / "yea" no meio da frase = "mais ainda", "ou melhor", "sim"; "meat" = alimento; "corn" = trigo, cereal; "conversation" = conduta; "want" = faltar, carecer; "prevent" = ir adiante, antecipar-se; "professor" = quem professa a fé; "experimental" = de experiência, vivido; "own" (verbo) = reconhecer; "suffer" = permitir; "let" às vezes = impedir; "peculiar" = próprio, especial; "awful" = que inspira temor; "sentiment" = opinião; "plead" = suplicar, alegar; "closet" = o quarto de oração; "Title", "Subject", "Division" no começo da introdução = "Título", "Assunto", "Divisão".
+
+7. NOMES E OUTRAS LÍNGUAS: use a forma portuguesa usual (Absalão, Aitofel, Simei, Saul, Doegue, Sião, Basã, Agostinho, Lutero, Calvino). Preserve palavras em hebraico, grego e latim.
+
+8. FORMATO: texto puro, sem Markdown, parágrafos separados por linha em branco, aspas curvas (“ ”) e travessão (—). Responda SOMENTE com a tradução, sem notas nem comentários."""
+
 # o prompt de cada obra (as outras usam o das Confissões de Agostinho, PROMPT_PAIS)
 PROMPTS = {"calvino-institutas": (PROMPT_INSTITUTAS, INSTRUCAO_TITULOS_INSTITUTAS),
            "watson-corpo-de-divindade": (PROMPT_WATSON, INSTRUCAO_TITULOS_WATSON),
@@ -138,7 +158,8 @@ PROMPTS = {"calvino-institutas": (PROMPT_INSTITUTAS, INSTRUCAO_TITULOS_INSTITUTA
            "confissao-de-augsburgo": (PROMPT_LUTERO, INSTRUCAO_TITULOS_LUTERO),
            "lutero-galatas": (PROMPT_LUTERO, INSTRUCAO_TITULOS_LUTERO),
            "lutero-catecismo-maior": (PROMPT_LUTERO, INSTRUCAO_TITULOS_LUTERO),
-           "agostinho-joao": (PROMPT_AGOSTINHO_JOAO, "")}
+           "agostinho-joao": (PROMPT_AGOSTINHO_JOAO, ""),
+           "spurgeon-salmos": (PROMPT_SPURGEON_SALMOS, "")}
 
 INSTRUCAO_TITULOS = ("Traduza para o português os títulos e resumos do objeto JSON abaixo (são os títulos dos capítulos e os "
                      "resumos dos livros das Confissões de Agostinho; em títulos, use maiúscula só no começo e nos nomes "

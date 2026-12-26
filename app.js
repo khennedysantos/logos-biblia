@@ -35,7 +35,8 @@ const UI = {
     semLivroCalvin:"Ainda não há comentário para este livro.",
     autorCalvin:"João Calvino (1509–1564), domínio público", autorHenry:"Matthew Henry (1662–1714), domínio público",
     autorAgostinho:"Agostinho de Hipona (354–430), sermões sobre o Evangelho de João, na tradução inglesa de Gibb e Innes (1888), domínio público",
-    nomesAutor:{calvin:"Calvino", henry:"Matthew Henry", agostinho:"Agostinho"}, escolherAutor:"Escolher o autor do comentário",
+    autorSpurgeon:"Charles H. Spurgeon (1834–1892), O Tesouro de Davi, domínio público",
+    nomesAutor:{calvin:"Calvino", henry:"Matthew Henry", agostinho:"Agostinho", spurgeon:"Spurgeon"}, escolherAutor:"Escolher o autor do comentário",
     comMais:"Mais de {a} neste versículo", comFalhou:"Não foi possível carregar {a} agora. Enquanto isso, fica aqui o comentário de sempre.",
     comoLer:"Como ler Agostinho", comoLerAgostinho:"São sermões pregados ao povo de Hipona no começo do século V, não notas de versículo: ele explica, aplica e às vezes se demora. Calvino recorre a ele mais do que a qualquer outro Pai, sobretudo quando fala da graça. Vale pesar à luz da Escritura as leituras alegóricas, como o sentido que ele vê nos números, e o que ele diz da necessidade do batismo.",
     notaHenry:"Calvino não comentou este livro; aqui, o comentário é de Matthew Henry, pastor puritano.",
@@ -220,7 +221,8 @@ const UI = {
     semLivroCalvin:"No commentary available for this book yet.",
     autorCalvin:"John Calvin (1509–1564), public domain", autorHenry:"Matthew Henry (1662–1714), public domain",
     autorAgostinho:"Augustine of Hippo (354–430), Tractates on the Gospel of John, tr. Gibb and Innes (1888), public domain",
-    nomesAutor:{calvin:"Calvin", henry:"Matthew Henry", agostinho:"Augustine"}, escolherAutor:"Choose the commentator",
+    autorSpurgeon:"Charles H. Spurgeon (1834–1892), The Treasury of David, public domain",
+    nomesAutor:{calvin:"Calvin", henry:"Matthew Henry", agostinho:"Augustine", spurgeon:"Spurgeon"}, escolherAutor:"Choose the commentator",
     comMais:"More from {a} on this verse", comFalhou:"{a} could not be loaded right now. Here is the usual commentary meanwhile.",
     comoLer:"How to read Augustine", comoLerAgostinho:"These are sermons preached to the people of Hippo in the early fifth century, not verse notes: he explains, applies and sometimes lingers. Calvin turns to him more than to any other Father, above all on grace. Weigh by Scripture his allegorical readings, such as the meaning he finds in numbers, and what he says about the necessity of baptism.",
     notaHenry:"Calvin did not comment on this book; this commentary is by Matthew Henry, Puritan pastor.",
@@ -405,7 +407,8 @@ const UI = {
     semLivroCalvin:"Aún no hay comentario para este libro.",
     autorCalvin:"Juan Calvino (1509–1564), dominio público", autorHenry:"Matthew Henry (1662–1714), dominio público",
     autorAgostinho:"Agustín de Hipona (354–430), tratados sobre el Evangelio de Juan, tr. inglesa de Gibb e Innes (1888), dominio público",
-    nomesAutor:{calvin:"Calvino", henry:"Matthew Henry", agostinho:"Agustín"}, escolherAutor:"Elegir el autor del comentario",
+    autorSpurgeon:"Charles H. Spurgeon (1834–1892), El Tesoro de David, dominio público",
+    nomesAutor:{calvin:"Calvino", henry:"Matthew Henry", agostinho:"Agustín", spurgeon:"Spurgeon"}, escolherAutor:"Elegir el autor del comentario",
     comMais:"Más de {a} en este versículo", comFalhou:"No se pudo cargar {a} ahora. Mientras tanto, aquí está el comentario de siempre.",
     comoLer:"Cómo leer a Agustín", comoLerAgostinho:"Son sermones predicados al pueblo de Hipona a comienzos del siglo V, no notas de versículo: explica, aplica y a veces se detiene. Calvino recurre a él más que a ningún otro Padre, sobre todo al hablar de la gracia. Conviene pesar a la luz de la Escritura sus lecturas alegóricas, como el sentido que ve en los números, y lo que dice de la necesidad del bautismo.",
     notaHenry:"Calvino no comentó este libro; aquí el comentario es de Matthew Henry, pastor puritano.",
@@ -849,7 +852,7 @@ const carregarRefs = (usfm, cap)=>comCache(est.cacheRefs, usfm+"/"+cap, `data/cr
 const carregarInterlinear = (usfm, cap)=>comCache(est.cacheInter, usfm+"/"+cap, `data/interlinear/${usfm}/${cap}.json`);
 const carregarLexico = (letra)=>comCache(est.cacheLex, letra, `data/strongs/${letra}.json`);
 /* Comentário do capítulo. O autor de sempre é Calvino nos livros que ele comentou e, nos outros, Matthew Henry (em
-   data/commentaries/). Os demais autores (hoje, Agostinho em João) ficam no Cloudflare, em sola-comentarios.pages.dev,
+   data/commentaries/). Os demais autores (Agostinho em João, Spurgeon nos Salmos) ficam no Cloudflare, em sola-comentarios.pages.dev,
    montados pelo comentarios/ferramentas/montar.py do repositório sola-audio: data/commentaries/autores.json diz quais
    capítulos cada um tem, e o texto só é baixado quando a pessoa escolhe aquele autor (est.autorCom).
    Sem rede ou fora do ar, fica o autor de sempre, com um aviso (__falhou). */
@@ -906,7 +909,7 @@ async function livrosComentario(){
   return est.livrosCom;
 }
 function autorDoLivro(livros, usfm){ return livros.calvin.includes(usfm) ? "calvin" : livros.henry.includes(usfm) ? "henry" : null; }
-function autorPorId(a, x){ return a === "henry" ? x.autorHenry : a === "agostinho" ? x.autorAgostinho : x.autorCalvin; }
+function autorPorId(a, x){ return { henry: x.autorHenry, agostinho: x.autorAgostinho, spurgeon: x.autorSpurgeon }[a] || x.autorCalvin; }
 function autorComentario(com, x){ return autorPorId(com && com.__autor, x); }
 function comentarioProximo(com, v){
   if(!com) return null;
@@ -1932,16 +1935,17 @@ function htmlEscolhaAutor(com, x){
     `<button type="button" data-autor="${a}" aria-pressed="${a === com.__autor}">${nomes[a]}</button>`).join("") + `</div>`
     + (com.__falhou ? `<p class="aviso-idioma" role="status">${x.comFalhou.replace("{a}", nomes[com.__falhou])}</p>` : "");
 }
-/* Autor que pregava em sermões: a seção que mais cita o versículo vem aberta (k) e as outras ficam recolhidas, na ordem. */
+/* Autor guardado no Cloudflare: a seção que mais cita o versículo vem aberta (k) e as outras ficam recolhidas, na ordem.
+   Quem comenta versículo a versículo (Spurgeon) vem sem rótulo na seção principal; "Como ler" é só de Agostinho. */
 function htmlSecoesAutor(com, achado, v, x){
   const { k, s } = achado.texto, nome = x.nomesAutor[com.__autor];
-  const um = ([rot, texto])=>`<p class="com-parte">${esc(rot)}</p>
+  const um = ([rot, texto])=>`${rot ? `<p class="com-parte">${esc(rot)}</p>` : ""}
     <p class="comentario-texto" data-cv="${est.livro}.${est.cap}.${achado.v}" data-ca="${com.__autor}" data-vv="${v}">${linkarRefsTexto(texto)}</p>`;
   const resto = s.filter((_, i)=>i !== k);
   return `${um(s[k])}
     ${resto.length ? `<details class="com-mais"><summary>${x.comMais.replace("{a}", nome)} (${resto.length})</summary>${resto.map(um).join("")}</details>` : ""}
-    <details class="com-mais"><summary>${x.comoLer}</summary><p class="com-nota">${x.comoLerAgostinho}</p></details>
-    <p class="fonte">${x.fonte}: ${autorComentario(com, x)} · ${linkCorrecao(`${nome}, ${refStr(est.livro, est.cap, achado.v)} (${s[k][0]})`, x)}</p>
+    ${com.__autor === "agostinho" ? `<details class="com-mais"><summary>${x.comoLer}</summary><p class="com-nota">${x.comoLerAgostinho}</p></details>` : ""}
+    <p class="fonte">${x.fonte}: ${autorComentario(com, x)} · ${linkCorrecao(`${nome}, ${refStr(est.livro, est.cap, achado.v)}${s[k][0] ? ` (${s[k][0]})` : ""}`, x)}</p>
     ${est.idioma === "en" ? "" : `<p class="aviso-idioma">${com.__pt ? x.tradAuto : x.avisoIdiomaComentario}</p>`}`;
 }
 /* Trocar de autor: guarda a escolha (vale nos próximos versículos) e redesenha onde o comentário está aberto. */
