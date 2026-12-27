@@ -122,7 +122,7 @@ function montar({ tempos, tela, cartaoFinal }) {
       { classe: "verm", ini: B[19].ini, fim, html: cartaoFinal(T(19, 0), T(19, 1), T(19, 3)) },
     ],
     efeitos: [
-      { t: 0.2, tipo: "vento", vol: 0.55 }, { t: T(0, 3), tipo: "baque", vol: 0.45 },
+      { t: 0.2, tipo: "vento", vol: 0.3 }, { t: T(0, 3), tipo: "baque", vol: 0.45 },
       ...[2, 3, 4].flatMap((i) => { const q = T(1, i, i === 4 ? 1.45 : 1.1); return [{ t: q - 0.12, tipo: "madeira", vol: 0.5 }, { t: q, tipo: "queda", vol: 0.32 }]; }),
       { t: T(1, 6), tipo: "brilho", vol: 0.3 }, { t: T(4, 5, 0.1), tipo: "brilho", vol: 0.34 },
       { t: T(6, 2, 2.6), tipo: "baque", vol: 0.8 }, { t: T(6, 3, 0.5), tipo: "brilho", vol: 0.34 },

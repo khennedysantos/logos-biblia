@@ -23,9 +23,11 @@ const TIPOS = {
   pincel: () => ruido(2.6, 2400, 700, (t) => 1.1 * sino(t, 2.6) * (0.35 + 0.65 * Math.abs(Math.sin(t * 3.4)))),
   brilho: () => soma(4.5, ...[523.25, 783.99, 1046.5, 1318.5, 1568].map((f, i) => [tom(4.2, f, (t) => (0.34 / (1 + i * 0.45)) * sobe(t, 0.5) * cai(t, 1.3)), i * 0.09])),
 };
+// vol 1 = o trecho mais forte do efeito (0,2 s) uns 20 dB abaixo da voz já pronta (~−13 dB); nunca passa disso, e o estalo fica limitado
+function ganho(x) { let pico = 0, forte = 0; const w = Math.round(FS / 5); for (const v of x) pico = Math.max(pico, Math.abs(v)); for (let i = 0; i < x.length; i += w >> 1) { let s = 0; for (let j = i; j < Math.min(x.length, i + w); j++) s += x[j] * x[j]; forte = Math.max(forte, Math.sqrt(s / w)); } return Math.min(0.028 / forte, 0.14 / pico); }
 function gravar(lista, dur, vel, arquivo) {
   const o = cria(dur);
-  for (const { t, tipo, vol = 1 } of lista) { const x = TIPOS[tipo](); let pico = 0; for (const v of x) pico = Math.max(pico, Math.abs(v)); const d = Math.max(0, Math.round((t / vel) * FS)); for (let i = 0; i < x.length && i + d < o.length; i++) o[i + d] += (x[i] / pico) * 0.5 * vol; }
+  for (const { t, tipo, vol = 1 } of lista) { const x = TIPOS[tipo](); const g = ganho(x) * vol; const d = Math.max(0, Math.round((t / vel) * FS)); for (let i = 0; i < x.length && i + d < o.length; i++) o[i + d] += x[i] * g; }
   const b = Buffer.alloc(44 + o.length * 2); b.write("RIFF", 0); b.writeUInt32LE(36 + o.length * 2, 4); b.write("WAVEfmt ", 8); b.writeUInt32LE(16, 16); b.writeUInt16LE(1, 20); b.writeUInt16LE(1, 22); b.writeUInt32LE(FS, 24); b.writeUInt32LE(FS * 2, 28); b.writeUInt16LE(2, 32); b.writeUInt16LE(16, 34); b.write("data", 36); b.writeUInt32LE(o.length * 2, 40);
   for (let i = 0; i < o.length; i++) b.writeInt16LE(Math.round(Math.max(-1, Math.min(1, o[i])) * 32767), 44 + i * 2);
   fs.writeFileSync(arquivo, b);
