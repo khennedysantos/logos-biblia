@@ -202,9 +202,8 @@ def traduzir_verso(en, chave):
 
 # capítulos que não tinham português nenhum (vieram vazios da base antiga e foram importados da CCEL por
 # ferramentas/calvino_ccel.py): vêm antes dos livros provisórios
-# Isaías 49–66 ficou pronto em dez/2026; Atos inteiro entrou em 24/dez/2026. Enquanto falta, Atos fica fora do "books" do
-# manifest.json e o site segue mostrando o Matthew Henry.
-LACUNAS = ["ACT"]
+# Isaías 49–66 e Atos inteiro ficaram prontos em dez/2026. Livro que ainda falta fica fora do "books" do manifest.json.
+LACUNAS = []
 
 # Atos é a tradução inglesa de Featherstone (1585), bem mais antiga que a dos outros volumes. As palavras que mudaram de
 # sentido são as que a revisão de dez/2026 mais achou erradas.
