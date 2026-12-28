@@ -273,8 +273,7 @@ def main():
     if a.pasta:
         PASTAS[:] = [Path(a.pasta).resolve()]
         gc.MODELOS[:] = gc.ORDEM["ACT"]                   # o modelo que escreveu o português mais natural vai primeiro
-    obras = [x for x in a.obras.split(",") if x] or sorted(
-        p.stem for pasta in PASTAS for p in pasta.glob("*.json") if p.stem != "feitos")   # obras/feitos.json é o progresso, não uma obra
+    obras = [x for x in a.obras.split(",") if x] or sorted(p.stem for pasta in PASTAS for p in pasta.glob("*.json"))
     feitos = ler(FEITOS, {"recusados": {}})
     docs = {o: ler(arquivo(o), None) for o in obras}
     # as seções traduzidas à mão (manual.py: a Muse, pelo app) valem por cima: entram antes de calcular o que falta
