@@ -15,7 +15,7 @@
    montar({ tempos, LIVRO, tela }) devolve { css, cenas: [{ classe, ini, fim, html }], semLegenda: [blocos],
    dados, atualizar(t, dados), scripts }. scripts (opcional): [{path} | {content}] postos na página antes do atualizar
    (veja motorDesenho() no comum.cjs). Elementos com class="e" e data-t="<segundos>" entram com um leve deslize nesse
-   instante; o tempo é o do áudio original (antes de acelerar). As legendas vêm de tempos.legendas. */
+   instante; o tempo é o do áudio original (antes de acelerar). efeitos (opcional): sons discretos, veja efeitos.cjs. As legendas vêm de tempos.legendas. */
 const fs = require("fs"), path = require("path"), { spawn, spawnSync } = require("child_process");
 const { chromium } = require("playwright");
 const SITE = process.env.SITE || "http://localhost:8000";
@@ -97,7 +97,7 @@ function definir(t, cfg) {
 
 (async () => {
   const ep = process.argv[2];
-  if (!ep) { console.log("uso: node renderizar.cjs <episódio> [--previa 2,11] [--vel 1.12 | --duracao 60] [--sem-musica]"); process.exit(1); }
+  if (!ep) { console.log("uso: node renderizar.cjs <episódio> [--previa 2,11] [--vel 1.12 | --duracao 60] [--sem-musica] [--sem-efeitos] [--so-som]"); process.exit(1); }
   const arg = (n) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : null; };
   let VEL = +(arg("--vel") || 1.12); const previa = arg("--previa");
   const dir = path.join(AQUI, "episodios", ep);
@@ -179,13 +179,22 @@ function definir(t, cfg) {
     `[musbruta]aresample=44100,pan=mono|c0=0.5*c0+0.5*c1,afade=t=in:st=0:d=1.5,afade=t=out:st=${(T - 3.5).toFixed(2)}:d=3.5,volume=0.17[mus]`,
     `[mus][chave]sidechaincompress=threshold=0.03:ratio=4:attack=60:release=700:makeup=1[musd]`,
     `[voz][musd]amix=inputs=2:duration=first:normalize=0[mix]`);
+  // efeitos sonoros do episódio (opcional, efeitos.cjs), discretos, por baixo da voz
+  const efeitos = (m.efeitos || []).length && !process.argv.includes("--sem-efeitos") ? path.join(SAIDA, `${ep}-efeitos.wav`) : null;
+  if (efeitos) require("./efeitos.cjs").gravar(m.efeitos, +T, VEL, efeitos);
   // volume das redes (~−15 LUFS): até 22/12/2026 os vídeos saíam a −24, bem mais baixos que os outros do feed
   if (!comMusica) filtro[1] = filtro[1].replace(/\[a\]$/, "[mix]");
-  filtro.push("[mix]acompressor=threshold=0.09:ratio=2.5:attack=8:release=180:makeup=2,loudnorm=I=-15:TP=-1.5:LRA=7,aresample=44100[a]");
-  const ff = spawn("ffmpeg", ["-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", String(QPS), "-c:v", "mjpeg", "-i", "-",
-    "-i", voz, ...(comMusica ? Array.from({ length: voltas }, () => ["-i", musica]).flat() : []), "-filter_complex", filtro.join(";"), "-map", "[v]", "-map", "[a]", "-t", T,
-    "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "medium", "-crf", "18", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", saida],
+  filtro.push(`[mix]acompressor=threshold=0.09:ratio=2.5:attack=8:release=180:makeup=2,loudnorm=I=-15:TP=-1.5:LRA=7,aresample=44100[a${efeitos ? "n" : "f"}]`);
+  // os efeitos entram depois: antes do loudnorm, ele os levantava nas pausas da fala e ficavam mais altos que a voz
+  if (efeitos) filtro.push(`[${2 + voltas}:a]aresample=44100[efx]`, `[an][efx]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.84:level=0[af]`);
+  // --so-som: refaz só o áudio do mp4 que já existe, sem desenhar os quadros de novo
+  const soSom = process.argv.includes("--so-som"), pronto = saida.replace(/\.mp4$/, "-som.mp4");
+  if (soSom) filtro.shift();
+  const ff = spawn("ffmpeg", ["-y", "-loglevel", "error", ...(soSom ? ["-i", saida] : ["-f", "image2pipe", "-framerate", String(QPS), "-c:v", "mjpeg", "-i", "-"]),
+    "-i", voz, ...(comMusica ? Array.from({ length: voltas }, () => ["-i", musica]).flat() : []), ...(efeitos ? ["-i", efeitos] : []), "-filter_complex", filtro.join(";"), "-map", soSom ? "0:v" : "[v]", "-map", "[af]", "-t", T,
+    ...(soSom ? ["-c:v", "copy"] : ["-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "medium", "-crf", "18"]), "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", soSom ? pronto : saida],
     { stdio: ["pipe", "inherit", "inherit"] });
+  if (soSom) { await new Promise((r) => ff.on("close", r)); fs.renameSync(pronto, saida); await nav.close(); console.log(`som refeito: ${saida}`); return; }
   const N = Math.round(FIM * QPS);
   // três páginas desenham quadros alternados ao mesmo tempo (cada quadro só depende do instante); o ffmpeg os recebe em ordem
   const pags = [{ pg, quadro }, await montada(), await montada()], P = pags.length, fila = [], vez = pags.map(() => Promise.resolve());
