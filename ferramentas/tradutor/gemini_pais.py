@@ -161,6 +161,9 @@ PROMPTS = {"calvino-institutas": (PROMPT_INSTITUTAS, INSTRUCAO_TITULOS_INSTITUTA
            "agostinho-joao": (PROMPT_AGOSTINHO_JOAO, ""),
            "spurgeon-salmos": (PROMPT_SPURGEON_SALMOS, "")}
 
+# capítulos que passam na frente da fila, nesta ordem (dez/2026: os salmos mais procurados, antes de terminar o Agostinho)
+PRIMEIRO = [("spurgeon-salmos", n) for n in (1, 51, 46, 27, 37, 32, 42)]
+
 INSTRUCAO_TITULOS = ("Traduza para o português os títulos e resumos do objeto JSON abaixo (são os títulos dos capítulos e os "
                      "resumos dos livros das Confissões de Agostinho; em títulos, use maiúscula só no começo e nos nomes "
                      "próprios, e ponha o verbo na 3ª pessoa: “Proclama a grandeza de Deus…”; os pronomes de 3ª pessoa ficam em "
@@ -285,6 +288,7 @@ def main():
     # a chave da seção leva o capítulo (nas Institutas, as seções recomeçam em cada capítulo)
     faltam = [(o, l["n"], c["n"], s) for o, d in docs.items() for l in d["livros"] for c in l["caps"] for s in c["secoes"]
               if not s.get("pt") and f"{o}|{l['n']}|{c['n']}|{s['n']}" not in feitos["recusados"]]
+    faltam.sort(key=lambda x: PRIMEIRO.index((x[0], x[2])) if (x[0], x[2]) in PRIMEIRO else len(PRIMEIRO))
     total = sum(len(c["secoes"]) for d in docs.values() for l in d["livros"] for c in l["caps"])
     print(f"Pais e leituras: {total - len(faltam)} de {total} seções feitas ou recusadas; faltam {len(faltam)} "
           f"({sum(len(s['en']) for *_, s in faltam) / 1e3:.0f} mil caracteres)")
