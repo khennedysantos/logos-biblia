@@ -51,8 +51,8 @@ def historico(chave):
         print(json.dumps({k: h.get(k) for k in ("date_unix", "voice_id", "voice_name", "model_id", "source", "settings",
                                                   "character_count_change_from", "character_count_change_to")}, ensure_ascii=False))
         print("   texto:", (h.get("text") or "")[:90].replace("\n", " "))
-    if itens:
-        vid = itens[0].get("voice_id")
+    vid = next((h["voice_id"] for h in itens if h.get("voice_id")), None)   # as gerações do v4 vêm sem o id da voz
+    if vid:
         print("ajustes salvos da voz:", pedir(f"/voices/{vid}/settings", chave=chave).decode())
 
 
