@@ -9,3 +9,4 @@ natal-gregorio 2026-12-21 2848 eleven_v4
 palavra-emanuel 2026-12-22 1798 eleven_v4
 heidelberg-06 2026-12-26 2584 eleven_v4
 palavra-aleluia 2026-12-30 2012 eleven_v4
+salmo-090 2026-12-30 1826 eleven_v4
