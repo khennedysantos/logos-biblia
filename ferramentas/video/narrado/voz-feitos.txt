@@ -11,3 +11,4 @@ heidelberg-06 2026-12-26 2584 eleven_v4
 palavra-aleluia 2026-12-30 2012 eleven_v4
 salmo-090 2026-12-30 1826 eleven_v4
 palavra-aleluia-b 2026-12-30 100 eleven_v4
+heidelberg-07 2026-12-30 1927 eleven_v4

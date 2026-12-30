@@ -72,7 +72,7 @@
       g.restore();
     }
     // o homem na beira, pequeno; e o que cada lado exige
-    const anda = p.anda ? io((t - p.anda) / 3.4) : 0;
+    const anda = p.anda ? io((t - p.anda) / (p.passo || 3.4)) * (p.ate ?? 1) : 0;   // passo, ate e tremor: usados no Domingo 7
     const ke = K(t, p.esq ?? 1e9, 0.9), kd = K(t, p.dir ?? 1e9, 0.9);
     const pulsa = 0.8 + 0.2 * Math.sin(t * 3);
     if (ke) { sol(g, E - 70, CH, 230, "224,90,72", 0.8 * ke * pulsa); linha(g, [[60, CH - 2], [E - 4, CH - 2]], ke, { color: "#E9826F", lw: 9, seed: 71, amp: 0.8 }); }
@@ -102,7 +102,7 @@
         for (let j = 0; j < 26; j++) { const v = tc - 0.9; if (v > 1.4) break; const l = j % 2 ? D + 20 : E - 20; oval(g, l + (H(j, 1) - 0.5) * 260 * v, CH - 10 - 200 * H(j, 2) * v + 340 * v * v, 4, 3, "#D9BE8E", 1 - v / 1.4); } }
     }
     // a pessoa: na beira, ou atravessando pela cruz
-    const px = mix(E - 96, D + 150, anda), py = CH - 6 - (anda > 0.02 && anda < 0.98 ? Math.abs(Math.sin(t * 7)) * 7 : 0) - 28 * Math.min(1, Math.max(0, Math.min((px - (E - 80)) / 24, (D + 80 - px) / 24)));
+    const px = mix(E - 96, D + 150, anda) + (p.tremor ? Math.sin(t * 41) * 2.4 : 0), py = CH - 6 - (anda > 0.02 && anda < 0.98 ? Math.abs(Math.sin(t * 7)) * 7 : 0) - 28 * Math.min(1, Math.max(0, Math.min((px - (E - 80)) / 24, (D + 80 - px) / 24)));
     if (anda) sol(g, px, py - 80, 150, "255,236,190", 0.6 * anda);
     pessoa(g, px, py, 0.92, { cor: cor2("#171310", "#EADBBE", anda), tinta: anda > 0.5 ? "#8C6A35" : OURO, a, seed: 7 });
     g.restore();
