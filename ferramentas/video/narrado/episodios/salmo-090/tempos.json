@@ -1,0 +1,740 @@
+{
+ "duracao": 137.87,
+ "blocos": [
+  {
+   "ini": 0.0,
+   "fim": 1.77,
+   "texto": "Quantos sábados você ainda tem?"
+  },
+  {
+   "ini": 2.44,
+   "fim": 10.29,
+   "texto": "Setenta anos dão uns 3.650 sábados. Quem tem quarenta anos já viveu mais de dois mil."
+  },
+  {
+   "ini": 10.98,
+   "fim": 21.6,
+   "texto": "Parece uma conta triste. Mas foi Moisés quem nos ensinou a pedir por ela: Ensina-nos a contar nossos dias de tal maneira que alcancemos um coração sábio."
+  },
+  {
+   "ini": 22.24,
+   "fim": 33.32,
+   "texto": "Está no Salmo 90, o único que leva o nome de Moisés. E ele sabia do que estava falando. Foram quarenta anos no deserto, vendo uma geração inteira morrer pelo caminho."
+  },
+  {
+   "ini": 33.91,
+   "fim": 48.65,
+   "texto": "Ele compara a nossa vida a três coisas. A uma correnteza, que leva tudo. A um sono, que acaba sem a gente perceber. E à erva: De madrugada floresce, e brota; à tarde é cortada, e se seca."
+  },
+  {
+   "ini": 49.28,
+   "fim": 61.79,
+   "texto": "Calvino comenta este salmo com ironia. Ele diz que os homens sabem a que distância está a lua, sabem o espaço entre os planetas. Podem medir todas as distâncias, exceto a de si mesmos."
+  },
+  {
+   "ini": 62.35,
+   "fim": 73.19,
+   "texto": "Por isso Moisés não faz uma conta. Ele faz uma oração. Qualquer criança sabe contar até oitenta. Viver como quem sabe que a vida é curta, só Deus ensina."
+  },
+  {
+   "ini": 73.79,
+   "fim": 83.74,
+   "texto": "Mas repare onde o salmo começa. Não é na nossa vida curta. É em Deus: Senhor, tu tens sido nossa habitação, de geração em geração."
+  },
+  {
+   "ini": 84.38,
+   "fim": 89.03,
+   "texto": "Habitação. Casa. Nós passamos. A casa fica."
+  },
+  {
+   "ini": 89.61,
+   "fim": 101.86,
+   "texto": "Então, contar os dias não é desespero. Moisés pede alegria: Farta-nos de manhã com tua bondade; e nos alegraremos e seremos cheios de alegria por todos os nossos dias."
+  },
+  {
+   "ini": 102.4,
+   "fim": 117.66,
+   "texto": "E o Deus eterno respondeu de um jeito que Moisés só viu de longe. Ele entrou nos nossos dias contados. Cristo nasceu, viveu pouco mais de trinta anos, morreu e ressuscitou, para que a nossa história não terminasse no pó."
+  },
+  {
+   "ini": 118.29,
+   "fim": 126.3,
+   "texto": "Hoje é o primeiro sábado do ano. Antes de contar os planos, conte os dias. E peça a Deus um coração sábio."
+  },
+  {
+   "ini": 126.94,
+   "fim": 137.87,
+   "texto": "No Sola, leia o Salmo 90 com o comentário de Calvino. Acesse solabiblia.com.br. É gratuito, e sem anúncios. Sola Scriptura."
+  }
+ ],
+ "frases": [
+  {
+   "ini": 0.0,
+   "fim": 1.77,
+   "texto": "Quantos sábados você ainda tem?",
+   "bloco": 0
+  },
+  {
+   "ini": 2.44,
+   "fim": 6.49,
+   "texto": "Setenta anos dão uns 3.650 sábados.",
+   "bloco": 1
+  },
+  {
+   "ini": 7.1,
+   "fim": 10.29,
+   "texto": "Quem tem quarenta anos já viveu mais de dois mil.",
+   "bloco": 1
+  },
+  {
+   "ini": 10.98,
+   "fim": 12.38,
+   "texto": "Parece uma conta triste.",
+   "bloco": 2
+  },
+  {
+   "ini": 13.03,
+   "fim": 15.74,
+   "texto": "Mas foi Moisés quem nos ensinou a pedir por ela:",
+   "bloco": 2
+  },
+  {
+   "ini": 16.31,
+   "fim": 21.6,
+   "texto": "Ensina-nos a contar nossos dias de tal maneira que alcancemos um coração sábio.",
+   "bloco": 2
+  },
+  {
+   "ini": 22.24,
+   "fim": 23.51,
+   "texto": "Está no Salmo 90,",
+   "bloco": 3
+  },
+  {
+   "ini": 23.88,
+   "fim": 25.86,
+   "texto": "o único que leva o nome de Moisés.",
+   "bloco": 3
+  },
+  {
+   "ini": 26.38,
+   "fim": 28.08,
+   "texto": "E ele sabia do que estava falando.",
+   "bloco": 3
+  },
+  {
+   "ini": 28.52,
+   "fim": 30.45,
+   "texto": "Foram quarenta anos no deserto,",
+   "bloco": 3
+  },
+  {
+   "ini": 30.45,
+   "fim": 33.32,
+   "texto": "vendo uma geração inteira morrer pelo caminho.",
+   "bloco": 3
+  },
+  {
+   "ini": 33.91,
+   "fim": 36.23,
+   "texto": "Ele compara a nossa vida a três coisas.",
+   "bloco": 4
+  },
+  {
+   "ini": 36.8,
+   "fim": 37.87,
+   "texto": "A uma correnteza,",
+   "bloco": 4
+  },
+  {
+   "ini": 37.87,
+   "fim": 38.75,
+   "texto": "que leva tudo.",
+   "bloco": 4
+  },
+  {
+   "ini": 39.27,
+   "fim": 39.9,
+   "texto": "A um sono,",
+   "bloco": 4
+  },
+  {
+   "ini": 39.9,
+   "fim": 41.84,
+   "texto": "que acaba sem a gente perceber.",
+   "bloco": 4
+  },
+  {
+   "ini": 42.39,
+   "fim": 43.05,
+   "texto": "E à erva:",
+   "bloco": 4
+  },
+  {
+   "ini": 43.5,
+   "fim": 45.13,
+   "texto": "De madrugada floresce,",
+   "bloco": 4
+  },
+  {
+   "ini": 45.13,
+   "fim": 45.72,
+   "texto": "e brota;",
+   "bloco": 4
+  },
+  {
+   "ini": 46.13,
+   "fim": 47.75,
+   "texto": "à tarde é cortada,",
+   "bloco": 4
+  },
+  {
+   "ini": 47.75,
+   "fim": 48.65,
+   "texto": "e se seca.",
+   "bloco": 4
+  },
+  {
+   "ini": 49.28,
+   "fim": 51.57,
+   "texto": "Calvino comenta este salmo com ironia.",
+   "bloco": 5
+  },
+  {
+   "ini": 52.06,
+   "fim": 55.29,
+   "texto": "Ele diz que os homens sabem a que distância está a lua,",
+   "bloco": 5
+  },
+  {
+   "ini": 55.29,
+   "fim": 57.22,
+   "texto": "sabem o espaço entre os planetas.",
+   "bloco": 5
+  },
+  {
+   "ini": 57.68,
+   "fim": 59.69,
+   "texto": "Podem medir todas as distâncias,",
+   "bloco": 5
+  },
+  {
+   "ini": 60.07,
+   "fim": 61.79,
+   "texto": "exceto a de si mesmos.",
+   "bloco": 5
+  },
+  {
+   "ini": 62.35,
+   "fim": 64.31,
+   "texto": "Por isso Moisés não faz uma conta.",
+   "bloco": 6
+  },
+  {
+   "ini": 64.75,
+   "fim": 66.02,
+   "texto": "Ele faz uma oração.",
+   "bloco": 6
+  },
+  {
+   "ini": 66.57,
+   "fim": 69.02,
+   "texto": "Qualquer criança sabe contar até oitenta.",
+   "bloco": 6
+  },
+  {
+   "ini": 69.51,
+   "fim": 72.19,
+   "texto": "Viver como quem sabe que a vida é curta,",
+   "bloco": 6
+  },
+  {
+   "ini": 72.19,
+   "fim": 73.19,
+   "texto": "só Deus ensina.",
+   "bloco": 6
+  },
+  {
+   "ini": 73.79,
+   "fim": 75.58,
+   "texto": "Mas repare onde o salmo começa.",
+   "bloco": 7
+  },
+  {
+   "ini": 76.05,
+   "fim": 77.5,
+   "texto": "Não é na nossa vida curta.",
+   "bloco": 7
+  },
+  {
+   "ini": 77.94,
+   "fim": 78.69,
+   "texto": "É em Deus:",
+   "bloco": 7
+  },
+  {
+   "ini": 79.18,
+   "fim": 79.75,
+   "texto": "Senhor,",
+   "bloco": 7
+  },
+  {
+   "ini": 80.11,
+   "fim": 82.17,
+   "texto": "tu tens sido nossa habitação,",
+   "bloco": 7
+  },
+  {
+   "ini": 82.17,
+   "fim": 83.74,
+   "texto": "de geração em geração.",
+   "bloco": 7
+  },
+  {
+   "ini": 84.38,
+   "fim": 85.25,
+   "texto": "Habitação.",
+   "bloco": 8
+  },
+  {
+   "ini": 85.75,
+   "fim": 86.17,
+   "texto": "Casa.",
+   "bloco": 8
+  },
+  {
+   "ini": 86.7,
+   "fim": 87.61,
+   "texto": "Nós passamos.",
+   "bloco": 8
+  },
+  {
+   "ini": 87.99,
+   "fim": 89.03,
+   "texto": "A casa fica.",
+   "bloco": 8
+  },
+  {
+   "ini": 89.61,
+   "fim": 90.03,
+   "texto": "Então,",
+   "bloco": 9
+  },
+  {
+   "ini": 90.03,
+   "fim": 92.19,
+   "texto": "contar os dias não é desespero.",
+   "bloco": 9
+  },
+  {
+   "ini": 92.63,
+   "fim": 94.01,
+   "texto": "Moisés pede alegria:",
+   "bloco": 9
+  },
+  {
+   "ini": 94.57,
+   "fim": 96.95,
+   "texto": "Farta-nos de manhã com tua bondade;",
+   "bloco": 9
+  },
+  {
+   "ini": 97.26,
+   "fim": 101.86,
+   "texto": "e nos alegraremos e seremos cheios de alegria por todos os nossos dias.",
+   "bloco": 9
+  },
+  {
+   "ini": 102.4,
+   "fim": 106.25,
+   "texto": "E o Deus eterno respondeu de um jeito que Moisés só viu de longe.",
+   "bloco": 10
+  },
+  {
+   "ini": 106.73,
+   "fim": 109.01,
+   "texto": "Ele entrou nos nossos dias contados.",
+   "bloco": 10
+  },
+  {
+   "ini": 109.59,
+   "fim": 110.69,
+   "texto": "Cristo nasceu,",
+   "bloco": 10
+  },
+  {
+   "ini": 110.69,
+   "fim": 113.2,
+   "texto": "viveu pouco mais de trinta anos,",
+   "bloco": 10
+  },
+  {
+   "ini": 113.2,
+   "fim": 114.84,
+   "texto": "morreu e ressuscitou,",
+   "bloco": 10
+  },
+  {
+   "ini": 115.16,
+   "fim": 117.66,
+   "texto": "para que a nossa história não terminasse no pó.",
+   "bloco": 10
+  },
+  {
+   "ini": 118.29,
+   "fim": 120.45,
+   "texto": "Hoje é o primeiro sábado do ano.",
+   "bloco": 11
+  },
+  {
+   "ini": 120.95,
+   "fim": 122.39,
+   "texto": "Antes de contar os planos,",
+   "bloco": 11
+  },
+  {
+   "ini": 122.73,
+   "fim": 123.65,
+   "texto": "conte os dias.",
+   "bloco": 11
+  },
+  {
+   "ini": 124.12,
+   "fim": 126.3,
+   "texto": "E peça a Deus um coração sábio.",
+   "bloco": 11
+  },
+  {
+   "ini": 126.94,
+   "fim": 127.43,
+   "texto": "No Sola,",
+   "bloco": 12
+  },
+  {
+   "ini": 127.43,
+   "fim": 130.45,
+   "texto": "leia o Salmo 90 com o comentário de Calvino.",
+   "bloco": 12
+  },
+  {
+   "ini": 130.87,
+   "fim": 133.8,
+   "texto": "Acesse solabiblia.com.br.",
+   "bloco": 12
+  },
+  {
+   "ini": 134.2,
+   "fim": 134.99,
+   "texto": "É gratuito,",
+   "bloco": 12
+  },
+  {
+   "ini": 134.99,
+   "fim": 136.07,
+   "texto": "e sem anúncios.",
+   "bloco": 12
+  },
+  {
+   "ini": 136.38,
+   "fim": 137.87,
+   "texto": "Sola Scriptura.",
+   "bloco": 12
+  }
+ ],
+ "legendas": [
+  {
+   "ini": 0.0,
+   "fim": 1.77,
+   "texto": "Quantos sábados você ainda tem?",
+   "bloco": 0
+  },
+  {
+   "ini": 2.44,
+   "fim": 6.49,
+   "texto": "Setenta anos dão uns 3.650 sábados.",
+   "bloco": 1
+  },
+  {
+   "ini": 7.1,
+   "fim": 10.29,
+   "texto": "Quem tem quarenta anos já viveu mais de dois mil.",
+   "bloco": 1
+  },
+  {
+   "ini": 10.98,
+   "fim": 12.38,
+   "texto": "Parece uma conta triste.",
+   "bloco": 2
+  },
+  {
+   "ini": 13.03,
+   "fim": 15.74,
+   "texto": "Mas foi Moisés quem nos ensinou a pedir por ela:",
+   "bloco": 2
+  },
+  {
+   "ini": 16.31,
+   "fim": 21.6,
+   "texto": "Ensina-nos a contar nossos dias de tal maneira que alcancemos um coração sábio.",
+   "bloco": 2
+  },
+  {
+   "ini": 22.24,
+   "fim": 25.86,
+   "texto": "Está no Salmo 90, o único que leva o nome de Moisés.",
+   "bloco": 3
+  },
+  {
+   "ini": 26.38,
+   "fim": 28.08,
+   "texto": "E ele sabia do que estava falando.",
+   "bloco": 3
+  },
+  {
+   "ini": 28.52,
+   "fim": 30.45,
+   "texto": "Foram quarenta anos no deserto,",
+   "bloco": 3
+  },
+  {
+   "ini": 30.45,
+   "fim": 33.32,
+   "texto": "vendo uma geração inteira morrer pelo caminho.",
+   "bloco": 3
+  },
+  {
+   "ini": 33.91,
+   "fim": 36.23,
+   "texto": "Ele compara a nossa vida a três coisas.",
+   "bloco": 4
+  },
+  {
+   "ini": 36.8,
+   "fim": 38.75,
+   "texto": "A uma correnteza, que leva tudo.",
+   "bloco": 4
+  },
+  {
+   "ini": 39.27,
+   "fim": 41.84,
+   "texto": "A um sono, que acaba sem a gente perceber.",
+   "bloco": 4
+  },
+  {
+   "ini": 42.39,
+   "fim": 43.05,
+   "texto": "E à erva:",
+   "bloco": 4
+  },
+  {
+   "ini": 43.5,
+   "fim": 45.72,
+   "texto": "De madrugada floresce, e brota;",
+   "bloco": 4
+  },
+  {
+   "ini": 46.13,
+   "fim": 48.65,
+   "texto": "à tarde é cortada, e se seca.",
+   "bloco": 4
+  },
+  {
+   "ini": 49.28,
+   "fim": 51.57,
+   "texto": "Calvino comenta este salmo com ironia.",
+   "bloco": 5
+  },
+  {
+   "ini": 52.06,
+   "fim": 55.29,
+   "texto": "Ele diz que os homens sabem a que distância está a lua,",
+   "bloco": 5
+  },
+  {
+   "ini": 55.29,
+   "fim": 57.22,
+   "texto": "sabem o espaço entre os planetas.",
+   "bloco": 5
+  },
+  {
+   "ini": 57.68,
+   "fim": 61.79,
+   "texto": "Podem medir todas as distâncias, exceto a de si mesmos.",
+   "bloco": 5
+  },
+  {
+   "ini": 62.35,
+   "fim": 64.31,
+   "texto": "Por isso Moisés não faz uma conta.",
+   "bloco": 6
+  },
+  {
+   "ini": 64.75,
+   "fim": 66.02,
+   "texto": "Ele faz uma oração.",
+   "bloco": 6
+  },
+  {
+   "ini": 66.57,
+   "fim": 69.02,
+   "texto": "Qualquer criança sabe contar até oitenta.",
+   "bloco": 6
+  },
+  {
+   "ini": 69.51,
+   "fim": 73.19,
+   "texto": "Viver como quem sabe que a vida é curta, só Deus ensina.",
+   "bloco": 6
+  },
+  {
+   "ini": 73.79,
+   "fim": 75.58,
+   "texto": "Mas repare onde o salmo começa.",
+   "bloco": 7
+  },
+  {
+   "ini": 76.05,
+   "fim": 77.5,
+   "texto": "Não é na nossa vida curta.",
+   "bloco": 7
+  },
+  {
+   "ini": 77.94,
+   "fim": 78.69,
+   "texto": "É em Deus:",
+   "bloco": 7
+  },
+  {
+   "ini": 79.18,
+   "fim": 82.17,
+   "texto": "Senhor, tu tens sido nossa habitação,",
+   "bloco": 7
+  },
+  {
+   "ini": 82.17,
+   "fim": 83.74,
+   "texto": "de geração em geração.",
+   "bloco": 7
+  },
+  {
+   "ini": 84.38,
+   "fim": 85.25,
+   "texto": "Habitação.",
+   "bloco": 8
+  },
+  {
+   "ini": 85.75,
+   "fim": 86.17,
+   "texto": "Casa.",
+   "bloco": 8
+  },
+  {
+   "ini": 86.7,
+   "fim": 87.61,
+   "texto": "Nós passamos.",
+   "bloco": 8
+  },
+  {
+   "ini": 87.99,
+   "fim": 89.03,
+   "texto": "A casa fica.",
+   "bloco": 8
+  },
+  {
+   "ini": 89.61,
+   "fim": 92.19,
+   "texto": "Então, contar os dias não é desespero.",
+   "bloco": 9
+  },
+  {
+   "ini": 92.63,
+   "fim": 94.01,
+   "texto": "Moisés pede alegria:",
+   "bloco": 9
+  },
+  {
+   "ini": 94.57,
+   "fim": 96.95,
+   "texto": "Farta-nos de manhã com tua bondade;",
+   "bloco": 9
+  },
+  {
+   "ini": 97.26,
+   "fim": 101.86,
+   "texto": "e nos alegraremos e seremos cheios de alegria por todos os nossos dias.",
+   "bloco": 9
+  },
+  {
+   "ini": 102.4,
+   "fim": 106.25,
+   "texto": "E o Deus eterno respondeu de um jeito que Moisés só viu de longe.",
+   "bloco": 10
+  },
+  {
+   "ini": 106.73,
+   "fim": 109.01,
+   "texto": "Ele entrou nos nossos dias contados.",
+   "bloco": 10
+  },
+  {
+   "ini": 109.59,
+   "fim": 113.2,
+   "texto": "Cristo nasceu, viveu pouco mais de trinta anos,",
+   "bloco": 10
+  },
+  {
+   "ini": 113.2,
+   "fim": 114.84,
+   "texto": "morreu e ressuscitou,",
+   "bloco": 10
+  },
+  {
+   "ini": 115.16,
+   "fim": 117.66,
+   "texto": "para que a nossa história não terminasse no pó.",
+   "bloco": 10
+  },
+  {
+   "ini": 118.29,
+   "fim": 120.45,
+   "texto": "Hoje é o primeiro sábado do ano.",
+   "bloco": 11
+  },
+  {
+   "ini": 120.95,
+   "fim": 123.65,
+   "texto": "Antes de contar os planos, conte os dias.",
+   "bloco": 11
+  },
+  {
+   "ini": 124.12,
+   "fim": 126.3,
+   "texto": "E peça a Deus um coração sábio.",
+   "bloco": 11
+  },
+  {
+   "ini": 126.94,
+   "fim": 130.45,
+   "texto": "No Sola, leia o Salmo 90 com o comentário de Calvino.",
+   "bloco": 12
+  },
+  {
+   "ini": 130.87,
+   "fim": 133.8,
+   "texto": "Acesse solabiblia.com.br.",
+   "bloco": 12
+  },
+  {
+   "ini": 134.2,
+   "fim": 136.07,
+   "texto": "É gratuito, e sem anúncios.",
+   "bloco": 12
+  },
+  {
+   "ini": 136.38,
+   "fim": 137.87,
+   "texto": "Sola Scriptura.",
+   "bloco": 12
+  }
+ ]
+}
