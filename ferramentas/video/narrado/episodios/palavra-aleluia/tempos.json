@@ -1,0 +1,835 @@
+{
+ "duracao": 145.08,
+ "blocos": [
+  {
+   "ini": 0.0,
+   "fim": 3.3,
+   "texto": "Quando você diz aleluia, você está dando uma ordem."
+  },
+  {
+   "ini": 3.87,
+   "fim": 15.5,
+   "texto": "Aleluia são duas palavras hebraicas coladas. Halelu quer dizer louvai. E Yah é a forma curta do nome de Deus. Aleluia é: louvai ao SENHOR."
+  },
+  {
+   "ini": 16.08,
+   "fim": 23.01,
+   "texto": "E a ordem está no plural. Quem diz aleluia não está falando sozinho. Está chamando os outros para louvar junto."
+  },
+  {
+   "ini": 23.69,
+   "fim": 38.11,
+   "texto": "No Antigo Testamento, ela só aparece num livro: os Salmos. E a primeira vez surpreende. Os pecadores serão consumidos da terra, e os maus não existirão mais. Bendize, ó minha alma, ao SENHOR! Aleluia!"
+  },
+  {
+   "ini": 38.75,
+   "fim": 42.67,
+   "texto": "A primeira aleluia da Bíblia festeja o dia em que o mal vai acabar."
+  },
+  {
+   "ini": 43.23,
+   "fim": 50.76,
+   "texto": "Na Páscoa, Israel cantava os salmos 113 a 118. E ali a palavra se repete, de salmo em salmo."
+  },
+  {
+   "ini": 51.31,
+   "fim": 60.16,
+   "texto": "Agora volte para a última ceia. Mateus conta que, depois de cantarem um hino, saíram para o monte das Oliveiras. Provavelmente eram esses salmos."
+  },
+  {
+   "ini": 60.61,
+   "fim": 70.44,
+   "texto": "Se foi assim, horas antes da cruz, Jesus cantou aleluia. E cantou também: A pedra que os construtores rejeitaram se tornou cabeça de esquina."
+  },
+  {
+   "ini": 71.02,
+   "fim": 83.76,
+   "texto": "Depois disso, a palavra some. No livro de Atos, nenhuma aleluia. Nas cartas de Paulo, nenhuma. Ela só volta no fim da Bíblia, no Apocalipse: quatro vezes, todas no mesmo capítulo."
+  },
+  {
+   "ini": 84.14,
+   "fim": 95.78,
+   "texto": "E volta como começou. O mal foi julgado, e uma multidão, com voz de muitas águas e de fortes trovões, diz: Aleluia! Porque o Senhor Deus Todo-Poderoso reina!"
+  },
+  {
+   "ini": 96.32,
+   "fim": 112.3,
+   "texto": "O livro dos Salmos tem choro, medo e perguntas sem resposta. Mas repare como ele acaba. Os cinco últimos salmos começam e terminam com aleluia. E o último verso é este: Tudo quanto tem fôlego, louve ao SENHOR! Aleluia!"
+  },
+  {
+   "ini": 112.93,
+   "fim": 121.17,
+   "texto": "Calvino diz que esse louvor continua até que, recolhidos ao reino dos céus, cantemos com os anjos eleitos um eterno aleluia."
+  },
+  {
+   "ini": 121.78,
+   "fim": 132.56,
+   "texto": "O ano está acabando. Talvez o seu tenha tido mais lágrimas do que festa. Os Salmos também têm. Mas eles não terminam em lágrimas. E a história do povo de Deus também não."
+  },
+  {
+   "ini": 133.03,
+   "fim": 145.08,
+   "texto": "No Sola, abra o Salmo 150 com o original e veja a palavra em hebraico. Acesse solabiblia.com.br. É gratuito, e sem anúncios. Sola Scriptura."
+  }
+ ],
+ "frases": [
+  {
+   "ini": 0.0,
+   "fim": 1.58,
+   "texto": "Quando você diz aleluia,",
+   "bloco": 0
+  },
+  {
+   "ini": 1.58,
+   "fim": 3.3,
+   "texto": "você está dando uma ordem.",
+   "bloco": 0
+  },
+  {
+   "ini": 3.87,
+   "fim": 6.76,
+   "texto": "Aleluia são duas palavras hebraicas coladas.",
+   "bloco": 1
+  },
+  {
+   "ini": 7.19,
+   "fim": 9.3,
+   "texto": "Halelu quer dizer louvai.",
+   "bloco": 1
+  },
+  {
+   "ini": 9.7,
+   "fim": 12.43,
+   "texto": "E Yah é a forma curta do nome de Deus.",
+   "bloco": 1
+  },
+  {
+   "ini": 12.98,
+   "fim": 13.91,
+   "texto": "Aleluia é:",
+   "bloco": 1
+  },
+  {
+   "ini": 14.22,
+   "fim": 15.5,
+   "texto": "louvai ao SENHOR.",
+   "bloco": 1
+  },
+  {
+   "ini": 16.08,
+   "fim": 17.38,
+   "texto": "E a ordem está no plural.",
+   "bloco": 2
+  },
+  {
+   "ini": 17.86,
+   "fim": 20.29,
+   "texto": "Quem diz aleluia não está falando sozinho.",
+   "bloco": 2
+  },
+  {
+   "ini": 20.66,
+   "fim": 23.01,
+   "texto": "Está chamando os outros para louvar junto.",
+   "bloco": 2
+  },
+  {
+   "ini": 23.69,
+   "fim": 24.88,
+   "texto": "No Antigo Testamento,",
+   "bloco": 3
+  },
+  {
+   "ini": 24.88,
+   "fim": 26.3,
+   "texto": "ela só aparece num livro:",
+   "bloco": 3
+  },
+  {
+   "ini": 26.64,
+   "fim": 27.35,
+   "texto": "os Salmos.",
+   "bloco": 3
+  },
+  {
+   "ini": 27.8,
+   "fim": 29.45,
+   "texto": "E a primeira vez surpreende.",
+   "bloco": 3
+  },
+  {
+   "ini": 29.92,
+   "fim": 32.55,
+   "texto": "Os pecadores serão consumidos da terra,",
+   "bloco": 3
+  },
+  {
+   "ini": 32.55,
+   "fim": 34.5,
+   "texto": "e os maus não existirão mais.",
+   "bloco": 3
+  },
+  {
+   "ini": 34.92,
+   "fim": 35.47,
+   "texto": "Bendize,",
+   "bloco": 3
+  },
+  {
+   "ini": 35.47,
+   "fim": 36.35,
+   "texto": "ó minha alma,",
+   "bloco": 3
+  },
+  {
+   "ini": 36.35,
+   "fim": 37.03,
+   "texto": "ao SENHOR!",
+   "bloco": 3
+  },
+  {
+   "ini": 37.35,
+   "fim": 38.11,
+   "texto": "Aleluia!",
+   "bloco": 3
+  },
+  {
+   "ini": 38.75,
+   "fim": 42.67,
+   "texto": "A primeira aleluia da Bíblia festeja o dia em que o mal vai acabar.",
+   "bloco": 4
+  },
+  {
+   "ini": 43.23,
+   "fim": 43.86,
+   "texto": "Na Páscoa,",
+   "bloco": 5
+  },
+  {
+   "ini": 43.86,
+   "fim": 47.41,
+   "texto": "Israel cantava os salmos 113 a 118.",
+   "bloco": 5
+  },
+  {
+   "ini": 47.77,
+   "fim": 49.54,
+   "texto": "E ali a palavra se repete,",
+   "bloco": 5
+  },
+  {
+   "ini": 49.54,
+   "fim": 50.76,
+   "texto": "de salmo em salmo.",
+   "bloco": 5
+  },
+  {
+   "ini": 51.31,
+   "fim": 52.97,
+   "texto": "Agora volte para a última ceia.",
+   "bloco": 6
+  },
+  {
+   "ini": 53.47,
+   "fim": 54.46,
+   "texto": "Mateus conta que,",
+   "bloco": 6
+  },
+  {
+   "ini": 54.46,
+   "fim": 56.03,
+   "texto": "depois de cantarem um hino,",
+   "bloco": 6
+  },
+  {
+   "ini": 56.03,
+   "fim": 58.01,
+   "texto": "saíram para o monte das Oliveiras.",
+   "bloco": 6
+  },
+  {
+   "ini": 58.42,
+   "fim": 60.16,
+   "texto": "Provavelmente eram esses salmos.",
+   "bloco": 6
+  },
+  {
+   "ini": 60.61,
+   "fim": 61.34,
+   "texto": "Se foi assim,",
+   "bloco": 7
+  },
+  {
+   "ini": 61.65,
+   "fim": 63.19,
+   "texto": "horas antes da cruz,",
+   "bloco": 7
+  },
+  {
+   "ini": 63.19,
+   "fim": 64.81,
+   "texto": "Jesus cantou aleluia.",
+   "bloco": 7
+  },
+  {
+   "ini": 65.24,
+   "fim": 66.1,
+   "texto": "E cantou também:",
+   "bloco": 7
+  },
+  {
+   "ini": 66.44,
+   "fim": 70.44,
+   "texto": "A pedra que os construtores rejeitaram se tornou cabeça de esquina.",
+   "bloco": 7
+  },
+  {
+   "ini": 71.02,
+   "fim": 71.86,
+   "texto": "Depois disso,",
+   "bloco": 8
+  },
+  {
+   "ini": 71.86,
+   "fim": 72.82,
+   "texto": "a palavra some.",
+   "bloco": 8
+  },
+  {
+   "ini": 73.25,
+   "fim": 74.34,
+   "texto": "No livro de Atos,",
+   "bloco": 8
+  },
+  {
+   "ini": 74.34,
+   "fim": 75.37,
+   "texto": "nenhuma aleluia.",
+   "bloco": 8
+  },
+  {
+   "ini": 75.73,
+   "fim": 76.99,
+   "texto": "Nas cartas de Paulo,",
+   "bloco": 8
+  },
+  {
+   "ini": 76.99,
+   "fim": 77.49,
+   "texto": "nenhuma.",
+   "bloco": 8
+  },
+  {
+   "ini": 77.96,
+   "fim": 79.84,
+   "texto": "Ela só volta no fim da Bíblia,",
+   "bloco": 8
+  },
+  {
+   "ini": 79.84,
+   "fim": 80.73,
+   "texto": "no Apocalipse:",
+   "bloco": 8
+  },
+  {
+   "ini": 81.13,
+   "fim": 82.05,
+   "texto": "quatro vezes,",
+   "bloco": 8
+  },
+  {
+   "ini": 82.05,
+   "fim": 83.76,
+   "texto": "todas no mesmo capítulo.",
+   "bloco": 8
+  },
+  {
+   "ini": 84.14,
+   "fim": 85.39,
+   "texto": "E volta como começou.",
+   "bloco": 9
+  },
+  {
+   "ini": 85.77,
+   "fim": 87.16,
+   "texto": "O mal foi julgado,",
+   "bloco": 9
+  },
+  {
+   "ini": 87.16,
+   "fim": 88.31,
+   "texto": "e uma multidão,",
+   "bloco": 9
+  },
+  {
+   "ini": 88.31,
+   "fim": 91.7,
+   "texto": "com voz de muitas águas e de fortes trovões,",
+   "bloco": 9
+  },
+  {
+   "ini": 91.7,
+   "fim": 92.0,
+   "texto": "diz:",
+   "bloco": 9
+  },
+  {
+   "ini": 92.0,
+   "fim": 92.62,
+   "texto": "Aleluia!",
+   "bloco": 9
+  },
+  {
+   "ini": 92.62,
+   "fim": 95.78,
+   "texto": "Porque o Senhor Deus Todo-Poderoso reina!",
+   "bloco": 9
+  },
+  {
+   "ini": 96.32,
+   "fim": 98.33,
+   "texto": "O livro dos Salmos tem choro,",
+   "bloco": 10
+  },
+  {
+   "ini": 98.33,
+   "fim": 100.41,
+   "texto": "medo e perguntas sem resposta.",
+   "bloco": 10
+  },
+  {
+   "ini": 100.77,
+   "fim": 102.2,
+   "texto": "Mas repare como ele acaba.",
+   "bloco": 10
+  },
+  {
+   "ini": 102.6,
+   "fim": 106.16,
+   "texto": "Os cinco últimos salmos começam e terminam com aleluia.",
+   "bloco": 10
+  },
+  {
+   "ini": 106.53,
+   "fim": 108.05,
+   "texto": "E o último verso é este:",
+   "bloco": 10
+  },
+  {
+   "ini": 108.51,
+   "fim": 110.08,
+   "texto": "Tudo quanto tem fôlego,",
+   "bloco": 10
+  },
+  {
+   "ini": 110.08,
+   "fim": 111.18,
+   "texto": "louve ao SENHOR!",
+   "bloco": 10
+  },
+  {
+   "ini": 111.55,
+   "fim": 112.3,
+   "texto": "Aleluia!",
+   "bloco": 10
+  },
+  {
+   "ini": 112.93,
+   "fim": 115.97,
+   "texto": "Calvino diz que esse louvor continua até que,",
+   "bloco": 11
+  },
+  {
+   "ini": 115.97,
+   "fim": 117.93,
+   "texto": "recolhidos ao reino dos céus,",
+   "bloco": 11
+  },
+  {
+   "ini": 117.93,
+   "fim": 121.17,
+   "texto": "cantemos com os anjos eleitos um eterno aleluia.",
+   "bloco": 11
+  },
+  {
+   "ini": 121.78,
+   "fim": 122.94,
+   "texto": "O ano está acabando.",
+   "bloco": 12
+  },
+  {
+   "ini": 123.35,
+   "fim": 126.11,
+   "texto": "Talvez o seu tenha tido mais lágrimas do que festa.",
+   "bloco": 12
+  },
+  {
+   "ini": 126.51,
+   "fim": 127.86,
+   "texto": "Os Salmos também têm.",
+   "bloco": 12
+  },
+  {
+   "ini": 128.25,
+   "fim": 130.04,
+   "texto": "Mas eles não terminam em lágrimas.",
+   "bloco": 12
+  },
+  {
+   "ini": 130.35,
+   "fim": 132.56,
+   "texto": "E a história do povo de Deus também não.",
+   "bloco": 12
+  },
+  {
+   "ini": 133.03,
+   "fim": 133.52,
+   "texto": "No Sola,",
+   "bloco": 13
+  },
+  {
+   "ini": 133.52,
+   "fim": 138.14,
+   "texto": "abra o Salmo 150 com o original e veja a palavra em hebraico.",
+   "bloco": 13
+  },
+  {
+   "ini": 138.48,
+   "fim": 141.25,
+   "texto": "Acesse solabiblia.com.br.",
+   "bloco": 13
+  },
+  {
+   "ini": 141.56,
+   "fim": 142.3,
+   "texto": "É gratuito,",
+   "bloco": 13
+  },
+  {
+   "ini": 142.3,
+   "fim": 143.31,
+   "texto": "e sem anúncios.",
+   "bloco": 13
+  },
+  {
+   "ini": 143.65,
+   "fim": 145.08,
+   "texto": "Sola Scriptura.",
+   "bloco": 13
+  }
+ ],
+ "legendas": [
+  {
+   "ini": 0.0,
+   "fim": 3.3,
+   "texto": "Quando você diz aleluia, você está dando uma ordem.",
+   "bloco": 0
+  },
+  {
+   "ini": 3.87,
+   "fim": 6.76,
+   "texto": "Aleluia são duas palavras hebraicas coladas.",
+   "bloco": 1
+  },
+  {
+   "ini": 7.19,
+   "fim": 9.3,
+   "texto": "Halelu quer dizer louvai.",
+   "bloco": 1
+  },
+  {
+   "ini": 9.7,
+   "fim": 12.43,
+   "texto": "E Yah é a forma curta do nome de Deus.",
+   "bloco": 1
+  },
+  {
+   "ini": 12.98,
+   "fim": 15.5,
+   "texto": "Aleluia é: louvai ao SENHOR.",
+   "bloco": 1
+  },
+  {
+   "ini": 16.08,
+   "fim": 17.38,
+   "texto": "E a ordem está no plural.",
+   "bloco": 2
+  },
+  {
+   "ini": 17.86,
+   "fim": 20.29,
+   "texto": "Quem diz aleluia não está falando sozinho.",
+   "bloco": 2
+  },
+  {
+   "ini": 20.66,
+   "fim": 23.01,
+   "texto": "Está chamando os outros para louvar junto.",
+   "bloco": 2
+  },
+  {
+   "ini": 23.69,
+   "fim": 27.35,
+   "texto": "No Antigo Testamento, ela só aparece num livro: os Salmos.",
+   "bloco": 3
+  },
+  {
+   "ini": 27.8,
+   "fim": 29.45,
+   "texto": "E a primeira vez surpreende.",
+   "bloco": 3
+  },
+  {
+   "ini": 29.92,
+   "fim": 32.55,
+   "texto": "Os pecadores serão consumidos da terra,",
+   "bloco": 3
+  },
+  {
+   "ini": 32.55,
+   "fim": 34.5,
+   "texto": "e os maus não existirão mais.",
+   "bloco": 3
+  },
+  {
+   "ini": 34.92,
+   "fim": 37.03,
+   "texto": "Bendize, ó minha alma, ao SENHOR!",
+   "bloco": 3
+  },
+  {
+   "ini": 37.35,
+   "fim": 38.11,
+   "texto": "Aleluia!",
+   "bloco": 3
+  },
+  {
+   "ini": 38.75,
+   "fim": 42.67,
+   "texto": "A primeira aleluia da Bíblia festeja o dia em que o mal vai acabar.",
+   "bloco": 4
+  },
+  {
+   "ini": 43.23,
+   "fim": 47.41,
+   "texto": "Na Páscoa, Israel cantava os salmos 113 a 118.",
+   "bloco": 5
+  },
+  {
+   "ini": 47.77,
+   "fim": 50.76,
+   "texto": "E ali a palavra se repete, de salmo em salmo.",
+   "bloco": 5
+  },
+  {
+   "ini": 51.31,
+   "fim": 52.97,
+   "texto": "Agora volte para a última ceia.",
+   "bloco": 6
+  },
+  {
+   "ini": 53.47,
+   "fim": 56.03,
+   "texto": "Mateus conta que, depois de cantarem um hino,",
+   "bloco": 6
+  },
+  {
+   "ini": 56.03,
+   "fim": 58.01,
+   "texto": "saíram para o monte das Oliveiras.",
+   "bloco": 6
+  },
+  {
+   "ini": 58.42,
+   "fim": 60.16,
+   "texto": "Provavelmente eram esses salmos.",
+   "bloco": 6
+  },
+  {
+   "ini": 60.61,
+   "fim": 64.81,
+   "texto": "Se foi assim, horas antes da cruz, Jesus cantou aleluia.",
+   "bloco": 7
+  },
+  {
+   "ini": 65.24,
+   "fim": 66.1,
+   "texto": "E cantou também:",
+   "bloco": 7
+  },
+  {
+   "ini": 66.44,
+   "fim": 70.44,
+   "texto": "A pedra que os construtores rejeitaram se tornou cabeça de esquina.",
+   "bloco": 7
+  },
+  {
+   "ini": 71.02,
+   "fim": 72.82,
+   "texto": "Depois disso, a palavra some.",
+   "bloco": 8
+  },
+  {
+   "ini": 73.25,
+   "fim": 75.37,
+   "texto": "No livro de Atos, nenhuma aleluia.",
+   "bloco": 8
+  },
+  {
+   "ini": 75.73,
+   "fim": 77.49,
+   "texto": "Nas cartas de Paulo, nenhuma.",
+   "bloco": 8
+  },
+  {
+   "ini": 77.96,
+   "fim": 82.05,
+   "texto": "Ela só volta no fim da Bíblia, no Apocalipse: quatro vezes,",
+   "bloco": 8
+  },
+  {
+   "ini": 82.05,
+   "fim": 83.76,
+   "texto": "todas no mesmo capítulo.",
+   "bloco": 8
+  },
+  {
+   "ini": 84.14,
+   "fim": 85.39,
+   "texto": "E volta como começou.",
+   "bloco": 9
+  },
+  {
+   "ini": 85.77,
+   "fim": 88.31,
+   "texto": "O mal foi julgado, e uma multidão,",
+   "bloco": 9
+  },
+  {
+   "ini": 88.31,
+   "fim": 92.62,
+   "texto": "com voz de muitas águas e de fortes trovões, diz: Aleluia!",
+   "bloco": 9
+  },
+  {
+   "ini": 92.62,
+   "fim": 95.78,
+   "texto": "Porque o Senhor Deus Todo-Poderoso reina!",
+   "bloco": 9
+  },
+  {
+   "ini": 96.32,
+   "fim": 100.41,
+   "texto": "O livro dos Salmos tem choro, medo e perguntas sem resposta.",
+   "bloco": 10
+  },
+  {
+   "ini": 100.77,
+   "fim": 102.2,
+   "texto": "Mas repare como ele acaba.",
+   "bloco": 10
+  },
+  {
+   "ini": 102.6,
+   "fim": 106.16,
+   "texto": "Os cinco últimos salmos começam e terminam com aleluia.",
+   "bloco": 10
+  },
+  {
+   "ini": 106.53,
+   "fim": 110.08,
+   "texto": "E o último verso é este: Tudo quanto tem fôlego,",
+   "bloco": 10
+  },
+  {
+   "ini": 110.08,
+   "fim": 111.18,
+   "texto": "louve ao SENHOR!",
+   "bloco": 10
+  },
+  {
+   "ini": 111.55,
+   "fim": 112.3,
+   "texto": "Aleluia!",
+   "bloco": 10
+  },
+  {
+   "ini": 112.93,
+   "fim": 115.97,
+   "texto": "Calvino diz que esse louvor continua até que,",
+   "bloco": 11
+  },
+  {
+   "ini": 115.97,
+   "fim": 117.93,
+   "texto": "recolhidos ao reino dos céus,",
+   "bloco": 11
+  },
+  {
+   "ini": 117.93,
+   "fim": 121.17,
+   "texto": "cantemos com os anjos eleitos um eterno aleluia.",
+   "bloco": 11
+  },
+  {
+   "ini": 121.78,
+   "fim": 122.94,
+   "texto": "O ano está acabando.",
+   "bloco": 12
+  },
+  {
+   "ini": 123.35,
+   "fim": 126.11,
+   "texto": "Talvez o seu tenha tido mais lágrimas do que festa.",
+   "bloco": 12
+  },
+  {
+   "ini": 126.51,
+   "fim": 127.86,
+   "texto": "Os Salmos também têm.",
+   "bloco": 12
+  },
+  {
+   "ini": 128.25,
+   "fim": 130.04,
+   "texto": "Mas eles não terminam em lágrimas.",
+   "bloco": 12
+  },
+  {
+   "ini": 130.35,
+   "fim": 132.56,
+   "texto": "E a história do povo de Deus também não.",
+   "bloco": 12
+  },
+  {
+   "ini": 133.03,
+   "fim": 133.52,
+   "texto": "No Sola,",
+   "bloco": 13
+  },
+  {
+   "ini": 133.52,
+   "fim": 138.14,
+   "texto": "abra o Salmo 150 com o original e veja a palavra em hebraico.",
+   "bloco": 13
+  },
+  {
+   "ini": 138.48,
+   "fim": 141.25,
+   "texto": "Acesse solabiblia.com.br.",
+   "bloco": 13
+  },
+  {
+   "ini": 141.56,
+   "fim": 143.31,
+   "texto": "É gratuito, e sem anúncios.",
+   "bloco": 13
+  },
+  {
+   "ini": 143.65,
+   "fim": 145.08,
+   "texto": "Sola Scriptura.",
+   "bloco": 13
+  }
+ ]
+}

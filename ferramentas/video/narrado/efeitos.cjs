@@ -1,6 +1,6 @@
 /* Efeitos sonoros discretos dos vídeos narrados, sintetizados aqui (nada de terceiros): o cenas.cjs devolve
    efeitos: [{ t, tipo, vol }] (t no tempo do áudio original) e o renderizar.cjs os mistura baixinho, por baixo da voz.
-   Tipos: vento, madeira, queda, baque, corrente, pedra, carimbo, pagina, lapis, pincel, brilho. */
+   Tipos: vento, madeira, queda, baque, corrente, pedra, carimbo, pagina, lapis, pincel, brilho, trovao, mar, chuva. */
 const fs = require("fs");
 const FS = 44100;
 let sem = 7; const rnd = () => ((sem = (sem * 16807) % 2147483647) / 2147483647) * 2 - 1;
@@ -21,6 +21,9 @@ const TIPOS = {
   pagina: () => ruido(0.5, (t) => 2600 + 3800 * t, 900, (t) => 1.7 * sino(t, 0.5) * (0.7 + 0.3 * Math.sin(t * 90))),
   lapis: () => ruido(1.6, 5200, 1900, (t) => 1.2 * sino(t, 1.6) * Math.abs(Math.sin(t * 13)) ** 0.7),
   pincel: () => ruido(2.6, 2400, 700, (t) => 1.1 * sino(t, 2.6) * (0.35 + 0.65 * Math.abs(Math.sin(t * 3.4)))),
+  trovao: () => soma(3.4, [ruido(3.4, (t) => 900 * cai(t, 0.35) + 130, 30, (t) => 4 * sobe(t, 0.02) * cai(t, 0.9) * (0.7 + 0.3 * Math.sin(t * 17)))], [tom(2.4, (t) => 52 - 8 * t, (t) => 0.8 * sobe(t, 0.03) * cai(t, 0.7))]),
+  mar: () => ruido(8, (t) => 700 + 500 * Math.sin(t * 0.9), 120, (t) => 2 * sino(t, 8) * (0.7 + 0.3 * Math.sin(t * 1.7))),
+  chuva: () => ruido(8, 5200, 1400, (t) => 1.1 * sino(t, 8)),
   brilho: () => soma(4.5, ...[523.25, 783.99, 1046.5, 1318.5, 1568].map((f, i) => [tom(4.2, f, (t) => (0.34 / (1 + i * 0.45)) * sobe(t, 0.5) * cai(t, 1.3)), i * 0.09])),
 };
 // vol 1 = o trecho mais forte do efeito (0,2 s) uns 20 dB abaixo da voz já pronta (~−13 dB); nunca passa disso, e o estalo fica limitado
