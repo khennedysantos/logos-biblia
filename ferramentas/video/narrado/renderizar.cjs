@@ -63,7 +63,7 @@ body{width:1080px;height:1920px;overflow:hidden;background:#171613;font-variant-
 .lema{font:500 italic 56px "Cormorant Garamond";color:#FAF7F0;margin-top:40px}
 .credito{position:absolute;bottom:250px;left:0;right:0;text-align:center;font:400 22px Inter;color:rgba(250,247,240,.55)}
 /* legenda: acima da faixa que o Instagram cobre embaixo */
-#leg{position:absolute;left:80px;right:80px;top:1440px;z-index:999;text-align:center;opacity:0}
+#leg{text-wrap:balance;position:absolute;left:80px;right:80px;top:1440px;z-index:999;text-align:center;opacity:0}
 #leg span{display:inline;font:600 44px/1.5 Inter;color:#FAF7F0;background:rgba(23,22,19,.86);padding:6px 18px;border-radius:10px;
   -webkit-box-decoration-break:clone;box-decoration-break:clone}`;
 

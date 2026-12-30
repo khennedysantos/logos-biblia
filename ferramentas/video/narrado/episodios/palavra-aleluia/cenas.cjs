@@ -1,4 +1,4 @@
-/* Palavra da semana (quarta, 30/12/2026): Aleluia — "louvai ao SENHOR", uma ordem no plural. Dos Salmos (a primeira vez é o
+/* Palavra da semana (quarta, 30/12/2026): Aleluia — "louvai ao SENHOR", um chamado no plural. Dos Salmos (a primeira vez é o
    Sl 104:35) à Páscoa (Sl 113 a 118), ao hino da última ceia, ao silêncio do Novo Testamento e ao Apocalipse 19; e o fim do
    Saltério como palavra para o fim do ano. ~2 min 10, desenhado à mão. Os desenhos estão em desenhos.js; os instantes vêm do
    tempos.json, achados pelo começo da frase (T("Halelu quer")). Voz do Eleven v4 pelo voz.yml. */
@@ -19,7 +19,7 @@ function montar({ tempos, tela, cartaoFinal }) {
   const fim = tempos.duracao + 1.6;
   const papel = des("papel", {}, "mix-blend-mode:multiply;opacity:.42;z-index:7");
   const letras = (s, t) => [...s].map((c, i) => `<i class="e" data-t="${(t + i * 0.09).toFixed(2)}">${c}</i>`).join("");
-  const tOrdem = T("você está dando", 0.75), tNaPrimeira = T("A primeira aleluia");
+  const tOrdem = T("você está convocando", 0.42), tNaPrimeira = T("A primeira aleluia");
   // "Aleluia!" aparece três vezes nas frases (Sl 104:35, Ap 19:6 e Sl 150:6): pega cada uma pela ordem
   const [al1, al2, al3] = tempos.frases.filter((x) => x.texto === "Aleluia!").map((x) => x.ini);
   const vale = (p) => des("vale", Object.assign({ t0: T("E a primeira vez", -0.3), limpa: T("Os pecadores", 0.9), sol: T("Bendize", -0.5), ave: al1 - 0.1 }, p));
@@ -44,24 +44,26 @@ function montar({ tempos, tela, cartaoFinal }) {
 .esc .frase{text-shadow:0 2px 28px rgba(8,6,5,.95),0 0 60px rgba(8,6,5,.7)} .esc .rot,.esc .sub0{text-shadow:0 2px 18px rgba(8,6,5,.95)}
 .zero{font:600 200px/1 "Cormorant Garamond";color:#8A7A64} .zero small{display:block;font:500 40px/1.4 Inter;color:rgba(244,239,228,.8);margin-top:6px}
 .quatro{display:flex;gap:22px;margin-top:28px} .quatro b{font:600 44px Inter;color:#6E1F18;background:#E9C574;border-radius:14px;padding:16px 26px}
+.limpo{text-shadow:0 0 8px #1d1712,0 0 12px #1d1712,0 0 16px #1d1712,0 0 22px #1d1712!important}
 .duo{position:absolute;left:0;right:0;top:0;height:0}`,
     semLegenda: [13],
     cenas: [
-      // 0 — você está dando uma ordem
+      // 0 — você está convocando todos para louvar a Deus
       cen("escuro esc", 0, T("Aleluia são duas"), des("ordem", { t0: -1.4, tb: tOrdem }) + centro(330, `
         <p class="palavra">${letras("Aleluia", -0.75)}<span class="bate" data-t="${tOrdem}">!</span></p>
-        <p class="frase e" data-t="${tOrdem - 0.45}" style="font-size:88px;margin-top:26px">é <em>uma ordem</em></p>`)),
+        <p class="frase e" data-t="${tOrdem - 0.45}" style="font-size:88px;margin-top:26px">é <em>um chamado</em></p>
+        <p class="sub0 limpo e" data-t="${T("você está convocando", 1.3)}" style="font-size:46px;margin-top:18px">para louvar a Deus</p>`)),
       // 1 — duas palavras coladas
       cen("claro", T("Aleluia são duas"), T("Aleluia é:"), des("coladas", { t0: T("Aleluia são duas", -0.3), sep: T("Aleluia são duas", 1.5), h: T("Halelu"), y: T("E Yah"), junta: T("Aleluia é:", -0.2) }) + centro(330, `
         <p class="rot e" data-t="${T("Aleluia são duas")}">A palavra por dentro</p>
         <p class="frase e" data-t="${T("Aleluia são duas", 0.5)}" style="margin-top:26px;font-size:92px">duas palavras<br><em>hebraicas coladas</em></p>`)),
-      cen("claro", T("Aleluia é:"), T("E a ordem"), des("coladas", { t0: -9, sep: T("Aleluia são duas", 1.5), h: T("Halelu"), y: T("E Yah"), junta: T("Aleluia é:", -0.2) }) + centro(330, `
+      cen("claro", T("Aleluia é:"), T("E o chamado"), des("coladas", { t0: -9, sep: T("Aleluia são duas", 1.5), h: T("Halelu"), y: T("E Yah"), junta: T("Aleluia é:", -0.2) }) + centro(330, `
         <p class="rot e" data-t="${T("Aleluia é:")}">Aleluia</p>
         <p class="frase e" data-t="${T("louvai ao SENHOR", -0.1)}" style="margin-top:26px;font-size:124px"><em>louvai<br>ao SENHOR</em></p>`)),
       // 2 — no plural
-      cen("escuro esc", T("E a ordem"), T("No Antigo"), des("chamar", { t0: T("E a ordem", -0.4), viz: T("Quem diz", 1.1), chama: T("Está chamando", 0.1) }) + centro(270, `
-        <p class="frase e" data-t="${T("E a ordem", 0.1)}" style="font-size:104px">no plural</p>
-        <p class="sub0 e" data-t="${T("E a ordem", 0.6)}" style="font-size:46px;margin-top:20px">não é “louva”, é <b style="color:#F2D9A6">“louvai”</b></p>
+      cen("escuro esc", T("E o chamado"), T("No Antigo"), des("chamar", { t0: T("E o chamado", -0.4), viz: T("Quem diz", 1.1), chama: T("Está chamando", 0.1) }) + centro(270, `
+        <p class="frase e" data-t="${T("E o chamado", 0.1)}" style="font-size:104px">no plural</p>
+        <p class="sub0 e" data-t="${T("E o chamado", 0.6)}" style="font-size:46px;margin-top:20px">não é “louva”, é <b style="color:#F2D9A6">“louvai”</b></p>
         <p class="frase e" data-t="${T("Está chamando")}" style="font-size:72px;margin-top:34px">Um chama. <em>Muitos respondem.</em></p>`)),
       // 3 — só nos Salmos
       cen("escuro esc", T("No Antigo"), T("E a primeira vez"), des("estante", { t0: T("No Antigo", -0.4), livro: "Salmos", acha: T("os Salmos", -0.05) }) + centro(290, `
