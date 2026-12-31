@@ -11,8 +11,10 @@ acharem. Capítulo sem tradução completa aparece no mapa como "em tradução",
 Devolve os endereços e as citações da Bíblia, para as páginas de versículo. Chamado pelo gerar_paginas.py (não rode sozinho)."""
 import hashlib, json, re, shutil, struct
 from html import escape as e
+from pathlib import Path
 
 from contexto import CSS as CSS_CONTEXTO, caixa
+from desenhos_pais import desenho_pais
 from desenhos_peregrino import desenho
 from gravuras_peregrino import GRAVURAS
 from paginas_confissoes import OUVIR
@@ -26,10 +28,10 @@ LIVROS = {"o-peregrino": {
     "capa": "a-cruz", "gravuras": GRAVURAS,
     "creditos": "Gravuras inglesas do século XIX, de Frederick Barnard, Paolo Priolo e outros, em domínio público (Projeto Gutenberg "
                 "nº 39452 e 43886). O mapa da jornada foi desenhado pelo Sola."}}
-OUTROS = [("/pais/agostinho/confissoes/", "Confissões", "Agostinho", "400"),
-          ("/leituras/calvino/institutas/", "Institutas da Religião Cristã", "João Calvino", "1559"),
-          ("/leituras/thomas-watson/corpo-de-divindade/", "Corpo de Divindade", "Thomas Watson", "1692"),
-          ("/leituras/lutero/comentario-a-galatas/", "Comentário a Gálatas", "Martinho Lutero", "1535")]
+# as seções da estante com as leituras clássicas (data/leituras/): título, nota e ids
+SECOES = [("A Reforma e os puritanos", "Lutero, Augsburgo, Calvino e Watson, em ordem de data.",
+           ["lutero-catecismo-menor", "lutero-catecismo-maior", "confissao-de-augsburgo", "lutero-galatas", "calvino-institutas", "watson-corpo-de-divindade"]),
+          ("Sermões", "Para ler de uma vez.", ["calvino-natal", "edwards-pecadores", "spurgeon-encarnacao", "spurgeon-graca-soberana"])]
 PPM = 200                                                            # palavras por minuto
 SETA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
@@ -58,12 +60,44 @@ def limpo(t):
     return re.sub(r"^(?:@[^:]+: |> )", "", t, flags=re.M).replace("¦", "")
 
 
+AJUSTES = '<button type="button" class="lv-aa" id="lvAjustes" aria-label="Letra, tamanho e fundo" title="Letra, tamanho e fundo">Aa</button>'
+TOPO_GERAL = (f'<header class="topo lv-geral"><a class="marca" href="/" aria-label="Sola — página inicial">{LOGO}Sola</a><nav><a href="/livros/">Livros'
+              f'</a><a href="/pais/">Pais</a><a href="/confissoes/">Confissões</a></nav>{AJUSTES}</header>')
+
+
+def topo_leitura(volta, nome, titulo):
+    return (f'<header class="lv-topo"><a class="lv-volta" href="{volta}">{SETA}<span>{e(nome)}</span></a>'
+            f'<span class="lv-onde" aria-hidden="true">{e(titulo)}</span>{AJUSTES}</header>')
+
+
+def pagina_sala(titulo, desc, seo, corpo, classe, topo, css, extra=""):
+    """a página inteira da sala de leitura (também a dos Pais da Igreja, no paginas_pais.py)"""
+    leitor = Path(__file__).resolve().parent.parent / "leitor"
+    return (
+        f'<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, '
+        f'initial-scale=1.0, viewport-fit=cover"><title>{e(titulo)}</title><meta name="description" content="{e(desc)}">'
+        f'<meta name="theme-color" content="#FAF7F0">{TEMA}'
+        '<script>try{var l=JSON.parse(localStorage.getItem("logos_leitor"))||{};var h=document.documentElement;if(l.fundo==="sepia"&&'
+        'h.dataset.tema==="claro")h.dataset.fundo="sepia";if(l.letra)h.dataset.letra=l.letra;if(l.espaco)h.dataset.espaco=l.espaco;'
+        'if(l.tam)h.style.setProperty("--lv-tam",l.tam+"px");}catch(x){}</script>'
+        f'<link rel="stylesheet" href="{css}"><link rel="stylesheet" href="/leitor/leitor.css?v={versao(leitor / "leitor.css")}">'
+        f'<link rel="icon" href="/favicon.svg" type="image/svg+xml">{seo}{extra}</head><body class="lv {classe}">{topo}{corpo}'
+        f'<footer class="rodape">{credito_curto()}<br><em>Sola Scriptura</em> · Estudo bíblico gratuito e em português · '
+        f'<a href="/">solabiblia.com.br</a></footer><script src="/leitor/leitor.js?v={versao(leitor / "leitor.js")}" defer></script>'
+        '<script src="/contar.js" defer></script></body></html>\n')
+
+
+def estante_pais(obras):
+    """as obras dos Pais e as leituras clássicas na estante, com o desenho de cada uma"""
+    return '<div class="lv-obras">' + "".join(
+        f'<a class="lv-obra" href="{u}">{desenho_pais(o["id"])}<span><b>{e(o["titulo"])}</b><i>{e(o["ano"] if o["autor"] in o["titulo"] else o["autor"] + ", " + o["ano"])}</i>'
+        f'<span>{e(sobre)}</span></span></a>' for o, u, sobre in obras) + "</div>"
+
+
 def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
     info = {b["id"]: b for b in livros}
     biblia, urls, citacoes, busca = {}, [], {}, {"docs": {}, "urls": {}, "itens": []}
     recursos = raiz / "leitor"
-    cabeca = (f'<link rel="stylesheet" href="{css}"><link rel="stylesheet" href="/leitor/leitor.css?v={versao(recursos / "leitor.css")}">')
-    script = f'<script src="/leitor/leitor.js?v={versao(recursos / "leitor.js")}" defer></script><script src="/contar.js" defer></script>'
 
     def versos(l, c, a, b):
         if l not in biblia:
@@ -83,21 +117,8 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
             seo = seo.replace("/og.png", imagem)
         arq = raiz / caminho.strip("/") / "index.html"
         arq.parent.mkdir(parents=True, exist_ok=True)
-        arq.write_text(
-            f'<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, '
-            f'initial-scale=1.0, viewport-fit=cover"><title>{e(titulo)}</title><meta name="description" content="{e(desc)}">'
-            f'<meta name="theme-color" content="#FAF7F0">{TEMA}'
-            '<script>try{var l=JSON.parse(localStorage.getItem("logos_leitor"))||{};var h=document.documentElement;if(l.fundo==="sepia"&&'
-            'h.dataset.tema==="claro")h.dataset.fundo="sepia";if(l.letra)h.dataset.letra=l.letra;if(l.espaco)h.dataset.espaco=l.espaco;'
-            'if(l.tam)h.style.setProperty("--lv-tam",l.tam+"px");}catch(x){}</script>'
-            f'{cabeca}<link rel="icon" href="/favicon.svg" type="image/svg+xml">{seo}{extra}</head><body class="lv {classe}">{topo}{corpo}'
-            f'<footer class="rodape">{credito_curto()}<br><em>Sola Scriptura</em> · Estudo bíblico gratuito e em português · '
-            f'<a href="/">solabiblia.com.br</a></footer>{script}</body></html>\n', encoding="utf-8")
+        arq.write_text(pagina_sala(titulo, desc, seo, corpo, classe, topo, css, extra), encoding="utf-8")
         urls.append(site + caminho)
-
-    ajustes = '<button type="button" class="lv-aa" id="lvAjustes" aria-label="Letra, tamanho e fundo" title="Letra, tamanho e fundo">Aa</button>'
-    topo_geral = (f'<header class="topo lv-geral"><a class="marca" href="/" aria-label="Sola — página inicial">{LOGO}Sola</a><nav><a href="/livros/">Livros'
-                  f'</a><a href="/leituras/">Leituras</a><a href="/confissoes/">Confissões</a></nav>{ajustes}</header>')
 
     def figura(livro, nome, retrato, pasta):
         _, _, _, _, legenda, _ = LIVROS[livro["id"]]["gravuras"][nome]
@@ -163,9 +184,8 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
             pro = (f'<span class="lv-prox">{desenho(prox["slug"])}<small>Próximo capítulo, {tempo(pal[i + 1])}</small>'
                    f'<a href="{base}{prox["slug"]}/">{e(prox["titulo"])}</a> ›</span>' if prox and pronto[i + 1] else
                    f'<span class="lv-prox"><small>{"O próximo capítulo está em tradução" if prox else "Fim do livro"}</small><a href="{base}">Voltar ao mapa</a></span>')
-            topo = (f'<header class="lv-topo"><a class="lv-volta" href="{base}">{SETA}<span>{e(livro["titulo"])}</span></a>'
-                    f'<span class="lv-onde" aria-hidden="true">{e(c["titulo"])}</span>{ajustes}</header>')
-            corpo = (f'<main class="lex lv-leitura" data-livro="{lid}" data-cap="{c["slug"]}" data-n="{c["n"]}" data-titulo="{e(c["titulo"])}" '
+            topo = topo_leitura(base, livro["titulo"], c["titulo"])
+            corpo = (f'<main class="lex lv-leitura" data-livro="{lid}" data-cap="{c["slug"]}" data-n="{c["n"]}" data-titulo="{e(c["titulo"])}" data-nome="{e(livro["titulo"])}" data-base="{base}" '
                      f'data-min="{minutos(pal[i])}" data-antes="{sum(pal[:i])}" data-pal="{pal[i]}" data-total="{total}">'
                      f'<header class="lv-cab">{desenho(c["slug"])}<p>Capítulo {c["n"]} de {len(caps)}, {tempo(pal[i])}</p><h1>{e(c["titulo"])}</h1></header>'
                      f'<div class="lv-texto">{"".join(blocos)}</div><nav class="lex-viz lv-viz">{pro}{ant}</nav>'
@@ -196,7 +216,7 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
                  f'<p class="fonte">{e(livro["fonte"])} Tradução do Sola com IA (pode conter imprecisões). {e(cfg["creditos"])}</p></main>')
         gravar(base, f'{livro["titulo"]}, de {livro["autor"]}: ler completo em português | Sola',
                cortar(f'{livro["titulo"]}, de {livro["autor"]}, completo, grátis e ilustrado, em português. {cfg["sobre"]}', 158), corpo,
-               [("Sola", "/"), ("Livros", "/livros/"), (livro["titulo"], base)], "lv-indice", topo_geral, f"<style>{CSS_CONTEXTO}</style>")
+               [("Sola", "/"), ("Livros", "/livros/"), (livro["titulo"], base)], "lv-indice", TOPO_GERAL, f"<style>{CSS_CONTEXTO}</style>")
         return (f'<a class="lv-destaque" href="{base}"><img src="/leitor/gravuras/{lid}/{cfg["capa"]}.webp" width="{w}" height="{h}" alt="">'
                 f'<span><b>{e(livro["titulo"])}</b><i>{e(livro["autor"])}, {e(livro["ano"])}</i><span>{e(cfg["sobre"])}</span>'
                 f'<small>{len(caps)} capítulos, {n_grav} gravuras</small></span></a>')
@@ -204,10 +224,16 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
     if (raiz / "livros").is_dir():
         shutil.rmtree(raiz / "livros")
     destaques = [livro_paginas(json.loads((raiz / "data" / "livros" / f"{lid}.json").read_text(encoding="utf-8"))) for lid in LIVROS]
-    desc = "Livros cristãos clássicos inteiros, em português, grátis e sem anúncios, com gravuras antigas e uma página feita para ler com conforto."
+    from paginas_pais import obras_pais                               # aqui dentro: o paginas_pais.py usa a moldura deste arquivo
+    classicos = {o[0]["id"]: o for o in obras_pais(raiz, "leituras")}
+    fora = set(classicos) - {i for _, _, ids in SECOES for i in ids}
+    assert not fora, f"leituras fora da estante (SECOES do paginas_livros.py): {fora}"
+    desc = "Livros cristãos clássicos inteiros, em português, grátis e sem anúncios: O Peregrino, as Institutas, Lutero, Spurgeon e os Pais da Igreja, numa página feita para ler com conforto."
     gravar("/livros/", "Livros: sala de leitura | Sola", desc,
-           '<main class="lex lv-estante"><h1>Sala de leitura</h1><p class="lv-sobre">Livros inteiros, para ler sem pressa. Escolha a letra, o tamanho e o '
-           f'fundo no botão Aa; o Sola guarda a página onde você parou.</p>{"".join(destaques)}<h2 class="lv-h2">Outras obras inteiras no Sola</h2><ul class="lv-outros">'
-           + "".join(f'<li><a href="{u}">{e(t)}</a> <span>{e(a)}, {e(d)}</span></li>' for u, t, a, d in OUTROS) + "</ul></main>",
-           [("Sola", "/"), ("Livros", "/livros/")], "lv-indice", topo_geral)
+           '<main class="lex lv-estante" id="lvEstante"><h1>Sala de leitura</h1><p class="lv-sobre">Livros inteiros, para ler sem pressa. Escolha a letra, o tamanho e o '
+           f'fundo no botão Aa; o Sola guarda a página onde você parou.</p>{"".join(destaques)}'
+           + "".join(f'<h2 class="lv-h2">{e(tit)}</h2><p class="lv-dica">{e(nota)}</p>{estante_pais([classicos[i] for i in ids if i in classicos])}' for tit, nota, ids in SECOES)
+           + '<h2 class="lv-h2">Os Pais da Igreja</h2><p class="lv-dica">Do ano 90 a 450, em ordem de data. <a href="/pais/">Como ler os Pais</a></p>'
+           f'{estante_pais(obras_pais(raiz))}<p class="lv-dica lv-tambem">Os credos, as confissões e os catecismos ficam em <a href="/confissoes/">Confissões</a>.</p></main>',
+           [("Sola", "/"), ("Livros", "/livros/")], "lv-indice", TOPO_GERAL)
     return urls, citacoes, busca

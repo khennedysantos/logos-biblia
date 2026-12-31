@@ -32,6 +32,9 @@
 .lv-cab .dj{width:clamp(110px,30vw,150px);height:auto;margin:0 auto .5rem;color:var(--tinta)}
 .lv-cab p{margin:0 0 .35rem;font:500 .92rem/1.4 var(--ui);color:var(--suave)}
 .lv-cab h1{margin:0;font:600 clamp(2.1rem,7.5vw,3.3rem)/1.08 var(--titulo);text-wrap:balance}
+.lv-cab h1{font-variant-numeric:lining-nums}
+.lv-cab h1.lv-longo{font-size:clamp(1.5rem,5.2vw,2.1rem);line-height:1.2}
+.lv-prox a.lv-longo{font-size:1.25rem}
 .lv-cab .ouvir-linha{margin-top:.9rem}
 .lv-texto{font:400 var(--lv-tam)/var(--lv-linha) var(--lv-fonte);color:var(--tinta);hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
 [data-letra="lisa"] .lv-texto{font-size:calc(var(--lv-tam)*.9)}
@@ -55,6 +58,18 @@
   .lv-texto section:nth-child(even) .lv-ret{float:left;margin:.3em 1.8rem 1em -2.5rem}
 }
 
+/* os Pais da Igreja: o número da seção no começo do parágrafo, como o do versículo, e os títulos das cartas */
+.lv-texto h2.cf-n{float:left;margin:0 .5em 0 0;padding:0;border:0;font:600 .72em/calc(var(--lv-linha)*1.34) var(--ui);color:var(--ouro);letter-spacing:0;text-transform:none}
+.lv-texto h2.cf-n+.cf-texto{text-indent:0}
+.lv-texto h2.pa-cap{float:none;margin:2em 0 .5em;text-align:center;font:600 1.42em/1.22 var(--titulo);color:var(--tinta);text-wrap:balance;hyphens:manual;-webkit-hyphens:manual}
+.lv-texto section:first-child>h2.pa-cap{margin-top:.4em}
+.lv-cab .pa-resumo-cap{max-width:36rem;margin:.7rem auto 0;font:italic 400 1.12rem/1.55 var(--escritura);color:var(--tinta-2)}
+.lv-cab .pa-epigrafe{max-width:34rem;margin:1.2rem auto 0;font:italic 400 1.15rem/1.6 var(--escritura);color:var(--tinta-2)}
+.lv-leitura>.cf-ctx{margin-top:1.6rem;font:400 .95rem/1.6 var(--ui);color:var(--suave)}
+.lv-versos{list-style:none;padding:0}
+.lv-leitura>.cf-ctx,.lv-leitura>.fonte,.lv-leitura>.cf-contexto{margin-left:auto;margin-right:auto}
+.lv .lv-leitura>.cf-ctx{margin:1.6rem auto 0}
+
 /* ---- fim do capítulo ---- */
 .lv-viz{display:block;clear:both;margin-top:3.4rem;border:0;padding:0;text-align:center;font:500 .95rem/1.5 var(--ui)}
 .lv-viz>span{display:block;color:var(--suave)}
@@ -68,10 +83,10 @@
 .lv-mais{margin-top:1.3rem;border-top:1px solid var(--borda);padding-top:.9rem;color:var(--tinta-2);font:400 1rem/1.6 var(--escritura)}
 .lv-viz+.lv-mais{margin-top:3rem}
 .lv-mais summary{min-height:32px;cursor:pointer;font:500 .95rem/1.6 var(--ui);color:var(--tinta-2)}
-.lv-versos{margin:.8rem 0 0;padding:0 0 0 1.6rem}
+.lv-versos{margin:.8rem 0 0}
 .lv-versos li{margin:0 0 .8rem}
 .lv-versos p{margin:0 0 .3rem}
-.lv .fonte{margin-top:2.2rem;font-size:.86rem;line-height:1.6;color:var(--suave)}
+.lv .fonte{overflow-wrap:anywhere;margin-top:2.2rem;font-size:.86rem;line-height:1.6;color:var(--suave)}
 
 /* ---- pé: quanto falta ---- */
 .lv-pe{position:fixed;inset:auto 0 0 0;z-index:15;padding:.5rem 1rem max(.55rem,env(safe-area-inset-bottom));background:var(--papel);text-align:center;font:500 .84rem/1.3 var(--ui);color:var(--suave);transition:transform .25s;pointer-events:none}
@@ -124,6 +139,10 @@
 .lv-mapa .andado .lv-estrada path{stroke:var(--rubrica);stroke-dasharray:none;opacity:1}
 .lv-mapa .lido .lv-des,.lv-mapa .aqui .lv-des{color:var(--rubrica)}
 .lv-aqui{display:block;margin-top:.15rem;font:600 .9rem/1.3 var(--ui);color:var(--rubrica)}
+.lv-lendo{display:grid;gap:.15rem;max-width:30rem;margin:1.3rem 0 0;padding:.9rem 1.2rem;border-radius:.6rem;background:var(--rubrica);color:var(--papel);text-decoration:none}
+.lv-lendo b{font:600 1.05rem/1.3 var(--ui)}
+.lv-lendo span{font:400 1rem/1.4 var(--escritura);opacity:.92}
+.lv-tambem{margin-top:2.4rem}
 .lv-destaque{display:grid;gap:1.2rem;margin:2rem 0 0;padding:1.6rem 0;border-top:1px solid var(--borda);border-bottom:1px solid var(--borda);color:var(--tinta);text-decoration:none;align-items:center}
 .lv-destaque img{width:11rem;margin:0 auto}
 .lv-destaque>span>*{display:block}
@@ -132,11 +151,36 @@
 .lv-destaque span span{font:400 1.1rem/1.6 var(--escritura)}
 .lv-destaque small{margin-top:.6rem;font-size:.92rem;color:var(--suave)}
 .lv-destaque:hover b{color:var(--rubrica)}
-.lv-outros{list-style:none;margin:1rem 0 0;padding:0}
-.lv-outros li{padding:.7rem 0;border-bottom:1px solid var(--borda)}
-.lv-outros a{font:600 1.3rem/1.3 var(--titulo);text-decoration:none}
-.lv-outros span{color:var(--suave);font-size:.95rem}
+/* a estante e a capa dos Pais: um desenho a traço por obra */
+.lv-obras{display:grid;margin:1rem 0 0;column-gap:2.6rem}
+.lv-obra{display:grid;grid-template-columns:5.6rem 1fr;gap:1.1rem;align-items:start;padding:1.25rem 0;border-bottom:1px solid var(--borda);color:var(--tinta);text-decoration:none}
+.lv-obra .dj{height:auto}
+.lv-obra span span,.lv-obra b,.lv-obra i{display:block}
+.lv-obra b{font:600 1.55rem/1.12 var(--titulo);text-wrap:balance}
+.lv-obra i{margin:.2rem 0 .35rem;font:italic 400 1rem/1.4 var(--escritura);color:var(--tinta-2)}
+.lv-obra span span{font:400 1rem/1.5 var(--escritura);color:var(--tinta-2)}
+.lv-obra:hover b{color:var(--rubrica)}
+.lv-tracada figure{width:min(58vw,15rem)}
+.lv-parte{border-bottom:1px solid var(--borda)}
+.lv-parte summary{display:grid;grid-template-columns:1fr auto;gap:.2rem 1rem;padding:1rem 0;cursor:pointer;list-style:none}
+.lv-parte summary::-webkit-details-marker{display:none}
+.lv-parte summary::after{content:"";grid-row:1;grid-column:2;align-self:center;width:.55rem;height:.55rem;border:solid var(--suave);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.lv-parte[open] summary::after{transform:rotate(225deg)}
+.lv-parte summary b{font:600 1.5rem/1.2 var(--titulo)}
+.lv-parte summary span{grid-column:1/-1;max-width:46rem;font:italic 400 1.02rem/1.55 var(--escritura);color:var(--tinta-2)}
+.lv-sumario{list-style:none;margin:0 0 1.2rem;padding:0}
+.lv-sumario li>*{display:grid;grid-template-columns:2.1rem 1fr auto;gap:.6rem;align-items:baseline;min-height:44px;padding:.55rem 0;border-top:1px solid var(--borda);color:var(--tinta);text-decoration:none}
+.lv-sumario em{font:500 .9rem/1.3 var(--ui);color:var(--suave)}
+.lv-sumario .lv-nome b{font:400 1.12rem/1.42 var(--escritura);text-wrap:pretty}
+.lv-sumario small{font:400 .86rem/1.4 var(--ui);color:var(--suave);white-space:nowrap}
+.lv-sumario a:hover b,.lv-sumario .aqui b{color:var(--rubrica)}
+.lv-sumario .lido em{color:var(--rubrica)}
+.lv-sumario .lido em::after{content:" ✓"}
+
 @media (min-width:700px){
+  .lv-obras{grid-template-columns:1fr 1fr}
+  .lv-tracada{grid-template-columns:15rem 1fr}
+  .lv-tracada figure{width:auto}
   .lv-capa{grid-template-columns:19rem 1fr;gap:3.2rem}
   .lv-capa figure{max-width:none}
   .lv-destaque{grid-template-columns:11rem 1fr;gap:2.2rem}

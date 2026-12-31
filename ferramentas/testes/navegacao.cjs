@@ -37,7 +37,7 @@ function servidor() {
 // páginas avulsas (geradas): têm de abrir com 200, sem erro de JavaScript e sem recurso do site faltando
 const AVULSAS = ["/biblia/joao/", "/biblia/joao/3/", "/biblia/joao/3/16/", "/lexico/", "/lexico/grego/26/", "/lexico/hebraico/2617/",
   "/dicionario/", "/dicionario/belem/", "/temas/", "/temas/fe/", "/confissoes/", "/confissoes/canones-de-dort/",
-  "/confissoes/heidelberg/1/", "/confissoes/westminster/1/", "/confissoes/credos/niceno/", "/confissoes/confissao-escocesa/18/", "/confissoes/segunda-helvetica/15/", "/linha-do-tempo/", "/pais/", "/pais/agostinho/confissoes/1/1/", "/pais/atanasio/encarnacao/", "/pais/atanasio/encarnacao/8/", "/pais/diogneto/carta/", "/pais/inacio-de-antioquia/cartas/4/", "/pais/leao-magno/tomo-a-flaviano/", "/leituras/", "/leituras/jonathan-edwards/pecadores-nas-maos-de-um-deus-irado/",
+  "/confissoes/heidelberg/1/", "/confissoes/westminster/1/", "/confissoes/credos/niceno/", "/confissoes/confissao-escocesa/18/", "/confissoes/segunda-helvetica/15/", "/linha-do-tempo/", "/pais/", "/pais/agostinho/confissoes/1/1/", "/pais/atanasio/encarnacao/", "/pais/atanasio/encarnacao/8/", "/pais/diogneto/carta/", "/pais/inacio-de-antioquia/cartas/4/", "/pais/leao-magno/tomo-a-flaviano/", "/leituras/calvino/institutas/", "/leituras/calvino/institutas/3/11/", "/leituras/jonathan-edwards/pecadores-nas-maos-de-um-deus-irado/",
   "/leituras/spurgeon/encarnacao-e-nascimento-de-cristo/", "/leituras/calvino/sermao-de-natal/", "/familia/", "/familia/marco/1/", "/atlas/", "/atlas/belem/",
   "/atlas/jerusalem/", "/natal/", "/palavras/", "/palavras/amem/", "/palavras/emanuel/", "/livros/", "/livros/o-peregrino/", "/livros/o-peregrino/cidade-celestial/", "/estudos/", "/estudos/ansiedade/", "/estudos/pornografia/", "/3d/", "/3d/arca-de-noe/", "/3d/golias/", "/3d/templo/", "/3d/tumulo-vazio/", "/planos/", "/comece/", "/comece/quem-e-jesus/", "/comece/os-dez-mandamentos/", "/transparencia/", "/apoiar/", "/privacidade/"];
 
@@ -175,6 +175,21 @@ async function testar(motor, nomeMotor, rapido) {
     await esperar(p, () => /a-cruz\/#s\d+/.test(document.getElementById("lvIr").getAttribute("href")) && !!document.querySelector(".lv-aqui"));
     await p.goto(BASE + "/");                                         // e a página inicial do app também
     await esperar(p, () => document.documentElement.dataset.pronto && !!document.querySelector('.hoje-mais a[href*="/livros/o-peregrino/a-cruz/"]'));
+  });
+  await teste("sala de leitura: os Pais da Igreja, da página de leitura à capa e à página inicial", 390, async (p) => {
+    await p.goto(BASE + "/pais/agostinho/confissoes/8/12/");
+    await esperar(p, () => document.querySelectorAll(".lv-texto > section").length > 1 && /% do livro/.test(document.querySelector(".lv-pe").textContent));
+    await p.evaluate(() => document.querySelector(".lv-ref").click());
+    await esperar(p, () => !!document.querySelector('.lv-folha a[href^="/biblia/"]'));
+    await p.keyboard.press("Escape");
+    await p.evaluate(() => document.querySelectorAll(".lv-texto > section")[1].scrollIntoView());
+    await esperar(p, () => /"cap":"8-12"/.test(localStorage.getItem("logos_livros") || ""));
+    await p.goto(BASE + "/pais/agostinho/confissoes/");              // a capa abre no Livro VIII e o botão leva ao lugar
+    await esperar(p, () => /\/8\/12\/#s\d+/.test(document.getElementById("lvIr").getAttribute("href")) && document.querySelector(".lv-aqui").closest("details").open);
+    await p.goto(BASE + "/leituras/");                              // o endereço antigo leva à estante, que mostra o livro começado
+    await esperar(p, () => location.pathname === "/livros/" && /Confissões/.test((document.querySelector(".lv-lendo") || {}).textContent || "") && !!document.querySelector('.lv-obra[href="/leituras/calvino/institutas/"]'));
+    await p.goto(BASE + "/");
+    await esperar(p, () => document.documentElement.dataset.pronto && !!document.querySelector('.hoje-mais a[href^="/pais/agostinho/confissoes/8/12/"]'));
   });
   await teste("celular: versículo → original e comentário", 390, async (p) => {
     await p.goto(BASE + "/biblia/joao/3/");
