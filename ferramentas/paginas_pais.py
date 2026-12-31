@@ -128,7 +128,7 @@ UNIDADES = {"watson-corpo-de-divindade": ("parte", "partes", "sermão", "sermõe
             "lutero-catecismo-maior": ("parte", "partes", "capítulo", "capítulos")}
 
 
-def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
+def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css, citacoes_livros=None, busca_livros=None):
     info = {b["id"]: b for b in livros}
     biblia = {}
 
@@ -163,7 +163,7 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
                          (f'<span>{e(cortar(trecho, 160))}</span>' if trecho else "") + "</li>")
         return pars + (f'<ol class="cf-provas">{"".join(itens)}</ol>' if itens else "")
 
-    urls, citacoes = [], {}
+    urls, citacoes = [], {k: list(v) for k, v in (citacoes_livros or {}).items()}   # começa com as da sala de leitura (paginas_livros.py)
 
     def frase(txt, n):
         """a frase que termina no marcador [n] (a que faz a citação)"""
@@ -344,6 +344,8 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
            [("Sola", "/"), ("Natal", "/natal/")])
     # o texto de todas as obras (Pais e leituras), para a aba Pais da busca do app: o mesmo formato de
     # data/confissoes/busca.json, em data/pais/busca/indice.json ({docs: {id: nome}, itens: [[id, rótulo, endereço, texto]]})
+    if busca_livros:                                              # e os da sala de leitura (/livros/)
+        nomes_busca.update(busca_livros["docs"]); urls_busca.update(busca_livros["urls"]); busca += busca_livros["itens"]
     (raiz / "data" / "pais" / "busca").mkdir(exist_ok=True)       # numa pasta: data/pais/*.json são as obras
     (raiz / "data" / "pais" / "busca" / "indice.json").write_text(
         json.dumps({"docs": nomes_busca, "urls": urls_busca, "itens": busca}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

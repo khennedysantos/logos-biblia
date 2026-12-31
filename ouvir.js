@@ -554,7 +554,7 @@
      até ~15 min, audio/p/<página>/<n>.ogg). Página sem áudio, ou com o texto mudado depois de gerar (hash diferente),
      fica com a voz do aparelho, como antes. ---------- */
   var AUDIO_SOLA = ["https://sola-audio-pages.pages.dev/audio/", "https://khennedysantos.github.io/sola-audio/audio/"];
-  var SECOES = { confissoes: 2, familia: 2, leituras: 3, pais: 3 };   // partes do endereço que formam a coleção (gerar.py)
+  var SECOES = { confissoes: 2, familia: 2, leituras: 3, livros: 2, pais: 3 };   // partes do endereço que formam a coleção (gerar.py)
   var idxAudio = null, temposCol = {};
   function lerIndiceAudio(){
     if(idxAudio) return idxAudio;

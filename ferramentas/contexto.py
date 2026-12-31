@@ -285,6 +285,14 @@ CONTEXTO = {
         ("Quem", "Charles Haddon Spurgeon (1834–1892), pastor batista reformado, chamado “o príncipe dos pregadores”. Seus sermões eram publicados toda semana e lidos no mundo inteiro."),
         ("Por quê", "Sobre Miqueias 5:2: de onde vem o Cristo (de Belém), para quem ele vem (para Deus) e desde quando (desde a eternidade)."),
         ("Leitura reformada", "Spurgeon é da própria tradição reformada: batista calvinista, da Confissão de 1689. A diferença com os presbiterianos está no batismo, não no evangelho que ele prega aqui.")]),
+    # ---- sala de leitura (/livros/)
+    "livro:o-peregrino": ("O Peregrino", "John Bunyan · Bedford, Inglaterra, 1678", [
+        ("Onde", "Em Bedford, uma cidade pequena ao norte de Londres. Bunyan começou o livro na prisão de lá, e a “cova” em que o narrador dorme e sonha, no primeiro parágrafo, é essa prisão."),
+        ("Quando", "Publicado em 1678, em Londres. Bunyan tinha passado doze anos preso, de 1660 a 1672, porque pregava sem a licença da igreja oficial."),
+        ("Quem", "John Bunyan (1628–1688), consertador de panelas, soldado na guerra civil e depois pastor da igreja de Bedford. Estudou pouco, e a sua escola foi a Bíblia inglesa: há citações dela em quase toda página."),
+        ("Por quê", "Para contar a vida cristã, da convicção do pecado até a morte, como uma viagem com lugares e pessoas que qualquer um reconhece. Os nomes dizem o que cada um é: Flexível, Tagarela, Esperançoso."),
+        ("Hoje", "É um dos livros mais traduzidos e lidos depois da Bíblia. Spurgeon dizia tê-lo lido mais de cem vezes. Aqui está a primeira parte, a viagem de Cristão; na segunda, de 1684, quem viaja é a esposa dele."),
+        ("Leitura reformada", "Aproveite o retrato da salvação só pela graça: o fardo cai diante da cruz, sem obra nenhuma de Cristão, e a justiça que o cobre é a de Cristo, não a dele. Pese que é uma história, e não um manual: Cristão carrega o fardo por um bom tempo depois de passar pela porta, e o próprio Spurgeon preferia mostrar a cruz ao pecador logo na entrada. Bunyan era de uma igreja independente que batizava adultos, mas não fazia do batismo motivo de separação.")]),
     # ---- leituras em família (/familia/)
     "familia": ("A leitura diária", "Spurgeon (1888) e Bagster (1875) · Londres", [
         ("O que são", "Dois devocionais clássicos para cada dia do ano, em domínio público: uma promessa da Bíblia com um comentário curto de Spurgeon, e o “Luz diária”, só com versículos da Escritura."),

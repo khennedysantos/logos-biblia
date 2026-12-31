@@ -368,9 +368,13 @@ def main():
     # confissões e catecismos (ferramentas/paginas_confissoes.py); o índice de citações vai para as páginas de versículo
     from paginas_confissoes import gerar as gerar_confissoes
     confissoes, citacoes = gerar_confissoes(RAIZ, SITE, livros, slug, cortar, cabeca_seo, css_leve)
+    # sala de leitura (ferramentas/paginas_livros.py): /livros/, a capa e os capítulos de cada livro
+    from paginas_livros import gerar as gerar_livros
+    sala, citacoes_livros, busca_livros = gerar_livros(RAIZ, SITE, livros, slug, cortar, cabeca_seo, css_leve)
+    confissoes += sala
     # Pais da Igreja (ferramentas/paginas_pais.py): /pais/ e um capítulo por página, com o mesmo índice de citações
     from paginas_pais import gerar as gerar_pais
-    pais, citacoes_pais = gerar_pais(RAIZ, SITE, livros, slug, cortar, cabeca_seo, css_leve)
+    pais, citacoes_pais = gerar_pais(RAIZ, SITE, livros, slug, cortar, cabeca_seo, css_leve, citacoes_livros, busca_livros)
     confissoes += pais
     # leituras em família (ferramentas/paginas_familia.py): /familia/ e uma página por dia do ano
     from paginas_familia import gerar as gerar_familia

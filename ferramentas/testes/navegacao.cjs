@@ -39,7 +39,7 @@ const AVULSAS = ["/biblia/joao/", "/biblia/joao/3/", "/biblia/joao/3/16/", "/lex
   "/dicionario/", "/dicionario/belem/", "/temas/", "/temas/fe/", "/confissoes/", "/confissoes/canones-de-dort/",
   "/confissoes/heidelberg/1/", "/confissoes/westminster/1/", "/confissoes/credos/niceno/", "/confissoes/confissao-escocesa/18/", "/confissoes/segunda-helvetica/15/", "/linha-do-tempo/", "/pais/", "/pais/agostinho/confissoes/1/1/", "/pais/atanasio/encarnacao/", "/pais/atanasio/encarnacao/8/", "/pais/diogneto/carta/", "/pais/inacio-de-antioquia/cartas/4/", "/pais/leao-magno/tomo-a-flaviano/", "/leituras/", "/leituras/jonathan-edwards/pecadores-nas-maos-de-um-deus-irado/",
   "/leituras/spurgeon/encarnacao-e-nascimento-de-cristo/", "/leituras/calvino/sermao-de-natal/", "/familia/", "/familia/marco/1/", "/atlas/", "/atlas/belem/",
-  "/atlas/jerusalem/", "/natal/", "/palavras/", "/palavras/amem/", "/palavras/emanuel/", "/estudos/", "/estudos/ansiedade/", "/estudos/pornografia/", "/3d/", "/3d/arca-de-noe/", "/3d/golias/", "/3d/templo/", "/3d/tumulo-vazio/", "/planos/", "/comece/", "/comece/quem-e-jesus/", "/comece/os-dez-mandamentos/", "/transparencia/", "/apoiar/", "/privacidade/"];
+  "/atlas/jerusalem/", "/natal/", "/palavras/", "/palavras/amem/", "/palavras/emanuel/", "/livros/", "/livros/o-peregrino/", "/livros/o-peregrino/cidade-celestial/", "/estudos/", "/estudos/ansiedade/", "/estudos/pornografia/", "/3d/", "/3d/arca-de-noe/", "/3d/golias/", "/3d/templo/", "/3d/tumulo-vazio/", "/planos/", "/comece/", "/comece/quem-e-jesus/", "/comece/os-dez-mandamentos/", "/transparencia/", "/apoiar/", "/privacidade/"];
 
 async function testar(motor, nomeMotor, rapido) {
   // o WebGL das cenas em 3D (/3d/) no Chromium sem placa de vídeo: desenho por software
@@ -153,6 +153,28 @@ async function testar(motor, nomeMotor, rapido) {
     await p.waitForSelector(".ouvir-botao", { state: "visible" });
     await p.click(".ouvir-botao");
     await esperar(p, () => !!document.querySelector(".ouvir-barra"));
+  });
+  await teste("sala de leitura: a letra, o versículo citado e o lugar onde parou", 390, async (p) => {
+    await p.goto(BASE + "/livros/o-peregrino/a-cruz/");
+    await esperar(p, () => document.querySelectorAll(".lv-texto > section").length > 5 && /% do livro/.test(document.querySelector(".lv-pe").textContent));
+    const tam = () => p.evaluate(() => parseFloat(getComputedStyle(document.querySelector(".lv-texto .cf-texto")).fontSize));
+    const antes = await tam();
+    await p.click("#lvAjustes");
+    await p.click('.lv-folha [data-op="tam"][data-v="1"]');
+    if (!(await tam() > antes)) throw new Error("a letra não aumentou");
+    await p.click('.lv-folha [data-op="fundo"][data-v="escuro"]');
+    await esperar(p, () => document.documentElement.dataset.tema === "escuro");
+    await p.click(".lv-fecha");
+    await p.evaluate(() => document.querySelector(".lv-ref").scrollIntoView({ block: "center" }));
+    await p.evaluate(() => document.querySelector(".lv-ref").click());
+    await esperar(p, () => !!document.querySelector('.lv-folha a[href^="/biblia/"]'));
+    await p.keyboard.press("Escape");
+    await p.evaluate(() => document.querySelectorAll(".lv-texto > section")[3].scrollIntoView());
+    await esperar(p, () => /"cap":"a-cruz"/.test(localStorage.getItem("logos_livros") || ""));
+    await p.goto(BASE + "/livros/o-peregrino/");                      // o mapa e o botão levam de volta ao lugar
+    await esperar(p, () => /a-cruz\/#s\d+/.test(document.getElementById("lvIr").getAttribute("href")) && !!document.querySelector(".lv-aqui"));
+    await p.goto(BASE + "/");                                         // e a página inicial do app também
+    await esperar(p, () => document.documentElement.dataset.pronto && !!document.querySelector('.hoje-mais a[href*="/livros/o-peregrino/a-cruz/"]'));
   });
   await teste("celular: versículo → original e comentário", 390, async (p) => {
     await p.goto(BASE + "/biblia/joao/3/");
