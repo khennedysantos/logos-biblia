@@ -17,8 +17,8 @@ from contexto import CSS as CSS_CONTEXTO, caixa
 from desenhos_pais import desenho_pais
 from desenhos_peregrino import desenho
 from gravuras_peregrino import GRAVURAS
-from paginas_confissoes import OUVIR
-from paginas_lexico import LOGO, TEMA
+from paginas_confissoes import ESTILO, OUVIR, TOPO_NEUTRO
+from paginas_lexico import TEMA
 from traducao import TEXTO_PT, credito_curto
 
 RE_MARCA = re.compile(r"\[(\d+)\]")
@@ -60,14 +60,20 @@ def limpo(t):
     return re.sub(r"^(?:@[^:]+: |> )", "", t, flags=re.M).replace("¦", "")
 
 
-AJUSTES = '<button type="button" class="lv-aa" id="lvAjustes" aria-label="Letra, tamanho e fundo" title="Letra, tamanho e fundo">Aa</button>'
-TOPO_GERAL = (f'<header class="topo lv-geral"><a class="marca" href="/" aria-label="Sola — página inicial">{LOGO}Sola</a><nav><a href="/livros/">Livros'
-              f'</a><a href="/pais/">Pais</a><a href="/confissoes/">Confissões</a></nav>{AJUSTES}</header>')
+# o menu é o mesmo do resto do site (o topo e as abas de baixo do paginas_confissoes.py), com o estilo dele em leitor/topo.css, que
+# é GERADO aqui (não edite). Na estante e nas capas, o "Aa" fica no lugar do botão de tema; no capítulo, o menu vem acima da faixa
+# de leitura e some com ela quando a pessoa desce lendo
+AJUSTES = '<button type="button" class="%s" id="lvAjustes" aria-label="Letra, tamanho e fundo" title="Letra, tamanho e fundo">Aa</button>'
+TOPO_CSS = ("/* GERADO pelo ferramentas/paginas_livros.py a partir do ESTILO do paginas_confissoes.py: não edite */\n"
+            + ESTILO[ESTILO.index("\n") + 1:ESTILO.index(".cf-pag *{")].replace(".cf-pag", ".lv"))
+MENU = TOPO_NEUTRO.replace('<a href="/livros/">', '<a class="ativa" href="/livros/" aria-current="page">')
+TOPO_GERAL = MENU.replace('<button class="btn-icone" id="cfTema"', AJUSTES % "btn-icone lv-aat" + '<button class="btn-icone" id="cfTema"')
+assert 'aria-current' in MENU and 'lvAjustes' in TOPO_GERAL
 
 
 def topo_leitura(volta, nome, titulo):
-    return (f'<header class="lv-topo"><a class="lv-volta" href="{volta}">{SETA}<span>{e(nome)}</span></a>'
-            f'<span class="lv-onde" aria-hidden="true">{e(titulo)}</span>{AJUSTES}</header>')
+    return (MENU + f'<header class="lv-topo"><a class="lv-volta" href="{volta}">{SETA}<span>{e(nome)}</span></a>'
+            f'<span class="lv-onde" aria-hidden="true">{e(titulo)}</span>{AJUSTES % "lv-aa"}</header>')
 
 
 def pagina_sala(titulo, desc, seo, corpo, classe, topo, css, extra=""):
@@ -80,7 +86,7 @@ def pagina_sala(titulo, desc, seo, corpo, classe, topo, css, extra=""):
         '<script>try{var l=JSON.parse(localStorage.getItem("logos_leitor"))||{};var h=document.documentElement;if(l.fundo==="sepia"&&'
         'h.dataset.tema==="claro")h.dataset.fundo="sepia";if(l.letra)h.dataset.letra=l.letra;if(l.espaco)h.dataset.espaco=l.espaco;'
         'if(l.tam)h.style.setProperty("--lv-tam",l.tam+"px");}catch(x){}</script>'
-        f'<link rel="stylesheet" href="{css}"><link rel="stylesheet" href="/leitor/leitor.css?v={versao(leitor / "leitor.css")}">'
+        f'<link rel="stylesheet" href="{css}"><link rel="stylesheet" href="/leitor/topo.css?v={hashlib.sha1(TOPO_CSS.encode()).hexdigest()[:8]}"><link rel="stylesheet" href="/leitor/leitor.css?v={versao(leitor / "leitor.css")}">'
         f'<link rel="icon" href="/favicon.svg" type="image/svg+xml">{seo}{extra}</head><body class="lv {classe}">{topo}{corpo}'
         f'<footer class="rodape">{credito_curto()}<br><em>Sola Scriptura</em> · Estudo bíblico gratuito e em português · '
         f'<a href="/">solabiblia.com.br</a></footer><script src="/leitor/leitor.js?v={versao(leitor / "leitor.js")}" defer></script>'
@@ -98,6 +104,7 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
     info = {b["id"]: b for b in livros}
     biblia, urls, citacoes, busca = {}, [], {}, {"docs": {}, "urls": {}, "itens": []}
     recursos = raiz / "leitor"
+    (recursos / "topo.css").write_text(TOPO_CSS, encoding="utf-8")
 
     def versos(l, c, a, b):
         if l not in biblia:

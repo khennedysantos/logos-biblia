@@ -186,6 +186,15 @@ async function testar(motor, nomeMotor, rapido) {
     await esperar(p, () => /"cap":"8-12"/.test(localStorage.getItem("logos_livros") || ""));
     await p.goto(BASE + "/pais/agostinho/confissoes/");              // a capa abre no Livro VIII e o botão leva ao lugar
     await esperar(p, () => /\/8\/12\/#s\d+/.test(document.getElementById("lvIr").getAttribute("href")) && document.querySelector(".lv-aqui").closest("details").open);
+    const menu = () => p.evaluate(() => { const v = (s) => { const r = document.querySelector(s).getBoundingClientRect(); return r.height > 0 && r.top < innerHeight - 5 && r.bottom > 5; };
+      return [v(".cf-topo"), v(".cf-abas"), document.querySelectorAll(".cf-abas a").length, document.querySelectorAll('.cf-mais-cel a[href="/livros/"]').length].join(); });
+    if (await menu() !== "true,true,5,1") throw new Error("a capa sem o menu do site: " + await menu());
+    await p.goto(BASE + "/livros/o-peregrino/a-cruz/");               // no capítulo, o menu do site some ao descer e volta ao subir
+    if (await menu() !== "true,true,5,1") throw new Error("o capítulo sem o menu do site: " + await menu());
+    await p.evaluate(() => scrollTo(0, 900));
+    await esperar(p, () => document.querySelector(".cf-abas").getBoundingClientRect().top >= innerHeight - 5);
+    await p.evaluate(() => scrollTo(0, 650));
+    await esperar(p, () => document.querySelector(".cf-abas").getBoundingClientRect().bottom <= innerHeight + 5);
     await p.goto(BASE + "/leituras/");                              // o endereço antigo leva à estante, que mostra o livro começado
     await esperar(p, () => location.pathname === "/livros/" && /Confissões/.test((document.querySelector(".lv-lendo") || {}).textContent || "") && !!document.querySelector('.lv-obra[href="/leituras/calvino/institutas/"]'));
     await p.goto(BASE + "/");

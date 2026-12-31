@@ -81,6 +81,7 @@
     var alvo = ev.target.nodeType === 1 ? ev.target : ev.target.parentNode, a;
     if((a = alvo.closest(".lv-ref"))){ ev.preventDefault(); if(a === origem) fechar(); else versiculo(a); return; }
     if((a = alvo.closest("#lvAjustes"))){ if(folha && origem === a) fechar(); else ajustes(a); return; }
+    if(alvo.closest("#cfTema")){ aplicar("fundo", raiz.dataset.tema); return; }     // o botão de tema do menu
     if((a = alvo.closest("[data-op]"))){ aplicar(a.dataset.op, a.dataset.op === "tam" ? +a.dataset.v : a.dataset.v); return; }
     if(alvo.closest(".lv-fecha") || (folha && !folha.contains(alvo))) fechar();
   });

@@ -1049,6 +1049,7 @@ a.cmh-btn{text-decoration:none}.cartao-mesa.cm-caminho .cm-aula{margin-top:.5rem
 .mesa-novo .mesa-acao-col{margin-top:1.4rem}
 .mesa-novo .mesa-acoes{gap:.6rem 1.4rem}
 .mesa-novo .mesa-acoes .inicio-mais{margin-top:0}
+.inicio,.inicio *{font-variant-numeric:lining-nums!important}   /* o atalho "font" zera isto, e o "1" da Cormorant vira "I" */
 .inicio-previa{display:flex;flex-wrap:wrap;background:var(--painel);border:1px solid var(--borda);border-radius:.6rem;overflow:hidden;
   box-shadow:var(--sombra);color:var(--tinta);text-decoration:none;transition:border-color .15s}
 .inicio-previa:hover{border-color:var(--fio)}

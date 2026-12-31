@@ -19,11 +19,15 @@
 .lv-rolou .lv-onde{opacity:1}
 .lv-aa{justify-self:end;min-width:44px;min-height:44px;border:0;border-radius:.5rem;background:none;color:var(--tinta-2);font:600 1.25rem/1 var(--titulo);cursor:pointer}
 .lv-aa:hover,.lv-volta:hover{color:var(--rubrica)}
-.lv-geral{gap:.6rem}
-.lv-geral nav{margin-left:auto}
+/* o menu do site (topo.css): na estante e nas capas o "Aa" fica no lugar do tema; no capítulo só a faixa de leitura fica presa no alto */
+.lv-indice #cfTema{display:none}
+.lv .lv-aat{font:600 1.1rem/1 var(--titulo)}
+.lv-cap .cf-topo{position:relative}
 .lv :focus-visible{outline:2px solid var(--rubrica);outline-offset:3px;border-radius:3px}
 .lv-some .lv-topo{transform:translateY(-110%)}
 .lv-some .lv-pe{transform:translateY(110%)}
+.lv .cf-abas{transition:transform .25s}
+.lv-some .cf-abas{transform:translateY(110%)}
 
 /* ---- leitura ---- */
 .lv-leitura{max-width:none;padding:0 clamp(1.25rem,5vw,3rem) 5.5rem}
@@ -185,6 +189,9 @@
   .lv-capa figure{max-width:none}
   .lv-destaque{grid-template-columns:11rem 1fr;gap:2.2rem}
 }
-@media (max-width:480px){.lv-geral nav{gap:.8rem}.lv-volta span{max-width:9rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+@media (max-width:759px){.lv-pe{bottom:calc(3.6rem + env(safe-area-inset-bottom));padding-bottom:.5rem}
+  .lv-some .lv-pe{transform:translateY(calc(110% + 3.6rem + env(safe-area-inset-bottom)))}
+  .lv-voltar{bottom:calc(6.6rem + env(safe-area-inset-bottom))}}
+@media (max-width:480px){.lv-volta span{max-width:9rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 @media (prefers-reduced-motion:reduce){.lv *,.lv-folha{transition:none!important;animation:none!important}}
-@media print{.lv-topo,.lv-pe,.lv-viz,.lv-mais,.ouvir-barra,.lv-voltar{display:none!important}}
+@media print{.cf-topo,.cf-abas,.lv-topo,.lv-pe,.lv-viz,.lv-mais,.ouvir-barra,.lv-voltar{display:none!important}}
