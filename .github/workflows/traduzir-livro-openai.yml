@@ -1,0 +1,31 @@
+name: Traduzir livro (Batch, OpenAI)
+
+# Tradução dos livros da sala de leitura pela Batch API da OpenAI (secret OPENAI_API_KEY, crédito do mantenedor). Só roda quando um
+# branch do agente muda ferramentas/tradutor/entradas/livro_pedido.json, e não envia nada se o pior caso passar do teto do pedido.
+# Nada é gravado no repositório: a tradução sai no log (livro_openai.py do-log).
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["ferramentas/tradutor/entradas/livro_pedido.json"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: traduzir-livro-openai
+
+jobs:
+  traduzir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    # repetir a execução à mão mandaria (e cobraria) o lote de novo
+    if: github.run_attempt == 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Traduzir
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: python3 ferramentas/tradutor/livro_openai.py rodar
