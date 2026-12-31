@@ -36,7 +36,7 @@
   "SUPER": "Superstição",
   "PICK": "Bajulador",
   "HOLD-THE-WORLD": "Agarra-o-Mundo",
-  "FORM. and HYP": "Formalista e Hipocrisia"
+  "FORMHYP": "Formalista e Hipocrisia"
  },
  "caps": [
   {
@@ -89,17 +89,20 @@
         37
        ]
       ]
-     }
+     },
+     "pt": "Enquanto eu caminhava pelo deserto deste mundo, cheguei a um lugar onde havia uma caverna e ali me deitei para dormir. Enquanto dormia, tive um sonho. Sonhei, e eis que vi um homem vestido de trapos, de pé, de costas para a própria casa, com um livro na mão e um grande fardo nas costas.[1] Fiquei olhando e o vi abrir o livro e começar a ler. À medida que lia, chorava e tremia. Por fim, sem conseguir mais se conter, soltou um grito doloroso: “O que devo fazer?”[2]"
     },
     {
      "n": "11",
      "en": "In this plight, therefore, he went home and refrained himself as long as he could, that his wife and children should not perceive his distress; but he could not be silent long, because that his trouble increased. Wherefore at length he brake his mind to his wife and children; and thus he began to talk to them: O my dear wife, said he, and you the children of my bowels, I, your dear friend, am in myself undone by reason of a burden that lieth hard upon me; moreover, I am for certain informed that this our city will be burned with fire from heaven; in which fearful overthrow, both myself, with thee my wife, and you my sweet babes, shall miserably come to ruin, except (the which yet I see not) some way of escape can be found, whereby we may be delivered. At this his relations were sore amazed; not for that they believed that what he had said to them was true, but because they thought that some frenzy distemper had got into his head; therefore, it drawing towards night, and they hoping that sleep might settle his brains, with all haste they got him to bed. But the night was as troublesome to him as the day; wherefore, instead of sleeping, he spent it in sighs and tears. So, when the morning was come, they would know how he did. He told them, Worse and worse: he also set to talking to them again; but they began to be hardened. They also thought to drive away his distemper by harsh and surly carriages to him; sometimes they would deride, sometimes they would chide, and sometimes they would quite neglect him. Wherefore he began to retire himself to his chamber, to pray for and pity them, and also to condole his own misery; he would also walk solitarily in the fields, sometimes reading, and sometimes praying: and thus for some days he spent his time.",
-     "provas": {}
+     "provas": {},
+     "pt": "Foi nesse estado que ele voltou para casa. Conteve-se enquanto pôde, para que a mulher e os filhos não percebessem sua aflição. Mas não conseguiu ficar calado por muito tempo, pois sua angústia só aumentava. Por fim, abriu o coração à mulher e aos filhos e começou assim: “Minha querida mulher, e vocês, filhos do meu sangue, eu, seu querido amigo, estou perdido por causa de um fardo que pesa demais sobre mim. Além disso, sei com toda a certeza que esta nossa cidade será queimada pelo fogo do céu. Nessa terrível destruição, eu, você, minha mulher, e vocês, meus queridos pequenos, pereceremos miseravelmente, a não ser que se encontre algum meio de escapar que possa nos salvar — e até agora não vejo nenhum.” Os seus ficaram espantados, não por acreditarem que fosse verdade o que ele lhes dizia, mas por pensarem que algum delírio lhe tivesse tomado a cabeça. Como já anoitecia, e na esperança de que o sono lhe pusesse a cabeça em ordem, apressaram-se a levá-lo para a cama. Mas a noite foi tão penosa para ele quanto o dia. Em vez de dormir, passou-a entre suspiros e lágrimas. Quando amanheceu, quiseram saber como ele estava. “Cada vez pior”, respondeu. E tornou a falar com eles, mas começaram a endurecer o coração. Também acharam que poderiam acabar com o seu mal tratando-o com aspereza e má vontade. Às vezes zombavam dele, às vezes o repreendiam e às vezes não lhe davam atenção nenhuma. Por isso, ele começou a se recolher ao quarto, onde orava por eles, compadecia-se deles e lamentava a própria miséria. Também caminhava sozinho pelos campos, ora lendo, ora orando. E assim passou alguns dias."
     },
     {
      "n": "12",
      "en": "Now, I saw, upon a time, when he was walking in the fields, that he was, as he was wont, reading in his book, and greatly distressed in his mind; and, as he read, he burst out, as he had done before, crying, \"What shall I do to be saved?\"",
-     "provas": {}
+     "provas": {},
+     "pt": "Um dia, eu o vi caminhando pelos campos, lendo seu livro como de costume, com o coração muito aflito. E, enquanto lia, rompeu outra vez em gritos, como antes: “O que devo fazer para ser salvo?”"
     },
     {
      "n": "13",
@@ -113,7 +116,8 @@
         23
        ]
       ]
-     }
+     },
+     "pt": "Vi também que ele olhava para um lado e para o outro, como se quisesse sair correndo. No entanto, ficou parado, pois, pelo que pude perceber, não sabia que rumo tomar. Olhei então e vi um homem chamado Evangelista se aproximar dele e perguntar: “Por que você está gritando?”[1]"
     },
     {
      "n": "14",
@@ -143,7 +147,8 @@
         14
        ]
       ]
-     }
+     },
+     "pt": "Ele respondeu: “Senhor, pelo livro que tenho na mão, vejo que estou condenado a morrer e, depois disso, a comparecer diante do juízo[1]. E vejo que não quero passar pela primeira coisa[2], nem sou capaz de enfrentar a segunda.[3]”\n\n> Mal deixa o mundo, Cristão encontra Evangelista,\n> Que o saúda com carinho e lhe traz notícias de outro mundo,\n> E lhe mostra como subir daqui de baixo\n> Até lá."
     },
     {
      "n": "15",
@@ -157,7 +162,8 @@
         33
        ]
       ]
-     }
+     },
+     "pt": "Então Evangelista perguntou: “Por que você não quer morrer, se esta vida é cercada de tantos males?” O homem respondeu: “Porque temo que este fardo nas minhas costas me afunde mais abaixo que a sepultura e eu caia em Tofete.[1] E, senhor, se não estou em condições de ir para a prisão, tenho certeza de que não estou em condições de ir a juízo, nem de lá para a execução. É pensar nessas coisas que me faz gritar.”"
     },
     {
      "n": "16",
@@ -171,7 +177,8 @@
         7
        ]
       ]
-     }
+     },
+     "pt": "Então Evangelista perguntou: “Se é essa a sua situação, por que você continua parado?” Ele respondeu: “Porque não sei para onde ir.” Evangelista lhe deu então um rolo de pergaminho, no qual estava escrito: “Fuja da ira que está por vir.”[1]"
     },
     {
      "n": "17",
@@ -199,7 +206,8 @@
         19
        ]
       ]
-     }
+     },
+     "pt": "O homem leu o que estava escrito e, olhando atentamente para Evangelista, perguntou: “Para onde devo fugir?” Evangelista apontou com o dedo para o outro lado de um campo muito vasto e perguntou: “Você está vendo aquela portinha estreita lá adiante?”[1] O homem respondeu: “Não.” Então o outro perguntou: “Você está vendo aquela luz brilhando lá adiante?”[2] Ele respondeu: “Acho que sim.” Então Evangelista disse: “Não tire os olhos daquela luz e siga direto para ela. Assim você verá a porta. Quando bater, vão dizer a você o que deve fazer.”"
     },
     {
      "n": "18",
@@ -221,7 +229,8 @@
         17
        ]
       ]
-     }
+     },
+     "pt": "Então vi, no meu sonho, que o homem começou a correr.\n\nAinda não tinha ido longe da porta de casa quando a mulher e os filhos perceberam e começaram a gritar para que voltasse. Mas o homem tapou os ouvidos com os dedos e continuou correndo e gritando: “Vida! Vida! Vida eterna!”[1] E, sem olhar para trás, fugiu rumo ao meio da planície.[2]"
     },
     {
      "n": "19",
@@ -235,7 +244,8 @@
         10
        ]
       ]
-     }
+     },
+     "pt": "Os vizinhos também saíram para vê-lo correr[1]. Enquanto ele corria, uns zombavam, outros o ameaçavam e outros gritavam para que voltasse. Entre os que gritavam, dois resolveram trazê-lo de volta à força. Um se chamava Obstinado e o outro, Flexível. A essa altura, o homem já estava bem longe deles. Mesmo assim, decidiram correr atrás dele e, em pouco tempo, o alcançaram. Então o homem perguntou: “Vizinhos, por que vieram?” Eles responderam: “Para convencer você a voltar conosco.” Mas ele disse: “De jeito nenhum. Vocês moram na Cidade da Destruição, onde eu também nasci. Vejo agora que é isso mesmo que ela é. Se morrerem lá, cedo ou tarde vocês vão afundar mais abaixo que a sepultura, num lugar que arde em fogo e enxofre. Aceitem, bons vizinhos, e venham comigo.”"
     },
     {
      "n": "20",
@@ -257,7 +267,8 @@
         17
        ]
       ]
-     }
+     },
+     "pt": "@OBST: O quê?! E deixar para trás nossos amigos e nosso conforto?\n\n@CHR: Sim — disse Cristão, pois esse era o seu nome —, porque TUDO o que vocês vão deixar para trás não se compara nem a um pouco daquilo que procuro desfrutar[1]. E, se vierem comigo e não desistirem, receberão o mesmo que eu, pois, para onde vou, há o bastante e ainda sobra.[2] Venham comigo e vejam se não é verdade o que digo."
     },
     {
      "n": "21",
@@ -287,7 +298,8 @@
         62
        ]
       ]
-     }
+     },
+     "pt": "@OBST: Que coisas são essas que você procura, para deixar o mundo inteiro a fim de encontrá-las?\n\n@CHR: Procuro uma herança que não se corrompe, não se mancha e não murcha[1]. Ela está guardada no céu, a salvo[2], para ser dada, no tempo marcado, aos que a buscam com empenho. Se quiser, leia no meu livro. Está escrito assim.\n\n@OBST: Ora! Deixe esse livro de lado. Você volta conosco ou não?\n\n@CHR: Não, eu não volto, porque já pus a mão no arado.[3]"
     },
     {
      "n": "22",
@@ -301,7 +313,8 @@
         16
        ]
       ]
-     }
+     },
+     "pt": "@OBST: Vamos, então, vizinho Flexível. Vamos voltar para casa sem ele. Há um bando desses tolos de cabeça desnorteada que, quando metem uma ideia na cabeça, se acham mais sábios que sete homens capazes de dar uma resposta sensata.[1]\n\n@PLI: Não fale mal dele. Se o que o bom Cristão diz é verdade, as coisas que ele procura são melhores que as nossas. Meu coração me diz para ir com meu vizinho.\n\n@OBST: O quê?! Mais um tolo! Faça o que eu digo e volte. Quem sabe aonde um sujeito desses, fora de si, vai levar você? Volte, volte e tenha juízo."
     },
     {
      "n": "23",
@@ -321,12 +334,14 @@
         20
        ]
       ]
-     }
+     },
+     "pt": "@CHR: Não, Flexível, venha com seu vizinho. Você pode receber as coisas de que falei e muitas outras ainda mais gloriosas. Se não acredita em mim, leia aqui neste livro. E, quanto à verdade do que está escrito nele, veja: tudo foi confirmado pelo sangue daquele que o fez.[1]\n\n@PLI: Bem, vizinho Obstinado, estou me decidindo. Pretendo ir com este bom homem e partilhar da sorte dele. Mas diga, meu bom companheiro: você sabe o caminho para esse lugar que tanto deseja?"
     },
     {
      "n": "24",
      "en": "@CHR: I am directed by a man, whose name is Evangelist, to speed me to a little gate that is before us, where we shall receive instructions about the way.\n\n@PLI: Come, then, good neighbour, let us be going. Then they went both together.\n\n@OBST: And I will go back to my place, said Obstinate; I will be no companion of such misled, fantastical fellows.",
-     "provas": {}
+     "provas": {},
+     "pt": "@CHR: Um homem chamado Evangelista me orientou a ir depressa até uma portinha que fica adiante de nós. Lá vão nos dizer por onde seguir.\n\n@PLI: Vamos, então, bom vizinho. Vamos andando. E os dois seguiram juntos.\n\n@OBST: E eu vou voltar para casa. Não vou fazer companhia a gente assim, desnorteada e cheia de fantasias."
     }
    ]
   },
@@ -339,12 +354,14 @@
     {
      "n": "25",
      "en": "Now, I saw in my dream, that when Obstinate was gone back, Christian and Pliable went talking over the plain; and thus they began their discourse.",
-     "provas": {}
+     "provas": {},
+     "pt": "Vi então em meu sonho que, depois que Obstinado voltou para casa, Cristão e Flexível seguiram pela planície, conversando. E foi assim que começaram a conversa."
     },
     {
      "n": "26",
      "en": "@CHR: Come, neighbour Pliable, how do you do? I am glad you are persuaded to go along with me. Had even Obstinate himself but felt what I have felt of the powers and terrors of what is yet unseen, he would not thus lightly have given us the back.\n\n@PLI: Come, neighbour Christian, since there are none but us two here, tell me now further what the things are, and how to be enjoyed, whither we are going.",
-     "provas": {}
+     "provas": {},
+     "pt": "@CHR: Então, vizinho Flexível, como vai? Fico contente que você tenha se convencido a vir comigo. Se até o próprio Obstinado tivesse sentido o que eu senti do poder e dos terrores daquilo que ainda não se vê, não teria nos dado as costas com tanta facilidade.\n\n@PLI: Pois bem, vizinho Cristão, já que estamos só nós dois aqui, conte-me mais sobre o que nos espera aonde vamos e como poderemos desfrutar dessas coisas."
     },
     {
      "n": "27",
@@ -412,7 +429,8 @@
         4
        ]
       ]
-     }
+     },
+     "pt": "@CHR: Consigo imaginar essas coisas melhor do que consigo falar delas. As coisas de Deus não se podem expressar em palavras. Mas, já que você quer saber, vou ler sobre elas no meu livro.\n\n@PLI: E você acha que as palavras do seu livro são mesmo verdadeiras?\n\n@CHR: Sim, com toda a certeza, pois o livro foi escrito por aquele que não pode mentir.[1]\n\n@PLI: Muito bem. Que coisas são essas?\n\n@CHR: Há um reino sem fim onde havemos de morar, e nos será dada vida eterna para que moremos nesse reino para sempre.[2]\n\n@PLI: Muito bem. E que mais?\n\n@CHR: Receberemos coroas e glória, e roupas que nos farão brilhar como o sol no firmamento do céu.[3]\n\n@PLI: Que coisa agradável! E que mais?\n\n@CHR: Não haverá mais choro nem tristeza, pois o dono do lugar enxugará todas as lágrimas dos nossos olhos.[4]"
     },
     {
      "n": "28",
@@ -470,22 +488,26 @@
         4
        ]
       ]
-     }
+     },
+     "pt": "@PLI: E quem nos fará companhia lá?\n\n@CHR: Lá estaremos com serafins e querubins, criaturas que vão deslumbrar seus olhos só de olhar para elas.[1] Lá você também encontrará milhares e dezenas de milhares que chegaram àquele lugar antes de nós. Nenhum deles faz mal a ninguém: são todos amorosos e santos. Cada um anda sob os olhos de Deus e permanece para sempre em sua presença, acolhido por ele.[2] Em suma, lá veremos os anciãos com suas coroas de ouro[3], lá veremos as santas virgens com suas harpas de ouro[4], lá veremos homens que o mundo cortou em pedaços, queimou nas chamas, entregou às feras para serem devorados e afogou nos mares, por causa do amor que tinham pelo Senhor daquele lugar. Todos estarão bem, vestidos de imortalidade como de uma roupa.[5]\n\n@PLI: Só de ouvir isso o coração já se enche de alegria. Mas será que podemos desfrutar de tudo isso? Como faremos para ter parte nessas coisas?\n\n@CHR: O Senhor, que governa aquele país, deixou isso escrito neste livro. Em essência, é o seguinte: se de fato quisermos receber tudo isso, ele nos dará de graça.\n\n@PLI: Pois bem, meu bom companheiro, fico contente de ouvir essas coisas. Vamos, apertemos o passo.\n\n@CHR: Não consigo andar tão depressa quanto gostaria, por causa deste fardo nas minhas costas."
     },
     {
      "n": "29",
      "en": "Now I saw in my dream, that just as they had ended this talk they drew near to a very miry slough, that was in the midst of the plain; and they, being heedless, did both fall suddenly into the bog. The name of the slough was Despond. Here, therefore, they wallowed for a time, being grievously bedaubed with the dirt; and Christian, because of the burden that was on his back, began to sink in the mire.",
-     "provas": {}
+     "provas": {},
+     "pt": "Vi então em meu sonho que, assim que acabaram essa conversa, chegaram perto de um pântano cheio de lama, no meio da planície. Como iam distraídos, os dois caíram de repente no atoleiro. O pântano se chamava Desânimo. Ficaram ali se debatendo por algum tempo, cobertos de lama. E Cristão, por causa do fardo que levava nas costas, começou a afundar."
     },
     {
      "n": "30",
      "en": "@PLI: Then said Pliable; Ah! neighbour Christian, where are you now?\n\n@CHR: Truly, said Christian, I do not know.\n\n@PLI: At this Pliable began to be offended, and angrily said to his fellow, Is this the happiness you have told me all this while of? If we have such ill speed at our first setting out, what may we expect betwixt this and our journey's end? May I get out again with my life, you shall possess the brave country alone for me. And, with that, he gave a desperate struggle or two, and got out of the mire on that side of the slough which was next to his own house: so away he went, and Christian saw him no more.",
-     "provas": {}
+     "provas": {},
+     "pt": "@PLI: Ah, vizinho Cristão, onde você está agora?\n\n@CHR: Para dizer a verdade, não sei.\n\n@PLI: Com isso, Flexível começou a se ofender e, irritado, disse ao companheiro: “É esta a felicidade de que você me falou esse tempo todo? Se já nos saímos tão mal logo na partida, o que podemos esperar daqui até o fim da viagem? Se eu conseguir sair daqui com vida, por mim você pode ficar sozinho com esse país maravilhoso.” Dito isso, fez uma ou duas tentativas desesperadas e conseguiu sair da lama pelo lado do pântano mais próximo de sua casa. Então foi embora, e Cristão nunca mais o viu."
     },
     {
      "n": "31",
      "en": "Wherefore Christian was left to tumble in the Slough of Despond alone: but still he endeavoured to struggle to that side of the slough that was still further from his own house, and next to the wicket-gate; the which he did, but could not get out, because of the burden that was upon his back: but I beheld in my dream, that a man came to him, whose name was Help, and asked him, What he did there?\n\n@CHR: Sir, said Christian, I was bid go this way by a man called Evangelist, who directed me also to yonder gate, that I might escape the wrath to come; and as I was going thither I fell in here.",
-     "provas": {}
+     "provas": {},
+     "pt": "Assim, Cristão ficou sozinho, debatendo-se no Pântano do Desânimo. Ainda assim, lutou para chegar ao lado do pântano mais distante de sua casa, na direção da Porta Estreita. Conseguiu chegar até lá, mas não pôde sair por causa do fardo que levava nas costas. Vi, porém, em meu sonho, que um homem chamado Auxílio se aproximou dele e perguntou: “O que você está fazendo aí?”\n\n@CHR: Senhor, um homem chamado Evangelista me mandou vir por este caminho e me indicou aquela porta, para que eu pudesse escapar da ira que está por vir. Quando ia para lá, caí aqui."
     },
     {
      "n": "32",
@@ -499,12 +521,14 @@
         2
        ]
       ]
-     }
+     },
+     "pt": "@HELP: Mas por que você não procurou os degraus?\n\n@CHR: O medo vinha tão de perto atrás de mim que fugi pelo caminho mais direto e caí aqui.\n\n@HELP: Dê-me a mão. Cristão lhe deu a mão, e Auxílio o puxou para fora, pôs seus pés em terra firme e mandou que seguisse seu caminho.[1]"
     },
     {
      "n": "33",
      "en": "Then I stepped to him that plucked him out, and said, Sir, wherefore, since over this place is the way from the City of Destruction to yonder gate, is it that this plat is not mended, that poor travellers might go thither with more security? And he said unto me, This miry slough is such a place as cannot be mended; it is the descent whither the scum and filth that attends conviction for sin doth continually run, and therefore it is called the Slough of Despond; for still, as the sinner is awakened about his lost condition, there ariseth in his soul many fears, and doubts, and discouraging apprehensions, which all of them get together, and settle in this place. And this is the reason of the badness of this ground.",
-     "provas": {}
+     "provas": {},
+     "pt": "Então me aproximei do homem que o havia tirado dali e perguntei: “Senhor, se o caminho da Cidade da Destruição até aquela porta passa por aqui, por que não consertam este trecho, para que os pobres viajantes possam ir até lá com mais segurança?” E ele me respondeu: “Este pântano lamacento é um lugar que não tem conserto. É a baixada para onde escorrem sem parar a escória e a sujeira que vêm quando alguém toma consciência do pecado. Por isso se chama Pântano do Desânimo. Pois, sempre que o pecador desperta para a sua condição de perdido, surgem em sua alma muitos medos, dúvidas e receios que o desanimam. Tudo isso se junta e se deposita aqui. É por isso que o terreno é tão ruim."
     },
     {
      "n": "34",
@@ -518,7 +542,8 @@
         4
        ]
       ]
-     }
+     },
+     "pt": "“Não é da vontade do Rei que este lugar continue tão ruim.[1] Há mais de mil e seiscentos anos que seus trabalhadores, sob a direção dos agrimensores de Sua Majestade, trabalham neste pedaço de chão, na esperança de que talvez se consiga consertá-lo. E, pelo que sei, este lugar já engoliu pelo menos vinte mil carroças carregadas — sim, milhões de bons ensinamentos —, trazidas em todas as épocas e de todas as partes dos domínios do Rei. Quem entende do assunto diz que não há material melhor para firmar o terreno, se é que ele pode ser consertado. Mas continua sendo o Pântano do Desânimo, e assim continuará mesmo depois que tiverem feito tudo o que puderem."
     },
     {
      "n": "35",
@@ -532,12 +557,14 @@
         23
        ]
       ]
-     }
+     },
+     "pt": "“É verdade que, por ordem do Legislador, puseram degraus bons e firmes bem no meio deste pântano, de um lado a outro. Mas, quando o pântano lança muita sujeira para fora, como faz quando o tempo está para mudar, mal se enxergam os degraus. E, mesmo quando os enxergam, há quem, com a cabeça tonta, pise em falso e se enterre de vez na lama, apesar de os degraus estarem ali. Mas, depois que passam pela porta, o chão é firme.”[1]"
     },
     {
      "n": "36",
      "en": "Now, I saw in my dream, that by this time Pliable was got home to his house again, so that his neighbours came to visit him; and some of them called him wise man for coming back, and some called him fool for hazarding himself with Christian: others again did mock at his cowardliness; saying, Surely, since you began to venture, I would not have been so base to have given out for a few difficulties. So Pliable sat sneaking among them. But at last he got more confidence, and then they all turned their tales, and began to deride poor Christian behind his back. And thus much concerning Pliable.",
-     "provas": {}
+     "provas": {},
+     "pt": "Vi então em meu sonho que, a essa altura, Flexível já tinha voltado para casa, e seus vizinhos foram visitá-lo. Uns o chamaram de sensato por ter voltado; outros, de tolo por ter se arriscado com Cristão. Outros ainda zombaram da sua covardia, dizendo: “Ora, depois de se aventurar, eu não teria feito a vergonha de desistir por causa de umas poucas dificuldades.” Flexível ficou ali sentado entre eles, todo encolhido. Por fim, porém, foi ganhando confiança, e então todos mudaram de conversa e começaram a zombar do pobre Cristão pelas costas. E isso é tudo quanto a Flexível."
     }
    ]
   },
@@ -1314,12 +1341,14 @@
         1
        ]
       ]
-     }
+     },
+     "pt": "Vi então, em meu sonho, que a estrada pela qual Cristão devia subir era cercada dos dois lados por um muro, e esse muro se chamava Salvação.[1] Por essa estrada, pois, subiu Cristão correndo com seu fardo, mas não sem grande dificuldade, por causa do peso que levava às costas."
     },
     {
      "n": "93",
      "en": "He ran thus till he came at a place somewhat ascending, and upon that place stood a cross, and a little below, in the bottom, a sepulchre. So I saw in my dream, that just as Christian came up with the cross, his burden loosed from off his shoulders, and fell from off his back, and began to tumble, and so continued to do, till it came to the mouth of the sepulchre, where it fell in, and I saw it no more.",
-     "provas": {}
+     "provas": {},
+     "pt": "Correu assim até chegar a um lugar onde o terreno subia um pouco. Ali se erguia uma cruz, e um pouco mais abaixo, na baixada, havia um sepulcro. Vi então, em meu sonho, que, assim que Cristão chegou à altura da cruz, o fardo se soltou de seus ombros, caiu de suas costas e começou a rolar. E rolou até a boca do sepulcro, onde caiu para dentro, e nunca mais o vi."
     },
     {
      "n": "94",
@@ -1357,12 +1386,14 @@
         13
        ]
       ]
-     }
+     },
+     "pt": "Então Cristão se sentiu alegre e leve, e disse, com o coração contente: “Ele me deu descanso com sua dor, e vida com sua morte.” Ficou ali parado por um tempo, olhando, admirado, pois muito o espantava que a simples vista da cruz o aliviasse assim do fardo. Olhou, pois, e tornou a olhar, até que as fontes que trazia na cabeça fizeram correr suas águas pelo rosto.[1] Enquanto estava ali, olhando e chorando, eis que três Resplandecentes vieram ao seu encontro e o saudaram: “A paz esteja com você.” O primeiro lhe disse: “Seus pecados estão perdoados”[2]; o segundo lhe tirou os trapos e o vestiu com roupas novas[3]; o terceiro lhe pôs uma marca na testa e lhe deu um rolo com um selo, dizendo que o consultasse enquanto corria e que o entregasse no Portão Celestial.[4] Então seguiram seu caminho.\n\n> Quem é esse? O Peregrino. Como? É ele mesmo!\n> As coisas velhas passaram, tudo se fez novo.\n> Que estranho! Palavra, é outro homem.\n> São belas penas que fazem belo o pássaro.\n\nEntão Cristão deu três saltos de alegria e seguiu cantando —\n\n> Até aqui vim carregado com meu pecado;\n> Nada podia aliviar a dor que eu sentia\n> Até chegar aqui. Que lugar é este!\n> É aqui que há de começar a minha alegria?\n> É aqui que o fardo há de cair das minhas costas?\n> É aqui que as cordas que me prendiam a ele hão de arrebentar?\n> Bendita cruz! Bendito sepulcro! Mais bendito seja\n> O Homem que ali sofreu vergonha por mim!"
     },
     {
      "n": "95",
      "en": "I saw then in my dream, that he went on thus, even until he came at a bottom, where he saw, a little out of the way, three men fast asleep, with fetters upon their heels. The name of the one was Simple, another Sloth, and the third Presumption.",
-     "provas": {}
+     "provas": {},
+     "pt": "Vi então, em meu sonho, que ele seguiu assim até chegar a uma baixada, onde viu, um pouco fora do caminho, três homens dormindo a sono solto, com correntes nos tornozelos. Um se chamava Simples, outro, Preguiça, e o terceiro, Presunção."
     },
     {
      "n": "96",
@@ -1384,16 +1415,18 @@
         8
        ]
       ]
-     }
+     },
+     "pt": "Ao vê-los deitados naquele estado, Cristão foi até eles, na esperança de acordá-los, e gritou: “Vocês são como quem dorme no alto de um mastro, pois o Mar Morto está debaixo de vocês — um abismo sem fundo.[1] Acordem, pois, e saiam daí! Se estiverem dispostos, eu os ajudo a tirar essas correntes.” Disse-lhes ainda: “Se passar por aqui aquele que ‘anda por aí como um leão que ruge’, vocês por certo acabarão entre os dentes dele.”[2] A essas palavras, olharam para ele e começaram a responder assim: Simples disse: “Não vejo perigo nenhum”; Preguiça disse: “Só mais um pouco de sono”; e Presunção disse: “Cada barril tem de se firmar no próprio fundo. Que mais quer que eu responda?” E tornaram a se deitar para dormir, e Cristão seguiu seu caminho."
     },
     {
      "n": "97",
      "en": "Yet was he troubled to think that men in that danger should so little esteem the kindness of him that so freely offered to help them, both by awakening of them, counselling of them, and proffering to help them off with their irons. And as he was troubled thereabout, he espied two men come tumbling over the wall on the left hand of the narrow way; and they made up apace to him. The name of the one was Formalist, and the name of the other Hypocrisy. So, as I said, they drew up unto him, who thus entered with them into discourse.",
-     "provas": {}
+     "provas": {},
+     "pt": "Ainda assim, inquietava-o pensar que homens em tamanho perigo dessem tão pouco valor à bondade de quem, de tão boa vontade, se oferecera para ajudá-los, tentando acordá-los, aconselhando-os e propondo tirar-lhes as correntes. Enquanto se afligia com isso, avistou dois homens que passaram por cima do muro à esquerda do caminho estreito e caíram do outro lado. Eles logo o alcançaram. Um se chamava Formalista, e o outro, Hipocrisia. Assim, como eu disse, chegaram junto dele, e Cristão começou a conversar com eles."
     },
     {
      "n": "98",
-     "en": "@CHR: Gentlemen, whence came you, and whither go you?\n\n@FORM. and HYP: We were born in the land of Vain-glory, and are going for praise to Mount Zion.\n\n@CHR: Why came you not in at the gate which standeth at the beginning of the way? Know you not that it is written, that he that cometh not in by the door, \"but climbeth up some other way, the same is a thief and a robber?\"[1]\n\n@FORM. and HYP: They said, That to go to the gate for entrance was, by all their countrymen, counted too far about; and that, therefore, their usual way was to make a short cut of it, and to climb over the wall, as they had done.\n\n@CHR: But will it not be counted a trespass against the Lord of the city whither we are bound, thus to violate his revealed will?",
+     "en": "@CHR: Gentlemen, whence came you, and whither go you?\n\n@FORMHYP: We were born in the land of Vain-glory, and are going for praise to Mount Zion.\n\n@CHR: Why came you not in at the gate which standeth at the beginning of the way? Know you not that it is written, that he that cometh not in by the door, \"but climbeth up some other way, the same is a thief and a robber?\"[1]\n\n@FORMHYP: They said, That to go to the gate for entrance was, by all their countrymen, counted too far about; and that, therefore, their usual way was to make a short cut of it, and to climb over the wall, as they had done.\n\n@CHR: But will it not be counted a trespass against the Lord of the city whither we are bound, thus to violate his revealed will?",
      "provas": {
       "1": [
        [
@@ -1403,17 +1436,20 @@
         1
        ]
       ]
-     }
+     },
+     "pt": "@CHR: Senhores, de onde vêm e para onde vão?\n\n@FORMHYP: Nascemos na terra da Vanglória e vamos ao monte Sião em busca de louvor.\n\n@CHR: Por que não entraram pela porta que fica no começo do caminho? Não sabem que está escrito que quem não entra pela porta, “mas sobe por outro lugar, é ladrão e salteador”?[1]\n\n@FORMHYP: Responderam que, para todos em sua terra, ir até a porta para entrar era dar uma volta grande demais. Por isso, costumavam tomar um atalho e pular o muro, como tinham feito.\n\n@CHR: Mas violar assim a vontade revelada do Senhor da cidade para onde vamos não será considerado uma ofensa contra ele?"
     },
     {
      "n": "99",
-     "en": "@FORM. and HYP: They told him, that, as for that, he needed not to trouble his head thereabout; for what they did they had custom for; and could produce, if need were, testimony that would witness it for more than a thousand years.\n\n@CHR: But, said Christian, will your practice stand a trial at law?\n\n@FORM. and HYP: They told him, That custom, it being of so long a standing as above a thousand years, would, doubtless, now be admitted as a thing legal by any impartial judge; and besides, said they, if we get into the way, what's matter which way we get in? if we are in, we are in; thou art but in the way, who, as we perceive, came in at the gate; and we are also in the way, that came tumbling over the wall; wherein, now, is thy condition better than ours?\n\n@CHR: I walk by the rule of my Master; you walk by the rude working of your fancies. You are counted thieves already, by the Lord of the way; therefore, I doubt you will not be found true men at the end of the way. You come in by yourselves, without his direction; and shall go out by yourselves, without his mercy.",
-     "provas": {}
+     "en": "@FORMHYP: They told him, that, as for that, he needed not to trouble his head thereabout; for what they did they had custom for; and could produce, if need were, testimony that would witness it for more than a thousand years.\n\n@CHR: But, said Christian, will your practice stand a trial at law?\n\n@FORMHYP: They told him, That custom, it being of so long a standing as above a thousand years, would, doubtless, now be admitted as a thing legal by any impartial judge; and besides, said they, if we get into the way, what's matter which way we get in? if we are in, we are in; thou art but in the way, who, as we perceive, came in at the gate; and we are also in the way, that came tumbling over the wall; wherein, now, is thy condition better than ours?\n\n@CHR: I walk by the rule of my Master; you walk by the rude working of your fancies. You are counted thieves already, by the Lord of the way; therefore, I doubt you will not be found true men at the end of the way. You come in by yourselves, without his direction; and shall go out by yourselves, without his mercy.",
+     "provas": {},
+     "pt": "@FORMHYP: Disseram-lhe que não precisava esquentar a cabeça com isso. O que faziam tinha o respaldo do costume e, se fosse preciso, podiam apresentar testemunhos de que era assim havia mais de mil anos.\n\n@CHR: Mas será que essa prática de vocês resistiria a um julgamento?\n\n@FORMHYP: Disseram-lhe que um costume de mais de mil anos sem dúvida já seria aceito como legal por qualquer juiz imparcial. E acrescentaram: “Se conseguimos entrar no caminho, que importa por onde entramos? Se estamos no caminho, estamos no caminho. Você, que pelo que vemos entrou pela porta, está no caminho, e nós, que pulamos o muro, também estamos no caminho. Em que, então, a sua situação é melhor que a nossa?”\n\n@CHR: Eu ando pela regra do meu Mestre; vocês andam ao sabor dos seus caprichos. O Senhor do caminho já os considera ladrões, e por isso temo que, no fim do caminho, não sejam reconhecidos como homens honestos. Entraram por conta própria, sem a orientação dele, e sairão por conta própria, sem a sua misericórdia."
     },
     {
      "n": "100",
      "en": "To this they made him but little answer; only they bid him look to himself. Then I saw that they went on every man in his way without much conference one with another, save that these two men told Christian, that as to laws and ordinances, they doubted not but they should as conscientiously do them as he; therefore, said they, we see not wherein thou differest from us but by the coat that is on thy back, which was, as we trow, given thee by some of thy neighbours, to hide the shame of thy nakedness.",
-     "provas": {}
+     "provas": {},
+     "pt": "A isso pouco responderam. Só lhe disseram que cuidasse de si mesmo. Vi então que seguiram, cada qual do seu jeito, sem muita conversa entre si. Os dois homens apenas disseram a Cristão que, quanto às leis e aos preceitos, não duvidavam que os cumpririam tão conscienciosamente quanto ele. “Por isso”, disseram, “não vemos em que você difere de nós, a não ser por essa veste que está usando. Pelo que supomos, foi algum vizinho seu que a deu para esconder a vergonha da sua nudez.”"
     },
     {
      "n": "101",
@@ -1427,12 +1463,14 @@
         16
        ]
       ]
-     }
+     },
+     "pt": "@CHR: Não será por leis e preceitos que vocês serão salvos, pois não entraram pela porta.[1] Quanto a esta veste que estou usando, foi o Senhor do lugar para onde vou quem me deu, e foi, como vocês dizem, para cobrir minha nudez. Eu a recebo como sinal da bondade dele para comigo, pois antes eu não tinha senão trapos. Além disso, vou me consolando pelo caminho com este pensamento: quando eu chegar ao portão da cidade, com certeza o Senhor de lá me reconhecerá como um dos seus, pois estou usando esta veste — uma veste que ele me deu de graça no dia em que me tirou os trapos. Tenho também uma marca na testa, que talvez vocês não tenham notado, e que um dos companheiros mais próximos do meu Senhor pôs ali no dia em que meu fardo caiu dos ombros. Digo mais: naquele dia me deram um rolo selado, para que sua leitura me consolasse ao longo do caminho. Disseram-me também que o entregasse no Portão Celestial, como sinal de que, depois de entregá-lo, eu certamente entraria. Temo que todas essas coisas lhes faltem, e que lhes faltem porque não entraram pela porta."
     },
     {
      "n": "102",
      "en": "To these things they gave him no answer; only they looked upon each other, and laughed. Then, I saw that they went on all, save that Christian kept before, who had no more talk but with himself, and that sometimes sighingly, and sometimes comfortably; also he would be often reading in the roll that one of the Shining Ones gave him, by which he was refreshed.",
-     "provas": {}
+     "provas": {},
+     "pt": "A essas palavras nada responderam. Apenas se entreolharam e riram. Vi então que todos seguiram adiante, mas Cristão ia na frente e já não falava senão consigo mesmo, ora suspirando, ora se consolando. Muitas vezes lia o rolo que um dos Resplandecentes lhe dera, e a leitura lhe renovava as forças."
     }
    ]
   },
@@ -3611,7 +3649,7 @@
    "n": 19,
    "slug": "pequena-fe",
    "titulo": "Ignorância e Pequena-Fé",
-   "lugar": "País da Vaidade de Si",
+   "lugar": "País da Presunção de Si",
    "secoes": [
     {
      "n": "307",

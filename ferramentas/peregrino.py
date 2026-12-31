@@ -39,7 +39,7 @@ CAPS = [(10, "o-homem-do-fardo", "O homem do fardo", "Cidade da Destruição"),
         (266, "mina-de-prata", "A mina de prata", "Colina do Lucro"),
         (276, "castelo-da-duvida", "O Castelo da Dúvida", "Castelo da Dúvida"),
         (295, "montes-das-delicias", "Os Montes das Delícias", "Montes das Delícias"),
-        (307, "pequena-fe", "Ignorância e Pequena-Fé", "País da Vaidade de Si"),
+        (307, "pequena-fe", "Ignorância e Pequena-Fé", "País da Presunção de Si"),
         (328, "rede-do-adulador", "A rede do Adulador", "Rede do Adulador"),
         (336, "terra-encantada", "A Terra Encantada", "Terra Encantada"),
         (353, "esperanca-de-ignorancia", "A esperança de Ignorância", "Terra Encantada"),
@@ -51,7 +51,7 @@ VOZES = {"CHR": "Cristão", "HOPE": "Esperançoso", "FAITH": "Fiel", "IGNOR": "I
          "PIETY": "Piedade", "SHEP": "Os pastores", "CHAR": "Caridade", "OBST": "Obstinado", "POR": "O porteiro",
          "PRUD": "Prudência", "MEN": "Os homens", "DEMAS": "Demas", "ATHEIST": "Ateu", "JUDGE": "O juiz",
          "MONEY-LOVE": "Amor-ao-Dinheiro", "HELP": "Auxílio", "ENVY": "Inveja", "SAVE-ALL": "Guarda-Tudo",
-         "SUPER": "Superstição", "PICK": "Bajulador", "HOLD-THE-WORLD": "Agarra-o-Mundo", "FORM. and HYP": "Formalista e Hipocrisia"}
+         "SUPER": "Superstição", "PICK": "Bajulador", "HOLD-THE-WORLD": "Agarra-o-Mundo", "FORMHYP": "Formalista e Hipocrisia"}
 LIVROS = {"1 Cor": "1Cor", "1 John": "1John", "1 Pet": "1Pet", "1 Peter": "1Pet", "1 Sam": "1Sam", "1 Thes": "1Thess",
           "1 Thess": "1Thess", "1 Tim": "1Tim", "2 Chron": "2Chr", "2 Cor": "2Cor", "2 Kings": "2Kgs", "2 Pet": "2Pet",
           "2 Thes": "2Thess", "2 Tim": "2Tim", "Col": "Col", "Acts": "Acts", "Amos": "Amos", "Dan": "Dan", "Deut": "Deut", "Eccl": "Eccl",
@@ -108,7 +108,7 @@ def paragrafos(bruto):
             yield None, True, "\n".join("> " + x.strip() for x in linhas); continue
         if p1.startswith(tuple(VERSOS)):
             yield None, True, "> " + p1; continue
-        fala = None
+        fala, p1 = None, p1.replace("FORM. and HYP.", "FORMHYP.")
         if m := re.match(r"(" + "|".join(sorted(map(re.escape, VOZES), key=len, reverse=True)) + r")[.:]? (?=\S)", p1):
             fala, p1 = m[1], p1[m.end():]
         yield fala, False, p1
