@@ -7,7 +7,8 @@ corre sem capítulos). Ficam de fora a apologia em versos do começo e as rubric
 
 Formato de cada seção, no inglês ("en") e no português ("pt"): parágrafos separados por linha em branco; "@CHR: " no começo
 do parágrafo diz quem fala (os nomes estão em "vozes"); linhas começadas por "> " são versos; [n] são as referências bíblicas
-da edição, em "provas" ([livro, cap, v, v]).
+da edição, em "provas" ([livro, cap, v, v]). Só no português, "¦" marca onde a fala vira narração (ou, no começo da fala, um
+parágrafo que é todo narração): dali em diante a página abre outro parágrafo, sem o nome de quem fala.
 
 A tradução é do Sola (ferramentas/tradutor/livro_openai.py), e este script a preserva quando roda de novo.
 Uso: python3 ferramentas/peregrino.py"""
@@ -68,6 +69,15 @@ CORRECOES = {"John vi.37": "John 6:37", "Matt. 13, 25": "Matt. 13; 25",
 # versos que a edição imprime em prosa: o começo do parágrafo
 VERSOS = ['CHRISTIAN no sooner leaves', '"He that will enter in must', "How Talkative at first", "Behold ye how these crystal", '"Who\'s this? the Pilgrim']
 
+# defeitos da edição: fala sem a sigla em maiúsculas, linha em branco no meio da frase, verso em prosa e as notas soltas com *
+TROCAS = [("\nChr. No; the place", "\nCHR. No; the place"), ("\nHope. Take heed", "\nHOPE. Take heed"),
+          ("own things,\n\nChristian's choice\n\nI would choose", "own things,\nI would choose"),
+          ("A more unequal match can hardly be,--CHRISTIAN must fight an\nAngel; but you see,\n\n",
+           " A more unequal match can hardly be,--\n CHRISTIAN must fight an Angel; but you see,\n"),
+          ("age to age*.\n\n*In the New Heaven and New Earth. {footnote from one edition}", "age to age."),
+          ("[1 Cor. 15:51,52] The Pilgrims then", "[1 Cor. 15:51,52] [Rev. 20:4-6] The Pilgrims then"),
+          ("*In the Resurrection of the Righteous. [Rev. 20:4-6]\n", "")]
+
 
 def ler_refs(nota, biblia, problemas):
     nota = CORRECOES.get(nota, nota)
@@ -120,6 +130,9 @@ def main():
         FONTE.write_bytes(urllib.request.urlopen("https://www.gutenberg.org/cache/epub/131/pg131.txt", timeout=60).read())
     t = FONTE.read_text(encoding="utf-8-sig").replace("\r\n", "\n")
     t = t[t.index("{10} As I walked"):t.index("*** END OF")]
+    for de, para in TROCAS:
+        assert t.count(de) == 1, de
+        t = t.replace(de, para)
     t = re.sub(r"\n+\s*The End\.?\s*$", "\n", t, flags=re.I)
     pedacos = re.split(r"^\{(\d+)\} ?", t, flags=re.M)[1:]
     antigo = json.loads(ARQUIVO.read_text(encoding="utf-8")) if ARQUIVO.exists() else {"caps": []}

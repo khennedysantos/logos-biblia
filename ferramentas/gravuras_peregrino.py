@@ -41,7 +41,7 @@ GRAVURAS = {
     "demas": (B, "i_091", None, "268", "Demas chama os peregrinos para a mina", False),
     "va-confianca": (B, "i_094", MARGEM, "278", "Vã-Confiança", True),
     "a-fuga": (B, "i_100", (.1, .02, .905, .85), "292", "A chave da Promessa abre a prisão do Castelo da Dúvida", False),
-    "a-colina-do-erro": (B, "i_104", None, "300", "Os pastores mostram a colina do Erro", False),
+    "a-colina-do-erro": (B, "i_104", None, "300", "Os pastores mostram o monte do Erro", False),
     "ignorancia": (B, "i_108", MARGEM, "307", "Ignorância", True),
     "ateu": (A, "i_183", None, "332", "Ateu ri dos peregrinos", True),
     "esperancoso-conta": (B, "i_112", MARGEM, "338", "Esperançoso conta a sua história", False),

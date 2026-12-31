@@ -82,7 +82,7 @@ OBRAS = [
     ("remedios-preciosos", "Remédios Preciosos contra as Artimanhas de Satanás", "Precious Remedies Against Satan's Devices",
      "Thomas Brooks", "1652", "puritanos", [("2 Coríntios 2:11", "/biblia/2-corintios/2/11/")]),
     ("peregrino", "O Peregrino", "The Pilgrim's Progress", "John Bunyan", "1678", "puritanos",
-     [("Hebreus 11:13", "/biblia/hebreus/11/13/")]),
+     [("O Peregrino, para ler no Sola", "/livros/o-peregrino/"), ("Hebreus 11:13", "/biblia/hebreus/11/13/")]),
     ("graca-abundante", "Graça Abundante ao Principal dos Pecadores", "Grace Abounding to the Chief of Sinners", "John Bunyan",
      "1666", "puritanos", [("1 Timóteo 1:15", "/biblia/1-timoteo/1/15/")]),
     ("corpo-divindade", "Um Corpo de Divindade", "A Body of Divinity", "Thomas Watson", "1692", "puritanos",

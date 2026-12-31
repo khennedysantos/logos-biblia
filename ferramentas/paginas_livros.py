@@ -53,6 +53,11 @@ def tempo(n):
     return f"{m} min" if m < 60 else f"{m // 60} h" + (f" {m % 60} min" if m % 60 and m < 180 else "")
 
 
+def limpo(t):
+    """o português sem as marcas de fala, de verso e de narração"""
+    return re.sub(r"^(?:@[^:]+: |> )", "", t, flags=re.M).replace("¦", "")
+
+
 def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
     info = {b["id"]: b for b in livros}
     biblia, urls, citacoes, busca = {}, [], {}, {"docs": {}, "urls": {}, "itens": []}
@@ -110,8 +115,10 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
         if p.startswith("> "):
             return '<blockquote class="pa-hino">' + "<br>".join(corpo(x[2:]) for x in p.split("\n")) + "</blockquote>"
         if m := re.match(r"@([^:]+): ", p):
-            return f'<p class="cf-texto lv-fala"><b class="lv-voz">{e(vozes[m[1]])}<span>:</span></b> {corpo(p[m.end():])}</p>'
-        return f'<p class="cf-texto">{corpo(p)}</p>'
+            fala, *narra = p[m.end():].split("¦")                       # "¦": dali em diante é narração, sem o nome de quem fala
+            return ((f'<p class="cf-texto lv-fala"><b class="lv-voz">{e(vozes[m[1]])}<span>:</span></b> {corpo(fala.strip())}</p>' if fala.strip() else "")
+                    + "".join(f'<p class="cf-texto">{corpo(x.strip())}</p>' for x in narra))
+        return "".join(f'<p class="cf-texto">{corpo(x.strip())}</p>' for x in p.split("¦"))
 
     def livro_paginas(livro):
         lid, cfg = livro["id"], LIVROS[livro["id"]]
@@ -139,7 +146,7 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
                     notas.append(f'<li id="v{s["n"]}-{n}">' + "".join(
                         f'<p>{link(r)}' + (f' <span>{e(cortar(versos(r[0], r[1], r[2], min(r[3], r[2] + 2)), 330))}</span>' if r[2] else "") + "</p>"
                         for r in refs) + "</li>")
-                    trecho = re.sub(r"\s+", " ", RE_MARCA.sub("", re.sub(r"^(?:@[^:]+: |> )", "", s["pt"], flags=re.M)))
+                    trecho = re.sub(r"\s+", " ", RE_MARCA.sub("", limpo(s["pt"])))
                     for r in refs:
                         if r[2]:
                             for v in range(r[2], r[3] + 1):
@@ -148,7 +155,7 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
                                 if not any(x[0] == item[0] for x in lista):
                                     lista.append(item)
                 busca["itens"].append([lid, f'cap. {c["n"]} — {c["titulo"]}', f'{url}#s{s["n"]}', re.sub(
-                    r"\s+", " ", RE_MARCA.sub("", re.sub(r"^(?:@[^:]+: |> )", "", s["pt"], flags=re.M))).strip()])
+                    r"\s+", " ", RE_MARCA.sub("", limpo(s["pt"]))).strip()])
             original = "".join(f"<p>{e(re.sub(r'^@([^:]+): ', lambda m: m[1] + '. ', RE_MARCA.sub('', p))).replace(chr(10), '<br>').replace('&gt; ', '')}</p>"
                                for s in c["secoes"] for p in s["en"].split("\n\n"))
             ant = f'<span>‹ <a href="{base}{caps[i - 1]["slug"]}/">{e(caps[i - 1]["titulo"])}</a></span>' if i and pronto[i - 1] else "<span></span>"
@@ -166,7 +173,7 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
                      + f'<details class="lv-mais" lang="en"><summary lang="pt-BR">Texto inglês de {e(livro["ano"])}</summary>{original}</details>'
                      f'<p class="fonte">{e(livro["fonte"])} Tradução do Sola com IA (pode conter imprecisões). {e(cfg["creditos"])}</p></main>'
                      '<div class="lv-pe" aria-hidden="true"><i></i><span></span></div>')
-            primeiro = re.sub(r"\s+", " ", RE_MARCA.sub("", re.sub(r"^(?:@[^:]+: |> )", "", c["secoes"][0]["pt"], flags=re.M)))
+            primeiro = re.sub(r"\s+", " ", RE_MARCA.sub("", limpo(c["secoes"][0]["pt"])))
             gravar(url, f'{c["titulo"]} — {livro["titulo"]}, cap. {c["n"]} | Sola', cortar(f'{livro["titulo"]}, de {livro["autor"]}: {primeiro}', 158), corpo,
                    [("Sola", "/"), ("Livros", "/livros/"), (livro["titulo"], base), (c["titulo"], url)], "lv-cap", topo, OUVIR)
         # a capa e o mapa da jornada

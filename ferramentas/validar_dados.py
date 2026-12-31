@@ -34,7 +34,7 @@ def conferir_apelidos():
 def conferir_safari():
     """Regex com lookbehind ((?<= e (?<!) só funciona no Safari do iOS 16.4 em diante: nos iPhones mais antigos o
     arquivo inteiro deixa de carregar e o site fica sem nenhum botão (dez/2026, num iPhone 11). Fora do JS do site."""
-    nomes = ["app.js", "sw.js", "ouvir.js", "contar.js"] + [f"cenas/{a.name}" for a in sorted((DATA.parent / "cenas").glob("*.js"))]
+    nomes = ["app.js", "sw.js", "ouvir.js", "contar.js", "leitor/leitor.js"] + [f"cenas/{a.name}" for a in sorted((DATA.parent / "cenas").glob("*.js"))]
     for nome in nomes + ["vendor/three/three.min.js"]:
         for n, linha in enumerate((DATA.parent / nome).read_text(encoding="utf-8").splitlines(), 1):
             if re.search(r"\(\?<[=!]", linha):
@@ -267,6 +267,28 @@ def main():
             erros.append(f"interlinear/{b['id']}: o grego difere do texto de bibles/orig na palavra {k + 1} "
                          f"({' '.join(do_inter[k:k + 3])} × {' '.join(do_texto[k:k + 3])})")
 
+    # sala de leitura (data/livros/, ferramentas/tradutor/livro_openai.py): marcas, falas e parágrafos do português iguais aos do
+    # inglês, provas na Bíblia, e toda gravura do livro na pasta
+    sys.path.insert(0, str(DATA.parent / "ferramentas" / "tradutor"))
+    from livro_openai import problemas_secao
+    from gravuras_peregrino import GRAVURAS
+    for arq in sorted((DATA / "livros").glob("*.json")):
+        secoes = {s["n"]: s for c in (ler(arq) or {"caps": []})["caps"] for s in c["secoes"]}
+        for n, s in secoes.items():
+            for p in problemas_secao(s["en"], s["pt"]) if s.get("pt") else []:
+                erros.append(f"livros/{arq.name} § {n}: {p}")
+            for k, refs in s["provas"].items():
+                if f"[{k}]" not in s["en"]:
+                    erros.append(f"livros/{arq.name} § {n}: a prova {k} não tem marca no texto")
+                for l, c, a, b in refs:
+                    if l not in textos_bl:
+                        textos_bl[l] = ler(DATA / "bibles" / TRAD / f"{l}.json") or []
+                    if not (1 <= c <= len(textos_bl[l]) and (not a or a <= b <= len(textos_bl[l][c - 1]))):
+                        erros.append(f"livros/{arq.name} § {n}: prova {l} {c}:{a}-{b} não existe na Bíblia Livre")
+        if arq.stem == "o-peregrino":
+            for nome, g in GRAVURAS.items():
+                if g[3] not in secoes or not (DATA.parent / "leitor" / "gravuras" / arq.stem / f"{nome}.webp").exists():
+                    erros.append(f"gravuras_peregrino.py: {nome}: sem a seção {g[3]} ou sem o arquivo .webp")
     # leituras em família (data/familia/, ferramentas/devocionais.py): 366 dias, referências na Bíblia Livre
     if (DATA / "familia" / "spurgeon.json").exists():
         from devocionais import texto_bl

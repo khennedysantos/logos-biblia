@@ -32,6 +32,7 @@
 .lv-cab .dj{width:clamp(110px,30vw,150px);height:auto;margin:0 auto .5rem;color:var(--tinta)}
 .lv-cab p{margin:0 0 .35rem;font:500 .92rem/1.4 var(--ui);color:var(--suave)}
 .lv-cab h1{margin:0;font:600 clamp(2.1rem,7.5vw,3.3rem)/1.08 var(--titulo);text-wrap:balance}
+.lv-cab .ouvir-linha{margin-top:.9rem}
 .lv-texto{font:400 var(--lv-tam)/var(--lv-linha) var(--lv-fonte);color:var(--tinta);hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
 [data-letra="lisa"] .lv-texto{font-size:calc(var(--lv-tam)*.9)}
 .lv-texto section{scroll-margin-top:4.5rem}
