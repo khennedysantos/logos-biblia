@@ -765,6 +765,11 @@ body[data-vista="inicio"] .leitor,body[data-vista="livro"] .leitor{max-width:non
   border-radius:var(--raio);padding:1rem 1.15rem;text-decoration:none;max-width:30rem}
 .volta-cartao small{display:block;font:500 .74rem var(--ui);opacity:.85}.volta-cartao b{font:600 1.45rem var(--titulo)}
 .volta-cartao .ico{width:1.3rem;height:1.3rem;flex:none}
+.volta-cartao.volta-livro{margin-top:.6rem;background:var(--painel);color:var(--tinta);border:1px solid var(--borda)}
+.volta-livro small{color:var(--suave);opacity:1}.volta-livro .ico{color:var(--rubrica)}
+.volta-livro i{display:block;font:italic 400 .98rem/1.35 var(--escritura);color:var(--tinta-2);margin-top:.1rem}
+.mesa-texto+.volta-livro{margin-top:1.3rem}
+.volta-livro:hover{border-color:var(--rubrica)}
 .volta-linha{font:500 .82rem var(--ui);color:var(--suave);margin:.6rem 0 0}.volta-linha b{color:var(--tinta);font-weight:600}
 .inicio-sec{margin-top:2.2rem}
 .inicio-sec h2{font:600 1.6rem var(--titulo);margin:0;color:var(--tinta)}
