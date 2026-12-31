@@ -563,9 +563,9 @@ const UI = {
     conviteTexto:"Entra con Google para guardar notas, resaltados y capítulos leídos y continuar en cualquier dispositivo. Es gratis." },
 };
 const NAV = {
-  pt:{estudos:"Lutas e consolo",caminho:"Seu caminho",familia:"Leitura diária",pais:"Pais da Igreja",leituras:"Leituras",sala:"Sala de leitura",palavras:"Palavras",lexico:"Léxico",meu:"Meu estudo",buscar:"Buscar",temas:"Temas",confissoes:"Confissões",dicionario:"Dicionário",planos:"Planos",tempo:"Linha do tempo",atlas:"Atlas",tresd:"Em 3D",contexto:"Contexto",notas:"Anotações",ajuda:"Como usar",estudo:"Estante",apoiar:"Apoiar",mais:"Mais",prefs:"Tradução e idioma",estudar:"Estudar",inicio:"Início",biblia:"Bíblia",estudoCurto:"Estudo"},
-  en:{estudos:"Struggles and comfort",caminho:"Your path",familia:"Daily reading",pais:"Church Fathers",leituras:"Readings",sala:"Reading room",palavras:"Words",lexico:"Lexicon",meu:"My study",buscar:"Search",temas:"Topics",confissoes:"Confessions",dicionario:"Dictionary",planos:"Plans",tempo:"Timeline",atlas:"Atlas",tresd:"In 3D",contexto:"Context",notas:"Notes",ajuda:"How to use",apoiar:"Support",estudo:"Study pane",mais:"More",prefs:"Translation and language",estudar:"Study",inicio:"Home",biblia:"Bible",estudoCurto:"Study"},
-  es:{estudos:"Luchas y consuelo",caminho:"Tu camino",familia:"Lectura diaria",pais:"Padres de la Iglesia",leituras:"Lecturas",sala:"Sala de lectura",palavras:"Palabras",lexico:"Léxico",meu:"Mi estudio",buscar:"Buscar",temas:"Temas",confissoes:"Confesiones",dicionario:"Diccionario",planos:"Planes",tempo:"Cronología",atlas:"Atlas",tresd:"En 3D",contexto:"Contexto",notas:"Notas",ajuda:"Cómo usar",estudo:"Estante",apoiar:"Apoyar",mais:"Más",prefs:"Traducción e idioma",estudar:"Estudiar",inicio:"Inicio",biblia:"Biblia",estudoCurto:"Estudio"}
+  pt:{estudos:"Lutas e consolo",caminho:"Seu caminho",familia:"Leitura diária",pais:"Pais da Igreja",sala:"Sala de leitura",palavras:"Palavras",lexico:"Léxico",meu:"Meu estudo",buscar:"Buscar",temas:"Temas",confissoes:"Confissões",dicionario:"Dicionário",planos:"Planos",tempo:"Linha do tempo",atlas:"Atlas",tresd:"Em 3D",contexto:"Contexto",notas:"Anotações",ajuda:"Como usar",estudo:"Estante",apoiar:"Apoiar",mais:"Mais",prefs:"Tradução e idioma",estudar:"Estudar",inicio:"Início",biblia:"Bíblia",estudoCurto:"Estudo"},
+  en:{estudos:"Struggles and comfort",caminho:"Your path",familia:"Daily reading",pais:"Church Fathers",sala:"Reading room",palavras:"Words",lexico:"Lexicon",meu:"My study",buscar:"Search",temas:"Topics",confissoes:"Confessions",dicionario:"Dictionary",planos:"Plans",tempo:"Timeline",atlas:"Atlas",tresd:"In 3D",contexto:"Context",notas:"Notes",ajuda:"How to use",apoiar:"Support",estudo:"Study pane",mais:"More",prefs:"Translation and language",estudar:"Study",inicio:"Home",biblia:"Bible",estudoCurto:"Study"},
+  es:{estudos:"Luchas y consuelo",caminho:"Tu camino",familia:"Lectura diaria",pais:"Padres de la Iglesia",sala:"Sala de lectura",palavras:"Palabras",lexico:"Léxico",meu:"Mi estudio",buscar:"Buscar",temas:"Temas",confissoes:"Confesiones",dicionario:"Diccionario",planos:"Planes",tempo:"Cronología",atlas:"Atlas",tresd:"En 3D",contexto:"Contexto",notas:"Notas",ajuda:"Cómo usar",estudo:"Estante",apoiar:"Apoyar",mais:"Más",prefs:"Traducción e idioma",estudar:"Estudiar",inicio:"Inicio",biblia:"Biblia",estudoCurto:"Estudio"}
 };
 /* Guia "Como usar": grupos → [ação, ícone, título, texto]. A ação (mesma nos três idiomas) está em ACOES_AJUDA. */
 const AJUDA = {
@@ -592,7 +592,7 @@ const AJUDA = {
         ["lexicoPaginas","original","Uma página para cada palavra, verbete e tema","Cada entrada do léxico tem uma página própria (como /lexico/grego/26/, ἀγάπη) com a definição, como a KJV e o interlinear a traduzem e todos os versículos onde aparece; o dicionário e os temas também (como /dicionario/alianca/ e /temas/fe/). Cada versículo também tem a sua (como /biblia/joao/3/16/), com as três traduções, o original, o começo do comentário e as referências. Abra pelo link “Página completa” ou “Página do verbete”."],
         ["temas","temas","Temas e doutrinas","Mais de 5.000 temas bíblicos (Nave), os 33 capítulos da Confissão de Fé de Westminster (1647), cada um com os textos de prova da própria Assembleia, e os credos antigos (Apostólico, Niceno, Atanásio e Calcedônia). Em “Todas as confissões e catecismos” estão também os Catecismos de Westminster, a Confissão Belga, o Catecismo de Heidelberg, os Cânones de Dort, as Confissões Batistas de Londres de 1644 e de 1689 e o Catecismo Batista."],
         ["estudos","cruz","Lutas e consolo","O que a Bíblia diz sobre ansiedade, medo, sofrimento, culpa, pornografia e esperança, com as respostas de Agostinho, Calvino, Spurgeon e dos catecismos, e o link para ler cada texto inteiro."],
-        ["sala","livro","Sala de leitura","Livros inteiros em português, com gravuras antigas e uma página feita para ler com calma: você escolhe a letra, o tamanho e o fundo, toca no número para ver o versículo citado, e o Sola guarda onde você parou. O primeiro é O Peregrino, de John Bunyan."],
+        ["sala","livro","Sala de leitura","Livros inteiros em português, com gravuras antigas e uma página feita para ler com calma: você escolhe a letra, o tamanho e o fundo, toca no número para ver o versículo citado, e o Sola guarda onde você parou. Tem O Peregrino, as Institutas de Calvino, Lutero, sermões de Spurgeon e Edwards e os Pais da Igreja."],
         ["dicionario","dicionario","Dicionário","Os verbetes do dicionário bíblico de Easton: pessoas, lugares, objetos e costumes."],
         ["tempo","tempo","Linha do tempo","Os grandes acontecimentos da Bíblia em ordem, da criação à igreja, e a história da Igreja até o século XIX: os Pais, a Reforma, as confissões e o evangelho no Brasil."],
         ["atlas","atlas","Atlas","Mais de 1.300 lugares bíblicos no mapa e as viagens missionárias de Paulo."],
@@ -631,7 +631,7 @@ const AJUDA = {
         ["lexicoPaginas","original","A page for every word, entry and topic","Each lexicon entry has its own page (such as /lexico/grego/26/, ἀγάπη) with the definition, how the KJV and the interlinear render it and every verse where it occurs; so do the dictionary and the topics (such as /dicionario/alianca/ and /temas/fe/). Every verse has one too (such as /biblia/joao/3/16/), with the three translations, the original, the start of the commentary and the cross-references. All in Portuguese; open them from the “Full page” or “Entry page” link."],
         ["temas","temas","Topics and doctrines","Over 5,000 Bible topics (Nave), the 33 chapters of the Westminster Confession of Faith (1647), each with the Assembly's own proof texts, and the ancient creeds (Apostles', Nicene, Athanasian and Chalcedon). The confessions page also has the Westminster Catechisms, the Belgic Confession, the Heidelberg Catechism, the Canons of Dort, the 1644 and 1689 London Baptist Confessions and the Baptist Catechism (in Portuguese)."],
         ["estudos","cruz","Struggles and comfort","What the Bible says about anxiety, fear, suffering, guilt, pornography and hope, answered by Augustine, Calvin, Spurgeon and the catechisms (in Portuguese)."],
-        ["sala","livro","Reading room","Whole books (in Portuguese) with old engravings and a page made for quiet reading: you choose the typeface, size and background, tap a number to see the verse quoted, and Sola keeps your place. The first one is The Pilgrim’s Progress, by John Bunyan."],
+        ["sala","livro","Reading room","Whole books (in Portuguese) with old engravings and a page made for quiet reading: you choose the typeface, size and background, tap a number to see the verse quoted, and Sola keeps your place. It has The Pilgrim’s Progress, Calvin’s Institutes, Luther, sermons by Spurgeon and Edwards, and the Church Fathers."],
         ["dicionario","dicionario","Dictionary","Easton’s Bible Dictionary: people, places, objects and customs."],
         ["tempo","tempo","Timeline","The great events of the Bible in order, from creation to the church, and church history to the 19th century: the Fathers, the Reformation, the confessions."],
         ["atlas","atlas","Atlas","Over 1,300 Bible places on the map and Paul’s missionary journeys."],
@@ -670,7 +670,7 @@ const AJUDA = {
         ["lexicoPaginas","original","Una página por palabra, entrada y tema","Cada entrada del léxico tiene su propia página (como /lexico/grego/26/, ἀγάπη) con la definición, cómo la traducen la KJV y el interlineal y todos los versículos donde aparece; también el diccionario y los temas (como /dicionario/alianca/ y /temas/fe/). Cada versículo también tiene la suya (como /biblia/joao/3/16/), con las tres traducciones, el original, el inicio del comentario y las referencias. Todo en portugués; ábrelas desde el enlace “Página completa” o “Página de la entrada”."],
         ["temas","temas","Temas y doctrinas","Más de 5.000 temas bíblicos (Nave), los 33 capítulos de la Confesión de Fe de Westminster (1647), con los textos de prueba de la propia Asamblea, y los credos antiguos (Apostólico, Niceno, Atanasio y Calcedonia), en portugués. En la página de confesiones están también los Catecismos de Westminster, la Confesión Belga, el Catecismo de Heidelberg, los Cánones de Dort, las Confesiones Bautistas de Londres de 1644 y de 1689 y el Catecismo Bautista."],
         ["estudos","cruz","Luchas y consuelo","Lo que dice la Biblia sobre la ansiedad, el miedo, el sufrimiento, la culpa, la pornografía y la esperanza, con las respuestas de Agustín, Calvino, Spurgeon y los catecismos (en portugués)."],
-        ["sala","livro","Sala de lectura","Libros enteros (en portugués) con grabados antiguos y una página hecha para leer con calma: eliges la letra, el tamaño y el fondo, tocas el número para ver el versículo citado, y Sola guarda dónde te quedaste. El primero es El progreso del peregrino, de John Bunyan."],
+        ["sala","livro","Sala de lectura","Libros enteros (en portugués) con grabados antiguos y una página hecha para leer con calma: eliges la letra, el tamaño y el fondo, tocas el número para ver el versículo citado, y Sola guarda dónde te quedaste. Tiene El progreso del peregrino, la Institución de Calvino, Lutero, sermones de Spurgeon y Edwards y los Padres de la Iglesia."],
         ["dicionario","dicionario","Diccionario","El diccionario bíblico de Easton: personas, lugares, objetos y costumbres."],
         ["tempo","tempo","Cronología","Los grandes acontecimientos de la Biblia en orden, de la creación a la iglesia, y la historia de la Iglesia hasta el siglo XIX: los Padres, la Reforma, las confesiones."],
         ["atlas","atlas","Atlas","Más de 1.300 lugares bíblicos en el mapa y los viajes misioneros de Pablo."],
@@ -1262,14 +1262,13 @@ async function preencherPreviaVolta(ult){
 }
 /* O livro começado na sala de leitura (/livros/): uma linha em "Também hoje" que volta ao lugar onde a pessoa parou.
    Quem guarda é o leitor/leitor.js, em logos_livros, só neste aparelho. */
-const LIVROS_SALA = { "o-peregrino": "O Peregrino" };
 function htmlLivroInicio(x){
   const todos = lerLS("logos_livros", null) || {};
-  const id = Object.keys(LIVROS_SALA).filter(k=>todos[k] && /^[a-z0-9-]+$/.test(todos[k].cap || "")).sort((a, b)=>(todos[b].t || 0) - (todos[a].t || 0))[0];
-  if(!id) return "";
-  const l = todos[id], lido = (l.lidos || {})[l.cap];          // capítulo terminado: a capa do livro leva ao seguinte
-  const url = `/livros/${id}/` + (lido ? "" : `${l.cap}/` + (/^s[0-9a-z]+$/.test(l.s || "") ? "#" + l.s : ""));
-  return `<li><a href="${url}"><span class="hm-k">${x.livroMeio} · ${LIVROS_SALA[id]}</span><span class="hm-t">${esc(String(l.titulo || LIVROS_SALA[id]))}</span></a></li>`;
+  const meu = u=>/^\/(livros|pais|leituras)\/[a-z0-9\/-]+\/$/.test(u || ""), fim = l=>(l.lidos || {})[l.cap];
+  const l = Object.values(todos).filter(l=>l && meu(l.u) && meu(l.b) && l.nome && !(fim(l) && l.u === l.b)).sort((a, b)=>(b.t || 0) - (a.t || 0))[0];
+  if(!l) return "";
+  const url = fim(l) ? l.b : l.u + (/^s[0-9a-z]+$/.test(l.s || "") ? "#" + l.s : "");   // capítulo terminado: a capa leva ao seguinte
+  return `<li><a href="${url}"><span class="hm-k">${x.livroMeio} · ${esc(String(l.nome))}</span><span class="hm-t">${esc(String(l.titulo || l.nome))}</span></a></li>`;
 }
 function renderizarInicio(){
   const x = t(), ult = lerLS("logos_ultimo", null);
@@ -5889,7 +5888,7 @@ function ligarContagem(){
     if(!a) return;
     const h = a.getAttribute("href");
     const ev = h.startsWith("/confissoes/") ? "ferr:confissoes" : h.startsWith("/familia/") ? "ferr:familia"
-      : h.startsWith("/pais/") || h.startsWith("/leituras/") ? "ferr:pais" : h.startsWith("/livros/") ? "ferr:livros" : h.startsWith("/lexico/") ? "ferr:lexico" : null;
+      : h.startsWith("/pais/") ? "ferr:pais" : h.startsWith("/livros/") || h.startsWith("/leituras/") ? "ferr:livros" : h.startsWith("/lexico/") ? "ferr:lexico" : null;
     if(ev) contar(ev);
   }, true);
 }
@@ -6280,7 +6279,6 @@ async function iniciar(){
   $("navFamilia").addEventListener("click", ()=>{ location.href = "/familia/"; });
   $("navCaminho").addEventListener("click", ()=>{ fecharPaineis(); navegar({ vista:"escola" }); });
   $("navPais").addEventListener("click", ()=>{ location.href = "/pais/"; });
-  $("navLeituras").addEventListener("click", ()=>{ location.href = "/leituras/"; });
   $("navSala").addEventListener("click", ()=>{ contar("ferr:livros"); location.href = "/livros/"; });
   $("navTresd").addEventListener("click", ()=>{ location.href = "/3d/"; });
   $("navEstudos").addEventListener("click", ()=>{ location.href = "/estudos/"; });

@@ -1,6 +1,7 @@
 """Páginas estáticas dos Pais da Igreja (data/pais/<obra>.json, importadas por ferramentas/pais_ccel.py): /pais/, a obra
-(/pais/agostinho/confissoes/) e um capítulo por página (/pais/agostinho/confissoes/1/1/), com o visual e o topo das
-páginas de /confissoes/ (ESTILO e TOPO_NEUTRO do paginas_confissoes.py).
+(/pais/agostinho/confissoes/) e um capítulo por página (/pais/agostinho/confissoes/1/1/), e das
+leituras clássicas (data/leituras/, /leituras/<autor>/<obra>/), todas na Sala de leitura (a moldura do paginas_livros.py e o
+leitor/). A lista das leituras fica em /livros/ (SECOES), e /leituras/ leva para lá.
 
 Só ganham página os capítulos já traduzidos (todas as seções com "pt"); os outros aparecem no índice da obra como
 "em tradução". Os marcadores [n] das citações bíblicas viram números que levam à lista logo abaixo da seção, com o
@@ -13,8 +14,10 @@ import json, re, shutil
 from html import escape as e
 
 from contexto import caixa, linha
-
+from contexto import CSS as CSS_CONTEXTO
+from desenhos_pais import desenho_pais
 from paginas_confissoes import ESTILO, OUVIR, TOPO_NEUTRO
+from paginas_livros import PPM, TOPO_GERAL, estante_pais, minutos, pagina_sala, tempo, topo_leitura
 from paginas_versiculos import pagina_versiculo
 from traducao import TEXTO_PT
 
@@ -90,17 +93,16 @@ ESTILO_PAIS = ESTILO + """<style>
 </style>"""
 # as coleções: a pasta de data/ e as páginas (os Pais da Igreja e as leituras clássicas de outros autores)
 COLECOES = {
-    "pais": {"url": "/pais/", "nome": "Pais da Igreja", "chapeu": "Os primeiros séculos", "h1": "Pais da <em>Igreja</em>",
+    "pais": {"sala": True, "url": "/pais/", "nome": "Pais da Igreja", "chapeu": "Os primeiros séculos", "h1": "Pais da <em>Igreja</em>",
              "edicao": "Nicene and Post-Nicene Fathers",
              "desc": "Os Pais da Igreja em português: as obras dos primeiros séculos do cristianismo, em tradução do Sola a "
                      "partir de textos em domínio público, com as citações bíblicas ligadas à Bíblia.",
-             "nota": "Como ler os Pais: são obras de mil anos antes da Reforma, herança de toda a Igreja que os reformadores "
+             "nota": "São obras de mil anos antes da Reforma, herança de toda a Igreja que os reformadores "
                      "reivindicaram e citavam muito, mas sempre abaixo da Escritura. A Confissão Belga (art. 7) diz que não se "
                      "deve igualar escrito humano nenhum à Escritura, e a Confissão de Westminster (1.10), que o juiz supremo "
                      "é o Espírito falando na Escritura, e não as opiniões dos escritores antigos. Por isso cada obra tem, no "
                      "quadro “Para entender”, uma leitura reformada: o que aproveitar e o que pesar."},
-    "leituras": {"url": "/leituras/", "nome": "Leituras clássicas", "chapeu": "Clássicos da fé reformada",
-                 "h1": "Leituras <em>clássicas</em>", "edicao": "edição original", "sem_numero": True,
+    "leituras": {"sala": True, "url": "/leituras/", "volta": ("/livros/", "Sala de leitura"), "nome": "Leituras clássicas", "edicao": "edição original", "sem_numero": True,
                  "desc": "Sermões e escritos clássicos da tradição reformada e evangélica, em tradução do Sola a partir de "
                          "textos em domínio público."},
 }
@@ -115,6 +117,13 @@ DESC_NATAL = ("Para o Advento e o Natal: o plano de leitura com Calvino, os serm
               "e de Calvino (1552) e o sermão de Spurgeon sobre Miqueias 5:2 (1855), em tradução do Sola a partir de textos em domínio público.")
 DESC_PAIS = ("Os Pais da Igreja em português: as obras dos primeiros séculos do cristianismo, em tradução do Sola a partir "
              "de textos em domínio público, com as citações bíblicas ligadas à Bíblia.")
+
+
+def obras_pais(raiz, col="pais"):
+    """[(obra, endereço, resumo)] da coleção que já têm algum capítulo em português, em ordem de data"""
+    obras = [json.loads(p.read_text(encoding="utf-8")) for p in (raiz / "data" / col).glob("*.json")]
+    return [(o, f"/{col}/{o['autor_id']}/{o['obra_id']}/", SOBRE.get(o["id"], "")) for o in sorted(obras, key=lambda o: ORDEM.index(o["id"]) if o["id"] in ORDEM else len(ORDEM))
+            if any(traduzido(c) for l in o["livros"] for c in l["caps"])]
 
 
 def traduzido(cap):
@@ -192,6 +201,18 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css, citacoes_livr
                     if not any(x[:2] == item[:2] for x in lista):
                         lista.append(item)
 
+    def gravar_sala(caminho, titulo, desc, corpo, migalhas, classe, topo, extra=""):
+        arq = raiz / caminho.strip("/") / "index.html"
+        arq.parent.mkdir(parents=True, exist_ok=True)
+        arq.write_text(pagina_sala(titulo, desc, cabeca_seo(site + caminho, titulo.split(" | ")[0], desc, "article", migalhas), corpo, classe, topo, css, extra), encoding="utf-8")
+        urls.append(site + caminho)
+
+    def notas_sala(sec):
+        """os versículos citados na seção, para a folha que abre ao tocar no número"""
+        return "".join(f'<li id="v{sec["n"]}-{n}">' + "".join(
+            f"<p>{link(r)}" + (f" <span>{e(cortar(' '.join(x for x in (texto(r[0], r[1], v) for v in range(r[2], (min(r[3], r[2] + 2) if len(r) == 4 else r[2] + 2) + 1)) if x), 330))}</span>" if r[2] else "") + "</p>"
+            for r in sec["provas"][n]) + "</li>" for n in sorted(sec["provas"], key=int))
+
     def gravar(caminho, titulo, desc, corpo, migalhas):
         seo = cabeca_seo(site + caminho, titulo.split(" | ")[0], desc, "article", migalhas)
         seo = seo.replace("/og.png", "/og-confissoes.png")
@@ -201,6 +222,31 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css, citacoes_livr
         urls.append(site + caminho)
 
     busca, nomes_busca, urls_busca = [], {}, {}   # o texto de todas as obras, para a aba Pais da busca do app
+
+    def capa_sala(obra, col, base, prontos, palavras, so_caps, url_cap, sobre, nome, fonte, nomes):
+        """a capa de uma obra dos Pais na sala de leitura: o desenho, o começo ou a continuação e os capítulos"""
+        ul, uls, uc, ucs = nomes
+        minut = {id(c): p for (_, c), p in zip(prontos, palavras)}
+        n_caps = sum(len(l["caps"]) for l in obra["livros"])
+        partes = []
+        for l in obra["livros"]:
+            itens = "".join(
+                f'<li data-cap="{c["n"] if so_caps else f"{l["n"]}-{c["n"]}"}"' + (f' data-rot="{f"{uc.capitalize()} {c["n"]}" if so_caps else f"{ul.capitalize()} {ROMANOS[l["n"]]}, {uc} {c["n"]}"}"' if len(c.get("titulo") or "") > 55 else "") + ">" + (
+                    f'<a href="{url_cap(l, c)}"><em>{c["n"]}</em><span class="lv-nome"><b>{e(c["titulo"])}</b></span><small>{tempo(minut[id(c)])}</small></a>' if id(c) in minut else
+                    f'<span class="lv-falta"><em>{c["n"]}</em><span class="lv-nome"><b>{e(c.get("titulo") or c["titulo_en"])}</b></span><small>em tradução</small></span>') + "</li>"
+                for c in l["caps"])
+            itens = f'<ol class="lv-sumario">{itens}</ol>'
+            partes.append(itens if so_caps else
+                          f'<details class="lv-parte"{" open" if l is obra["livros"][0] else ""}><summary><b>{ul.capitalize()} {ROMANOS[l["n"]]}</b>'
+                          f'<span>{e(l.get("resumo") or "")}</span></summary>{itens}</details>')
+        horas = sum(palavras) / PPM / 60
+        medida = ([] if so_caps else [f"{len(obra['livros'])} {uls}"]) + [f"{n_caps} {ucs}", f"umas {round(horas)} horas de leitura" if horas >= 1.75 else tempo(sum(palavras))]
+        corpo = (f'<main class="lex lv-livro" data-livro="{obra["id"]}" data-total="{n_caps}"><header class="lv-capa lv-tracada"><figure>{desenho_pais(obra["id"])}</figure><div>'
+                 f'<h1>{e(obra["titulo"])}</h1><p class="lv-autor">{e(obra["autor"])}, {e(obra["ano"])}</p><p class="lv-sobre">{e(sobre)}</p>'
+                 f'<p class="lv-medida">{", ".join(medida)}</p><p class="lv-ir"><a class="lv-botao" id="lvIr" href="{url_cap(*prontos[0])}">Começar a ler</a></p></div></header>'
+                 f'<h2 class="lv-h2">{ucs.capitalize()}</h2><p class="lv-dica" id="lvDica">O Sola vai marcando os que você já leu.</p>{"".join(partes)}{caixa("obra:" + obra["id"])}{fonte}</main>')
+        gravar_sala(base, f"{nome}, em português | Sola", cortar(f"{nome} em português. {sobre}", 158), corpo,
+                    [("Sola", "/"), col.get("volta") or (col["nome"], col["url"]), (obra["titulo"], base)], "lv-indice", TOPO_GERAL, f"<style>{CSS_CONTEXTO}</style>")
 
     def obra_paginas(obra, col):
         """as páginas de uma obra: um capítulo por página e o índice; obra de capítulo único (um sermão) numa página só"""
@@ -228,16 +274,21 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css, citacoes_livr
             return ""
         nomes_busca[obra["id"]] = f"{autor_curto}, {obra['titulo']}" if obra["autor"] not in obra["titulo"] else obra["titulo"]
         urls_busca[obra["id"]] = base              # a busca acha a obra pelo nome ("Institutas") e leva à página dela
+        sala, n_total = col.get("sala"), sum(len(l["caps"]) for l in obra["livros"])
+        palavras = [sum(len((s.get("pt") or s["en"]).split()) for s in c["secoes"]) for l, c in prontos]
+        total = sum(palavras)
         for i, (l, c) in enumerate(prontos):
             caminho = base if unica else url_cap(l, c)
             rot_cit = (f"{obra['autor']}, {obra['titulo']}" if unica or obra["autor"] == obra["titulo"]
                        else f"{autor_curto}, {obra['titulo']}") + ("" if unica else f" {rot_cap(l, c)}")
-            blocos = []
-            if c.get("texto"):
+            blocos, notas = [], []
+            epigrafe = f'<p class="pa-epigrafe">{e(c["texto"])}</p>' if c.get("texto") else ""
+            if c.get("texto") and not sala:
                 blocos.append(f'<p class="pa-epigrafe">{e(c["texto"])}</p>')
             for s in c["secoes"]:
                 if s.get("hino"):
-                    blocos.append('<blockquote class="pa-hino">' + e(s["pt"]).replace("\n", "<br>") + "</blockquote>")
+                    hino = '<blockquote class="pa-hino">' + e(s["pt"]).replace("\n", "<br>") + "</blockquote>"
+                    blocos.append(f'<section id="s{s["n"]}">{hino}</section>' if sala else hino)
                     continue
                 if s.get("titulo"):                   # obra curta: cada capítulo é uma seção com título
                     num = s.get("rot") or (ROMANOS[int(s["n"])] if int(s["n"]) < len(ROMANOS) else s["n"])
@@ -245,10 +296,15 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css, citacoes_livr
                 else:
                     cab = "" if sem_numero else (
                         f'<h2 class="cf-n" id="s{s["n"]}">{ROMANOS[int(s["n"])] if unica and int(s["n"]) < len(ROMANOS) else "§ " + s["n"]}</h2>')
-                blocos.append(cab + secao(s, f"s{s['n']}"))
+                if sala:
+                    txt = RE_MARCA.sub(lambda m: f'<sup><a class="lv-ref" href="#v{s["n"]}-{m.group(1)}" aria-label="Versículo citado">{m.group(1)}</a></sup>', e(s["pt"]))
+                    blocos.append(f'<section id="s{s["n"]}">' + cab.replace(f' id="s{s["n"]}"', "") + "".join(f'<p class="cf-texto">{p}</p>' for p in txt.split("\n\n")) + "</section>")
+                    notas.append(notas_sala(s))
+                else:
+                    blocos.append(cab + secao(s, f"s{s['n']}"))
                 rot_b = ((s.get("titulo") or "") if unica else f"{'cap. ' if so_caps else ''}{rot_cap(l, c)}"
                          + (f" — {c['titulo']}" if so_caps and len(c["titulo"]) <= 40 else ""))   # as cartas: "cap. 4 — Aos Romanos"
-                busca.append([obra["id"], rot_b, caminho + (f"#s{s['n']}" if cab else ""),
+                busca.append([obra["id"], rot_b, caminho + (f"#s{s['n']}" if cab or sala else ""),
                               re.sub(r"\s+", " ", RE_MARCA.sub("", s["pt"])).strip()])
                 citar(s["provas"], rot_cit, f"{caminho}#s{s['n']}", s["pt"])
             pref = "cap. " if so_caps else ""
@@ -271,6 +327,40 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css, citacoes_livr
                      + "".join(blocos) + original +
                      nav + fonte)
             primeiro = RE_MARCA.sub("", c["secoes"][0]["pt"])
+            if sala:
+                comprido = so_caps and len(c["titulo"]) > 90
+                titulo = f"Capítulo {c['n']}" if comprido else c["titulo"]
+
+                def nome_cap(par):                                    # o título na navegação; o resumo longo vira "Capítulo N"
+                    return f"Capítulo {par[1]['n']}" if so_caps and len(par[1]["titulo"]) > 90 else par[1]["titulo"]
+                onde = (f"{e(obra['autor'])}, {e(obra['ano'])}, {tempo(palavras[i])}<br><a href='#contexto'>Para entender ›</a>" if unica else
+                        f"{e(obra['titulo'])}, {c['n']} de {n_total}, {tempo(palavras[i])}" if so_caps else
+                        f"{ul.capitalize()} {ROMANOS[l['n']]}, {uc} {c['n']} de {len(l['caps'])}, {tempo(palavras[i])}")
+                seg = prontos[i + 1] if i + 1 < len(prontos) else None
+                ant = f'<span>‹ <a href="{url_cap(*prontos[i - 1])}">{e(nome_cap(prontos[i - 1]))}</a></span>' if i else "<span></span>"
+                pro = (f'<span class="lv-prox"><small>{f"Próxim{"a" if uc == "parte" else "o"} {uc}" if so_caps or seg[0] is l else f"{ul.capitalize()} {ROMANOS[seg[0]["n"]]}"}, {tempo(palavras[i + 1])}</small>'
+                       f'<a href="{url_cap(*seg)}"{" class=lv-longo" if len(nome_cap(seg)) > 55 else ""}>{e(nome_cap(seg))}</a> ›</span>' if seg else
+                       f'<span class="lv-prox">{desenho_pais(obra["id"])}<small>Fim</small><a href="{(col.get("volta") or (col["url"],))[0] if unica else base}">{"Outros livros" if unica else "Voltar à capa"}</a></span>')
+                # título que é um resumo (Agostinho, Atanásio): letra menor na página, e "Livro VIII, capítulo 12" onde ele não cabe
+                longo = len(titulo) > 55
+                curto = titulo if not longo else f"Capítulo {c['n']}" if so_caps else f"{ul.capitalize()} {ROMANOS[l['n']]}, {uc} {c['n']}"
+                chave = "inteira" if unica else f"{c['n']}" if so_caps else f"{l['n']}-{c['n']}"
+                mae = col.get("volta") or (col["url"], col["nome"])
+                volta = mae if unica else (base, obra["titulo"])
+                corpo = (f'<main class="lex lv-leitura" data-livro="{obra["id"]}" data-nome="{e(obra["titulo"])}" data-base="{base}" data-cap="{chave}" data-n="{i + 1}" '
+                         f'data-titulo="{e(curto)}" data-min="{minutos(palavras[i])}" data-antes="{sum(palavras[:i])}" data-pal="{palavras[i]}" data-total="{total}">'
+                         f'<header class="lv-cab">{desenho_pais(obra["id"]) if unica or i == 0 else ""}<p>{onde}</p><h1{" class=lv-longo" if longo else ""}>{e(titulo)}</h1>'
+                         + (f'<p class="pa-resumo-cap">{e(c["titulo"])}</p>' if comprido else "") + epigrafe + "</header>"
+                         f'<div class="lv-texto">{"".join(blocos)}</div><nav class="lex-viz lv-viz">{pro}{ant}</nav>'
+                         + (f'<details class="lv-mais"><summary>{"Versículos citados" if unica else "Versículos deste capítulo"}</summary><ul class="cf-provas lv-versos">{"".join(notas)}</ul></details>' if any(notas) else "")
+                         + original.replace('<details class="acv-original"><summary>', '<details class="lv-mais" lang="en"><summary lang="pt-BR">')
+                         + (caixa("obra:" + obra["id"]) if unica else linha("obra:" + obra["id"], base)) + fonte
+                         + '</main><div class="lv-pe" aria-hidden="true"><i></i><span></span></div>')
+                migalha = [] if unica else [(f"Capítulo {c['n']}" if so_caps else f"{ul.capitalize()} {ROMANOS[l['n']]}, {uc} {c['n']}", caminho)]
+                gravar_sala(caminho, f"{c['titulo']} — " + (f"{obra['autor']} | Sola" if unica else f"{nome}, cap. {c['n']} | Sola" if so_caps else f"{nome}, {ROMANOS[l['n']]}.{c['n']} | Sola"),
+                            cortar((f"{obra['autor']} ({obra['ano']}): " if unica else f"{nome}, cap. {c['n']}: " if so_caps else f"{nome}, {ul} {ROMANOS[l['n']]}, {uc} {c['n']}: ") + primeiro, 158),
+                            corpo, [("Sola", "/"), mae, (obra["titulo"], base)] + migalha, "lv-cap", topo_leitura(*volta, curto), OUVIR + f"<style>{CSS_CONTEXTO}</style>")
+                continue
             if unica:
                 gravar(caminho, f"{c['titulo']} — {obra['autor']} | Sola", cortar(f"{obra['autor']} ({obra['ano']}): {primeiro}", 158),
                        corpo, [("Sola", "/"), (col["nome"], col["url"]), (c["titulo"], caminho)])
@@ -285,6 +375,11 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css, citacoes_livr
                                (f"{ul.capitalize()} {ROMANOS[l['n']]}, {uc} {c['n']}", caminho)])
         sobre = SOBRE.get(obra["id"], "")
         n_caps = sum(len(l["caps"]) for l in obra["livros"])
+        if sala:
+            if not unica:
+                capa_sala(obra, col, base, prontos, palavras, so_caps, url_cap, sobre, nome, fonte, (ul, uls, uc, ucs))
+            return (f'<a class="cf-cartao" href="{base}"><div class="cf-cab"><h3>{e(obra["titulo"])}</h3>'       # o cartão de /natal/
+                    f'<span class="cf-ano">{e(obra["ano"])}</span></div><p>{e(obra["autor"])}. {e(sobre)}</p><span class="cf-ler">Ler ›</span></a>')
         if unica:
             ler = "Ler ›" if prontos else "Em tradução"
             return (f'<a class="cf-cartao" href="{base}"><div class="cf-cab"><h3>{e(obra["titulo"])}</h3>'
@@ -324,6 +419,17 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css, citacoes_livr
         obras.sort(key=lambda o: ORDEM.index(o["id"]) if o["id"] in ORDEM else len(ORDEM))
         cartoes = [x for x in (obra_paginas(o, col) for o in obras) if x]
         cartoes_col[pasta_dados] = cartoes
+        if col.get("volta"):                               # /leituras/ virou parte de /livros/: o endereço antigo leva para lá
+            arq = raiz / col["url"].strip("/") / "index.html"
+            arq.write_text(f'<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>Sala de leitura | Sola</title><meta http-equiv="refresh" content="0; url={col["volta"][0]}">'
+                           f'<link rel="canonical" href="{site}{col["volta"][0]}"></head><body><a href="{col["volta"][0]}">Sala de leitura</a></body></html>\n', encoding="utf-8")
+            continue
+        if col.get("sala"):
+            gravar_sala(col["url"], f"{col['nome']} em português | Sola", col["desc"],
+                        f'<main class="lex lv-estante"><h1>{e(col["nome"])}</h1><p class="lv-sobre">{e(col["desc"])}</p>'
+                        f'{estante_pais(obras_pais(raiz))}<h2 class="lv-h2">Como ler os Pais</h2><p class="lv-sobre">{e(col["nota"])}</p></main>',
+                        [("Sola", "/"), (col["nome"], col["url"])], "lv-indice", TOPO_GERAL)
+            continue
         gravar(col["url"], f"{col['nome']} em português | Sola", col["desc"],
                f'<header class="cf-heroi"><p class="lex-sobre">{e(col["chapeu"])}</p><h1>{col["h1"]}</h1>'
                f'<p class="cf-sub">{e(col["desc"])}</p></header>'

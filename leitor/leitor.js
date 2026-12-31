@@ -100,7 +100,7 @@
     var tudo = ler("logos_livros", {}), l = tudo[m.dataset.livro] || {}, s = secaoAtual();
     l.lidos = l.lidos || {};
     if(lido) l.lidos[m.dataset.cap] = 1;
-    l.cap = m.dataset.cap; l.n = +m.dataset.n; l.titulo = m.dataset.titulo; l.s = s ? s.id : ""; l.t = Date.now();
+    l.cap = m.dataset.cap; l.n = +m.dataset.n; l.titulo = m.dataset.titulo; l.nome = m.dataset.nome; l.u = location.pathname; l.b = m.dataset.base; l.s = s ? s.id : ""; l.t = Date.now();
     tudo[m.dataset.livro] = l;
     gravar("logos_livros", tudo);
   }
@@ -119,7 +119,7 @@
     }
     var falta = Math.ceil(m.dataset.min * (1 - f)), livro = Math.round(100 * (+m.dataset.antes + f * m.dataset.pal) / m.dataset.total);
     pe.querySelector("i").style.setProperty("--lido", f);
-    pe.querySelector("span").textContent = (r.bottom < alto ? "Fim do capítulo" : falta < 1 ? "Falta menos de 1 minuto" : "Faltam " + falta + " min neste capítulo") + ", " + livro + "% do livro";
+    pe.querySelector("span").textContent = (r.bottom < alto ? (m.dataset.total === m.dataset.pal ? "Fim" : "Fim do capítulo") : falta < 1 ? "Falta menos de 1 minuto" : "Faltam " + falta + " min" + (m.dataset.total === m.dataset.pal ? "" : " neste capítulo")) + (m.dataset.total === m.dataset.pal ? "" : ", " + livro + "% do livro");
     if(!mexeu) return;
     clearTimeout(relogio);
     relogio = setTimeout(function(){ guardar(m, r.bottom < alto * 1.15); }, 400);
@@ -155,10 +155,11 @@
     if(!m) return;
     var l = ler("logos_livros", {})[m.dataset.livro];
     if(!l || !l.cap) return;
-    var lidos = l.lidos || {}, itens = [].slice.call(m.querySelectorAll(".lv-mapa li")), ir = document.getElementById("lvIr");
+    var lidos = l.lidos || {}, itens = [].slice.call(m.querySelectorAll("li[data-cap]")), ir = document.getElementById("lvIr");
     var atual = itens.filter(function(li){ return li.dataset.cap === l.cap; })[0];
     itens.forEach(function(li){ if(lidos[li.dataset.cap]) li.classList.add("lido", "andado"); });
-    if(atual && lidos[l.cap] && atual.nextElementSibling && atual.nextElementSibling.querySelector("a")){ atual = atual.nextElementSibling; l = { cap: atual.dataset.cap, s: "" }; }
+    var depois = itens[itens.indexOf(atual) + 1];
+    if(atual && lidos[l.cap] && depois && depois.querySelector("a")){ atual = depois; l = { cap: atual.dataset.cap, s: "" }; }
     if(!atual) return;
     var n = Object.keys(lidos).length;
     if(lidos[atual.dataset.cap]){                                     // leu até o fim
@@ -167,11 +168,27 @@
       return;
     }
     atual.classList.add("aqui");
+    if(atual.closest("details")){ [].forEach.call(m.querySelectorAll(".lv-parte[open]"), function(d){ d.open = false; }); atual.closest("details").open = true; }
     atual.querySelector(".lv-nome").insertAdjacentHTML("beforeend", '<span class="lv-aqui">Você está aqui</span>');
     ir.href = atual.querySelector("a").getAttribute("href") + (l.s ? "#" + l.s : "");
-    ir.textContent = "Continuar: " + atual.querySelector("b").textContent;
+    ir.textContent = "Continuar: " + (atual.dataset.rot || atual.querySelector("b").textContent);
     if(n) document.getElementById("lvDica").textContent = "Você já leu " + (n === 1 ? "1 capítulo" : n + " capítulos") + " de " + m.dataset.total + ".";
   }
-  window.addEventListener("pageshow", function(ev){ if(ev.persisted && document.querySelector("main.lv-livro")) location.reload(); });
-  iniciar(); mapa();
+  /* a estante: o livro que a pessoa está lendo, no alto */
+  function estante(){
+    var m = document.getElementById("lvEstante"), tudo = ler("logos_livros", {}), a = null;
+    if(!m) return;
+    Object.keys(tudo).forEach(function(k){
+      var l = tudo[k], fim = l && (l.lidos || {})[l.cap];
+      if(l && l.nome && /^\/(livros|pais|leituras)\/[a-z0-9\/-]+\/$/.test(l.u || "") && !(fim && l.u === l.b) && (!a || l.t > a.t)) a = l;
+    });
+    if(!a) return;
+    var p = document.createElement("a"), b = document.createElement("b"), s = document.createElement("span"), lido = (a.lidos || {})[a.cap];
+    p.className = "lv-lendo"; p.href = lido ? a.b : a.u + (/^s[0-9a-z]+$/.test(a.s || "") ? "#" + a.s : "");
+    b.textContent = "Continuar " + a.nome; s.textContent = a.titulo || "";
+    p.appendChild(b); p.appendChild(s);
+    m.querySelector(".lv-sobre").insertAdjacentElement("afterend", p);
+  }
+  window.addEventListener("pageshow", function(ev){ if(ev.persisted && document.querySelector("main.lv-livro,#lvEstante")) location.reload(); });
+  iniciar(); mapa(); estante();
 })();
