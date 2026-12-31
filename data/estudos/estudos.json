@@ -1,6 +1,6 @@
 [
 {
- "id": "ansiedade",
+ "id": "ansiedade", "temas": {"topics": ["ANXIETY", "CARE", "TROUBLE"], "dictionary": []},
  "nome": "Ansiedade",
  "titulo": "O que a Bíblia diz sobre ansiedade",
  "resumo": "A Escritura primeiro. Depois, Calvino, Agostinho, Spurgeon e o Catecismo de Heidelberg, com as palavras deles.",
@@ -109,7 +109,7 @@
  "aviso": "Se a ansiedade está te adoecendo, procure também um médico e converse com o seu pastor."
 },
 {
- "id": "medo",
+ "id": "medo", "temas": {"topics": ["FEAR", "COURAGE"], "dictionary": []},
  "nome": "Medo",
  "titulo": "O que a Bíblia diz sobre o medo",
  "resumo": "Davi teve medo, e os discípulos também. A Escritura primeiro; depois, Calvino, Agostinho, Spurgeon e o Catecismo de Heidelberg.",
@@ -223,7 +223,7 @@
  "aviso": "Se o seu medo é de alguém que te ameaça, procure ajuda agora: 190, ou 180 no caso de violência contra a mulher. Se o medo tira o seu sono ou te paralisa, procure também um médico."
 },
 {
- "id": "esperanca",
+ "id": "esperanca", "temas": {"topics": ["HOPE", "DESPAIR", "DESPONDENCY"], "dictionary": ["Hope"]},
  "nome": "Esperança",
  "titulo": "O que a Bíblia diz sobre esperança",
  "resumo": "Esperar em Deus quando ainda não se vê. A Escritura primeiro; depois, Calvino e o Catecismo de Heidelberg.",
@@ -340,7 +340,7 @@
  "aviso": "Se você perdeu a vontade de viver, fale com alguém agora: o CVV atende de graça, dia e noite, pelo telefone 188. E procure o seu pastor."
 },
 {
- "id": "sofrimento",
+ "id": "sofrimento", "temas": {"topics": ["SUFFERING", "AFFLICTIONS AND ADVERSITIES", "SORROW"], "dictionary": ["Afflictions"]},
  "nome": "Sofrimento",
  "titulo": "O que a Bíblia diz sobre o sofrimento",
  "resumo": "Para quem está passando por dor, doença ou luto. A Escritura primeiro; depois, Calvino, Agostinho e Spurgeon.",
@@ -461,7 +461,7 @@
  "aviso": "Se você perdeu a vontade de viver, fale com alguém agora: o CVV atende de graça, dia e noite, pelo telefone 188. E procure o seu pastor."
 },
 {
- "id": "culpa",
+ "id": "culpa", "temas": {"topics": ["GUILT", "PARDON", "REPENTANCE"], "dictionary": ["Pardon", "Forgiveness of sin", "Repentance"]},
  "nome": "Culpa e perdão",
  "titulo": "Deus ainda me perdoa?",
  "resumo": "Para quem carrega um pecado e acha que foi longe demais. A Escritura primeiro; depois, Calvino, Agostinho, Westminster e Heidelberg.",
@@ -575,7 +575,7 @@
  "aviso": "Se a culpa não te larga, não fique só: converse com o seu pastor. Confessar a Deus é o primeiro passo; ter quem ore com você ajuda muito."
 },
 {
- "id": "pornografia",
+ "id": "pornografia", "temas": {"topics": ["LASCIVIOUSNESS", "LUST", "CONCUPISCENCE", "CHASTITY", "FORNICATION"], "dictionary": ["Lust", "Concupiscence", "Fornication"]},
  "nome": "Pornografia",
  "titulo": "Como lidar com a pornografia",
  "resumo": "A palavra é nova; a luta é antiga. A Escritura primeiro; depois, Agostinho, que por anos foi escravo do próprio desejo, Calvino e os catecismos.",

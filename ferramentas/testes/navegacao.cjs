@@ -297,6 +297,16 @@ async function testar(motor, nomeMotor, rapido) {
     await p.click('#v6 .lex-significa');
     await esperar(p, () => location.pathname === "/palavras/amem/" && /isto é firme/.test(document.querySelector(".pl-resumo")?.textContent || ""));
   });
+  await teste("o tema Ansiedade, na página e na busca, leva ao estudo", 390, async (p) => {
+    await p.goto(BASE + "/temas/ansiedade/");
+    await p.locator('main a[href="/estudos/ansiedade/"]').waitFor();
+    await p.locator('main a[href="/temas/cuidado/"]').waitFor();
+    await p.goto(BASE + "/biblia/joao/3/");
+    await p.waitForFunction(() => document.documentElement.dataset.pronto);
+    await p.evaluate(async () => { abrirBusca("temas"); document.getElementById("campoBusca").value = "ansiedade"; await buscarTemas(); });
+    await p.locator("#buscaResultados [data-n]").first().click();
+    await p.locator('.acv-estudo a[href="/estudos/ansiedade/"]').waitFor();
+  });
   await teste("Êxodo 25 leva à arca em 3D, nas medidas do texto", 1280, async (p) => {
     p.setDefaultTimeout(90000);
     await p.goto(BASE + "/biblia/exodo/25/");

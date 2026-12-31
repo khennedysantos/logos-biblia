@@ -40,6 +40,9 @@ OBRAS = {"agostinho-confissoes": ("pais", "Agostinho", "Confissões"), "calvino-
 
 def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo, css):
     estudos = json.loads((raiz / "data" / "estudos" / "estudos.json").read_text(encoding="utf-8"))
+    # data/estudos/temas.json: verbete do Nave ou do Easton → estudo, para o app (as páginas de verbete leem o campo "temas")
+    temas = {p: {k: [x["id"], x["titulo"]] for x in estudos for k in x["temas"][p]} for p in ("topics", "dictionary")}
+    (raiz / "data" / "estudos" / "temas.json").write_text(json.dumps(temas, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
     info = {b["id"]: b for b in livros}
     guardado = {}
 

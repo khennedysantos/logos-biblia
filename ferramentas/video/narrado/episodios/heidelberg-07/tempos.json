@@ -1,0 +1,820 @@
+{
+ "duracao": 137.56,
+ "blocos": [
+  {
+   "ini": 0.0,
+   "fim": 1.6,
+   "texto": "O diabo acredita em Deus."
+  },
+  {
+   "ini": 2.01,
+   "fim": 9.21,
+   "texto": "É Tiago quem diz: Tu crês que há um só Deus? Fazes bem; os demônios também creem, e estremecem."
+  },
+  {
+   "ini": 9.8,
+   "fim": 16.82,
+   "texto": "Então, se fé for só saber que Deus existe, está faltando alguma coisa. O Catecismo de Heidelberg explica o quê."
+  },
+  {
+   "ini": 17.47,
+   "fim": 22.97,
+   "texto": "Pergunta vinte: Então todos os homens são salvos por Cristo, assim como pereceram por Adão?"
+  },
+  {
+   "ini": 23.49,
+   "fim": 30.75,
+   "texto": "Não; somente aqueles que, por verdadeira fé, são enxertados nele e recebem todos os seus benefícios."
+  },
+  {
+   "ini": 31.33,
+   "fim": 40.93,
+   "texto": "Enxertados. É o ramo cortado, sem vida, que o jardineiro une a uma árvore viva. Não é o ramo que sustenta a árvore. A vida vem dela."
+  },
+  {
+   "ini": 41.62,
+   "fim": 44.32,
+   "texto": "Pergunta vinte e um: Que é a verdadeira fé?"
+  },
+  {
+   "ini": 44.88,
+   "fim": 53.09,
+   "texto": "Primeiro, é um conhecimento seguro: ter por verdadeiro tudo o que Deus nos revelou na sua Palavra. Fé não é um pulo no escuro."
+  },
+  {
+   "ini": 53.6,
+   "fim": 61.47,
+   "texto": "Mas não é só isso. É também uma confiança de coração. Calvino diz que a sede da fé não está na cabeça, mas no coração."
+  },
+  {
+   "ini": 61.9,
+   "fim": 66.35,
+   "texto": "É a diferença entre olhar para a ponte e dizer que ela aguenta, e pisar nela."
+  },
+  {
+   "ini": 66.95,
+   "fim": 78.38,
+   "texto": "E em que o coração confia? Escute a resposta: que não só a outros, mas também a mim, Deus deu gratuitamente o perdão dos pecados, a justiça eterna e a salvação."
+  },
+  {
+   "ini": 78.96,
+   "fim": 89.15,
+   "texto": "Também a mim. Às vezes, é mais fácil crer que Deus perdoa os outros. Mas Paulo diz do Filho de Deus: que me amou, e entregou a si mesmo por mim."
+  },
+  {
+   "ini": 89.67,
+   "fim": 95.59,
+   "texto": "E essa confiança não nasce da nossa força. O Espírito Santo a opera em nós, pelo Evangelho."
+  },
+  {
+   "ini": 96.16,
+   "fim": 109.16,
+   "texto": "E se a minha fé é pequena? Um pai orou assim, com lágrimas: Creio, Senhor! Ajuda-me na minha incredulidade. E Jesus o atendeu. A ponte não fica mais fraca porque alguém atravessa tremendo."
+  },
+  {
+   "ini": 109.77,
+   "fim": 120.89,
+   "texto": "E o que é preciso crer? Tudo o que nos é prometido no Evangelho. A Igreja antiga resumiu isso no Credo: Creio em Deus Pai todo-poderoso, criador do céu e da terra."
+  },
+  {
+   "ini": 121.54,
+   "fim": 125.35,
+   "texto": "Nos próximos domingos, vamos percorrer o Credo, parte por parte."
+  },
+  {
+   "ini": 125.81,
+   "fim": 137.56,
+   "texto": "No Sola, leia o Domingo 7 do Catecismo de Heidelberg com os textos de prova. Acesse solabiblia.com.br. É gratuito, e sem anúncios. Sola Scriptura."
+  }
+ ],
+ "frases": [
+  {
+   "ini": 0.0,
+   "fim": 1.6,
+   "texto": "O diabo acredita em Deus.",
+   "bloco": 0
+  },
+  {
+   "ini": 2.01,
+   "fim": 3.17,
+   "texto": "É Tiago quem diz:",
+   "bloco": 1
+  },
+  {
+   "ini": 3.63,
+   "fim": 5.07,
+   "texto": "Tu crês que há um só Deus?",
+   "bloco": 1
+  },
+  {
+   "ini": 5.56,
+   "fim": 6.12,
+   "texto": "Fazes bem;",
+   "bloco": 1
+  },
+  {
+   "ini": 6.54,
+   "fim": 8.29,
+   "texto": "os demônios também creem,",
+   "bloco": 1
+  },
+  {
+   "ini": 8.29,
+   "fim": 9.21,
+   "texto": "e estremecem.",
+   "bloco": 1
+  },
+  {
+   "ini": 9.8,
+   "fim": 10.19,
+   "texto": "Então,",
+   "bloco": 2
+  },
+  {
+   "ini": 10.19,
+   "fim": 12.5,
+   "texto": "se fé for só saber que Deus existe,",
+   "bloco": 2
+  },
+  {
+   "ini": 12.5,
+   "fim": 14.28,
+   "texto": "está faltando alguma coisa.",
+   "bloco": 2
+  },
+  {
+   "ini": 14.71,
+   "fim": 16.82,
+   "texto": "O Catecismo de Heidelberg explica o quê.",
+   "bloco": 2
+  },
+  {
+   "ini": 17.47,
+   "fim": 18.29,
+   "texto": "Pergunta vinte:",
+   "bloco": 3
+  },
+  {
+   "ini": 18.78,
+   "fim": 21.27,
+   "texto": "Então todos os homens são salvos por Cristo,",
+   "bloco": 3
+  },
+  {
+   "ini": 21.27,
+   "fim": 22.97,
+   "texto": "assim como pereceram por Adão?",
+   "bloco": 3
+  },
+  {
+   "ini": 23.49,
+   "fim": 23.9,
+   "texto": "Não;",
+   "bloco": 4
+  },
+  {
+   "ini": 24.25,
+   "fim": 25.65,
+   "texto": "somente aqueles que,",
+   "bloco": 4
+  },
+  {
+   "ini": 25.65,
+   "fim": 26.91,
+   "texto": "por verdadeira fé,",
+   "bloco": 4
+  },
+  {
+   "ini": 26.91,
+   "fim": 30.75,
+   "texto": "são enxertados nele e recebem todos os seus benefícios.",
+   "bloco": 4
+  },
+  {
+   "ini": 31.33,
+   "fim": 32.43,
+   "texto": "Enxertados.",
+   "bloco": 5
+  },
+  {
+   "ini": 32.86,
+   "fim": 33.96,
+   "texto": "É o ramo cortado,",
+   "bloco": 5
+  },
+  {
+   "ini": 33.96,
+   "fim": 34.54,
+   "texto": "sem vida,",
+   "bloco": 5
+  },
+  {
+   "ini": 34.54,
+   "fim": 37.05,
+   "texto": "que o jardineiro une a uma árvore viva.",
+   "bloco": 5
+  },
+  {
+   "ini": 37.49,
+   "fim": 39.38,
+   "texto": "Não é o ramo que sustenta a árvore.",
+   "bloco": 5
+  },
+  {
+   "ini": 39.71,
+   "fim": 40.93,
+   "texto": "A vida vem dela.",
+   "bloco": 5
+  },
+  {
+   "ini": 41.62,
+   "fim": 42.57,
+   "texto": "Pergunta vinte e um:",
+   "bloco": 6
+  },
+  {
+   "ini": 42.96,
+   "fim": 44.32,
+   "texto": "Que é a verdadeira fé?",
+   "bloco": 6
+  },
+  {
+   "ini": 44.88,
+   "fim": 45.45,
+   "texto": "Primeiro,",
+   "bloco": 7
+  },
+  {
+   "ini": 45.45,
+   "fim": 47.05,
+   "texto": "é um conhecimento seguro:",
+   "bloco": 7
+  },
+  {
+   "ini": 47.44,
+   "fim": 50.93,
+   "texto": "ter por verdadeiro tudo o que Deus nos revelou na sua Palavra.",
+   "bloco": 7
+  },
+  {
+   "ini": 51.37,
+   "fim": 53.09,
+   "texto": "Fé não é um pulo no escuro.",
+   "bloco": 7
+  },
+  {
+   "ini": 53.6,
+   "fim": 54.54,
+   "texto": "Mas não é só isso.",
+   "bloco": 8
+  },
+  {
+   "ini": 54.91,
+   "fim": 57.0,
+   "texto": "É também uma confiança de coração.",
+   "bloco": 8
+  },
+  {
+   "ini": 57.45,
+   "fim": 60.51,
+   "texto": "Calvino diz que a sede da fé não está na cabeça,",
+   "bloco": 8
+  },
+  {
+   "ini": 60.51,
+   "fim": 61.47,
+   "texto": "mas no coração.",
+   "bloco": 8
+  },
+  {
+   "ini": 61.9,
+   "fim": 65.59,
+   "texto": "É a diferença entre olhar para a ponte e dizer que ela aguenta,",
+   "bloco": 9
+  },
+  {
+   "ini": 65.59,
+   "fim": 66.35,
+   "texto": "e pisar nela.",
+   "bloco": 9
+  },
+  {
+   "ini": 66.95,
+   "fim": 68.42,
+   "texto": "E em que o coração confia?",
+   "bloco": 10
+  },
+  {
+   "ini": 68.94,
+   "fim": 69.93,
+   "texto": "Escute a resposta:",
+   "bloco": 10
+  },
+  {
+   "ini": 70.36,
+   "fim": 71.68,
+   "texto": "que não só a outros,",
+   "bloco": 10
+  },
+  {
+   "ini": 71.68,
+   "fim": 72.8,
+   "texto": "mas também a mim,",
+   "bloco": 10
+  },
+  {
+   "ini": 73.14,
+   "fim": 76.25,
+   "texto": "Deus deu gratuitamente o perdão dos pecados,",
+   "bloco": 10
+  },
+  {
+   "ini": 76.25,
+   "fim": 78.38,
+   "texto": "a justiça eterna e a salvação.",
+   "bloco": 10
+  },
+  {
+   "ini": 78.96,
+   "fim": 79.9,
+   "texto": "Também a mim.",
+   "bloco": 11
+  },
+  {
+   "ini": 80.46,
+   "fim": 81.0,
+   "texto": "Às vezes,",
+   "bloco": 11
+  },
+  {
+   "ini": 81.0,
+   "fim": 83.67,
+   "texto": "é mais fácil crer que Deus perdoa os outros.",
+   "bloco": 11
+  },
+  {
+   "ini": 84.04,
+   "fim": 85.89,
+   "texto": "Mas Paulo diz do Filho de Deus:",
+   "bloco": 11
+  },
+  {
+   "ini": 86.25,
+   "fim": 87.08,
+   "texto": "que me amou,",
+   "bloco": 11
+  },
+  {
+   "ini": 87.08,
+   "fim": 89.15,
+   "texto": "e entregou a si mesmo por mim.",
+   "bloco": 11
+  },
+  {
+   "ini": 89.67,
+   "fim": 92.11,
+   "texto": "E essa confiança não nasce da nossa força.",
+   "bloco": 12
+  },
+  {
+   "ini": 92.51,
+   "fim": 94.61,
+   "texto": "O Espírito Santo a opera em nós,",
+   "bloco": 12
+  },
+  {
+   "ini": 94.61,
+   "fim": 95.59,
+   "texto": "pelo Evangelho.",
+   "bloco": 12
+  },
+  {
+   "ini": 96.16,
+   "fim": 97.45,
+   "texto": "E se a minha fé é pequena?",
+   "bloco": 13
+  },
+  {
+   "ini": 97.99,
+   "fim": 99.16,
+   "texto": "Um pai orou assim,",
+   "bloco": 13
+  },
+  {
+   "ini": 99.16,
+   "fim": 100.01,
+   "texto": "com lágrimas:",
+   "bloco": 13
+  },
+  {
+   "ini": 100.47,
+   "fim": 100.87,
+   "texto": "Creio,",
+   "bloco": 13
+  },
+  {
+   "ini": 100.87,
+   "fim": 101.34,
+   "texto": "Senhor!",
+   "bloco": 13
+  },
+  {
+   "ini": 101.7,
+   "fim": 103.54,
+   "texto": "Ajuda-me na minha incredulidade.",
+   "bloco": 13
+  },
+  {
+   "ini": 104.11,
+   "fim": 105.34,
+   "texto": "E Jesus o atendeu.",
+   "bloco": 13
+  },
+  {
+   "ini": 105.88,
+   "fim": 109.16,
+   "texto": "A ponte não fica mais fraca porque alguém atravessa tremendo.",
+   "bloco": 13
+  },
+  {
+   "ini": 109.77,
+   "fim": 110.95,
+   "texto": "E o que é preciso crer?",
+   "bloco": 14
+  },
+  {
+   "ini": 111.45,
+   "fim": 113.61,
+   "texto": "Tudo o que nos é prometido no Evangelho.",
+   "bloco": 14
+  },
+  {
+   "ini": 114.06,
+   "fim": 116.22,
+   "texto": "A Igreja antiga resumiu isso no Credo:",
+   "bloco": 14
+  },
+  {
+   "ini": 116.71,
+   "fim": 119.01,
+   "texto": "Creio em Deus Pai todo-poderoso,",
+   "bloco": 14
+  },
+  {
+   "ini": 119.01,
+   "fim": 120.89,
+   "texto": "criador do céu e da terra.",
+   "bloco": 14
+  },
+  {
+   "ini": 121.54,
+   "fim": 122.89,
+   "texto": "Nos próximos domingos,",
+   "bloco": 15
+  },
+  {
+   "ini": 122.89,
+   "fim": 124.36,
+   "texto": "vamos percorrer o Credo,",
+   "bloco": 15
+  },
+  {
+   "ini": 124.36,
+   "fim": 125.35,
+   "texto": "parte por parte.",
+   "bloco": 15
+  },
+  {
+   "ini": 125.81,
+   "fim": 126.29,
+   "texto": "No Sola,",
+   "bloco": 16
+  },
+  {
+   "ini": 126.29,
+   "fim": 130.53,
+   "texto": "leia o Domingo 7 do Catecismo de Heidelberg com os textos de prova.",
+   "bloco": 16
+  },
+  {
+   "ini": 130.91,
+   "fim": 133.63,
+   "texto": "Acesse solabiblia.com.br.",
+   "bloco": 16
+  },
+  {
+   "ini": 133.97,
+   "fim": 134.75,
+   "texto": "É gratuito,",
+   "bloco": 16
+  },
+  {
+   "ini": 134.75,
+   "fim": 135.82,
+   "texto": "e sem anúncios.",
+   "bloco": 16
+  },
+  {
+   "ini": 136.19,
+   "fim": 137.56,
+   "texto": "Sola Scriptura.",
+   "bloco": 16
+  }
+ ],
+ "legendas": [
+  {
+   "ini": 0.0,
+   "fim": 1.6,
+   "texto": "O diabo acredita em Deus.",
+   "bloco": 0
+  },
+  {
+   "ini": 2.01,
+   "fim": 5.07,
+   "texto": "É Tiago quem diz: Tu crês que há um só Deus?",
+   "bloco": 1
+  },
+  {
+   "ini": 5.56,
+   "fim": 9.21,
+   "texto": "Fazes bem; os demônios também creem, e estremecem.",
+   "bloco": 1
+  },
+  {
+   "ini": 9.8,
+   "fim": 12.5,
+   "texto": "Então, se fé for só saber que Deus existe,",
+   "bloco": 2
+  },
+  {
+   "ini": 12.5,
+   "fim": 14.28,
+   "texto": "está faltando alguma coisa.",
+   "bloco": 2
+  },
+  {
+   "ini": 14.71,
+   "fim": 16.82,
+   "texto": "O Catecismo de Heidelberg explica o quê.",
+   "bloco": 2
+  },
+  {
+   "ini": 17.47,
+   "fim": 21.27,
+   "texto": "Pergunta vinte: Então todos os homens são salvos por Cristo,",
+   "bloco": 3
+  },
+  {
+   "ini": 21.27,
+   "fim": 22.97,
+   "texto": "assim como pereceram por Adão?",
+   "bloco": 3
+  },
+  {
+   "ini": 23.49,
+   "fim": 26.91,
+   "texto": "Não; somente aqueles que, por verdadeira fé,",
+   "bloco": 4
+  },
+  {
+   "ini": 26.91,
+   "fim": 30.75,
+   "texto": "são enxertados nele e recebem todos os seus benefícios.",
+   "bloco": 4
+  },
+  {
+   "ini": 31.33,
+   "fim": 32.43,
+   "texto": "Enxertados.",
+   "bloco": 5
+  },
+  {
+   "ini": 32.86,
+   "fim": 34.54,
+   "texto": "É o ramo cortado, sem vida,",
+   "bloco": 5
+  },
+  {
+   "ini": 34.54,
+   "fim": 37.05,
+   "texto": "que o jardineiro une a uma árvore viva.",
+   "bloco": 5
+  },
+  {
+   "ini": 37.49,
+   "fim": 39.38,
+   "texto": "Não é o ramo que sustenta a árvore.",
+   "bloco": 5
+  },
+  {
+   "ini": 39.71,
+   "fim": 40.93,
+   "texto": "A vida vem dela.",
+   "bloco": 5
+  },
+  {
+   "ini": 41.62,
+   "fim": 44.32,
+   "texto": "Pergunta vinte e um: Que é a verdadeira fé?",
+   "bloco": 6
+  },
+  {
+   "ini": 44.88,
+   "fim": 47.05,
+   "texto": "Primeiro, é um conhecimento seguro:",
+   "bloco": 7
+  },
+  {
+   "ini": 47.44,
+   "fim": 50.93,
+   "texto": "ter por verdadeiro tudo o que Deus nos revelou na sua Palavra.",
+   "bloco": 7
+  },
+  {
+   "ini": 51.37,
+   "fim": 53.09,
+   "texto": "Fé não é um pulo no escuro.",
+   "bloco": 7
+  },
+  {
+   "ini": 53.6,
+   "fim": 54.54,
+   "texto": "Mas não é só isso.",
+   "bloco": 8
+  },
+  {
+   "ini": 54.91,
+   "fim": 57.0,
+   "texto": "É também uma confiança de coração.",
+   "bloco": 8
+  },
+  {
+   "ini": 57.45,
+   "fim": 61.47,
+   "texto": "Calvino diz que a sede da fé não está na cabeça, mas no coração.",
+   "bloco": 8
+  },
+  {
+   "ini": 61.9,
+   "fim": 65.59,
+   "texto": "É a diferença entre olhar para a ponte e dizer que ela aguenta,",
+   "bloco": 9
+  },
+  {
+   "ini": 65.59,
+   "fim": 66.35,
+   "texto": "e pisar nela.",
+   "bloco": 9
+  },
+  {
+   "ini": 66.95,
+   "fim": 68.42,
+   "texto": "E em que o coração confia?",
+   "bloco": 10
+  },
+  {
+   "ini": 68.94,
+   "fim": 72.8,
+   "texto": "Escute a resposta: que não só a outros, mas também a mim,",
+   "bloco": 10
+  },
+  {
+   "ini": 73.14,
+   "fim": 76.25,
+   "texto": "Deus deu gratuitamente o perdão dos pecados,",
+   "bloco": 10
+  },
+  {
+   "ini": 76.25,
+   "fim": 78.38,
+   "texto": "a justiça eterna e a salvação.",
+   "bloco": 10
+  },
+  {
+   "ini": 78.96,
+   "fim": 79.9,
+   "texto": "Também a mim.",
+   "bloco": 11
+  },
+  {
+   "ini": 80.46,
+   "fim": 83.67,
+   "texto": "Às vezes, é mais fácil crer que Deus perdoa os outros.",
+   "bloco": 11
+  },
+  {
+   "ini": 84.04,
+   "fim": 87.08,
+   "texto": "Mas Paulo diz do Filho de Deus: que me amou,",
+   "bloco": 11
+  },
+  {
+   "ini": 87.08,
+   "fim": 89.15,
+   "texto": "e entregou a si mesmo por mim.",
+   "bloco": 11
+  },
+  {
+   "ini": 89.67,
+   "fim": 92.11,
+   "texto": "E essa confiança não nasce da nossa força.",
+   "bloco": 12
+  },
+  {
+   "ini": 92.51,
+   "fim": 95.59,
+   "texto": "O Espírito Santo a opera em nós, pelo Evangelho.",
+   "bloco": 12
+  },
+  {
+   "ini": 96.16,
+   "fim": 97.45,
+   "texto": "E se a minha fé é pequena?",
+   "bloco": 13
+  },
+  {
+   "ini": 97.99,
+   "fim": 101.34,
+   "texto": "Um pai orou assim, com lágrimas: Creio, Senhor!",
+   "bloco": 13
+  },
+  {
+   "ini": 101.7,
+   "fim": 103.54,
+   "texto": "Ajuda-me na minha incredulidade.",
+   "bloco": 13
+  },
+  {
+   "ini": 104.11,
+   "fim": 105.34,
+   "texto": "E Jesus o atendeu.",
+   "bloco": 13
+  },
+  {
+   "ini": 105.88,
+   "fim": 109.16,
+   "texto": "A ponte não fica mais fraca porque alguém atravessa tremendo.",
+   "bloco": 13
+  },
+  {
+   "ini": 109.77,
+   "fim": 110.95,
+   "texto": "E o que é preciso crer?",
+   "bloco": 14
+  },
+  {
+   "ini": 111.45,
+   "fim": 113.61,
+   "texto": "Tudo o que nos é prometido no Evangelho.",
+   "bloco": 14
+  },
+  {
+   "ini": 114.06,
+   "fim": 116.22,
+   "texto": "A Igreja antiga resumiu isso no Credo:",
+   "bloco": 14
+  },
+  {
+   "ini": 116.71,
+   "fim": 120.89,
+   "texto": "Creio em Deus Pai todo-poderoso, criador do céu e da terra.",
+   "bloco": 14
+  },
+  {
+   "ini": 121.54,
+   "fim": 125.35,
+   "texto": "Nos próximos domingos, vamos percorrer o Credo, parte por parte.",
+   "bloco": 15
+  },
+  {
+   "ini": 125.81,
+   "fim": 126.29,
+   "texto": "No Sola,",
+   "bloco": 16
+  },
+  {
+   "ini": 126.29,
+   "fim": 130.53,
+   "texto": "leia o Domingo 7 do Catecismo de Heidelberg com os textos de prova.",
+   "bloco": 16
+  },
+  {
+   "ini": 130.91,
+   "fim": 133.63,
+   "texto": "Acesse solabiblia.com.br.",
+   "bloco": 16
+  },
+  {
+   "ini": 133.97,
+   "fim": 135.82,
+   "texto": "É gratuito, e sem anúncios.",
+   "bloco": 16
+  },
+  {
+   "ini": 136.19,
+   "fim": 137.56,
+   "texto": "Sola Scriptura.",
+   "bloco": 16
+  }
+ ]
+}
