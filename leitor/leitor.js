@@ -1,4 +1,4 @@
-/* Sala de leitura (/livros/, ferramentas/paginas_livros.py). Guarda só no aparelho: logos_leitor (letra, tamanho, espaço e fundo) e
+/* Sala de leitura (/livros/, ferramentas/paginas_livros.py). Guarda no aparelho: logos_leitor (letra, tamanho, espaço e fundo) e
    logos_livros ({<livro>: {cap, n, titulo, s: seção, t, lidos: {capítulo: 1}}}, o lugar onde a pessoa parou). O /ouvir.js pode
    trocar o <main> pelo do capítulo seguinte sem recarregar a página: por isso tudo aqui procura o <main> na hora e ouve os
    cliques no documento. Sem sintaxe nova: o iOS antigo precisa entender este arquivo. */
@@ -104,6 +104,7 @@
     l.cap = m.dataset.cap; l.n = +m.dataset.n; l.titulo = m.dataset.titulo; l.nome = m.dataset.nome; l.u = location.pathname; l.b = m.dataset.base; l.s = s ? s.id : ""; l.t = Date.now();
     tudo[m.dataset.livro] = l;
     gravar("logos_livros", tudo);
+    if(window.SolaLeitura && SolaLeitura.tocou) SolaLeitura.tocou();       // com conta, o lugar vai para os outros aparelhos (conta.js)
   }
   var ultimo = 0, pedido = false, relogio = null, mexeu = false;
   function rolar(){
@@ -155,6 +156,8 @@
     var m = document.querySelector("main.lv-livro");
     if(!m) return;
     var l = ler("logos_livros", {})[m.dataset.livro];
+    [].forEach.call(m.querySelectorAll(".aqui"), function(li){ li.classList.remove("aqui"); });       // pode ser chamada de novo (a conta trouxe um lugar mais novo)
+    [].forEach.call(m.querySelectorAll(".lv-aqui"), function(s){ s.parentNode.removeChild(s); });
     if(!l || !l.cap) return;
     var lidos = l.lidos || {}, itens = [].slice.call(m.querySelectorAll("li[data-cap]")), ir = document.getElementById("lvIr");
     var atual = itens.filter(function(li){ return li.dataset.cap === l.cap; })[0];
@@ -183,6 +186,8 @@
       var l = tudo[k], fim = l && (l.lidos || {})[l.cap];
       if(l && l.nome && /^\/(livros|pais|leituras)\/[a-z0-9\/-]+\/$/.test(l.u || "") && !(fim && l.u === l.b) && (!a || l.t > a.t)) a = l;
     });
+    var velho = m.querySelector(".lv-lendo");
+    if(velho) velho.parentNode.removeChild(velho);
     if(!a) return;
     var p = document.createElement("a"), b = document.createElement("b"), s = document.createElement("span"), lido = (a.lidos || {})[a.cap];
     p.className = "lv-lendo"; p.href = lido ? a.b : a.u + (/^s[0-9a-z]+$/.test(a.s || "") ? "#" + a.s : "");
@@ -191,5 +196,7 @@
     m.querySelector(".lv-sobre").insertAdjacentElement("afterend", p);
   }
   window.addEventListener("pageshow", function(ev){ if(ev.persisted && document.querySelector("main.lv-livro,#lvEstante")) location.reload(); });
+  /* chegou da conta um lugar mais novo, de outro aparelho; no meio da leitura, não mexe na página */
+  window.addEventListener("sola-leitura", function(){ mapa(); estante(); if(!mexeu) iniciar(); });
   iniciar(); mapa(); estante();
 })();

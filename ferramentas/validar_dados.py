@@ -34,7 +34,7 @@ def conferir_apelidos():
 def conferir_safari():
     """Regex com lookbehind ((?<= e (?<!) só funciona no Safari do iOS 16.4 em diante: nos iPhones mais antigos o
     arquivo inteiro deixa de carregar e o site fica sem nenhum botão (dez/2026, num iPhone 11). Fora do JS do site."""
-    nomes = ["app.js", "sw.js", "ouvir.js", "contar.js", "leitor/leitor.js"] + [f"cenas/{a.name}" for a in sorted((DATA.parent / "cenas").glob("*.js"))]
+    nomes = ["app.js", "sw.js", "ouvir.js", "contar.js", "leitor/leitor.js", "leitor/conta.js"] + [f"cenas/{a.name}" for a in sorted((DATA.parent / "cenas").glob("*.js"))]
     for nome in nomes + ["vendor/three/three.min.js"]:
         for n, linha in enumerate((DATA.parent / nome).read_text(encoding="utf-8").splitlines(), 1):
             if re.search(r"\(\?<[=!]", linha):
@@ -44,8 +44,16 @@ def conferir_safari():
             erros.append(f"ferramentas/paginas/{arq.name}: regex com lookbehind quebra o script no Safari antes do iOS 16.4")
 
 
+def conferir_conta():
+    """o endereço e a chave pública do Supabase estão no app.js e no leitor/conta.js (a sala de leitura não carrega o app)"""
+    pares = [re.search(r'CONTA = \{ url: ?"([^"]+)", chave: ?"([^"]+)"', (DATA.parent / a).read_text(encoding="utf-8")).groups() for a in ("app.js", "leitor/conta.js")]
+    if pares[0] != pares[1]:
+        erros.append("a constante CONTA do leitor/conta.js difere da do app.js")
+
+
 def main():
     conferir_apelidos()
+    conferir_conta()
     conferir_safari()
     meta = ler(DATA / "books.json")
     livros = meta["books"]

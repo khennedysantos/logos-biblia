@@ -174,7 +174,7 @@ async function testar(motor, nomeMotor, rapido) {
     await p.goto(BASE + "/livros/o-peregrino/");                      // o mapa e o botão levam de volta ao lugar
     await esperar(p, () => /a-cruz\/#s\d+/.test(document.getElementById("lvIr").getAttribute("href")) && !!document.querySelector(".lv-aqui"));
     await p.goto(BASE + "/");                                         // e a página inicial do app também
-    await esperar(p, () => document.documentElement.dataset.pronto && !!document.querySelector('.hoje-mais a[href*="/livros/o-peregrino/a-cruz/"]'));
+    await esperar(p, () => document.documentElement.dataset.pronto && !!document.querySelector('.volta-livro[href*="/livros/o-peregrino/a-cruz/"]'));
   });
   await teste("sala de leitura: os Pais da Igreja, da página de leitura à capa e à página inicial", 390, async (p) => {
     await p.goto(BASE + "/pais/agostinho/confissoes/8/12/");
@@ -198,7 +198,42 @@ async function testar(motor, nomeMotor, rapido) {
     await p.goto(BASE + "/leituras/");                              // o endereço antigo leva à estante, que mostra o livro começado
     await esperar(p, () => location.pathname === "/livros/" && /Confissões/.test((document.querySelector(".lv-lendo") || {}).textContent || "") && !!document.querySelector('.lv-obra[href="/leituras/calvino/institutas/"]'));
     await p.goto(BASE + "/");
-    await esperar(p, () => document.documentElement.dataset.pronto && !!document.querySelector('.hoje-mais a[href^="/pais/agostinho/confissoes/8/12/"]'));
+    await esperar(p, () => document.documentElement.dataset.pronto && !!document.querySelector('.volta-livro[href^="/pais/agostinho/confissoes/8/12/"]'));
+  });
+  // com conta: o lugar no livro vem do outro aparelho, os capítulos lidos se somam e o lugar novo sobe (Supabase de mentira)
+  await teste("sala de leitura: continuar no outro aparelho, com conta", 390, async (p) => {
+    const L = (cap, titulo, s, t, lidos) => ({ cap, n: 1, titulo, nome: "O Peregrino", u: `/livros/o-peregrino/${cap}/`, b: "/livros/o-peregrino/", s, t, lidos });
+    const nuvem = new Map([["estado|leitura:o-peregrino", L("a-cruz", "A Cruz", "s50", 2000, { "porta-estreita": 1 })], ["estado|leitura:intruso", { u: "https://fora.example/", b: "/x/", nome: "x", t: 9 }]]);
+    await p.route("**/nuvem-de-mentira", async (r) => {
+      if (r.request().method() === "POST") for (const x of r.request().postDataJSON()) nuvem.set(x.tipo + "|" + x.chave, x.valor);
+      await r.fulfill({ json: [...nuvem].map(([k, valor]) => ({ tipo: k.split("|")[0], chave: k.split("|")[1], valor, apagado: false, ts: 1, atualizado_em: "2027-01-01" })) });
+    });
+    await p.route("**/vendor/supabase/supabase.js", (r) => r.fulfill({ contentType: "text/javascript", body: `window.supabase = { createClient: () => {
+      const sessao = { user: { id: "u1", email: "teste@example.com" } };
+      const consulta = () => { let so = ""; const q = { then: (a, b) => fetch("/nuvem-de-mentira").then(r => r.json()).then(d => ({ data: d.filter(x => x.chave.startsWith(so)), error: null })).then(a, b) };
+        for (const m of ["select", "eq", "gte", "order", "range"]) q[m] = () => q; q.like = (c, v) => { so = v.replace("%", ""); return q; }; return q; };
+      return { auth: { getSession: async () => ({ data: { session: sessao } }), onAuthStateChange() {}, signOut: async () => ({}) }, rpc: async () => ({ data: null, error: null }),
+        from: () => ({ select: () => consulta(), upsert: async (l) => { await fetch("/nuvem-de-mentira", { method: "POST", body: JSON.stringify(l) }); return { error: null }; } }) }; } };` }));
+    await p.addInitScript((l) => { if (localStorage.getItem("sola-conta")) return;
+      localStorage.setItem("sola-conta", "{}"); localStorage.setItem("logos_sinc", JSON.stringify({ pend: {}, cursor: null, conta: "u1", ultima: 0 }));
+      localStorage.setItem("logos_livros", JSON.stringify({ "o-peregrino": l })); }, L("o-homem-do-fardo", "O homem do fardo", "s2", 1000, { "pantano-do-desanimo": 1 }));
+    await p.goto(BASE + "/livros/o-peregrino/");
+    await esperar(p, () => document.getElementById("lvIr").getAttribute("href") === "/livros/o-peregrino/a-cruz/#s50" && document.querySelectorAll(".lv-aqui").length === 1);
+    await p.goto(BASE + "/livros/o-peregrino/colina-da-dificuldade/");
+    await p.evaluate(() => scrollTo(0, 900));
+    await esperar(p, () => /"cap":"colina-da-dificuldade"/.test(localStorage.getItem("logos_livros")));
+    for (let i = 0; i < 40 && nuvem.get("estado|leitura:o-peregrino").cap !== "colina-da-dificuldade"; i++) await p.waitForTimeout(250);
+    const v = nuvem.get("estado|leitura:o-peregrino");
+    if (v.cap !== "colina-da-dificuldade" || !v.lidos["porta-estreita"] || !v.lidos["pantano-do-desanimo"]) throw new Error("a conta ficou com " + JSON.stringify(v));
+    if (await p.evaluate(() => /fora\.example/.test(localStorage.getItem("logos_livros")))) throw new Error("endereço de fora entrou no aparelho");
+    nuvem.set("estado|leitura:o-peregrino", L("feira-da-vaidade", "A Feira da Vaidade", "s200", Date.now() + 1000, {}));   // leu mais em outro aparelho
+    await p.goto(BASE + "/");
+    await esperar(p, () => document.documentElement.dataset.pronto && !!document.querySelector('.volta-livro[href="/livros/o-peregrino/feira-da-vaidade/#s200"]'));
+    await p.evaluate(() => { const s = JSON.parse(localStorage.getItem("logos_sinc")); s.conta = "u2"; localStorage.setItem("logos_sinc", JSON.stringify(s)); });
+    nuvem.set("estado|leitura:o-peregrino", L("o-rio", "O rio", "s390", Date.now() + 9000, {}));             // o estudo daqui é de outra conta: não se mistura
+    await p.goto(BASE + "/livros/o-peregrino/");
+    await p.waitForTimeout(1200);
+    if (/o-rio/.test(await p.getAttribute("#lvIr", "href"))) throw new Error("misturou o livro de outra conta");
   });
   await teste("celular: versículo → original e comentário", 390, async (p) => {
     await p.goto(BASE + "/biblia/joao/3/");

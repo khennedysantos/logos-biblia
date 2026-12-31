@@ -3,7 +3,7 @@
 Cada livro é um data/livros/<id>.json (o formato está no importador dele: ferramentas/peregrino.py). Saem daqui /livros/ (a
 estante), /livros/<id>/ (a capa, o mapa da jornada, que é o índice, e o “Para entender”) e /livros/<id>/<capítulo>/ (a leitura). O
 estilo e o comportamento ficam em leitor/leitor.css e leitor/leitor.js: letra, tamanho e fundo ao gosto de quem lê, versículo
-num toque, tempo que falta, e o lugar onde a pessoa parou (logos_livros, só no aparelho). As gravuras antigas vêm do
+num toque, tempo que falta, e o lugar onde a pessoa parou (logos_livros; com conta, leitor/conta.js leva aos outros aparelhos). As gravuras antigas vêm do
 ferramentas/gravuras_peregrino.py, e os desenhos do mapa, do ferramentas/desenhos_peregrino.py.
 
 Os parágrafos usam as classes .cf-texto e .pa-hino, as mesmas das outras páginas de leitura, para o /ouvir.js e o sola-audio os
@@ -90,6 +90,7 @@ def pagina_sala(titulo, desc, seo, corpo, classe, topo, css, extra=""):
         f'<link rel="icon" href="/favicon.svg" type="image/svg+xml">{seo}{extra}</head><body class="lv {classe}">{topo}{corpo}'
         f'<footer class="rodape">{credito_curto()}<br><em>Sola Scriptura</em> · Estudo bíblico gratuito e em português · '
         f'<a href="/">solabiblia.com.br</a></footer><script src="/leitor/leitor.js?v={versao(leitor / "leitor.js")}" defer></script>'
+        f'<script src="/leitor/conta.js?v={versao(leitor / "conta.js")}" defer></script>'
         '<script src="/contar.js" defer></script></body></html>\n')
 
 

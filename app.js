@@ -164,14 +164,14 @@ const UI = {
       feitosHoje:"{a} de {b} passos feitos", continuar:"Continuar ›", familiaTit:"Leitura diária de hoje",
       familiaSub:"Promessa do dia e Luz diária", estude:"Estude {r}", estudeSub:"Comentário de Calvino, referências e confissões",
       ler:"Ler {r}", palavra:"A palavra {l} ({t})", soPT:"As trilhas e as lições estão em português." },
-    familiaDia:"Leitura diária", livroMeio:"Seu livro", lerFamilia:"Leitura de hoje", luzDiaria:"Luz diária", promessaDia:"Promessa do dia · Spurgeon",
+    familiaDia:"Leitura diária", continuarLivro:"Continuar o livro", lerFamilia:"Leitura de hoje", luzDiaria:"Luz diária", promessaDia:"Promessa do dia · Spurgeon",
     perguntaDia:"Pergunta do dia", breveCat:"Breve Catecismo (1647)", lerCatecismo:"Ver no catecismo", pergAbrev:"P.", domingo:"Domingo", domingos:"Domingos", memorizar:"Memorizar", verResposta:"Mostrar resposta",
     planosTit:"Planos de leitura", tempoTit:"Linha do tempo", tempoPagina:"Página para compartilhar ↗", atlasTit:"Atlas bíblico", atlasDica:"ex.: Jericó, Betel, Corinto",
     atlasFonte:"Lugares: openbible.info Bible Geocoding (CC-BY) · Mapa: desenhado pelo Sola com dados do Natural Earth (domínio público) e relevo do Terrain Tiles (AWS Open Data)",
     lugarIncerto:"Localização incerta: os estudiosos não concordam onde ficava (openbible.info).", ocorrencias:"ocorrência(s) na Bíblia",
     primeira:"Primeira", ultima:"Última", distancias:"Distâncias aproximadas", verFoto:"Ver foto (Wikimedia Commons)", paginaLugar:"Página do lugar: mapa, lugares próximos e todos os versículos", semLeitura:"Marque os capítulos como lidos ao terminar e acompanhe aqui o seu progresso.",
     contaLocal:"Seu estudo fica guardado só neste aparelho. Para levar a outro, use Backup e Restaurar em “Marcações e anotações”.",
-    contaTitulo:"Continue em qualquer aparelho", contaTexto:"Entre para guardar anotações, marcações, capítulos lidos e planos na sua conta. É gratuito e opcional.",
+    contaTitulo:"Continue em qualquer aparelho", contaTexto:"Entre para guardar anotações, marcações, capítulos lidos, planos e o lugar nos livros na sua conta. É gratuito e opcional.",
     entrarGoogle:"Entrar com Google", entrarEmail:"Receber link por e-mail", linkEnviado:"Enviamos um link de acesso para", seuEmail:"seu e-mail",
     sair:"Sair", sincAgora:"Sincronizar agora", sincIndo:"Sincronizando…", sincOk:"Tudo guardado na sua conta",
     sincErro:"Sem conexão com a conta: o que você fizer fica neste aparelho e sobe depois", entrou:"Você entrou como", erroConta:"Não foi possível conectar à conta agora. Tente de novo.",
@@ -350,14 +350,14 @@ const UI = {
       feitosHoje:"{a} of {b} steps done", continuar:"Continue ›", familiaTit:"Today's daily reading",
       familiaSub:"Promise of the day and Daily Light", estude:"Study {r}", estudeSub:"Calvin's commentary, cross references and confessions",
       ler:"Read {r}", palavra:"The word {l} ({t})", soPT:"The paths and lessons are in Portuguese." },
-    familiaDia:"Daily reading", livroMeio:"Your book", lerFamilia:"Today's reading (Portuguese)", luzDiaria:"Daily Light", promessaDia:"Promise of the day · Spurgeon",
+    familiaDia:"Daily reading", continuarLivro:"Continue the book", lerFamilia:"Today's reading (Portuguese)", luzDiaria:"Daily Light", promessaDia:"Promise of the day · Spurgeon",
     perguntaDia:"Question of the day", breveCat:"Shorter Catechism (1647)", lerCatecismo:"Open in the catechism", pergAbrev:"Q.", domingo:"Lord's Day", domingos:"Lord's Days", memorizar:"Memorize", verResposta:"Show answer",
     planosTit:"Reading plans", tempoTit:"Timeline", tempoPagina:"Shareable page ↗", atlasTit:"Bible atlas", atlasDica:"e.g. Jericho, Bethel, Corinth",
     atlasFonte:"Places: openbible.info Bible Geocoding (CC-BY) · Map: drawn by Sola from Natural Earth data (public domain) with relief from Terrain Tiles (AWS Open Data)",
     lugarIncerto:"Uncertain location: scholars disagree on where it was (openbible.info).", ocorrencias:"occurrence(s) in the Bible",
     primeira:"First", ultima:"Last", distancias:"Approximate distances", verFoto:"See photo (Wikimedia Commons)", paginaLugar:"Place page (in Portuguese): map, nearby places and every verse", semLeitura:"Mark chapters as read when you finish them and follow your progress here.",
     contaLocal:"Your study is stored on this device only. To move it, use Backup and Restore under “Highlights and notes”.",
-    contaTitulo:"Pick up on any device", contaTexto:"Sign in to keep your notes, highlights, chapters read and plans in your account. Free and optional.",
+    contaTitulo:"Pick up on any device", contaTexto:"Sign in to keep your notes, highlights, chapters read, plans and your place in the books in your account. Free and optional.",
     entrarGoogle:"Sign in with Google", entrarEmail:"Email me a link", linkEnviado:"We sent a sign-in link to", seuEmail:"your email",
     sair:"Sign out", sincAgora:"Sync now", sincIndo:"Syncing…", sincOk:"Everything is saved to your account",
     sincErro:"Cannot reach your account: changes stay on this device and upload later", entrou:"Signed in as", erroConta:"Could not reach the account right now. Try again.",
@@ -536,14 +536,14 @@ const UI = {
       feitosHoje:"{a} de {b} pasos hechos", continuar:"Continuar ›", familiaTit:"Lectura diaria de hoy",
       familiaSub:"Promesa del día y Luz diaria", estude:"Estudia {r}", estudeSub:"Comentario de Calvino, referencias y confesiones",
       ler:"Leer {r}", palavra:"La palabra {l} ({t})", soPT:"Los caminos y las lecciones están en portugués." },
-    familiaDia:"Lectura diaria", livroMeio:"Tu libro", lerFamilia:"Lectura de hoy (en portugués)", luzDiaria:"Luz diaria", promessaDia:"Promesa del día · Spurgeon",
+    familiaDia:"Lectura diaria", continuarLivro:"Continuar el libro", lerFamilia:"Lectura de hoy (en portugués)", luzDiaria:"Luz diaria", promessaDia:"Promesa del día · Spurgeon",
     perguntaDia:"Pregunta del día", breveCat:"Catecismo Menor (1647)", lerCatecismo:"Ver en el catecismo", pergAbrev:"P.", domingo:"Domingo", domingos:"domingos", memorizar:"Memorizar", verResposta:"Mostrar respuesta",
     planosTit:"Planes de lectura", tempoTit:"Cronología", tempoPagina:"Página para compartir ↗", atlasTit:"Atlas bíblico", atlasDica:"ej.: Jericó, Betel, Corinto",
     atlasFonte:"Lugares: openbible.info Bible Geocoding (CC-BY) · Mapa: dibujado por Sola con datos de Natural Earth (dominio público) y relieve de Terrain Tiles (AWS Open Data)",
     lugarIncerto:"Ubicación incierta: los estudiosos no concuerdan dónde estaba (openbible.info).", ocorrencias:"aparición(es) en la Biblia",
     primeira:"Primera", ultima:"Última", distancias:"Distancias aproximadas", verFoto:"Ver foto (Wikimedia Commons)", paginaLugar:"Página del lugar (en portugués): mapa, lugares cercanos y todos los versículos", semLeitura:"Marca los capítulos como leídos al terminar y sigue aquí tu progreso.",
     contaLocal:"Tu estudio se guarda solo en este dispositivo. Para llevarlo a otro, usa Copia y Restaurar en “Resaltados y notas”.",
-    contaTitulo:"Continúa en cualquier dispositivo", contaTexto:"Entra para guardar notas, resaltados, capítulos leídos y planes en tu cuenta. Gratis y opcional.",
+    contaTitulo:"Continúa en cualquier dispositivo", contaTexto:"Entra para guardar notas, resaltados, capítulos leídos, planes y tu lugar en los libros en tu cuenta. Gratis y opcional.",
     entrarGoogle:"Entrar con Google", entrarEmail:"Recibir enlace por correo", linkEnviado:"Enviamos un enlace de acceso a", seuEmail:"tu correo",
     sair:"Salir", sincAgora:"Sincronizar ahora", sincIndo:"Sincronizando…", sincOk:"Todo guardado en tu cuenta",
     sincErro:"Sin conexión con la cuenta: los cambios quedan en este dispositivo y se suben después", entrou:"Entraste como", erroConta:"No se pudo conectar con la cuenta ahora. Inténtalo de nuevo.",
@@ -592,7 +592,7 @@ const AJUDA = {
         ["lexicoPaginas","original","Uma página para cada palavra, verbete e tema","Cada entrada do léxico tem uma página própria (como /lexico/grego/26/, ἀγάπη) com a definição, como a KJV e o interlinear a traduzem e todos os versículos onde aparece; o dicionário e os temas também (como /dicionario/alianca/ e /temas/fe/). Cada versículo também tem a sua (como /biblia/joao/3/16/), com as três traduções, o original, o começo do comentário e as referências. Abra pelo link “Página completa” ou “Página do verbete”."],
         ["temas","temas","Temas e doutrinas","Mais de 5.000 temas bíblicos (Nave), os 33 capítulos da Confissão de Fé de Westminster (1647), cada um com os textos de prova da própria Assembleia, e os credos antigos (Apostólico, Niceno, Atanásio e Calcedônia). Em “Todas as confissões e catecismos” estão também os Catecismos de Westminster, a Confissão Belga, o Catecismo de Heidelberg, os Cânones de Dort, as Confissões Batistas de Londres de 1644 e de 1689 e o Catecismo Batista."],
         ["estudos","cruz","Lutas e consolo","O que a Bíblia diz sobre ansiedade, medo, sofrimento, culpa, pornografia e esperança, com as respostas de Agostinho, Calvino, Spurgeon e dos catecismos, e o link para ler cada texto inteiro."],
-        ["sala","livro","Sala de leitura","Livros inteiros em português, com gravuras antigas e uma página feita para ler com calma: você escolhe a letra, o tamanho e o fundo, toca no número para ver o versículo citado, e o Sola guarda onde você parou. Tem O Peregrino, as Institutas de Calvino, Lutero, sermões de Spurgeon e Edwards e os Pais da Igreja."],
+        ["sala","livro","Sala de leitura","Livros inteiros em português, com gravuras antigas e uma página feita para ler com calma: você escolhe a letra, o tamanho e o fundo, toca no número para ver o versículo citado, e o Sola guarda onde você parou (com conta, em todos os seus aparelhos). Tem O Peregrino, as Institutas de Calvino, Lutero, sermões de Spurgeon e Edwards e os Pais da Igreja."],
         ["dicionario","dicionario","Dicionário","Os verbetes do dicionário bíblico de Easton: pessoas, lugares, objetos e costumes."],
         ["tempo","tempo","Linha do tempo","Os grandes acontecimentos da Bíblia em ordem, da criação à igreja, e a história da Igreja até o século XIX: os Pais, a Reforma, as confissões e o evangelho no Brasil."],
         ["atlas","atlas","Atlas","Mais de 1.300 lugares bíblicos no mapa e as viagens missionárias de Paulo."],
@@ -631,7 +631,7 @@ const AJUDA = {
         ["lexicoPaginas","original","A page for every word, entry and topic","Each lexicon entry has its own page (such as /lexico/grego/26/, ἀγάπη) with the definition, how the KJV and the interlinear render it and every verse where it occurs; so do the dictionary and the topics (such as /dicionario/alianca/ and /temas/fe/). Every verse has one too (such as /biblia/joao/3/16/), with the three translations, the original, the start of the commentary and the cross-references. All in Portuguese; open them from the “Full page” or “Entry page” link."],
         ["temas","temas","Topics and doctrines","Over 5,000 Bible topics (Nave), the 33 chapters of the Westminster Confession of Faith (1647), each with the Assembly's own proof texts, and the ancient creeds (Apostles', Nicene, Athanasian and Chalcedon). The confessions page also has the Westminster Catechisms, the Belgic Confession, the Heidelberg Catechism, the Canons of Dort, the 1644 and 1689 London Baptist Confessions and the Baptist Catechism (in Portuguese)."],
         ["estudos","cruz","Struggles and comfort","What the Bible says about anxiety, fear, suffering, guilt, pornography and hope, answered by Augustine, Calvin, Spurgeon and the catechisms (in Portuguese)."],
-        ["sala","livro","Reading room","Whole books (in Portuguese) with old engravings and a page made for quiet reading: you choose the typeface, size and background, tap a number to see the verse quoted, and Sola keeps your place. It has The Pilgrim’s Progress, Calvin’s Institutes, Luther, sermons by Spurgeon and Edwards, and the Church Fathers."],
+        ["sala","livro","Reading room","Whole books (in Portuguese) with old engravings and a page made for quiet reading: you choose the typeface, size and background, tap a number to see the verse quoted, and Sola keeps your place (with an account, on all your devices). It has The Pilgrim’s Progress, Calvin’s Institutes, Luther, sermons by Spurgeon and Edwards, and the Church Fathers."],
         ["dicionario","dicionario","Dictionary","Easton’s Bible Dictionary: people, places, objects and customs."],
         ["tempo","tempo","Timeline","The great events of the Bible in order, from creation to the church, and church history to the 19th century: the Fathers, the Reformation, the confessions."],
         ["atlas","atlas","Atlas","Over 1,300 Bible places on the map and Paul’s missionary journeys."],
@@ -670,7 +670,7 @@ const AJUDA = {
         ["lexicoPaginas","original","Una página por palabra, entrada y tema","Cada entrada del léxico tiene su propia página (como /lexico/grego/26/, ἀγάπη) con la definición, cómo la traducen la KJV y el interlineal y todos los versículos donde aparece; también el diccionario y los temas (como /dicionario/alianca/ y /temas/fe/). Cada versículo también tiene la suya (como /biblia/joao/3/16/), con las tres traducciones, el original, el inicio del comentario y las referencias. Todo en portugués; ábrelas desde el enlace “Página completa” o “Página de la entrada”."],
         ["temas","temas","Temas y doctrinas","Más de 5.000 temas bíblicos (Nave), los 33 capítulos de la Confesión de Fe de Westminster (1647), con los textos de prueba de la propia Asamblea, y los credos antiguos (Apostólico, Niceno, Atanasio y Calcedonia), en portugués. En la página de confesiones están también los Catecismos de Westminster, la Confesión Belga, el Catecismo de Heidelberg, los Cánones de Dort, las Confesiones Bautistas de Londres de 1644 y de 1689 y el Catecismo Bautista."],
         ["estudos","cruz","Luchas y consuelo","Lo que dice la Biblia sobre la ansiedad, el miedo, el sufrimiento, la culpa, la pornografía y la esperanza, con las respuestas de Agustín, Calvino, Spurgeon y los catecismos (en portugués)."],
-        ["sala","livro","Sala de lectura","Libros enteros (en portugués) con grabados antiguos y una página hecha para leer con calma: eliges la letra, el tamaño y el fondo, tocas el número para ver el versículo citado, y Sola guarda dónde te quedaste. Tiene El progreso del peregrino, la Institución de Calvino, Lutero, sermones de Spurgeon y Edwards y los Padres de la Iglesia."],
+        ["sala","livro","Sala de lectura","Libros enteros (en portugués) con grabados antiguos y una página hecha para leer con calma: eliges la letra, el tamaño y el fondo, tocas el número para ver el versículo citado, y Sola guarda dónde te quedaste (con cuenta, en todos tus dispositivos). Tiene El progreso del peregrino, la Institución de Calvino, Lutero, sermones de Spurgeon y Edwards y los Padres de la Iglesia."],
         ["dicionario","dicionario","Diccionario","El diccionario bíblico de Easton: personas, lugares, objetos y costumbres."],
         ["tempo","tempo","Cronología","Los grandes acontecimientos de la Biblia en orden, de la creación a la iglesia, y la historia de la Iglesia hasta el siglo XIX: los Padres, la Reforma, las confesiones."],
         ["atlas","atlas","Atlas","Más de 1.300 lugares bíblicos en el mapa y los viajes misioneros de Pablo."],
@@ -1260,15 +1260,16 @@ async function preencherPreviaVolta(ult){
       ${esc_.nota ? `<span class="pv-glosa">${esc(encurtarFrase(esc_.nota, 170))}</span>` : ""}
       <span class="pv-abrir">${x.previa.abrir}</span></span></span>`;
 }
-/* O livro começado na sala de leitura (/livros/): uma linha em "Também hoje" que volta ao lugar onde a pessoa parou.
-   Quem guarda é o leitor/leitor.js, em logos_livros, só neste aparelho. */
+/* O livro começado na sala de leitura (/livros/): o botão "Continuar o livro", no topo da página inicial, que volta ao lugar
+   onde a pessoa parou. Quem guarda é o leitor/leitor.js, em logos_livros; o leitor/conta.js leva para a conta. */
 function htmlLivroInicio(x){
   const todos = lerLS("logos_livros", null) || {};
   const meu = u=>/^\/(livros|pais|leituras)\/[a-z0-9\/-]+\/$/.test(u || ""), fim = l=>(l.lidos || {})[l.cap];
   const l = Object.values(todos).filter(l=>l && meu(l.u) && meu(l.b) && l.nome && !(fim(l) && l.u === l.b)).sort((a, b)=>(b.t || 0) - (a.t || 0))[0];
   if(!l) return "";
   const url = fim(l) ? l.b : l.u + (/^s[0-9a-z]+$/.test(l.s || "") ? "#" + l.s : "");   // capítulo terminado: a capa leva ao seguinte
-  return `<li><a href="${url}"><span class="hm-k">${x.livroMeio} · ${esc(String(l.nome))}</span><span class="hm-t">${esc(String(l.titulo || l.nome))}</span></a></li>`;
+  const tit = l.titulo && l.titulo !== l.nome ? encurtarFrase(String(l.titulo), 90) : "";
+  return `<a class="volta-cartao volta-livro" href="${url}"><span><small>${x.continuarLivro}</small><b>${esc(String(l.nome))}</b>${tit ? `<i>${esc(tit)}</i>` : ""}</span>${ico("seta")}</a>`;
 }
 function renderizarInicio(){
   const x = t(), ult = lerLS("logos_ultimo", null);
@@ -1283,11 +1284,12 @@ function renderizarInicio(){
   const naSemana = Object.values(est.lidos).filter(em=>+em >= domingo).length;
   const topoNovo = `
           <h1>${x.heroiTitulo}</h1>
-          <p class="mesa-texto">${x.heroiTexto}</p>`;
+          <p class="mesa-texto">${x.heroiTexto}</p>${htmlLivroInicio(x)}`;
   const topoVolta = temUlt ? `
           <p class="mesa-sobre">${x.bemVindo}</p>
           <h1>${x.voltaTit}</h1>
           <a class="volta-cartao" href="${urlCapitulo(ult.livro, ult.cap)}"><span><small>${x.continuarLeitura}</small><b>${esc(nomeLivro(ult.livro))} ${ult.cap}</b></span>${ico("seta")}</a>
+          ${htmlLivroInicio(x)}
           ${nLidos ? `<p class="volta-linha"><b>${nLidos} ${nLidos === 1 ? x.capLido1 : x.capsLidos}</b>${resumo.seq > 1 ? ` · <b>${resumo.seq} ${x.diasSeguidos}</b>` : ""}${est.metaSemana ? ` · ${x.metaSemanaCurta} ${naSemana} ${x.cm.de} ${est.metaSemana}` : ""}</p>` : ""}` : "";
   /* Quem chega pela primeira vez vê o próprio leitor (dez/2026): João 1 com "Palavra" marcada e a Estante aberta no
      λόγος, em vez de três cartões que descreviam o que o site faz. Um toque abre Jo 1:1 com o original. */
@@ -1368,7 +1370,6 @@ function renderizarInicio(){
         <span class="hm-t" id="catDiaP"></span></a></li>
       <li class="oculto" id="familiaDia"><a id="famLink" href="/familia/"><span class="hm-k">${x.familiaDia} · <span id="famFonte"></span></span>
         <span class="hm-t" id="famTit"></span></a></li>
-      ${htmlLivroInicio(x)}
     </ul></div>
     </section>
     <section class="inicio-sec novidades oculto" id="novidadesInicio"><h2>${x.novidades}</h2><div class="novidades-lista"></div></section>
@@ -3838,7 +3839,7 @@ function limparDados(){
 function exportarBackup(){
   contar("ferr:exportar");
   const dados = { marcas: est.marcas, notas: est.notas, planos: est.progresso, lidos: est.lidos, perfil: est.perfil,
-    prateleira: est.prateleira, meta: est.metaSemana, trechos: est.trechos, aulas: est.aulas, v: 3 };
+    prateleira: est.prateleira, meta: est.metaSemana, trechos: est.trechos, aulas: est.aulas, livros: lerLS("logos_livros", null) || {}, v: 3 };
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([JSON.stringify(dados, null, 1)], {type: "application/json"}));
   a.download = "sola-backup.json";
@@ -3908,6 +3909,7 @@ function importarBackup(arquivo, feito){
           for(const g of ["f", "q", "t"]) for(const [k, z] of Object.entries(v[g] || {})) if(/^\d$/.test(k)) st[g][k] = g === "t" ? String(z).slice(0, 4000) : 1;
           salvarAulas();
         }
+        if(d.livros && typeof d.livros === "object" && window.SolaLeitura) SolaLeitura.traz(d.livros);
         if(+d.meta > 0){ est.metaSemana = Math.min(500, Math.round(+d.meta)); gravarLS("logos_meta_semana", est.metaSemana); tocar("estado", "meta"); }
         if(d.planos && typeof d.planos === "object") for(const id of Object.keys(d.planos))
           est.progresso[id] = Object.assign({}, est.progresso[id], d.planos[id]);
@@ -5112,7 +5114,7 @@ function apagarDadosAparelho(){
 async function sincronizarTudo(){
   for(let i = 0; i < 40 && est.sincronizando; i++) await new Promise(r=>setTimeout(r, 250));
   await sincronizar();
-  return !Object.keys(est.sinc.pend).length;
+  return !Object.keys(est.sinc.pend).length && est.sincEstado !== "erro";
 }
 function temDadosLocais(){ return Object.keys(DADOS).some(tp=>tp !== "estado" && DADOS[tp].chaves().length); }
 async function aoMudarSessao(sessao){
@@ -5124,7 +5126,7 @@ async function aoMudarSessao(sessao){
       // este aparelho tem o estudo de outra conta: não se mistura; a pessoa decide
       if(temDadosLocais() && !confirm(t().contaOutra)){ est.sessao = null; try{ await est.sb.auth.signOut(); }catch(e){} return; }
       for(const tp of Object.keys(DADOS)) if(tp !== "estado"){ DADOS[tp].chaves().forEach(k=>DADOS[tp].por(k, null)); DADOS[tp].salvar(); }
-      try{ localStorage.removeItem("logos_ultimo"); localStorage.removeItem("logos_pub_enviado"); }catch(e){}
+      try{ localStorage.removeItem("logos_ultimo"); localStorage.removeItem("logos_livros"); localStorage.removeItem("logos_pub_enviado"); }catch(e){}
       s.pend = {}; s.cursor = null;
     } else if(!s.conta){
       // primeira vez neste aparelho: o que já existe aqui entra na conta (no mesmo item, vale o mais recente)
@@ -6064,6 +6066,8 @@ async function sincronizar(){
       if(error) throw error;
       for(const r of lote){ const k = r.tipo + "|" + r.chave; if(s.pend[k] === r.ts) delete s.pend[k]; }
     }
+    // 3. o lugar nos livros da sala de leitura (leitor/conta.js: das duas cópias, vale a mais recente)
+    if(window.SolaLeitura && await SolaLeitura.sinc(est.sb, uid)) mudou.add("estado");
     s.cursor = cursor; s.conta = uid; s.ultima = Date.now();
     estadoSinc("ok");
     agendarPublicacao();
@@ -6429,6 +6433,8 @@ async function iniciar(){
   // outro aparelho pode ter mudado algo: confere ao voltar para a aba e ao recuperar a conexão
   document.addEventListener("visibilitychange", ()=>{ if(!document.hidden && Date.now() - est.sinc.ultima > 30000) agendarSinc(300); });
   window.addEventListener("online", ()=>agendarSinc(300));
+  // voltou da sala de leitura pelo "voltar" do navegador: o botão do livro mostra o lugar de agora
+  window.addEventListener("pageshow", ev=>{ if(ev.persisted && est.pronto && est.vista === "inicio") renderizar({ manter:true }); });
 
   if("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost"))
     navigator.serviceWorker.register("/sw.js").catch(()=>{});
