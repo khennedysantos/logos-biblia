@@ -209,6 +209,12 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo):
         chave_ctx = "easton" if pasta_dados == "dictionary" else "nave"
         fonte = (f'<p class="fonte">{e(fonte_txt)} <a href="/{pasta}/#contexto">'
                  f'{"Quem foi Easton?" if chave_ctx == "easton" else "Quem foi Nave?"}</a></p>')
+        # estudos do Sola (/estudos/) que tratam do mesmo assunto: o campo "temas" de data/estudos/estudos.json
+        estudo_de = {k: x for x in json.loads((raiz / "data/estudos/estudos.json").read_text(encoding="utf-8"))
+                     for k in x["temas"][pasta_dados]}
+        faltam = [k for k in estudo_de if k not in pt]
+        if faltam:
+            raise SystemExit(f"estudos.json: tema que não existe em data/{pasta_dados}/pt: {faltam}")
         for n, k in enumerate(ordem):
             titulo = titulo_de(k, tit)
             caminho = f"/{pasta}/{enderecos[k]}/"
@@ -219,6 +225,10 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo):
                      f'<a href="/{pasta}/letra/{slug_url(titulo)[:1] or "outros"}/">{e(titulo[:1].upper())}</a></p>',
                      f'<h1>{e(titulo)}</h1>',
                      f'<p class="lex-translit">{"Easton" if pasta_dados == "dictionary" else "Nave"}{nome_en}</p>']
+            if k in estudo_de:
+                x = estudo_de[k]
+                corpo.append(f'<p class="lex-resumo"><b>Estudo no Sola:</b> <a href="/estudos/{x["id"]}/">{e(x["titulo"])}</a><br>'
+                             f'<small>{e(x["resumo"])}</small></p>')
             if pasta_dados == "dictionary":
                 corpo += [f'<p class="acv-def">{remissoes(linkar(x, info, slug_livro))}</p>' for x in linhas]
                 originais = [x for x in en.get(k, []) if x.strip()]
@@ -234,6 +244,8 @@ def gerar(raiz, site, livros, slug_livro, cortar, cabeca_seo):
                 corpo.append('<ul class="acv-linhas">' +
                              "".join(f"<li>{remissoes(linkar(x, info, slug_livro))}</li>" for x in linhas) + "</ul>")
                 desc = cortar(descricao_tema(titulo, linhas, info, raiz), 158)
+                if k in estudo_de and not re.search(r"\d+:\d+", texto_plano):   # o tema só remete a outro: a descrição fala do estudo
+                    desc = cortar(f"O que a Bíblia diz sobre {no_meio(titulo, raiz)[0]}. {estudo_de[k]['resumo']}", 158)
                 tipo_titulo = f"{natural(titulo)} na Bíblia: versículos sobre {no_meio(titulo, raiz)[0]} | Sola"
                 extra = ""
             ant, pro = (ordem[n - 1] if n else None), (ordem[n + 1] if n + 1 < len(ordem) else None)

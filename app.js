@@ -40,7 +40,7 @@ const UI = {
     comMais:"Mais de {a} neste versículo", comFalhou:"Não foi possível carregar {a} agora. Enquanto isso, fica aqui o comentário de sempre.",
     comoLer:"Como ler Agostinho", comoLerAgostinho:"São sermões pregados ao povo de Hipona no começo do século V, não notas de versículo: ele explica, aplica e às vezes se demora. Calvino recorre a ele mais do que a qualquer outro Pai, sobretudo quando fala da graça. Vale pesar à luz da Escritura as leituras alegóricas, como o sentido que ele vê nos números, e o que ele diz da necessidade do batismo.",
     notaHenry:"Calvino não comentou este livro; aqui, o comentário é de Matthew Henry, pastor puritano.",
-    fonteNave:"Nave's Topical Bible (1897), domínio público", acvPagina:"Página do verbete", fonteEaston:"Dicionário Bíblico de Easton (1897), domínio público",
+    fonteNave:"Nave's Topical Bible (1897), domínio público", acvPagina:"Página do verbete", acvEstudo:"Estudo no Sola:", fonteEaston:"Dicionário Bíblico de Easton (1897), domínio público",
     semOriginal:"Texto original indisponível para este versículo.",
     semComentario:"Ainda não há comentário para este versículo.",
     avisoIdiomaComentario:"Comentário exibido no original em inglês — tradução em andamento.",
@@ -226,7 +226,7 @@ const UI = {
     comMais:"More from {a} on this verse", comFalhou:"{a} could not be loaded right now. Here is the usual commentary meanwhile.",
     comoLer:"How to read Augustine", comoLerAgostinho:"These are sermons preached to the people of Hippo in the early fifth century, not verse notes: he explains, applies and sometimes lingers. Calvin turns to him more than to any other Father, above all on grace. Weigh by Scripture his allegorical readings, such as the meaning he finds in numbers, and what he says about the necessity of baptism.",
     notaHenry:"Calvin did not comment on this book; this commentary is by Matthew Henry, Puritan pastor.",
-    fonteNave:"Nave's Topical Bible (1897), public domain", acvPagina:"Entry page (in Portuguese)", fonteEaston:"Easton's Bible Dictionary (1897), public domain",
+    fonteNave:"Nave's Topical Bible (1897), public domain", acvPagina:"Entry page (in Portuguese)", acvEstudo:"Study on Sola:", fonteEaston:"Easton's Bible Dictionary (1897), public domain",
     semOriginal:"Original text unavailable for this verse.",
     semComentario:"No commentary available for this verse yet.",
     avisoIdiomaComentario:"Commentary shown in the original English.",
@@ -412,7 +412,7 @@ const UI = {
     comMais:"Más de {a} en este versículo", comFalhou:"No se pudo cargar {a} ahora. Mientras tanto, aquí está el comentario de siempre.",
     comoLer:"Cómo leer a Agustín", comoLerAgostinho:"Son sermones predicados al pueblo de Hipona a comienzos del siglo V, no notas de versículo: explica, aplica y a veces se detiene. Calvino recurre a él más que a ningún otro Padre, sobre todo al hablar de la gracia. Conviene pesar a la luz de la Escritura sus lecturas alegóricas, como el sentido que ve en los números, y lo que dice de la necesidad del bautismo.",
     notaHenry:"Calvino no comentó este libro; aquí el comentario es de Matthew Henry, pastor puritano.",
-    fonteNave:"Nave's Topical Bible (1897), dominio público", acvPagina:"Página de la entrada (en portugués)", fonteEaston:"Diccionario Bíblico de Easton (1897), dominio público",
+    fonteNave:"Nave's Topical Bible (1897), dominio público", acvPagina:"Página de la entrada (en portugués)", acvEstudo:"Estudio en Sola:", fonteEaston:"Diccionario Bíblico de Easton (1897), dominio público",
     semOriginal:"Texto original no disponible para este versículo.",
     semComentario:"Aún no hay comentario para este versículo.",
     avisoIdiomaComentario:"Comentario mostrado en el inglés original.",
@@ -2611,7 +2611,10 @@ async function htmlLinkAcervo(tipo, nome, x){
   const pasta = tipo==="dictionary" ? "dicionario" : "temas";
   const [tit, exc] = await Promise.all([titulos(tipo), comCache(est.enderecosAcervo, tipo, `data/${tipo}/enderecos.json`)]);
   const s = (exc && exc[nome]) || slugAcervo(tit[nome] || nome);
-  return s ? `<a class="lex-pagina" href="/${pasta}/${s}/">${x.acvPagina} ›</a>` : "";
+  // o estudo do Sola sobre o mesmo assunto (data/estudos/temas.json, do paginas_estudos.py); as páginas são em português
+  const estudo = emPT() && (await comCache(est.enderecosAcervo, "estudos", "data/estudos/temas.json"))?.[tipo]?.[nome];
+  return (estudo ? `<p class="acv-estudo">${x.acvEstudo} <a href="/estudos/${estudo[0]}/">${esc(estudo[1])} ›</a></p>` : "") +
+    (s ? `<a class="lex-pagina" href="/${pasta}/${s}/">${x.acvPagina} ›</a>` : "");
 }
 function listarVerbetes(nomes, tit, abrir){
   listarItens(nomes.map(n=>({ html: rotuloDuplo(tit, n), titulo: rotuloDuplo(tit, n), abrir: ()=>abrir(n) })));

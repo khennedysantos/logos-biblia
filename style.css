@@ -358,6 +358,8 @@ body:not([data-vista="cap"]) #navContexto,body:not([data-vista="cap"]) #btnEstud
 .lex-def{font-size:.84rem;line-height:1.58;margin:.25rem 0;color:var(--tinta-2)}
 .lex-pagina{display:inline-block;margin:.2rem 0 .1rem;font-size:.8rem;font-weight:600;color:var(--rubrica);text-decoration:none}
 .lex-pagina:hover{text-decoration:underline}
+.acv-estudo{margin:.8rem 0;padding:.65rem .85rem;border-left:3px solid var(--rubrica);background:var(--rubrica-suave);font-size:.95rem}
+.acv-estudo a{font-weight:600;color:var(--rubrica)}
 .lex-significa{display:block;margin:.5rem 0 .3rem}
 
 /* ---------- palavras-chave sublinhadas e cartão ---------- */
