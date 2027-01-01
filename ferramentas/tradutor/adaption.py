@@ -19,7 +19,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gemini_calvino as gc                               # noqa: E402
 
 URL = os.environ.get("ADAPTION_URL", "https://api.prod.adaptionlabs.ai/api/v1").rstrip("/")
-CANDIDATOS = [("deepseek", "4.1", "flash"), ("glm", "5.3", "flash")]
+# na ordem do piloto de 01/01/2027 (Spurgeon, Salmo 1); os GLM e o Qwen ficaram de fora: sentido invertido e inglês no meio
+CANDIDATOS = [("gemma", "4", "31b"), ("deepseek", "4.1", "flash")]
 # o plano gratuito aceita ~25 pedidos e ~250 mil tokens por minuto: ficamos abaixo
 PEDIDOS_MIN, TOKENS_MIN = 20, 200_000
 TETO = int(os.environ.get("ADAPTION_TETO") or 3_000_000)
