@@ -284,6 +284,25 @@ async function testar(motor, nomeMotor, rapido) {
     await p.click('.gaveta [data-autor="spurgeon"]');
     await esperar(p, () => { const g = document.querySelector(".gaveta"); return /Que condescendência/.test(g.innerText) && !/pérola/.test(g.innerText) && /Tesouro de Davi/.test(g.innerText) && !/Agostinho/.test(g.innerText) && g.querySelectorAll(".com-parte").length === 1; });
   });
+  await teste("comentário: compartilhar um trecho, e o link que abre no comentário do autor", 390, async (p) => {
+    await p.addInitScript(() => { localStorage.setItem("logos_autor_com", "calvin"); });
+    await p.goto(BASE + "/biblia/atos/28/?com=henry#v5");
+    await esperar(p, () => document.querySelector('.gaveta [data-autor="henry"][aria-pressed="true"]') && document.querySelector(".gaveta .com-enviar"));
+    if (await p.evaluate(() => localStorage.getItem("logos_autor_com")) !== "calvin") throw new Error("o link trocou o autor guardado");
+    await p.goto(BASE + "/biblia/filipenses/4/?com=calvin#v6");
+    await p.waitForSelector(".gaveta .com-enviar");
+    await p.click(".gaveta .com-enviar");
+    await p.waitForSelector(".com-frases span");
+    if (!await p.evaluate(() => document.querySelector('[data-env="imagem"]').disabled)) throw new Error("sem frase escolhida, não há o que mandar");
+    const frase = (t) => p.locator(".com-frases span", { hasText: t });
+    await frase("Pois não somos feitos de ferro").click();
+    await frase("Mas esta é a nossa consolação").click();
+    await esperar(p, () => document.querySelectorAll('.com-frases [aria-pressed="true"]').length === 2 && !document.querySelector('[data-env="imagem"]').disabled);
+    await p.click('[data-env="imagem"]');
+    await esperar(p, () => /João Calvino, Filipenses 4:6/.test((document.querySelector(".img-verso-previa img") || {}).alt || "") && document.querySelector(".img-verso-previa img").naturalHeight >= 1350);
+    await p.click(".img-voltar");
+    await esperar(p, () => document.querySelectorAll('.com-frases [aria-pressed="true"]').length === 2);
+  });
   await teste("Meu estudo: o número de versículos marcados abre a lista", 390, async (p) => {
     await p.addInitScript(() => { if (!localStorage.logos_marcas) localStorage.setItem("logos_marcas", JSON.stringify({ "PSA.51.1": "verde", "JHN.3.16": "ouro" })); });
     await p.goto(BASE + "/biblia/joao/3/");

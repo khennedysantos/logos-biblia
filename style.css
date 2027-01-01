@@ -596,6 +596,9 @@ mark.mc,span.mc{color:inherit;border-radius:.15rem;padding:.04rem 0;-webkit-box-
 .barra-trecho .cor.sel{outline:2px solid var(--tinta);outline-offset:2px}
 .barra-trecho .sep{width:1px;height:1.4rem;background:var(--borda)}
 .barra-trecho button:not(.cor){background:none;border:0;color:var(--tinta);font:inherit;padding:.3rem .3rem;cursor:pointer}
+.barra-trecho .bt-enviar{display:inline-flex;align-items:center;gap:.35rem}
+.barra-trecho .bt-enviar svg{width:1.1rem;height:1.1rem}
+.barra-trecho.fixa .bt-enviar span{display:none}  /* no celular estreito não cabe o nome */
 .barra-trecho .bt-tirar{color:var(--rubrica)!important}
 #listaNotas > h3{font:600 1.3rem var(--titulo);margin:1.3rem 0 .6rem;color:var(--tinta);outline:none}
 #listaNotas .marca-item{border:1px solid var(--borda);border-radius:var(--raio);padding:.78rem .9rem;margin-bottom:.55rem;cursor:pointer}
@@ -1380,6 +1383,19 @@ label.btn-linha{cursor:pointer}
 .img-verso-acoes button:not(.btn-ouro){background:transparent;border:1px solid var(--fio);color:var(--tinta)}
 .img-verso-acoes button:not(.btn-ouro):hover{background:var(--hover)}
 .img-verso .fonte{min-height:1em;margin:.45rem 0 0}
+.img-verso-acoes button:disabled{opacity:.45;cursor:default}
+.img-voltar{border:0;background:none;color:var(--rubrica);font:600 .84rem var(--ui);padding:.5rem 0;cursor:pointer}
+/* compartilhar um trecho do comentário: o texto com cada frase para tocar */
+.com-dica{margin:0 0 .7rem;font-size:.86rem;line-height:1.5;color:var(--tinta-2)}
+.com-frases{position:relative;max-height:min(46dvh,24rem);overflow:auto;overscroll-behavior:contain;border-block:1px solid var(--fio);padding:.5rem .15rem;
+  font-family:var(--escritura);font-size:1.06rem;line-height:1.75;color:var(--tinta)}
+.com-frases span{cursor:pointer;border-radius:.15rem;padding:.06rem 0;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.com-frases span[aria-pressed="true"]{background:var(--m-ouro)}
+@media (hover:hover){.com-frases span[aria-pressed="false"]:hover{background:var(--hover)}}
+.com-enviar{display:flex;align-items:center;gap:.4rem;margin-top:.75rem;border:1px solid var(--fio);background:transparent;color:var(--rubrica);
+  font:600 .8rem var(--ui);border-radius:var(--raio-curto);padding:.45rem .85rem;cursor:pointer}
+.com-enviar:hover{background:var(--hover)}
+.com-enviar svg{width:1rem;height:1rem}
 .convite .btn-ouro{background:var(--ouro-noite);border-color:var(--ouro-noite);color:#171512}
 #conviteDepois{border:0;background:none;color:rgba(244,239,228,.7);font-size:.8rem;cursor:pointer;padding:.28rem .2rem}
 #conviteDepois:hover{color:var(--marfim);text-decoration:underline}
