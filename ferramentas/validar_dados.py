@@ -17,6 +17,18 @@ def ler(p):
         return None
 
 
+def conferir_recados():
+    """Recado do tradutor automático gravado como se fosse o texto ("o texto que você enviou está em inglês…")."""
+    recado = re.compile(r"texto que você (?:me )?(?:enviou|mandou|forneceu)|fidelidade ao texto|versões prontas|Vou traduzi-lo"
+                        r"|modelo de linguagem|[Aa]qui está a tradução|não há texto para traduzir|citações bíblicas são traduzidas")
+    arqs = list((DATA / "commentaries").glob("*/pt/*/*.json"))
+    for pasta in ("dictionary/pt", "topics/pt", "pais", "leituras", "livros", "familia", "confissoes"):
+        arqs += (DATA / pasta).glob("*.json")
+    for arq in arqs:
+        for m in recado.finditer(arq.read_text(encoding="utf-8")):
+            erros.append(f"{arq.relative_to(DATA)}: recado do tradutor no texto: “{m.group()}”")
+
+
 def conferir_apelidos():
     """As regras do apelido da página pública estão no app.js (aviso na hora) e no supabase.sql (quem decide):
     as listas têm de ser as mesmas nos dois."""
@@ -115,6 +127,7 @@ def main():
                 ler(arq)
                 if not (DATA / "commentaries" / autor / arq.parent.name / arq.name).exists():
                     erros.append(f"commentaries/{autor}/{sub_pt}/{arq.parent.name}/{arq.name}: tradução sem o original")
+    conferir_recados()
     # os autores que ficam no Cloudflare: cada capítulo que o índice promete tem de existir no livro
     extras = (ler(DATA / "commentaries" / "autores.json") or {}).get("autores", {})
     for autor, obra in extras.items():
