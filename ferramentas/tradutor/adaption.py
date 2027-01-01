@@ -10,7 +10,12 @@ A chave vem só da variável ADAPTION_API_KEY (no GitHub Actions, o secret de me
   ADAPTION_TETO     o máximo de tokens por execução (o crédito não se renova: medir antes de gastar)
 
 Piloto, que não grava nada na tradução: traduz um capítulo já feito pelo Gemini e escreve o comparativo em texto:
-  python3 ferramentas/tradutor/adaption.py --piloto "spurgeon-salmos|1" --pasta obras --saida comparativo.txt"""
+  python3 ferramentas/tradutor/adaption.py --piloto "spurgeon-salmos|1" --pasta obras --saida comparativo.txt
+
+Prova de revisão, que também não grava nada: desfaz, só na memória, as correções já conferidas de um trecho de Calvino
+(ferramentas/correcoes_traducoes.json), pede a revisão do revisar_llm.py e conta quantos desses erros cada modelo acha:
+  python3 ferramentas/tradutor/adaption.py --piloto "revisar:ROM|8|1-15" --saida prova.txt
+A lista completa sai no log no formato do revisar_llm.py (do-log), para ser lida por gente."""
 import argparse, collections, http.client, json, os, random, re, sys, threading, time, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -289,12 +294,76 @@ def piloto(alvo, pasta, saida):
     print(resumo())
 
 
+def com_os_erros(itens):
+    """devolve ao português os erros já corrigidos: ([(id, inglês, português com erros)], [(id, de, para, início, fim)])"""
+    arq = Path(__file__).resolve().parents[1] / "correcoes_traducoes.json"
+    lista = json.loads(arq.read_text(encoding="utf-8"))
+    saida, erros = [], []
+    for i, en, pt in itens:
+        livro, cap, v = i.split("|")
+        daqui = [c for c in lista if c["a"] == f"commentaries/calvin/pt/{livro}/{cap}.json" and str(c["o"]) == v]
+        voltam = []
+        for c in reversed(daqui):                         # a última correção feita é a primeira a sair
+            if c["para"] and pt.count(c["para"]) == 1:
+                pt = pt.replace(c["para"], c["de"]); voltam.append(c)
+        erros += [(i, c["de"], c["para"], pt.index(c["de"]), pt.index(c["de"]) + len(c["de"])) for c in voltam if pt.count(c["de"]) == 1]
+        saida.append((i, en, pt))
+    return saida, erros
+
+
+def prova_revisao(trecho, saida):
+    import base64, gzip
+    import revisar_llm as rl
+    chave = os.environ.get("ADAPTION_API_KEY", "").strip()
+    if not chave:
+        print("::warning::Falta o secret ADAPTION_API_KEY: a prova de revisão foi pulada.")
+        return
+    itens, erros = com_os_erros(rl.versiculos([trecho]))
+    textos = {i: (en, pt) for i, en, pt in itens}
+    peds = rl.pedacos(itens)
+    print(f"{trecho}: {len(itens)} versículos, {sum(len(e) + len(p) for _, e, p in itens)} letras, {len(peds)} pedidos, {len(erros)} erros conhecidos")
+    gc.SISTEMA = rl.PROMPT + '''\n\nResponda SOMENTE com um objeto JSON: {"correcoes": [{"id": "...", "en": "...", "de": "...", "para": "...", "gravidade": "alta", "motivo": "..."}]}'''
+
+    def um(tarefa):
+        m, k = tarefa
+        try:
+            dados = json.loads(pedir(rl.corpo("gpt", "", peds[k])["input"], m, chave, True))
+            return m, k, [{c: str(x.get(c, "")) for c in rl.CAMPOS} for x in dados["correcoes"] if isinstance(x, dict)], ""
+        except (Falhou, ValueError, KeyError, TypeError) as e:
+            return m, k, [], f"pedido {k}: {type(e).__name__} {str(e)[:160]}"
+
+    ms = modelos(chave)
+    with ThreadPoolExecutor(8) as ex:
+        prontos = list(ex.map(um, [(m, k) for k in range(len(peds)) for m in ms]))
+    final = {"nome": "prova-adaption", "trechos": [trecho], "erros": erros, "modelos": {}}
+    linhas = [f"PROVA DE REVISÃO: {trecho}, {len(erros)} erros conhecidos"]
+    for m in ms:
+        brutas, falhas = [c for a, _, cs, _ in prontos if a == m for c in cs], [f for a, *_, f in prontos if a == m and f]
+        boas, ruins = rl.conferir(brutas, textos)
+        lugar = [(c["id"], textos[c["id"]][1].index(c["de"]), textos[c["id"]][1].index(c["de"]) + len(c["de"])) for c in boas]
+        achou = [n for n, (i, _, _, a, b) in enumerate(erros) if any(i == j and a < y and x < b for j, x, y in lugar)]
+        fora = sum(1 for j, x, y in lugar if not any(i == j and a < y and x < b for i, _, _, a, b in erros))
+        g = POR_MODELO.get(m, [0, 0, 0.0, 0])
+        final["modelos"][m] = {"lotes": [], "usd": g[2], "falhas": falhas, "correcoes": boas, "recusadas": ruins, "achou": achou}
+        linhas.append(f"{m}: achou {len(achou)} de {len(erros)}; apontou {len(boas)} pontos, {fora} deles fora da lista conhecida; "
+                      f"{len(ruins)} não casam com o texto; {g[0]} + {g[1]} tokens; falhas: {falhas or 'nenhuma'}")
+    Path(saida).write_text("\n".join(linhas) + "\n", encoding="utf-8")
+    print("\n".join(linhas))
+    b64 = base64.b64encode(gzip.compress(json.dumps(final, ensure_ascii=False).encode())).decode()
+    print("=== REVISAO-INICIO")
+    print("\n".join(b64[i:i + 4000] for i in range(0, len(b64), 4000)))
+    print("=== REVISAO-FIM", flush=True)
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--piloto", required=True, help="obra|capítulo, já traduzido pelo Gemini")
+    ap.add_argument("--piloto", required=True, help="obra|capítulo, já traduzido pelo Gemini, ou revisar:LIVRO|cap|versículos")
     ap.add_argument("--pasta", default="obras")
     ap.add_argument("--saida", default="comparativo.txt")
     a = ap.parse_args()
     # o gemini_pais.py importa este arquivo pelo nome: usa o mesmo módulo, e não uma segunda cópia
     import adaption
-    adaption.piloto(a.piloto, a.pasta, a.saida)
+    if a.piloto.startswith("revisar:"):
+        adaption.prova_revisao(a.piloto[8:], a.saida)
+    else:
+        adaption.piloto(a.piloto, a.pasta, a.saida)
