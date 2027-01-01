@@ -1387,7 +1387,7 @@ label.btn-linha{cursor:pointer}
 .img-voltar{border:0;background:none;color:var(--rubrica);font:600 .84rem var(--ui);padding:.5rem 0;cursor:pointer}
 /* compartilhar um trecho do comentário: o texto com cada frase para tocar */
 .com-dica{margin:0 0 .7rem;font-size:.86rem;line-height:1.5;color:var(--tinta-2)}
-.com-frases{position:relative;max-height:min(46dvh,24rem);overflow:auto;overscroll-behavior:contain;border-block:1px solid var(--fio);padding:.5rem .15rem;
+.com-frases{position:relative;max-height:min(46vh,24rem);overflow:auto;overscroll-behavior:contain;border-block:1px solid var(--fio);padding:.5rem .15rem;
   font-family:var(--escritura);font-size:1.06rem;line-height:1.75;color:var(--tinta)}
 .com-frases span{cursor:pointer;border-radius:.15rem;padding:.06rem 0;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .com-frases span[aria-pressed="true"]{background:var(--m-ouro)}
