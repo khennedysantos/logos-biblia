@@ -159,7 +159,7 @@ def pedir(texto, modelo, chave, em_json=False):
         if em_json:
             corpo["response_format"] = {"type": "json_object"}
         corpo = {k: v for k, v in corpo.items() if k not in SEM}
-        _vez((len(gc.SISTEMA) + 2 * len(texto)) // 3)
+        _vez((len(gc.SISTEMA) + 2 * len(texto)) // 3 + 8000)  # a folga é o raciocínio, que também conta no limite
         t0, pausa = time.time(), 0
         try:
             dados = _http("/chat/completions", chave, corpo)
@@ -318,6 +318,7 @@ def prova_revisao(trecho, saida):
     if not chave:
         print("::warning::Falta o secret ADAPTION_API_KEY: a prova de revisão foi pulada.")
         return
+    rl.TAM = int(os.environ.get("ADAPTION_TAM") or 6000)  # pedaço pequeno: com 30 mil letras, os quatro modelos juntos acharam 9 de 31
     itens, erros = com_os_erros(rl.versiculos([trecho]))
     textos = {i: (en, pt) for i, en, pt in itens}
     peds = rl.pedacos(itens)
