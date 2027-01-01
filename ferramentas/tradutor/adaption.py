@@ -338,8 +338,12 @@ def prova_revisao(trecho, saida, provar=True):
             return m, k, [], f"pedido {k}: {type(e).__name__} {str(e)[:160]}"
 
     ms = modelos(chave)
-    with ThreadPoolExecutor(8) as ex:
+    # a prova usa 8 por vez; a leitura, mais (o limite por minuto continua o do _vez), e o que falhou tem outra chance
+    with ThreadPoolExecutor(8 if provar else 20) as ex:
         prontos = list(ex.map(um, [(m, k) for k in range(len(peds)) for m in ms]))
+        if not provar:
+            de_novo = [(m, k) for m, k, _, f in prontos if f]
+            prontos = [x for x in prontos if not x[3]] + list(ex.map(um, de_novo))
     final = {"nome": "prova-adaption", "trechos": [trecho], "erros": erros, "modelos": {}}
     linhas = [f"PROVA DE REVISÃO: {trecho}, {len(erros)} erros conhecidos" if provar else f"LEITURA: {trecho}"]
     for m in ms:
