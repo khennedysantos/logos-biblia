@@ -330,7 +330,10 @@ def prova_revisao(trecho, saida, provar=True):
         m, k = tarefa
         try:
             dados = json.loads(pedir(rl.corpo("gpt", "", peds[k])["input"], m, chave, True))
-            return m, k, [{c: str(x.get(c, "")) for c in rl.CAMPOS} for x in dados["correcoes"] if isinstance(x, dict)], ""
+            pontos = [{c: str(x.get(c, "")) for c in rl.CAMPOS} for x in dados["correcoes"] if isinstance(x, dict)]
+            # cada resposta vai logo para o log: uma execução cortada no meio não perde o que já foi pago
+            print("PONTOS " + json.dumps([m, k, pontos], ensure_ascii=False), flush=True)
+            return m, k, pontos, ""
         except (Falhou, ValueError, KeyError, TypeError) as e:
             return m, k, [], f"pedido {k}: {type(e).__name__} {str(e)[:160]}"
 
