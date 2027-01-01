@@ -92,6 +92,9 @@ def pedir(texto, modelo, chave, em_json=False):
         try:
             r = json.load(urllib.request.urlopen(req, timeout=480))
             PEDIDOS[modelo] = PEDIDOS.get(modelo, 0) + 1
+            uso = r.get("usageMetadata", {})
+            print(f"    gemini · {modelo} · {uso.get('promptTokenCount', 0)} + "
+                  f"{uso.get('candidatesTokenCount', 0) + uso.get('thoughtsTokenCount', 0)} tokens · cota gratuita")
             partes = r.get("candidates", [{}])[0].get("content", {}).get("parts", [])
             return "".join(p.get("text", "") for p in partes).strip()
         except urllib.error.HTTPError as e:

@@ -10,7 +10,8 @@
 #  (até dez/2026 essa etapa era a do Calvino provisório, no branch "traducao-gemini-calvino", que ficou completo em 03/12/2026)
 # Cada um continua de onde parou até acabar; o branch vira pull request quando terminar. Também dá para rodar na mão:
 # aba Actions -> "Traduzir (Gemini)" -> Run workflow. A chave fica no secret GEMINI_API_KEY (Settings -> Secrets and
-# variables -> Actions); sem ele, não faz nada. Os tradutores vêm sempre da main (os branches guardam só o progresso).
+# variables -> Actions); sem ele, não faz nada. Com motor = adaption (secret ADAPTION_API_KEY, créditos da Adaption Labs, jan/2027),
+# as etapas 1 e 2 usam a Adaption e, no lote em que ela falhar, o Gemini; "piloto" só compara os dois num capítulo, sem gravar. Os tradutores vêm sempre da main (os branches guardam só o progresso).
 name: Traduzir (Gemini)
 
 on:
@@ -24,23 +25,59 @@ on:
         description: "Quanto tempo traduzir em cada etapa"
         default: "160"
       motor:
-        description: "Pais e leituras: gemini (cota gratuita) ou muse (Muse Spark, da Meta; secret META_API_KEY)"
+        description: "Pais e leituras: gemini (cota gratuita), muse (Muse Spark, da Meta; secret META_API_KEY) ou adaption (secret ADAPTION_API_KEY; vale também para os comentários)"
         default: "gemini"
       amostra:
         description: "Pais e leituras: traduzir só N seções para comparar, sem gravar (0 = tradução normal)"
         default: "0"
+      piloto:
+        description: "Adaption: comparar com o Gemini num capítulo de comentário já traduzido, sem gravar (ex.: spurgeon-salmos|1)"
+        default: ""
+      modelos:
+        description: "Adaption: os modelos, na ordem, separados por vírgula (vazio = os candidatos do adaption.py)"
+        default: ""
 
 permissions:
   contents: write
 
 concurrency:
   # a amostra roda ao lado de uma tradução em andamento (não grava nada)
-  group: traduzir-gemini-${{ inputs.amostra || '0' }}
+  group: traduzir-gemini-${{ inputs.amostra || '0' }}${{ inputs.piloto && '-piloto' || '' }}
   cancel-in-progress: false
 
 jobs:
+  piloto:
+    if: ${{ inputs.piloto }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    env:
+      ADAPTION_API_KEY: ${{ secrets.ADAPTION_API_KEY }}
+      ADAPTION_MODELO: ${{ inputs.modelos }}
+      ADAPTION_TETO: "300000"
+      ALVO: ${{ inputs.piloto }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Comparar com o Gemini
+        run: |
+          git fetch --depth 1 origin traducao-gemini-comentarios
+          mkdir -p /tmp/obras
+          git show "FETCH_HEAD:obras/${ALVO%%|*}.json" > "/tmp/obras/${ALVO%%|*}.json"
+          python3 -u ferramentas/tradutor/adaption.py --piloto "$ALVO" --pasta /tmp/obras --saida comparativo.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: comparativo-adaption
+          path: comparativo.txt
+          if-no-files-found: ignore
+
   familia:
-    if: ${{ (inputs.motor || 'gemini') == 'gemini' && (inputs.amostra || '0') == '0' }}
+    if: ${{ !inputs.piloto && (inputs.motor || 'gemini') == 'gemini' && (inputs.amostra || '0') == '0' }}
     runs-on: ubuntu-latest
     timeout-minutes: 175
     env:
@@ -78,13 +115,15 @@ jobs:
 
   pais:
     needs: familia
-    if: always()
+    if: ${{ always() && !inputs.piloto }}
     runs-on: ubuntu-latest
     timeout-minutes: 175
     env:
       RAMO: traducao-gemini-obras
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       META_API_KEY: ${{ secrets.META_API_KEY }}
+      ADAPTION_API_KEY: ${{ secrets.ADAPTION_API_KEY }}
+      ADAPTION_MODELO: ${{ inputs.modelos }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -95,7 +134,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           MAIN=$(git rev-parse HEAD)
           if git fetch --depth 1 origin "$RAMO"; then git checkout -B "$RAMO" FETCH_HEAD; else git checkout -B "$RAMO"; fi
-          git checkout "$MAIN" -- ferramentas/tradutor/gemini_pais.py ferramentas/tradutor/gemini_calvino.py ferramentas/tradutor/calvino_llm.py ferramentas/tradutor/muse.py ferramentas/tradutor/manual.py ferramentas/tradutor/entradas/traducoes_manuais.json
+          git checkout "$MAIN" -- ferramentas/tradutor/gemini_pais.py ferramentas/tradutor/gemini_calvino.py ferramentas/tradutor/calvino_llm.py ferramentas/tradutor/muse.py ferramentas/tradutor/adaption.py ferramentas/tradutor/manual.py ferramentas/tradutor/entradas/traducoes_manuais.json
           # obra nova na main (importada pelo pais_ccel.py) que o branch ainda não tem
           for f in $(git ls-tree --name-only "$MAIN" data/pais/ data/leituras/); do [ -e "$f" ] || git checkout "$MAIN" -- "$f"; done
       - uses: actions/setup-python@v5
@@ -106,7 +145,7 @@ jobs:
           MOTOR="${{ inputs.motor || 'gemini' }}"
           if [ "$MOTOR" = muse ] && [ -z "$META_API_KEY" ]; then echo "Falta o secret META_API_KEY"; exit 1; fi
           if [ "$MOTOR" = gemini ] && [ -z "$GEMINI_API_KEY" ]; then echo "Falta o secret GEMINI_API_KEY"; exit 0; fi
-          PARALELO=1; [ "$MOTOR" = muse ] && PARALELO=4
+          PARALELO=1; [ "$MOTOR" = gemini ] || PARALELO=4
           python3 ferramentas/tradutor/gemini_pais.py --motor "$MOTOR" --paralelo "$PARALELO" \
             --amostra "${{ inputs.amostra || '0' }}" --minutos "${{ inputs.minutos || '160' }}"
           [ -e trabalho/amostra_$MOTOR.md ] && cat trabalho/amostra_$MOTOR.md >> "$GITHUB_STEP_SUMMARY" || true
@@ -121,12 +160,14 @@ jobs:
 
   comentarios:
     needs: pais
-    if: ${{ always() && (inputs.motor || 'gemini') == 'gemini' && (inputs.amostra || '0') == '0' }}
+    if: ${{ always() && !inputs.piloto && (inputs.motor || 'gemini') != 'muse' && (inputs.amostra || '0') == '0' }}
     runs-on: ubuntu-latest
     timeout-minutes: 175
     env:
       RAMO: traducao-gemini-comentarios
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      ADAPTION_API_KEY: ${{ secrets.ADAPTION_API_KEY }}
+      ADAPTION_MODELO: ${{ inputs.modelos }}
       FONTE: https://raw.githubusercontent.com/khennedysantos/sola-audio/main/comentarios/dados
       OBRAS: agostinho-joao spurgeon-salmos      # nesta ordem (o gemini_pais.py segue a do alfabeto)
     steps:
@@ -148,8 +189,10 @@ jobs:
           python-version: "3.12"
       - name: Traduzir
         run: |
-          if [ -z "$GEMINI_API_KEY" ]; then echo "Falta o secret GEMINI_API_KEY"; exit 0; fi
-          python3 -u ferramentas/tradutor/gemini_pais.py --pasta obras --minutos "${{ inputs.minutos || '160' }}"
+          MOTOR="${{ inputs.motor || 'gemini' }}"
+          if [ -z "$GEMINI_API_KEY" ] && { [ "$MOTOR" = gemini ] || [ -z "$ADAPTION_API_KEY" ]; }; then echo "Falta o secret GEMINI_API_KEY"; exit 0; fi
+          PARALELO=1; [ "$MOTOR" = gemini ] || PARALELO=4
+          python3 -u ferramentas/tradutor/gemini_pais.py --pasta obras --motor "$MOTOR" --paralelo "$PARALELO" --minutos "${{ inputs.minutos || '160' }}"
       - name: Gravar o progresso no branch
         if: always()
         run: |
