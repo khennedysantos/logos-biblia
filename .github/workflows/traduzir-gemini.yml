@@ -31,7 +31,7 @@ on:
         description: "Pais e leituras: traduzir só N seções para comparar, sem gravar (0 = tradução normal)"
         default: "0"
       piloto:
-        description: "Adaption: comparar com o Gemini num capítulo de comentário já traduzido, sem gravar (ex.: spurgeon-salmos|1)"
+        description: "Adaption: comparar com o Gemini num capítulo de comentário já traduzido, sem gravar (ex.: spurgeon-salmos|1), ou a prova de revisão (revisar:ROM|8|1-15)"
         default: ""
       modelos:
         description: "Adaption: os modelos, na ordem, separados por vírgula (vazio = os candidatos do adaption.py)"
@@ -67,6 +67,7 @@ jobs:
           python-version: "3.12"
       - name: Comparar com o Gemini
         run: |
+          case "$ALVO" in revisar:*) ADAPTION_TETO=600000 python3 -u ferramentas/tradutor/adaption.py --piloto "$ALVO" --saida comparativo.txt; exit;; esac
           git fetch --depth 1 origin traducao-gemini-comentarios
           mkdir -p /tmp/obras
           git show "FETCH_HEAD:obras/${ALVO%%|*}.json" > "/tmp/obras/${ALVO%%|*}.json"
