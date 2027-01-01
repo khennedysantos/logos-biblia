@@ -29,7 +29,7 @@ const UI = {
     doutSelo:"Confissão de Westminster", doutLista:"Confissão de Fé de Westminster (1647) — ou digite um tema", doutPagina:"Página do capítulo, com o texto das provas", doutMais:"continua no capítulo", doutTodos:"Todas as confissões e catecismos", credoSelo:"Credo antigo", credoLer:"Ler o texto completo, com notas",
     doutFonte:"Confissão de Fé de Westminster (1647), domínio público, com os textos de prova da Assembleia; tradução automática do original inglês.",
     conteudoEN:"Conteúdo no original em inglês — tradução em andamento.",
-    tradAuto:"Tradução automática do original em inglês.", tradProvisoria:"Tradução automática provisória, feita com um tradutor gratuito; ela será melhorada no futuro.", lerMais:"Ler mais", lerMenos:"Recolher", compartilhar:"Compartilhar", gerandoImagem:"Gerando…", imgTitulo:"Imagem do versículo", imgFormato:"Formato", imgTema:"Tema", imgFeed:"Feed (4:5)", imgStories:"Stories (9:16)", imgClaro:"Claro", imgEscuro:"Escuro", imgBaixar:"Baixar", imgCopiar:"Copiar imagem", imgCopiada:"Imagem copiada.", imgSemCopiar:"Este navegador não deixou copiar; use Baixar.",
+    tradAuto:"Tradução automática do original em inglês.", tradProvisoria:"Tradução automática provisória, feita com um tradutor gratuito; ela será melhorada no futuro.", lerMais:"Ler mais", lerMenos:"Recolher", compartilhar:"Compartilhar", gerandoImagem:"Gerando…", imgTitulo:"Imagem do versículo", imgFormato:"Formato", imgTema:"Tema", imgFeed:"Feed (4:5)", imgStories:"Stories (9:16)", imgClaro:"Claro", imgEscuro:"Escuro", imgBaixar:"Baixar", imgCopiar:"Copiar imagem", imgCopiada:"Imagem copiada.", imgSemCopiar:"Este navegador não deixou copiar; use Baixar.", comEnviar:"Compartilhar comentário", comEnviarDica:"{a}, {r}. Toque nas frases que quer mandar.", comEscolhidas:["1 frase escolhida.","{n} frases escolhidas."], comGrande:"É texto demais para uma imagem: escolha menos frases ou mande como texto.", comFazerImagem:"Fazer imagem", comMandarTexto:"Mandar texto", comCopiarTexto:"Copiar texto", comCopiarLink:"Copiar link", comTextoCopiado:"Texto copiado, com o link.", comLinkCopiado:"Link copiado.", comImgTit:"Imagem do comentário", comTrocar:"Trocar o trecho", comSobre:"Comentário de {r}", comSermao:"Sermão sobre {r}", comTradSola:"Tradução do Sola",
     comRef:"Comentário referente ao v.", comBloco:"(o comentário cobre um bloco de versículos)",
     comInicio:"Neste capítulo, o comentário começa no v.",
     semLivroCalvin:"Ainda não há comentário para este livro.",
@@ -215,7 +215,7 @@ const UI = {
     doutSelo:"Westminster Confession", doutLista:"Westminster Confession of Faith (1647) — or type a topic", doutPagina:"Chapter page with the proof texts (in Portuguese)", doutMais:"continues in the chapter", doutTodos:"All creeds, confessions and catechisms (in Portuguese)", credoSelo:"Ancient creed", credoLer:"Read the full text (in Portuguese)",
     doutFonte:"Westminster Confession of Faith (1647), public domain, with the Westminster Assembly's proof texts.",
     conteudoEN:"Content in the original English.",
-    tradAuto:"", tradProvisoria:"", lerMais:"Read more", lerMenos:"Show less", compartilhar:"Share", gerandoImagem:"Creating…", imgTitulo:"Verse image", imgFormato:"Format", imgTema:"Theme", imgFeed:"Feed (4:5)", imgStories:"Stories (9:16)", imgClaro:"Light", imgEscuro:"Dark", imgBaixar:"Download", imgCopiar:"Copy image", imgCopiada:"Image copied.", imgSemCopiar:"This browser did not allow copying; use Download.",
+    tradAuto:"", tradProvisoria:"", lerMais:"Read more", lerMenos:"Show less", compartilhar:"Share", gerandoImagem:"Creating…", imgTitulo:"Verse image", imgFormato:"Format", imgTema:"Theme", imgFeed:"Feed (4:5)", imgStories:"Stories (9:16)", imgClaro:"Light", imgEscuro:"Dark", imgBaixar:"Download", imgCopiar:"Copy image", imgCopiada:"Image copied.", imgSemCopiar:"This browser did not allow copying; use Download.", comEnviar:"Share commentary", comEnviarDica:"{a}, {r}. Tap the sentences you want to send.", comEscolhidas:["1 sentence selected.","{n} sentences selected."], comGrande:"Too much text for an image: select fewer sentences or send it as text.", comFazerImagem:"Make image", comMandarTexto:"Send text", comCopiarTexto:"Copy text", comCopiarLink:"Copy link", comTextoCopiado:"Text copied, with the link.", comLinkCopiado:"Link copied.", comImgTit:"Commentary image", comTrocar:"Change the excerpt", comSobre:"Commentary on {r}", comSermao:"Sermon on {r}", comTradSola:"",
     comRef:"Commentary on v.", comBloco:"(the commentary covers a block of verses)",
     comInicio:"In this chapter, the commentary begins at v.",
     semLivroCalvin:"No commentary available for this book yet.",
@@ -401,7 +401,7 @@ const UI = {
     doutSelo:"Confesión de Westminster", doutLista:"Confesión de Fe de Westminster (1647) — o escribe un tema", doutPagina:"Página del capítulo (en portugués)", doutMais:"continúa en el capítulo", doutTodos:"Todas las confesiones y catecismos (en portugués)", credoSelo:"Credo antiguo", credoLer:"Leer el texto completo (en portugués)",
     doutFonte:"Confesión de Fe de Westminster (1647), dominio público, con los textos de prueba de la Asamblea; traducción automática al portugués del original inglés.",
     conteudoEN:"Contenido en el inglés original.",
-    tradAuto:"", tradProvisoria:"", lerMais:"Leer más", lerMenos:"Ocultar", compartilhar:"Compartir", gerandoImagem:"Generando…", imgTitulo:"Imagen del versículo", imgFormato:"Formato", imgTema:"Tema", imgFeed:"Feed (4:5)", imgStories:"Stories (9:16)", imgClaro:"Claro", imgEscuro:"Oscuro", imgBaixar:"Descargar", imgCopiar:"Copiar imagen", imgCopiada:"Imagen copiada.", imgSemCopiar:"Este navegador no permitió copiar; usa Descargar.",
+    tradAuto:"", tradProvisoria:"", lerMais:"Leer más", lerMenos:"Ocultar", compartilhar:"Compartir", gerandoImagem:"Generando…", imgTitulo:"Imagen del versículo", imgFormato:"Formato", imgTema:"Tema", imgFeed:"Feed (4:5)", imgStories:"Stories (9:16)", imgClaro:"Claro", imgEscuro:"Oscuro", imgBaixar:"Descargar", imgCopiar:"Copiar imagen", imgCopiada:"Imagen copiada.", imgSemCopiar:"Este navegador no permitió copiar; usa Descargar.", comEnviar:"Compartir comentario", comEnviarDica:"{a}, {r}. Toca las frases que quieres enviar.", comEscolhidas:["1 frase elegida.","{n} frases elegidas."], comGrande:"Es demasiado texto para una imagen: elige menos frases o envíalo como texto.", comFazerImagem:"Hacer imagen", comMandarTexto:"Enviar texto", comCopiarTexto:"Copiar texto", comCopiarLink:"Copiar enlace", comTextoCopiado:"Texto copiado, con el enlace.", comLinkCopiado:"Enlace copiado.", comImgTit:"Imagen del comentario", comTrocar:"Cambiar el fragmento", comSobre:"Comentario de {r}", comSermao:"Sermón sobre {r}", comTradSola:"",
     comRef:"Comentario sobre el v.", comBloco:"(el comentario abarca un bloque de versículos)",
     comInicio:"En este capítulo, el comentario comienza en el v.",
     semLivroCalvin:"Aún no hay comentario para este libro.",
@@ -598,7 +598,7 @@ const AJUDA = {
         ["atlas","atlas","Atlas","Mais de 1.300 lugares bíblicos no mapa e as viagens missionárias de Paulo."],
         ["tresd","cubo","A Bíblia em 3D","Entre na arca de Noé, no tabernáculo e no templo de Salomão, fique ao lado de Golias e veja o túmulo vazio. Clique no chão para andar até lá, arraste para olhar em volta e toque em cada peça para ver as medidas e os versículos. Nos capítulos que têm cena, como Êxodo 25, o botão “Ver em 3D” leva direto à peça que você está lendo."]]],
       ["Seu estudo", [
-        ["marcar","anotacoes","Marcar, anotar e compartilhar","Toque num versículo para marcá-lo com uma das quatro cores de lápis seco, escrever uma anotação, copiar o texto ou compartilhá-lo como imagem. No comentário de Calvino ou de Henry, selecione um trecho para marcá-lo também, ou para levá-lo à anotação do versículo."],
+        ["marcar","anotacoes","Marcar, anotar e compartilhar","Toque num versículo para marcá-lo com uma das quatro cores de lápis seco, escrever uma anotação, copiar o texto ou compartilhá-lo como imagem. No comentário, selecione um trecho para marcá-lo também, ou para levá-lo à anotação do versículo; em “Compartilhar comentário”, toque nas frases e mande como imagem, texto ou link."],
         ["notas","anotacoes","Marcações e anotações","Os versículos marcados (com o texto e o filtro por cor), as suas anotações e os trechos marcados nos comentários num só lugar. Em Meu estudo, toque no número de versículos marcados ou de anotações para abrir."],
         ["planos","planos","Planos de leitura","A Bíblia em um ano, o plano de M'Cheyne (4 leituras por dia, com o Novo Testamento e os Salmos duas vezes), o Novo Testamento em 90 dias, Salmos e Provérbios e os catecismos: Heidelberg em 52 Domingos, Breve Catecismo e Catecismo Batista em 52 semanas (as perguntas e respostas abrem no próprio plano; o botão Memorizar esconde as respostas para você tentar lembrar antes de ver). O Sola lembra em que dia você está. Na página inicial, a pergunta do dia percorre o Breve Catecismo."],
         ["caminho","lampada","Seu caminho: as aulas","Para aprender do começo: aulas de uns dez minutos em que você aprende, faz na própria Bíblia e confere se entendeu. As etapas Começar e Fundamentos já estão prontas, com 24 aulas. Junto vem a leitura de cada dia, com o tempo e os assuntos que você escolher. O progresso fica guardado, e você pode parar no meio e continuar depois. Fica em Estudar › Seu caminho e na página inicial."],
@@ -637,7 +637,7 @@ const AJUDA = {
         ["atlas","atlas","Atlas","Over 1,300 Bible places on the map and Paul’s missionary journeys."],
         ["tresd","cubo","The Bible in 3D","Walk into Noah’s ark, the tabernacle and Solomon’s temple, stand next to Goliath and see the empty tomb. Click the floor to walk there, drag to look around and tap each piece to see its measures and verses (in Portuguese). In chapters that have a scene, like Exodus 25, “See in 3D” takes you straight to the piece you are reading about."]]],
       ["Your study", [
-        ["marcar","anotacoes","Highlight, note and share","Tap a verse to highlight it in one of four colors, write a note, copy it or share it as an image. In Calvin's or Henry's commentary, select a passage to highlight it too, or to add it to the verse note."],
+        ["marcar","anotacoes","Highlight, note and share","Tap a verse to highlight it in one of four colors, write a note, copy it or share it as an image. In the commentary, select a passage to highlight it too, or to add it to the verse note; under “Share commentary”, tap the sentences and send them as an image, text or link."],
         ["notas","anotacoes","Highlights and notes","Your highlighted verses (with their text and a colour filter), your notes and the passages marked in the commentaries, all in one place. In My study, tap the number of highlighted verses or notes to open it."],
         ["planos","planos","Reading plans","The Bible in a year, M'Cheyne's plan (4 readings a day, with the New Testament and the Psalms twice), the New Testament in 90 days, Psalms and Proverbs, and the catechisms: Heidelberg in 52 Lord's Days, the Shorter Catechism and the Baptist Catechism in 52 weeks (the questions and answers open right in the plan; the Memorize button hides the answers so you can try to recall them first). Sola remembers your day. On the home page, the question of the day goes through the Shorter Catechism."],
         ["caminho","lampada","Your path: the lessons","Start from the beginning: ten-minute lessons in which you learn, do it in the Bible itself and check that you understood (the lessons are in Portuguese). Each day's reading comes along, with the time and subjects you choose. In Study › Your path."],
@@ -676,7 +676,7 @@ const AJUDA = {
         ["atlas","atlas","Atlas","Más de 1.300 lugares bíblicos en el mapa y los viajes misioneros de Pablo."],
         ["tresd","cubo","La Biblia en 3D","Entra en el arca de Noé, en el tabernáculo y en el templo de Salomón, ponte al lado de Goliat y mira la tumba vacía. Haz clic en el suelo para caminar hasta allí, arrastra para mirar alrededor y toca cada pieza para ver sus medidas y versículos (en portugués). En los capítulos que tienen escena, como Éxodo 25, “Ver en 3D” lleva directo a la pieza que estás leyendo."]]],
       ["Tu estudio", [
-        ["marcar","anotacoes","Resaltar, anotar y compartir","Toca un versículo para resaltarlo en uno de cuatro colores, anotar, copiarlo o compartirlo como imagen. En el comentario de Calvino o de Henry, selecciona un fragmento para resaltarlo también, o para llevarlo a la nota del versículo."],
+        ["marcar","anotacoes","Resaltar, anotar y compartir","Toca un versículo para resaltarlo en uno de cuatro colores, anotar, copiarlo o compartirlo como imagen. En el comentario, selecciona un fragmento para resaltarlo también, o para llevarlo a la nota del versículo; en “Compartir comentario”, toca las frases y envíalas como imagen, texto o enlace."],
         ["notas","anotacoes","Resaltados y notas","Los versículos resaltados (con el texto y un filtro por color), tus notas y los pasajes marcados en los comentarios en un solo lugar. En Mi estudio, toca el número de versículos resaltados o de notas para abrirlo."],
         ["planos","planos","Planes de lectura","La Biblia en un año, el plan de M'Cheyne (4 lecturas por día, con el Nuevo Testamento y los Salmos dos veces), el Nuevo Testamento en 90 días, Salmos y Proverbios y los catecismos: Heidelberg en 52 domingos, Catecismo Menor y Catecismo Bautista en 52 semanas (las preguntas y respuestas se abren en el propio plan; el botón Memorizar oculta las respuestas para que intentes recordarlas antes). Sola recuerda tu día. En la página de inicio, la pregunta del día recorre el Catecismo Menor."],
         ["caminho","lampada","Tu camino: las lecciones","Empieza desde el principio: lecciones de unos diez minutos en las que aprendes, lo haces en la propia Biblia y compruebas si entendiste (están en portugués). Junto viene la lectura de cada día, con el tiempo y los temas que elijas. En Estudiar › Tu camino."],
@@ -1030,7 +1030,14 @@ function rotaDe(caminho, hash){
   if(m) return { vista:"escola", aula: m[1] || "" };
   return caminho === "/" || caminho === "/index.html" ? { vista:"inicio" } : null;
 }
-function lerRota(){ return rotaDe(location.pathname, location.hash) || { vista:"inicio" }; }   // endereço desconhecido (404): início
+/* ?com=calvin no endereço de um versículo (o link de "Compartilhar comentário"): abre o comentário daquele autor.
+   A escolha vale só para esta visita: não troca o autor que a pessoa guardou. */
+function lerRota(){
+  const r = rotaDe(location.pathname, location.hash) || { vista:"inicio" };   // endereço desconhecido (404): início
+  const autor = new URLSearchParams(location.search).get("com");
+  if(r.vista === "cap" && r.v && AUTORES_COM.includes(autor)){ r.abrir = "comentario"; r.autor = autor; }
+  return r;
+}
 function urlAtual(){
   return est.vista==="inicio" ? "/" : est.vista==="livro" ? urlLivro(est.livro) : est.vista==="perfil" ? urlPerfilPublico(est.apelidoPub)
     : est.vista==="escola" ? urlAula(est.aula)
@@ -1050,6 +1057,7 @@ function navegar(r, op){
   est.vista = r.vista;
   if(r.livro) est.livro = r.livro;
   if(r.vista==="perfil") est.apelidoPub = r.apelido;
+  if(r.autor) est.autorCom = r.autor;
   if(r.vista==="cap"){ est.cap = r.cap; est.alvoV = r.v || 0; est.abrir = r.abrir || null; contar("pag:cap"); contar("livro:" + r.livro); }
   else { est.alvoV = 0; est.abrir = null; if(r.vista === "inicio") contar("pag:inicio"); }
   const feito = renderizar(Object.assign({ nav:true }, op));
@@ -1938,11 +1946,13 @@ function htmlComentarioCorpo(com, v, x, resumir){
   const provisoria = com.__pt && ((est.livrosCom || {}).provisorio || []).includes(est.livro);
   const aviso = est.idioma==="en" ? "" : (com.__pt ? (provisoria ? x.tradProvisoria : x.tradAuto) : x.avisoIdiomaComentario);
   const henry = com.__autor === "henry" && !(com.__autores || []).includes("calvin") ? `<p class="aviso-idioma">${x.notaHenry}</p>` : "";
-  return `${escolha}${henry}${nota}<p class="comentario-texto${longo ? " recolhido" : ""}" data-cv="${est.livro}.${est.cap}.${achado.v}" data-ca="${com.__autor}" data-vv="${v}">${linkarRefsTexto(achado.texto)}</p>
+  return `${escolha}${henry}${nota}<p class="comentario-texto${longo ? " recolhido" : ""}" data-cv="${est.livro}.${est.cap}.${achado.v}" data-ca="${com.__autor}" data-vv="${v}"${com.__pt ? " data-pt" : ""}>${linkarRefsTexto(achado.texto)}</p>
     ${longo ? `<button type="button" class="ler-mais" aria-expanded="false">${x.lerMais}</button>` : ""}
+    ${botaoEnviarCom(x)}
     <p class="fonte">${x.fonte}: ${autorComentario(com, x)} · ${linkCorrecao(`Comentário, ${refStr(est.livro, est.cap, achado.v)}`, x)}</p>
     ${aviso ? `<p class="aviso-idioma">${aviso}</p>` : ""}`;
 }
+function botaoEnviarCom(x){ return `<button type="button" class="com-enviar">${ico("compartilhar")} ${x.comEnviar}</button>`; }
 /* Os botões para trocar de autor, só onde há mais de um naquele capítulo. */
 function htmlEscolhaAutor(com, x){
   const nomes = x.nomesAutor, lista = com.__autores || [];
@@ -1956,7 +1966,7 @@ function htmlEscolhaAutor(com, x){
 function htmlSecoesAutor(com, achado, v, x){
   const { k, s } = achado.texto, nome = x.nomesAutor[com.__autor];
   const um = ([rot, texto])=>`${rot ? `<p class="com-parte">${esc(rot)}</p>` : ""}
-    <p class="comentario-texto" data-cv="${est.livro}.${est.cap}.${achado.v}" data-ca="${com.__autor}" data-vv="${v}">${linkarRefsTexto(texto)}</p>`;
+    <p class="comentario-texto" data-cv="${est.livro}.${est.cap}.${achado.v}" data-ca="${com.__autor}" data-vv="${v}"${com.__pt ? " data-pt" : ""}>${linkarRefsTexto(texto)}</p>${botaoEnviarCom(x)}`;
   const resto = s.filter((_, i)=>i !== k);
   return `${um(s[k])}
     ${resto.length ? `<details class="com-mais"><summary>${x.comMais.replace("{a}", nome)} (${resto.length})</summary>${resto.map(um).join("")}</details>` : ""}
@@ -3400,7 +3410,6 @@ function verificarEstante(){
 }
 function ligarEstante(){
   est.estudoSegue = !!lerLS("logos_estudo_segue", false);
-  est.autorCom = localStorage.getItem("logos_autor_com") || "";
   aplicarSegue();
   $("estudoRef").addEventListener("click", irVersoEstudo);
   $("estudoRef").addEventListener("keydown", (e)=>{ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); irVersoEstudo(); } });
@@ -3623,7 +3632,7 @@ async function desenharVerso(v, formato, tema){
   return { cv, ref, nome: `${normStr(ref).replace(/[^a-z0-9]+/g, "-")}${stories ? "-stories" : ""}.png` };   // sem acento: o Chrome descarta nomes com "ã"
 }
 /* Janela com a prévia: escolhe formato e tema, e compartilha (celular), baixa ou copia a imagem. */
-async function abrirImagem({ titulo, desenhar, texto }){
+async function abrirImagem({ titulo, desenhar, texto, voltar }){
   const x = t();
   document.querySelector(".img-verso-fundo")?.remove();
   let formato = lerLS("logos_img_formato", "feed"), tema = lerLS("logos_img_tema", "claro");
@@ -3641,8 +3650,10 @@ async function abrirImagem({ titulo, desenhar, texto }){
     <div class="img-verso-previa"><img alt=""></div>
     <div class="img-verso-acoes"><button class="btn-ouro" id="imgCompartilhar">${x.compartilhar}</button><button id="imgBaixar">${x.imgBaixar}</button><button id="imgCopiar">${x.imgCopiar}</button></div>
     <p class="fonte" role="status" id="imgVersoAviso"></p>
+    ${voltar ? `<button type="button" class="img-voltar">‹ ${x.comTrocar}</button>` : ""}
   </div>`;
   document.body.appendChild(fundo);
+  if(voltar) fundo.querySelector(".img-voltar").addEventListener("click", ()=>{ fechar(); voltar(); });
   const img = fundo.querySelector("img"), aviso = $("imgVersoAviso");
   let atual = null, blob = null;
   const fechar = ()=>{ fundo.remove(); document.removeEventListener("keydown", tecla); if(img.src) URL.revokeObjectURL(img.src); };
@@ -3690,13 +3701,134 @@ function compartilharVerso(v){
     texto: (a)=>`${a.ref} — https://solabiblia.com.br${urlCapitulo(est.livro, est.cap, v)}` });
 }
 
+/* ---------- compartilhar um trecho do comentário ----------
+   O comentário inteiro não cabe numa imagem (o de Calvino tem ~2 mil letras), então a pessoa escolhe as frases. Elas
+   são sempre inteiras e seguidas: assim ninguém corta a frase no meio nem junta pedaços que o autor não juntou. */
+const LIM_IMAGEM_COM = 600, LIM_TEXTO_COM = 1500;
+/* As frases do texto, em [início, fim). O número do versículo ("28. E sabemos") fica com a primeira frase, e a
+   referência entre parênteses, com a frase de antes. Sem lookbehind (iPhones antigos). */
+function frasesDe(texto){
+  const lista = [], re = /\n\s*|[.!?…]+[”"’»)\]]*\s+/g;
+  let ini = 0, m;
+  const por = (fim)=>{ if(texto.slice(ini, fim).trim()) lista.push([ini, fim]); ini = fim; };
+  while((m = re.exec(texto))){
+    const fim = m.index + m[0].length, prox = texto[fim] || "";
+    if(!m[0].includes("\n")){
+      if(!/[“"‘«]/.test(prox) && prox === prox.toLowerCase()) continue;
+      const antes = texto.slice(ini, m.index), pal = antes.split(/[\s(“"‘]/).pop();
+      if(m[0][0] === "." && (/^\s*\d{1,3}$/.test(antes) || /^([A-Za-z]|[IVXLC]+|St|Sr|Sra|Dr|Sto|Sta|cf|caps?|vv?|vol|pp?)$/.test(pal))) continue;
+    }
+    por(fim);
+  }
+  por(texto.length);
+  return lista;
+}
+function dadosEnvio(el){
+  const x = t(), [l, c, v] = el.dataset.cv.split("."), ref = refStr(l, +c, +v), a = el.dataset.ca;
+  return { ref, autor: autorPorId(a, x).split(" (")[0], pt: "pt" in el.dataset,
+    sobre: (a === "agostinho" ? x.comSermao : x.comSobre).replace("{r}", ref),
+    url: `https://solabiblia.com.br${urlCapitulo(l, +c)}?com=${a}#v${v}` };
+}
+/* sel: [início, fim) de uma seleção no texto; ficam escolhidas as frases que ela toca. */
+function escolherTrecho(el, sel){
+  const x = t(), texto = el.textContent, frases = frasesDe(texto), d = dadosEnvio(el);
+  let de = -1, ate = -1;
+  if(sel) frases.forEach(([a, b], i)=>{ if(a < sel[1] && a + texto.slice(a, b).trimEnd().length > sel[0]){ if(de < 0) de = i; ate = i; } });
+  const trecho = (a = de, b = ate)=>a < 0 ? "" : texto.slice(frases[a][0], frases[b][1]).replace(a ? /^/ : /^\s*\d{1,3}\.?\s+/, "").trim().replace(/\s+/g, " ");
+  document.querySelector(".img-verso-fundo")?.remove();
+  const celular = !!navigator.share && matchMedia("(pointer: coarse)").matches;
+  const fundo = document.createElement("div");
+  fundo.className = "img-verso-fundo";
+  fundo.innerHTML = `<div class="img-verso" role="dialog" aria-modal="true" aria-labelledby="comEnviarTit">
+    <button class="fechar" aria-label="${x.fechar}">✕</button>
+    <h3 id="comEnviarTit">${x.comEnviar}</h3>
+    <p class="com-dica">${esc(x.comEnviarDica.replace("{a}", d.autor).replace("{r}", d.ref))}</p>
+    <div class="com-frases">${frases.map(([a, b], i)=>`<span role="button" tabindex="0" data-i="${i}">${esc(texto.slice(a, b).trimEnd())}</span>${/\n/.test(texto.slice(a, b)) ? "<br>" : " "}`).join("")}</div>
+    <p class="fonte" role="status"></p>
+    <div class="img-verso-acoes"><button class="btn-ouro" data-env="imagem">${x.comFazerImagem}</button><button data-env="texto">${celular ? x.comMandarTexto : x.comCopiarTexto}</button><button data-env="link">${x.comCopiarLink}</button></div>
+  </div>`;
+  document.body.appendChild(fundo);
+  const aviso = fundo.querySelector("[role=status]"), spans = [...fundo.querySelectorAll(".com-frases span")];
+  const bt = (q)=>fundo.querySelector(`[data-env="${q}"]`);
+  const mostrar = ()=>{
+    spans.forEach((s, i)=>s.setAttribute("aria-pressed", i >= de && i <= ate && de >= 0));
+    const n = de < 0 ? 0 : ate - de + 1, grande = trecho().length > LIM_IMAGEM_COM;
+    bt("imagem").disabled = !n || grande; bt("texto").disabled = !n;
+    aviso.textContent = !n ? "" : (n === 1 ? x.comEscolhidas[0] : x.comEscolhidas[1].replace("{n}", n)) + (grande ? " " + x.comGrande : "");
+  };
+  // tocar: começa, estende até a frase tocada (se couber) ou, numa ponta já escolhida, a tira
+  const tocarFrase = (i)=>{
+    if(de < 0) de = ate = i;
+    else if(i >= de && i <= ate){
+      if(de === ate) de = ate = -1;
+      else if(i === de) de++;
+      else if(i === ate) ate--;
+      else ate = i;
+    } else {
+      const a = Math.min(de, i), b = Math.max(ate, i);
+      if(trecho(a, b).length <= LIM_TEXTO_COM){ de = a; ate = b; } else de = ate = i;
+    }
+    mostrar();
+  };
+  const fechar = ()=>{ fundo.remove(); document.removeEventListener("keydown", tecla); };
+  const tecla = (e)=>{ if(e.key === "Escape") fechar(); };
+  document.addEventListener("keydown", tecla);
+  fundo.addEventListener("click", (e)=>{ if(e.target === fundo) fechar(); });
+  fundo.querySelector(".fechar").addEventListener("click", fechar);
+  const frases_ = fundo.querySelector(".com-frases");
+  frases_.addEventListener("click", (e)=>{ const s = e.target.closest("span"); if(s) tocarFrase(+s.dataset.i); });
+  frases_.addEventListener("keydown", (e)=>{ if(e.key === "Enter" || e.key === " "){ const s = e.target.closest("span"); if(s){ e.preventDefault(); tocarFrase(+s.dataset.i); } } });
+  const mensagem = ()=>`“${aspasDentro(trecho())}”\n— ${d.autor}, ${d.sobre[0].toLowerCase() + d.sobre.slice(1)}\n\n${d.url}`;
+  bt("imagem").addEventListener("click", ()=>{
+    const citado = trecho(), escolha = [frases[de][0], frases[ate][1]];
+    fechar();
+    abrirImagem({ titulo: x.comImgTit, desenhar: (f, tm)=>desenharTrecho(citado, d, f, tm), texto: ()=>`${d.autor}, ${d.ref} — ${d.url}`,
+      voltar: ()=>escolherTrecho(el, escolha) }).catch(e=>console.warn(e));
+  });
+  bt("texto").addEventListener("click", async ()=>{
+    if(celular) return void navigator.share({ text: mensagem() }).catch(()=>{});
+    if(await copiarTexto(mensagem())) aviso.textContent = x.comTextoCopiado;
+  });
+  bt("link").addEventListener("click", async ()=>{ if(await copiarTexto(d.url)) aviso.textContent = x.comLinkCopiado; });
+  mostrar();
+  if(de > 0) frases_.scrollTop = spans[de].offsetTop - frases_.offsetTop - 12;
+  fundo.querySelector(".fechar").focus({ preventScroll: true });
+}
+function aspasDentro(s){ return s.replace(/“/g, "‘").replace(/”/g, "’"); }   // aspas dentro de aspas
+async function desenharTrecho(trecho, d, formato, tema){
+  await Promise.all(['400 64px "Cardo"', 'italic 400 26px "Cardo"', '600 34px "Inter"', '400 24px "Inter"', '600 40px "Cormorant Garamond"']
+    .map(f=>document.fonts.load(f))).catch(()=>{});
+  const k = CORES_IMAGEM[tema], stories = formato === "stories", x = t();
+  const W = 1080, H = stories ? 1920 : 1350, M = 112, rodape = d.pt && x.comTradSola ? 200 : 160;
+  const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  const c = cv.getContext("2d"), { topo, faixaY } = molduraImagem(c, W, H, k, stories);
+  const ini = topo + 80, fim = faixaY - 60;
+  let tam = stories ? 62 : 56, linhas, alt;
+  for(;; tam -= 2){
+    c.font = `${tam}px "Cardo", "Times New Roman", serif`;
+    linhas = quebrarLinhas(c, `“${aspasDentro(trecho)}”`, W - 2 * M);
+    alt = linhas.length * tam * 1.42;
+    if(alt <= fim - ini - rodape || tam <= 28) break;
+  }
+  let y = ini + (fim - ini - rodape - alt) / 2 + tam * .71;
+  c.fillStyle = k.texto; c.textAlign = "center";
+  for(const l of linhas){ c.fillText(l, W / 2, y); y += tam * 1.42; }
+  y += 6 - tam * .71;
+  c.fillStyle = tema === "claro" ? "#8C2D23" : "#DC7D6F"; c.fillRect(W / 2 - 40, y + 18, 80, 2.5);
+  c.fillStyle = k.nome; c.font = '600 50px "Cormorant Garamond", "Cardo", serif'; c.fillText(d.autor, W / 2, y + 78);
+  c.fillStyle = k.ref; c.font = '600 26px "Inter", sans-serif'; espacado(c, d.sobre.toUpperCase(), W / 2, y + 132, 3);
+  if(d.pt && x.comTradSola){ c.fillStyle = k.trad; c.font = '400 21px "Inter", sans-serif'; c.fillText(x.comTradSola, W / 2, y + 174); }
+  return { cv, ref: `${d.autor}, ${d.ref}`, nome: `${normStr(d.autor + " " + d.ref).replace(/[^a-z0-9]+/g, "-")}${stories ? "-stories" : ""}.png` };
+}
+function enviarComentario(el, sel){ contar("ferr:compcom"); escolherTrecho(el, sel); }
+
 /* ---------- trechos marcados nos comentários ----------
-   Selecionar um trecho do comentário (Calvino ou Henry, na gaveta ou na Estante) mostra a barra com as 4 cores;
+   Selecionar um trecho do comentário (na gaveta ou na Estante) mostra a barra com as 4 cores;
    tocar num trecho já marcado abre a mesma barra com "Tirar". Fica em est.trechos (logos_trechos:
-   {id: {c: cor, t: o texto marcado, v: "GEN.1.2" (o versículo do bloco do comentário), a: "calvin"|"henry"}}) e sobe
+   {id: {c: cor, t: o texto marcado, v: "GEN.1.2" (o versículo do bloco do comentário), a: um de AUTORES_COM}}) e sobe
    para a conta como item "estado|trecho:<id>" (a tabela só aceita 5 tipos). Guarda o próprio texto: ao desenhar o
    comentário, procura-o ali; se a tradução mudar e ele não for achado, continua em "Marcações e anotações". */
-const AUTORES_COM = ["calvin", "henry"];
+const AUTORES_COM = ["calvin", "henry", "agostinho", "spurgeon"];
 function trechoValido(id, v){
   if(!/^[a-z0-9]{4,20}$/.test(id) || !v || typeof v !== "object") return null;
   if(!CORES.includes(v.c) || typeof v.t !== "string" || !v.t.trim() || v.t.length > 2000 || !chaveValida(v.v) || !AUTORES_COM.includes(v.a)) return null;
@@ -3749,12 +3881,13 @@ function mostrarBarraTrecho(ret, op){
   b.className = "barra-trecho"; b.setAttribute("role", "toolbar"); b.setAttribute("aria-label", x.marcar);
   b.innerHTML = CORES.map(c=>`<button type="button" class="cor${op.cor === c ? " sel" : ""}" data-cor="${c}" aria-label="${x.marcar}: ${x.cores[c]}" style="background:var(--m-${c})"></button>`).join("")
     + `<span class="sep"></span><button type="button" class="bt-anotar">${x.anotar}</button>`
+    + `<button type="button" class="bt-enviar" aria-label="${x.comEnviar}">${ico("compartilhar")}<span>${x.compartilhar}</span></button>`
     + (op.aoTirar ? `<button type="button" class="bt-tirar">${x.tirar}</button>` : "");
   b.addEventListener("mousedown", (e)=>e.preventDefault());           // não desfaz a seleção no computador
   b.addEventListener("click", (e)=>{
     const bt = e.target.closest("button"); if(!bt) return;
     e.stopPropagation();
-    if(bt.dataset.cor) op.aoCor(bt.dataset.cor); else if(bt.classList.contains("bt-anotar")) op.aoAnotar(); else op.aoTirar();
+    if(bt.dataset.cor) op.aoCor(bt.dataset.cor); else if(bt.classList.contains("bt-anotar")) op.aoAnotar(); else if(bt.classList.contains("bt-enviar")) op.aoEnviar(); else op.aoTirar();
     fecharBarraTrecho();
   });
   document.body.appendChild(b);
@@ -3798,9 +3931,18 @@ function verSelecaoComentario(){
     cor: (est.trechos[id] || {}).c,
     aoCor: (c)=>{ salvarTrecho(id, Object.assign({}, dados, { c })); pronto(); convidar("marca"); },
     aoAnotar: ()=>{ if(!est.trechos[id]) salvarTrecho(id, Object.assign({}, dados, { c: "ouro" })); pronto(); anotarTrecho(el, dados.t); },
+    aoEnviar: ()=>{ s.removeAllRanges(); enviarComentario(el, [ini, fim]); },
   });
 }
 function ligarTrechos(){
+  document.addEventListener("click", (e)=>{
+    const b = e.target.closest ? e.target.closest(".com-enviar") : null;
+    if(!b) return;
+    e.stopPropagation();
+    let el = b.previousElementSibling;
+    while(el && !el.matches(".comentario-texto")) el = el.previousElementSibling;
+    if(el) enviarComentario(el);
+  }, true);
   document.addEventListener("selectionchange", ()=>{ clearTimeout(tempoSelecao); tempoSelecao = setTimeout(verSelecaoComentario, 250); });
   // tocar num trecho marcado: a barra com a cor atual e "Tirar" (na captura, antes do clique do versículo)
   document.addEventListener("click", (e)=>{
@@ -3814,6 +3956,7 @@ function ligarTrechos(){
       cor: tr.c,
       aoCor: (c)=>{ salvarTrecho(id, Object.assign({}, tr, { c })); aplicarTrechos(); },
       aoAnotar: ()=>anotarTrecho(el, tr.t),
+      aoEnviar: ()=>{ const i = el.textContent.indexOf(tr.t); enviarComentario(el, [i, i + tr.t.length]); },
       aoTirar: ()=>{ salvarTrecho(id, null); aplicarTrechos(); },
     });
     b.dataset.marca = "1";
@@ -4028,6 +4171,7 @@ function montarNotas(aviso){
       e.preventDefault(); e.stopPropagation();
       const [usfm, cap, vs] = est.trechos[el.dataset.id] ? est.trechos[el.dataset.id].v.split(".") : [];
       if(!usfm) return;
+      est.autorCom = est.trechos[el.dataset.id].a;
       fecharPaineis(); irPara(usfm, +cap, +vs, "comentario");
     });
   });
@@ -6242,7 +6386,9 @@ async function iniciar(){
   if(!fichaTrad(est.traducao).id) est.traducao = tradDoIdioma();
   limparDados();
   contarDiaDeUso();
+  est.autorCom = localStorage.getItem("logos_autor_com") || "";   // antes de abrir a página: o link pode trazer outro (?com=)
   const rota = lerRota();
+  if(rota.autor) est.corrida = false;   // na leitura contínua não há versículo para abrir o comentário
   const antigo = /^#\//.test(location.hash) || !rotaDe(location.pathname, "");
 
   $("selIdioma").value = est.idioma;
