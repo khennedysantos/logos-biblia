@@ -311,7 +311,8 @@ def com_os_erros(itens):
     return saida, erros
 
 
-def prova_revisao(trecho, saida):
+def prova_revisao(trecho, saida, provar=True):
+    """provar=True devolve ao texto os erros conhecidos e conta quantos cada modelo acha; False lê o texto como está no site"""
     import base64, gzip
     import revisar_llm as rl
     chave = os.environ.get("ADAPTION_API_KEY", "").strip()
@@ -319,7 +320,7 @@ def prova_revisao(trecho, saida):
         print("::warning::Falta o secret ADAPTION_API_KEY: a prova de revisão foi pulada.")
         return
     rl.TAM = int(os.environ.get("ADAPTION_TAM") or 6000)  # pedaço pequeno: com 30 mil letras, os quatro modelos juntos acharam 9 de 31
-    itens, erros = com_os_erros(rl.versiculos([trecho]))
+    itens, erros = com_os_erros(rl.versiculos([trecho])) if provar else (rl.versiculos([trecho]), [])
     textos = {i: (en, pt) for i, en, pt in itens}
     peds = rl.pedacos(itens)
     print(f"{trecho}: {len(itens)} versículos, {sum(len(e) + len(p) for _, e, p in itens)} letras, {len(peds)} pedidos, {len(erros)} erros conhecidos")
@@ -337,7 +338,7 @@ def prova_revisao(trecho, saida):
     with ThreadPoolExecutor(8) as ex:
         prontos = list(ex.map(um, [(m, k) for k in range(len(peds)) for m in ms]))
     final = {"nome": "prova-adaption", "trechos": [trecho], "erros": erros, "modelos": {}}
-    linhas = [f"PROVA DE REVISÃO: {trecho}, {len(erros)} erros conhecidos"]
+    linhas = [f"PROVA DE REVISÃO: {trecho}, {len(erros)} erros conhecidos" if provar else f"LEITURA: {trecho}"]
     for m in ms:
         brutas, falhas = [c for a, _, cs, _ in prontos if a == m for c in cs], [f for a, *_, f in prontos if a == m and f]
         boas, ruins = rl.conferir(brutas, textos)
@@ -358,7 +359,7 @@ def prova_revisao(trecho, saida):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--piloto", required=True, help="obra|capítulo, já traduzido pelo Gemini, ou revisar:LIVRO|cap|versículos")
+    ap.add_argument("--piloto", required=True, help="obra|capítulo, já traduzido pelo Gemini, ou revisar:LIVRO|cap|versículos (prova), ou ler:LIVRO (o texto do site)")
     ap.add_argument("--pasta", default="obras")
     ap.add_argument("--saida", default="comparativo.txt")
     a = ap.parse_args()
@@ -366,5 +367,7 @@ if __name__ == "__main__":
     import adaption
     if a.piloto.startswith("revisar:"):
         adaption.prova_revisao(a.piloto[8:], a.saida)
+    elif a.piloto.startswith("ler:"):
+        adaption.prova_revisao(a.piloto[4:], a.saida, provar=False)
     else:
         adaption.piloto(a.piloto, a.pasta, a.saida)
