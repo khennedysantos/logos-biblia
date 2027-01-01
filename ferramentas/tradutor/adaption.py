@@ -64,7 +64,17 @@ def _numero(v):
 
 def listar(chave):
     """a lista de modelos da API (como ela vier); guarda os preços, quando vêm por token (pricing.prompt/completion)"""
-    dados = _http("/models", chave, prazo=60)
+    espera = ESPERA
+    for tentativa in range(TENTATIVAS):                   # a lista também cai às vezes (502 no 1º piloto)
+        try:
+            dados = _http("/models", chave, prazo=60)
+            break
+        except (OSError, http.client.HTTPException, ValueError) as e:
+            codigo = getattr(e, "code", 0)
+            if tentativa == TENTATIVAS - 1 or (codigo and codigo < 500 and codigo != 429):
+                raise
+            print(f"    adaption: a lista de modelos falhou ({codigo or type(e).__name__}); espera {espera:.0f}s")
+            time.sleep(espera); espera *= 2
     itens = dados.get("data", dados.get("models", [])) if isinstance(dados, dict) else dados
     itens = [x if isinstance(x, dict) else {"id": str(x)} for x in itens]
     for x in itens:
@@ -232,7 +242,10 @@ def piloto(alvo, pasta, saida):
         itens = listar(chave)
     except (OSError, http.client.HTTPException, ValueError) as e:            # HTTPError também é OSError
         detalhe = e.read().decode(errors="replace").replace(chave, "***")[:300] if isinstance(e, urllib.error.HTTPError) else ""
-        sys.exit(f"a lista de modelos da Adaption falhou: {e} {detalhe}")
+        print(f"a lista de modelos da Adaption falhou: {e} {detalhe}")
+        itens = []
+        if not os.environ.get("ADAPTION_MODELO", "").strip():
+            sys.exit("sem a lista, diga os modelos em ADAPTION_MODELO")
     print(f"a API tem {len(itens)} modelos:")
     for x in itens:
         print("  " + json.dumps(x, ensure_ascii=False)[:400])
