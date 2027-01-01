@@ -267,8 +267,8 @@ def main():
     ap.add_argument("--obras", default="")
     ap.add_argument("--minutos", type=float, default=60)
     ap.add_argument("--situacao", action="store_true")
-    ap.add_argument("--motor", default="gemini", choices=["gemini", "muse"])
-    ap.add_argument("--paralelo", type=int, default=1, help="lotes ao mesmo tempo (só com a Muse, que não tem cota por minuto)")
+    ap.add_argument("--motor", default="gemini", choices=["gemini", "muse", "adaption"])
+    ap.add_argument("--paralelo", type=int, default=1, help="lotes ao mesmo tempo (com a Muse ou a Adaption; a cota do Gemini é por minuto)")
     ap.add_argument("--amostra", type=int, default=0, help="traduz só N seções, mostra e não grava nada")
     ap.add_argument("--pasta", default="", help="ler e gravar as obras nesta pasta, em vez de data/pais e data/leituras "
                     "(os comentários que ficam no Cloudflare: Agostinho em João)")
@@ -294,7 +294,14 @@ def main():
           f"({sum(len(s['en']) for *_, s in faltam) / 1e3:.0f} mil caracteres)")
     if a.situacao or not faltam and all(c.get("titulo") for d in docs.values() for l in d["livros"] for c in l["caps"]):
         return
-    if a.motor == "muse":
+    if a.motor == "adaption" and not os.environ.get("ADAPTION_API_KEY", "").strip():
+        print("::warning::Falta o secret ADAPTION_API_KEY (Settings > Secrets and variables > Actions): segue pelo Gemini.")
+        a.motor, a.paralelo = "gemini", 1
+    if a.motor == "adaption":
+        import adaption
+        gc.chamar = adaption.chamar                       # o lote em que ela falhar vai pelo Gemini
+        chave = os.environ["ADAPTION_API_KEY"].strip()
+    elif a.motor == "muse":
         import muse
         gc.chamar = muse.chamar                           # o mesmo prompt, os mesmos lotes e as mesmas checagens
         gc.PEDIDOS = muse.PEDIDOS
@@ -382,6 +389,8 @@ def main():
         gravar()
     print(f"nesta execução: {agora} seções em {sum(gc.PEDIDOS.values())} pedidos {gc.PEDIDOS}; "
           f"recusadas até agora: {len(feitos['recusados'])}")
+    if a.motor == "adaption":
+        print(adaption.resumo())
 
 
 if __name__ == "__main__":
