@@ -56,6 +56,7 @@ jobs:
       ADAPTION_API_KEY: ${{ secrets.ADAPTION_API_KEY }}
       ADAPTION_MODELO: ${{ inputs.modelos }}
       ADAPTION_TETO: "300000"
+      ADAPTION_TENTATIVAS: "3"
       ALVO: ${{ inputs.piloto }}
     steps:
       - uses: actions/checkout@v4

@@ -12,6 +12,7 @@ A chave vem só da variável ADAPTION_API_KEY (no GitHub Actions, o secret de me
 Piloto, que não grava nada na tradução: traduz um capítulo já feito pelo Gemini e escreve o comparativo em texto:
   python3 ferramentas/tradutor/adaption.py --piloto "spurgeon-salmos|1" --pasta obras --saida comparativo.txt"""
 import argparse, collections, http.client, json, os, random, re, sys, threading, time, urllib.error, urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -22,10 +23,11 @@ CANDIDATOS = [("deepseek", "4.1", "flash"), ("glm", "5.3", "flash")]
 # o plano gratuito aceita ~25 pedidos e ~250 mil tokens por minuto: ficamos abaixo
 PEDIDOS_MIN, TOKENS_MIN = 20, 200_000
 TETO = int(os.environ.get("ADAPTION_TETO") or 3_000_000)
-TENTATIVAS, ESPERA = 5, float(os.environ.get("ADAPTION_ESPERA") or 8)
+TENTATIVAS, ESPERA = int(os.environ.get("ADAPTION_TENTATIVAS") or 5), float(os.environ.get("ADAPTION_ESPERA") or 8)
 MAX_SAIDA = 32000
 PEDIDOS = {}                                              # {modelo: pedidos atendidos}, como no gemini_calvino
 GASTO = {"entrada": 0, "saida": 0, "creditos": 0.0, "sem_preco": 0}
+POR_MODELO = {}                                           # {modelo: [entrada, saída, créditos, pedidos sem preço]}
 SEM = set()                                               # parâmetros que a API recusou: não manda de novo
 ESTADO = {"modelos": None, "precos": {}, "desligada": "", "seguidas": 0}
 _janela, _trava, _trava_gemini = collections.deque(), threading.Lock(), threading.Lock()
@@ -182,6 +184,8 @@ def pedir(texto, modelo, chave, em_json=False):
                 PEDIDOS[modelo] = PEDIDOS.get(modelo, 0) + 1
                 GASTO["entrada"] += ent; GASTO["saida"] += sai
                 GASTO["creditos"] += custo or 0; GASTO["sem_preco"] += custo is None
+                g = POR_MODELO.setdefault(modelo, [0, 0, 0.0, 0])
+                g[0] += ent; g[1] += sai; g[2] += custo or 0; g[3] += custo is None
             print(f"    adaption · {modelo} · {ent} + {sai} tokens" + (f" ({pensou} de raciocínio)" if pensou else "")
                   + f" · {'custo não informado' if custo is None else f'{custo:.5f} créditos'} · {time.time() - t0:.0f}s")
             if escolha.get("finish_reason") == "length":
@@ -194,7 +198,7 @@ def pedir(texto, modelo, chave, em_json=False):
             ultimo = "resposta vazia"
         if tentativa < TENTATIVAS:
             pausa = max(min(pausa, 300), espera * random.uniform(1, 1.3))
-            print(f"    adaption: {ultimo}; espera {pausa:.0f}s")
+            print(f"    adaption · {modelo}: {ultimo[:120]}; espera {pausa:.0f}s")
             time.sleep(pausa); espera = min(espera * 2, 240)
     raise Falhou(ultimo)
 
@@ -252,23 +256,26 @@ def piloto(alvo, pasta, saida):
     gp.usar_prompt(obra)
     letras = sum(len(s["en"]) for s in secoes)
     lote = [(obra, l["n"], c["n"], s) for s in secoes]
-    textos, linhas = {}, []
-    for m in modelos(chave):
-        antes, t0 = dict(GASTO), time.time()
-        gc.chamar = lambda texto, k, em_json=False, outro=False, m=m: pedir(texto, m, k, em_json)       # sem a reserva: é comparação
+    # os modelos ao mesmo tempo (no 1º piloto, um que caía segurou o teste por 20 minutos); sem a reserva: é comparação
+    meu = threading.local()
+    gc.chamar = lambda texto, k, em_json=False, outro=False: pedir(texto, meu.modelo, k, em_json)
+
+    def um(m):
+        meu.modelo, t0 = m, time.time()
         try:
-            textos[m] = {x[3]["n"]: (pt, mot) for _, x, pt, mot in gp.fazer_lote(lote, chave)}
+            feito, falha = {x[3]["n"]: (pt, mot) for _, x, pt, mot in gp.fazer_lote(lote, chave)}, ""
         except Falhou as e:
-            textos[m] = {}
-            linhas.append(f"{m}: falhou ({str(e)[:300]})")
-            continue
-        ent, sai, cred = (GASTO[k] - antes[k] for k in ("entrada", "saida", "creditos"))
-        sem = GASTO["sem_preco"] - antes["sem_preco"]
-        ok = sum(1 for pt, _ in textos[m].values() if pt)
-        linhas.append(f"{m}: {ok} de {len(secoes)} seções aprovadas nas checagens; {ent} tokens de entrada e {sai} de saída "
-                      f"({(ent + sai) * 1000 / letras:.0f} por mil letras do inglês); "
-                      + ("a API não informou o preço" if sem else f"{cred:.5f} créditos, {cred * 1e6 / letras:.3f} por milhão de letras")
-                      + f"; {time.time() - t0:.0f} s")
+            feito, falha = {}, str(e)[:200]
+        g = POR_MODELO.get(m, [0, 0, 0.0, 0])
+        ok = sum(1 for pt, _ in feito.values() if pt)
+        return m, feito, (f"{m}: {'falhou (' + falha + ')' if falha else f'{ok} de {len(secoes)} seções aprovadas nas checagens'}; "
+                          f"{g[0]} tokens de entrada e {g[1]} de saída ({(g[0] + g[1]) * 1000 / letras:.0f} por mil letras do inglês); "
+                          + ("a API não informou o preço" if g[3] or not g[0] else f"{g[2]:.5f} créditos, {g[2] * 1e6 / letras:.3f} por milhão de letras")
+                          + f"; {time.time() - t0:.0f} s")
+
+    with ThreadPoolExecutor(8) as ex:
+        prontos = list(ex.map(um, modelos(chave)))
+    textos, linhas = {m: f for m, f, _ in prontos}, [x for *_, x in prontos]
     partes = [f"PILOTO DA ADAPTION: {doc.get('titulo', obra)}, {cap} ({len(secoes)} seções, {letras} letras em inglês)", "\n".join(linhas)]
     for s in secoes:
         partes.append(f"{'=' * 70}\nSEÇÃO {s['n']}\n\n--- INGLÊS ---\n{s['en']}\n\n--- GEMINI ---\n{s['pt']}")
